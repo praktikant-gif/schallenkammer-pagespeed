@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright © 2021 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Wyomind_ElasticsearchCore::css/jquery.jsonview.min.css"/>
+        <css src="Wyomind_ElasticsearchCore::css/test-search.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template"
+                   name="test-search"
+                   as="test-search"
+                   template="Wyomind_ElasticsearchCore::config/tools/test-search.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

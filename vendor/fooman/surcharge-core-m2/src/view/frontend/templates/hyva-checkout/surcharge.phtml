@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var FormatterViewModel $formatter */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+/** @var SurchargeConfig $surchargeConfig */
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Hyva\Checkout\ViewModel\Checkout\Formatter as FormatterViewModel;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Fooman\Surcharge\ViewModel\Hyva\SurchargeConfig;
+
+$formatter = $viewModels->require(FormatterViewModel::class);
+$segment = $block->getSegment();
+$surchargeConfig = $viewModels->require(SurchargeConfig::class);
+$checkoutSurchargeConfig = $surchargeConfig->getConfig();
+?><?php if (isset($segment['extension_attributes'])
+    && is_callable([$segment['extension_attributes'], 'getFoomanSurchargeDetails'])
+    && $segment['extension_attributes']->getFoomanSurchargeDetails()):
+    ?><?php foreach ($segment['extension_attributes']->getFoomanSurchargeDetails()->getItems() as $total): ?>
+        <?php if ($total->getAmount() != 0 || $surchargeConfig->isZeroDisplayed()): ?>
+            <?php if ($checkoutSurchargeConfig['isDisplayedBoth']): ?>
+                <div class="flex gap-4 justify-between md:gap-0">
+                    <span class="label">
+                        <?= $escaper->escapeHtml(__($total->getLabel())) ?>
+                    </span>
+                    <span class="value">
+                        <?= /* @noEscape */ $formatter->currency(($total->getAmount()+$total->getTaxAmount()) ?? 0) ?>
+                    </span>
+                </div>
+                <div class="flex gap-4 justify-between md:gap-0">
+                    <span class="label">
+                        <?= $escaper->escapeHtml(__('%1 Excl. Tax', $total->getLabel())) ?>
+                    </span>
+                    <span class="value">
+                        <?= /* @noEscape */ $formatter->currency($total->getAmount() ?? 0) ?>
+                    </span>
+                </div>
+                <?php if (isset($checkoutSurchargeConfig[$total->getTypeId()]['explanation'])): ?>
+                    <span class="text-sm font-medium text-gray-700">
+                        <?= $escaper->escapeHtml(
+                            __($checkoutSurchargeConfig[$total->getTypeId()]['explanation'])
+                        ) ?>
+                    </span>
+                <?php endif;?>
+            <?php elseif ($checkoutSurchargeConfig['isDisplayedTaxInclusive']): ?>
+                <div class="flex gap-4 justify-between md:gap-0">
+                    <span class="label">
+                        <?= $escaper->escapeHtml(__($total->getLabel())) ?>
+                    </span>
+                    <span class="value">
+                        <?= /* @noEscape */ $formatter->currency(($total->getAmount()+$total->getTaxAmount()) ?? 0) ?>
+                    </span>
+                </div>
+                <?php if (isset($checkoutSurchargeConfig[$total->getTypeId()]['explanation'])): ?>
+                    <span class="text-sm font-medium text-gray-700">
+                        <?= $escaper->escapeHtml(
+                            __($checkoutSurchargeConfig[$total->getTypeId()]['explanation'])
+                        ) ?>
+                    </span>
+                <?php endif;?>
+            <?php else: ?>
+                <div class="flex gap-4 justify-between md:gap-0">
+                    <span class="label">
+                        <?= $escaper->escapeHtml(__($total->getLabel())) ?>
+                    </span>
+                    <span class="value">
+                        <?= /* @noEscape */ $formatter->currency($total->getAmount() ?? 0) ?>
+                    </span>
+                </div>
+                <?php if (isset($checkoutSurchargeConfig[$total->getTypeId()]['explanation'])): ?>
+                    <span class="text-sm font-medium text-gray-700">
+                        <?= $escaper->escapeHtml(
+                            __($checkoutSurchargeConfig[$total->getTypeId()]['explanation'])
+                        ) ?>
+                    </span>
+                <?php endif;?>
+            <?php endif;?>
+        <?php endif;?>
+    <?php endforeach;?>
+<?php endif;?>

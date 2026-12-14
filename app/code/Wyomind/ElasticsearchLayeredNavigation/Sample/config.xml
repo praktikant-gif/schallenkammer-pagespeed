@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright © 2019 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+<!-- configuration file used for the Wyomind's demo store: http://elasticsearch.wyomind.com -->
+<config>
+    <login>ElasticsearchLayeredNavigation</login>
+    <password>ElasticsearchLayeredNavigation123</password>
+    <acl>
+        {{system/config}}
+        Magento_Backend::admin
+        Magento_Backend::content
+        Magento_Backend::content_elements
+        Magento_Backend::store
+        Magento_Backend::stores
+        Magento_Backend::stores_settings
+        Magento_Backend::system
+        Magento_Catalog::catalog
+        Magento_Catalog::catalog_inventory
+        Magento_Catalog::categories
+        Magento_Catalog::products
+        Magento_Cms::page
+        Magento_Config::config
+        Wyomind_ElasticsearchAutocomplete::configuration
+        Wyomind_ElasticsearchAutocomplete::main
+        Wyomind_ElasticsearchLayeredNavigation::configuration
+        Wyomind_ElasticsearchLayeredNavigation::main
+        Wyomind_ElasticsearchMultifacetedAutocomplete::configuration
+        Wyomind_ElasticsearchMultifacetedAutocomplete::main
+        Wyomind_ElasticsearchCore::browse
+        Wyomind_ElasticsearchCore::global
+        Wyomind_ElasticsearchCore::indexer
+        Wyomind_ElasticsearchCore::main
+    </acl>
+    <sysconfig>
+        <item name="wyomind_elasticsearchlayerednavigation/settings/display/use_module_rendering">1</item>
+    </sysconfig>
+    <scenarii>
+        <scenario type="frontend" id="search" default="1">
+            <label>Advanced Layered Navigation - Search Results</label>
+            <comment><![CDATA[See the layered navigation on a search result page in action]]></comment>
+            <actions>
+                <action type="landing_page">
+                    <param name="url">catalogsearch/result/sport</param>
+                </action>
+            </actions>
+        </scenario>
+        <scenario type="frontend" id="category">
+            <label>Advanced Layered Navigation - Category Page</label>
+            <comment><![CDATA[See the layered navigation on a category page in action]]></comment>
+            <actions>
+                <action type="landing_page">
+                    <param name="url">gear/watches.html</param>
+                </action>
+            </actions>
+        </scenario>
+        <scenario type="frontend" id="search_ultimo">
+            <label>Advanced Layered Navigation - Search Results with the Ultimo theme</label>
+            <comment><![CDATA[See the layered navigation on a search result page in action (with ultimo)]]></comment>
+            <actions>
+                <action type="landing_page">
+                    <param name="url">catalogsearch/result/sport</param>
+                    <param name="storeview">ultimo_3</param>
+                </action>
+            </actions>
+        </scenario>
+        <scenario type="frontend" id="category_ultimo">
+            <label>Advanced Layered Navigation - Category Page with the Ultimo theme</label>
+            <comment><![CDATA[See the layered navigation on a category page in action (with ultimo)]]></comment>
+            <actions>
+                <action type="landing_page">
+                    <param name="url">gear/watches.html</param>
+                    <param name="storeview">ultimo_3</param>
+                </action>
+            </actions>
+        </scenario>
+    </scenarii>
+</config>

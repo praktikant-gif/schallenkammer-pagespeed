@@ -1,0 +1,35 @@
+{
+    "name": "fooman/totals-m2",
+    "description": "Provides Custom Totals functionality for Fooman Magento 2 Extensions",
+    "type": "magento2-module",
+    "version": "11.5.0",
+    "require": {
+        "php": "~7.1.3||~7.2.0||~7.3.0||~7.4.0||~8.0.0||~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "^102.0.0 || ^103.0.0",
+        "magento/module-backend": "^101.0.0 || ^102.0.0",
+        "magento/module-quote": "^101.1.0",
+        "magento/module-sales": "^102.0.0 || ^103.0.0"
+    },
+    "require-dev": {
+        "fooman/testing-and-quality-tools": "^1.0"
+    },
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Fooman\\Totals\\": "src/"
+        },
+        "files": [
+            "src/registration.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fooman\\Totals\\UnitTest\\": "tests/unit/testsuite/Fooman/Totals/UnitTest"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}

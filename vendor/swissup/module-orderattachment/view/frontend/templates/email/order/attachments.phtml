@@ -1,0 +1,35 @@
+<?php /** @var \Magento\Framework\Escaper $escaper */ ?>
+<?php $_items = $this->getOrderAttachments(); ?>
+<?php if ($_items): ?>
+    <table>
+        <tr class="email-summary">
+            <td>
+                <h3><?= $escaper->escapeHtml(__('Order Attachments')) ?></h3>
+            </td>
+        </tr>
+    </table>
+    <table class="email-items">
+        <thead>
+            <tr>
+                <th class="item-info">
+                    <?= $escaper->escapeHtml(__('File')) ?>
+                </th>
+                <th class="item-comment">
+                    <?= $escaper->escapeHtml(__('Comment')) ?>
+                </th>
+                <th class="item-action">
+                    <?= $escaper->escapeHtml(__('Action')) ?>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($_items as $_item): ?>
+                <tr>
+                    <td class="col"><?= $escaper->escapeHtml($_item['path']) ?></td>
+                    <td class="col"><?= $escaper->escapeHtml($_item['comment']); ?></td>
+                    <td class="col"><a href="<?= $escaper->escapeUrl($_item['download']) ?>">Download</a></td>
+                </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>

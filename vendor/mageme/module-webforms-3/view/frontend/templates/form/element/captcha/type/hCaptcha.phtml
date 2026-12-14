@@ -1,0 +1,28 @@
+<?php
+/** @var \MageMe\WebForms\Block\Form\Element\Captcha\Type\Hcaptcha $block */
+
+use MageMe\WebForms\Model\Captcha\Type\Hcaptcha;
+
+?>
+<?php
+/** @var Hcaptcha $hcaptcha 1*/
+$hcaptcha = $block->getCaptcha();
+?>
+<script type="text/x-magento-init">
+{
+    "#captcha-container-<?= /* @noEscape */ $block->getUid() ?>": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "<?= $block->getUid() ?>": {
+                    "component": "webformsHCaptcha",
+                    "publicKey": "<?= $hcaptcha->getPublicKey() ?>",
+                    "size": "<?= $hcaptcha->getSize() ?>",
+                    "theme": "<?= $hcaptcha->getTheme() ?>",
+                    "languageCode": "<?= $block->getLocale() ?>",
+                    "responseFieldName": "<?= $hcaptcha->getResponseName() ?>"
+                }
+            }
+        }
+    }
+}
+</script>

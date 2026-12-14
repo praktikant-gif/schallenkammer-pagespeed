@@ -1,0 +1,29 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Product Attachments Base for Magento 2
+ */
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Amasty\ProductAttachment\Api\Data\FileInterface $file */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$file = $block->getFile();
+?>
+<div class="am-fileline">
+    <?php if ($block->getIsShowIcon() && $file->getIconUrl()): ?>
+        <img src="<?= $escaper->escapeUrl($file->getIconUrl()) ?>"
+             class="am-fileicon"
+             alt="<?= $file->getIconAlt() ? $escaper->escapeHtmlAttr($file->getIconAlt())
+                 : $escaper->escapeHtmlAttr(__('File Icon')) ?>"
+        />
+    <?php endif; ?>
+
+    <a href="<?= $escaper->escapeUrl($file->getFrontendUrl()) ?>" class="am-filelink" target="_blank">
+        <?= $escaper->escapeHtml($file->getLabel()); ?>
+    </a>
+
+    <?php if ($block->getIsShowFilesize() && $file->getFileSize()): ?>
+        <span class="am-filesize">(<?= $escaper->escapeHtml($file->getReadableFileSize()) ?>)</span>
+    <?php endif ?>
+</div>

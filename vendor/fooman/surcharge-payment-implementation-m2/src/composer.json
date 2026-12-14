@@ -1,0 +1,30 @@
+{
+    "name": "fooman/surcharge-payment-implementation-m2",
+    "description": "Add a Surcharge based on the chosen Payment Method",
+    "type": "magento2-module",
+    "version": "107.6.0",
+    "require": {
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
+        "ext-json": "*",
+        "fooman/surcharge-core-m2": "^15.4.0",
+        "fooman/totals-m2": "^11.4.0",
+        "magento/framework": "^103.0.4-p13",
+        "magento/module-backend": "^102.0.4-p12",
+        "magento/module-checkout": "^100.4.4-p11",
+        "magento/module-checkout-agreements": "^100.4.3-p7",
+        "magento/module-payment": "^100.4.4",
+        "magento/module-quote": "~101.2.4-p12",
+        "magento/module-store": "^101.1.4-p7"
+    },
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Fooman\\SurchargePayment\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

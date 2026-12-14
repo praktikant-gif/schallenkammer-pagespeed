@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page layout="3columns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+        <head>
+        <link rel="preload" as="image" src="https://pagespeed.schallenkammer.de/media/wysiwyg/Slider_Messe_2_1-pagespeed.webp" src_type="url" fetchpriority="high"/>
+        <remove src="fonts/Luma-Icons.woff2"/>
+        <remove src="Magefan_Blog::css/blog-m.css"/>
+        <remove src="Magefan_Blog::css/blog-new.css"/>
+        <remove src="Magefan_Blog::css/blog-custom.css"/>
+    </head>
+    <body>
+
+        <referenceBlock name="page.main.title" remove="true"/>
+
+        <!--<referenceContainer name="footer">
+            <block class="Magento\Framework\View\Element\Template" name="custom_econsor" as="custom_econsor" template="Magento_Theme::html/custom-econsor.phtml"/>
+        </referenceContainer>-->
+    </body>
+</page>

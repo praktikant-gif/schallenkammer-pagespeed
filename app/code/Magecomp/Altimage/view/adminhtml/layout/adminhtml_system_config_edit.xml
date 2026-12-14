@@ -1,0 +1,6 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<head>
+<css src="Magecomp_Altimage::css/magecomp-logo.css"/>
+<link src="Magecomp_Altimage::js/value.js"/>
+</head>
+</page>

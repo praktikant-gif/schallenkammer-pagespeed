@@ -1,0 +1,12 @@
+RewriteEngine on
+RewriteCond %{REQUEST_URI} !^/pub/
+RewriteCond %{REQUEST_URI} !^/setup/
+RewriteCond %{REQUEST_URI} !^/update/
+RewriteCond %{REQUEST_URI} !^/dev/
+RewriteRule .* /pub/$0 [L]
+DirectoryIndex index.php
+
+AuthName "Restricted Access"
+AuthType Basic
+AuthUserFile "/home/p-mj5p78/html/staging2/shop-staging/.htpasswd"
+Require valid-user

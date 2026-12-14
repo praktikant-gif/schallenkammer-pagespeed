@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+use Unzer\PAPI\Block\Info\PaylaterDirectDebit;
+
+/**
+ * Customer Account Order Installment Information Block
+ *
+ * @link  https://docs.unzer.com/
+ */
+
+/**
+ * @var $block PaylaterDirectDebit
+ */
+?>
+<dl class="payment-method invoice">
+    <dt class="title"><?php echo $block->escapeHtml($block->getMethod()->getTitle()) ?></dt>
+</dl>

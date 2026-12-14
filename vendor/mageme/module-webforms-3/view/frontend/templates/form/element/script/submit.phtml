@@ -1,0 +1,40 @@
+<?php /** @var MageMe\WebForms\Block\Form\Element\Script\Submit $block */
+
+use MageMe\WebForms\Api\Data\FormInterface; ?>
+<?php
+$_form = $block->getForm();
+$_uid = $block->getUid();
+?>
+<script type="text/x-magento-init">
+    {
+        "#webform_<?= $_uid ?>": {
+            "MageMe_WebForms/js/submit": {
+                "submitUrl": "<?= $block->getUrl('webforms/form/submit',
+                ['_secure' => true, 'ajax' => $block->isAjax()]); ?>",
+                <?php if($_form->getIsReviewedBeforeSubmit()) { ?>
+                "reviewUrl": "<?= $block->getUrl('webforms/form/review',
+                    ['_secure' => true, FormInterface::ID => $_form->getId(), 'uid' => $block->getUid()]); ?>",
+                <?php } ?>
+                "uid": "<?= $block->getUid(); ?>",
+                "formId": "<?= $_form->getId(); ?>",
+                "ajax": <?= var_export($block->isAjax()); ?>,
+                "success": <?= var_export($block->getSuccess()); ?>,
+                "displayAfterSubmission": <?= var_export($_form->getIsDisplayedAfterSubmission()); ?>,
+                "scrollAfterSubmission": <?= var_export($_form->getIsScrolledAfterSubmission()); ?>,
+                "showReview": <?= var_export($_form->getIsReviewedBeforeSubmit()); ?>,
+                "saveDataLocal": <?= var_export($_form->getIsDataSavedOnReload()); ?>,
+                "useCaptcha": <?= var_export($_form->useCaptcha()); ?>,
+                "captchaResponseName": "<?= $_form->useCaptcha() ? $_form->getCaptcha()->getResponseName() : '' ?>",
+                "messages": {
+                    "success": "<?= __('Success!')?>",
+                    "redirecting": "<?= __('Redirecting')?>",
+                    "complete": "<?= __('Complete')?>",
+                    "error": "<?= __('Error')?>",
+                    "captchaTxt": "<?= __('Please click on the Captcha')?>",
+                    "errorTxt": "<?= __('Error(s) occurred. Please try again.')?>",
+                    "unknownTxt": "<?= __('Unknown error(s) occurred')?>"
+                }
+            }
+        }
+    }
+</script>

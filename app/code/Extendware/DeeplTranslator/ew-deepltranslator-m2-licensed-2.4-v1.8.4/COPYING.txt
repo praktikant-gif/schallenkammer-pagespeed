@@ -1,0 +1,3 @@
+Copyright © 2022-present 
+
+This file is part of Extendware/DeeplTranslator.

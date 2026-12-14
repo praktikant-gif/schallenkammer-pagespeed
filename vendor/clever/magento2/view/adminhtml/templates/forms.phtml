@@ -1,0 +1,164 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Forms;
+use CleverReach\CleverReachIntegration\ViewModel\Forms\FormsData;
+use CleverReach\CleverReachIntegration\ViewModel\Forms\StoresData;
+
+/** @var $block Forms */
+
+$formsConfig = $block->getFormsConfig();
+
+/** @var StoresData $storesDataModel */
+$storesDataModel = $block->getData('storesData');
+$stores = $storesDataModel->getStoresData();
+
+/** @var FormsData $formsDataModel */
+$formsDataModel = $block->getData('formsData');
+$forms = $formsDataModel->getForms();
+
+/**
+ * Path to CleverReach logo
+ */
+$logoUrl = 'https://cloud-files.crsend.com/images/cleverreach-logo.png';
+?>
+
+<div class="cr-logo-content">
+    <img class="cr-logo" src="<?= $block->escapeHtmlAttr($logoUrl) ?>" alt="cleverreach-logo"/>
+    <h1> | <?= $block->escapeHtml(__('Forms')) ?></h1>
+</div>
+
+<input type="hidden" id="crRedirectUrl" value="<?= $formsConfig['redirectUrl'] ?>">
+<input type="hidden" id="crFormsSaveUrl" value="<?= $formsConfig['saveUrl'] ?>">
+<input type="hidden" id="crFormsAddUrl" value="<?= $formsConfig['addUrl'] ?>">
+<input type="hidden" id="crFormsEditUrl" value="<?= $formsConfig['editUrl'] ?>">
+
+<div class="cr-container">
+
+    <div class="page-main-actions">
+        <div class="page-actions-inner">
+            <div class="page-actions-buttons">
+                <button id="crSaveForms" class="action-primary" disabled>
+                    <?= $block->escapeHtml(__('Save')) ?>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="saveErrorPanel"
+         class="cr-np-container hidden">
+        <div class="cr-np error">
+            <div class="cr-np-main">
+                <h3 class="cr-icofont-close"><?= $block->escapeHtml(__('Double opt-in save failed.')) ?></h3>
+                <p><?= $block->escapeHtml(__('Something went wrong. Please try again.')) ?></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cr-main">
+        <h2>
+            <?= $block->escapeHtml(__('Double opt-in')) ?>
+            <sup id="crDoiSettingsChange" class="cr-icon cr-icofont-pencil" style="display: none"></sup>
+        </h2>
+
+        <div class="cr-forms">
+            <?php foreach ($stores as $store) { ?>
+                <div class="cr-form-item">
+                    <div class="cr-form-title">
+                        <p><?= $block->escapeHtml($store['storeName']) ?></p>
+                    </div>
+
+                    <div class="cr-form-options">
+                        <p class="cr-form-default"><?= $block->escapeHtml(__('Form:')) ?> </p>
+                        <select name="cr-forms-select-<?= $store['storeId'] ?>"
+                                class="cr-forms-options select admin__control-select"
+                                data-store-id="<?= $store['storeId'] ?>">
+                            <?php foreach ($forms as $form) { ?>
+                                <option value="<?= $form->getApiId() ?>"
+                                    <?= $store['defaultFormId'] == $form->getApiId() ? 'selected="true"' : '' ?>>
+                                    <?= $form->getName() ?>
+                                </option>
+                            <?php } ?>
+                        </select>
+
+                        <?php if ($formsConfig['doiActivationCleverReachWarning'] !== '' || $store['doiActivationStoreWarning'] !== '') { ?>
+                            <div id="crWarningMessage" class="admin__field-tooltip">
+                                <span class="cr-icon cr-icofont-exclamation-tringle"></span>
+                                <div class="admin__field-tooltip-content">
+                                    <?= $block->escapeHtml($formsConfig['doiActivationCleverReachWarning']) ?>
+                                    <?= $formsConfig['doiActivationCleverReachWarning'] !== '' && $store['doiActivationStoreWarning'] !== '' ? '<br><br>' : '' ?>
+                                    <?= $block->escapeHtml($store['doiActivationStoreWarning']) ?>
+                                </div>
+                            </div>
+                        <?php } else { ?>
+                            <div id="crWarningMessage" class="admin__field-tooltip">
+                                &nbsp;
+                            </div>
+                        <?php } ?>
+
+                        <div class="admin__actions-switch" data-role="switcher">
+                            <input type="checkbox" class="admin__actions-switch-checkbox"
+                                   id="crStoreSwitch-<?= $store['storeId'] ?>"
+                                   name="cr-form-checkbox-<?= $store['storeId'] ?>"
+                                   data-store-id="<?= $store['storeId'] ?>"
+                                <?= $store['doiEnabled'] ? 'checked' : '' ?>
+                                <?= $formsConfig['doiActivationCleverReachWarning'] !== '' || $store['doiActivationStoreWarning'] !== '' ? 'disabled' : '' ?>
+                                   value="1"
+                            >
+                            <label class="admin__actions-switch-label"
+                                   for="crStoreSwitch-<?= $store['storeId'] ?>">
+                            <span class="admin__actions-switch-text"
+                                  data-text-on="Enabled" data-text-off="Disabled"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+
+        <div id="crSignupForms">
+
+            <div>
+                <h3>
+                    <b><?= $block->escapeHtml(__('Signup forms')) ?></b>
+                </h3>
+
+                <div class="cr-signup-forms-text">
+                    <p>
+                        <?= $block->escapeHtml(__('This is an overview of your signup forms. You can edit or add them to your store.')) ?>
+                        <a href=" <?= $block->escapeHtmlAttr(__('https://support.cleverreach.de/hc/en-us/articles/360018745520')) ?>"
+                           target="_blank">
+                            <?= $block->escapeHtml(__('Learn how to add a form.')) ?>
+                            <sup class="cr-icon cr-icofont-external-link"></sup>
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <button id="crAddForm" class="action-secondary"><?= $block->escapeHtml(__('Insert form')) ?>
+        </div>
+
+        <br>
+
+        <div class="cr-signup-forms">
+            <?php foreach ($forms as $form) { ?>
+                <div class="cr-signup-form-item">
+                    <p>
+                        <b><?= $block->escapeHtml($form->getName()) ?></b>
+                    </p>
+                    <p><?= $block->escapeHtml($formsDataModel->getGroupName()) ?></p>
+                    <div class="page-actions-buttons">
+                        <button class="action-secondary cr-edit-form" data-form-id="<?= $form->getApiId() ?>">
+                            <?= $block->escapeHtml(__('Edit in CleverReach®')) ?>
+                        </button>
+                        <button class="action-secondary cr-copy-form">
+                            <input type="hidden"
+                                   value="<?= $block->escapeHtmlAttr($formsDataModel->getFormCode($form->getApiId())) ?>">
+                            <?= $block->escapeHtml(__('Copy')) ?>
+                        </button>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+    </div>
+</div>

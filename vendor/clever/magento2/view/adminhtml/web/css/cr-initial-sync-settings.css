@@ -1,0 +1,65 @@
+#crInitialSyncSettingsCancelButton {
+    margin-right: 20px
+}
+
+.cr-icon:before {
+    font-family: 'cr-icofont';
+}
+
+.cr-initial-sync-settings-items-wrapper {
+    margin-top: 25px;
+}
+
+.cr-initial-sync-settings-item {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.cr-initial-sync-settings-item .cr-checkbox-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-left: 0;
+    margin-top: 2px;
+}
+
+.cr-initial-sync-settings-item .cr-checkbox-wrapper input[type="checkbox"],
+.cr-initial-sync-settings-item .cr-checkbox-wrapper input[type="checkbox"]:before {
+    color: #fff;
+    height: 1.6rem;
+    width: 1.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #adadad;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    -o-appearance: none;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+
+.cr-initial-sync-settings-item .cr-checkbox-wrapper input[type="checkbox"]:checked:before {
+    font-family: 'cr-icofont';
+    content: '\efad';
+    font-size: 1.6rem;
+    color: black;
+    outline: none;
+}
+
+#crSubscribersCheckbox {
+    pointer-events: none;
+}
+
+.cr-initial-sync-settings-item .cr-item-text {
+    margin-left: 10px;
+}
+
+.cr-initial-sync-settings-item .cr-item-text p:first-child {
+    margin-bottom: 0;
+}
+
+.cr-initial-sync-settings-item .cr-item-text p:last-child {
+    margin-top: 0;
+}

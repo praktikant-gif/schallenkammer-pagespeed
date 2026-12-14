@@ -1,0 +1,79 @@
+<?php
+/**
+ * @var DynamicGridBlock $block
+ */
+
+use MageMe\Core\Block\Init;
+use MageMe\WebForms\Block\Form\Element\Field\Type\DynamicGrid as DynamicGridBlock;
+
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+$value = $block->getFieldValue();
+?>
+
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/dynamic-grid.css')?>
+
+<div id="dg_<?= $block->getFieldUid() ?>">
+    <input id='<?= $block->getFieldId() ?>'
+           name='<?= $block->getFieldName() ?>'
+           value='<?= $value ?>'
+           type="text"
+           class="webforms-dynamic-grid"
+           style="position: absolute; left:-99999px"
+        <?php if ($validationRules) { ?>
+            data-validate="{<?= implode(", ", $validationRules); ?>}"
+        <?php } ?>
+        <?php foreach ($validationDescriptions as $key => $data) {
+            echo $key . '=' . '"' . $data . '"';
+        }
+        ?>
+           data-uid="<?= $block->getFieldUid() ?>"
+           data-validation-container="#field-messages-<?= $block->getFieldUid()?>"
+           <?php if ($block->getIsLabelHidden()) { ?>aria-label="<?= $block->getFieldLabel() ?>"
+    <?php } else { ?> aria-labelledby="label_<?= $block->getFieldId() ?>" <?php } ?>
+           <?php if ($block->getIsRequired()) { ?>aria-required="true"<?php } ?>
+        <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+    />
+</div>
+
+<script>
+    require(['mmDynamicGrid'], function () {
+        mmWebformsDynamicGrid.create({
+            columns: <?php echo json_encode($block->getColumns())?>,
+            startRows: <?php var_export($block->getMinRows())?>,
+            minRows: <?php var_export($block->getMinRows())?>,
+            maxRows: <?php var_export($block->getMaxRows())?>,
+            uid: '<?= $block->getFieldUid() ?>',
+            fieldId: '<?= $block->getFieldId()?>',
+            fieldName: '<?= $block->getFieldName()?>',
+            containerId: 'dg_<?= $block->getFieldUid() ?>',
+            texts: {
+                addButton: <?= json_encode(__($block->getAddItemButtonText()))?>,
+                removeButton: <?= json_encode(__('Remove'))?>,
+                actionsColumn: <?= json_encode(__('Actions'))?>
+            },
+            value: '<?= $value ?>'
+        });
+    });
+</script>
+<script>
+    (() => {
+        const input = document.getElementById('<?= $block->getFieldId()?>');
+
+        if (input) {
+            input.loadData = function (val, uid) {
+                if (input.mmDynamicGrid) {
+                    input.mmDynamicGrid.setValue(val);
+                }
+            }
+            input.saveData = function (formData) {
+                if (input.mmDynamicGrid) {
+                    input.mmDynamicGrid.updateField();
+                }
+                formData[input.id] = input.value;
+            }
+        }
+    })();
+</script>
+
+<div id="field-messages-<?= $block->getFieldUid()?>" class="field-messages"></div>

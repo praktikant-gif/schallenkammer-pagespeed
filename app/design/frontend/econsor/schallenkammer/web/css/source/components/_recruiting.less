@@ -1,0 +1,101 @@
+& when (@media-common = true) {
+    [class^='cms-stellenanzeigen'] {
+        .page-main-full-width {
+            margin-top: 0 !important;
+        }
+
+        .row-recruiting-detail {
+            ul {
+                padding-inline-start: 1.8rem;
+
+                li {
+                    margin-bottom: 0.2rem;
+
+                    &::marker {
+                        font-size: 1.2rem;
+                    }
+                }
+            }
+
+            .bgd-img-column {
+                background-size: 110% !important;
+            }
+        }
+
+        .recruiting-contact-block, .recruiting-contact {
+            width: max-content !important;
+        }
+
+        .recruiting-contact-block {
+            height: max-content;
+            transform: rotate(-5deg);
+        }
+
+        // Recruiting Form
+        .recruiting-form {
+            .recruiting-headline {
+                text-transform: uppercase;
+
+                span {
+                    .lib-icon-font(
+                        @_icon-font-content: @icon-down,
+                        @_icon-font-position: after,
+                        @_icon-font-margin: 15px,
+                        @_icon-font-size: 15px
+                    );
+                }
+            }
+
+            .messages {
+                .lib-vendor-prefix-display(none);
+            }
+        }
+
+        .recruiting-formular, .row-recruiting {
+            .submit, .pagebuilder-button-primary {
+                padding: 10px 20px;
+                font-size: 1.5rem;
+            }
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
+    [class^='cms-stellenanzeigen'] {
+        .rc-contain {
+            min-height: 400px !important;
+        }
+    }
+
+}
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    [class^='cms-stellenanzeigen'] {
+        [data-content-type="row"][data-appearance="full-width"].rc-contain {
+            min-height: 120px !important;
+            padding: 0 !important;
+        }
+
+        .rc-bg-header-img {
+            min-height: 250px !important;
+        }
+
+        .row-recruiting {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .pagebuilder-column-group {
+                .lib-vendor-prefix-flex-wrap(nowrap);
+            }
+        }
+
+        .bgd-img-column {
+            .lib-vendor-prefix-display(none);
+        }
+
+        [data-content-type="row"][data-appearance="contained"][data-element="main"] {
+            padding: 0 20px;
+        }
+    }
+}

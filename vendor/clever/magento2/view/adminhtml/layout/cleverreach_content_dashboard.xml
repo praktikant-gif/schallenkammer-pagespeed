@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-dashboard.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-font-awesome.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-icofont.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-ui-components.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.authorization.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.dashboard.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.status-checker.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Dashboard"
+                   name="cleverreach_block_adminhtml_dashboard"
+                   template="CleverReach_CleverReachIntegration::dashboard.phtml">
+                <arguments>
+                    <argument name="initialSyncState" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Dashboard\InitialSyncState
+                    </argument>
+                    <argument name="importStatistics" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Dashboard\ImportStatistics
+                    </argument>
+                    <argument name="receiverStatistics" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Dashboard\ReceiverStatistics
+                    </argument>
+                    <argument name="userInfo" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Dashboard\UserInfo
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

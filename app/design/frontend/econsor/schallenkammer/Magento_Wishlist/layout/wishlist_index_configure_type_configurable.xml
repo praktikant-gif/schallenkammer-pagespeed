@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+
+    <body>
+
+        <referenceBlock name="product.price.tier" remove="true"/>
+        <referenceBlock name="product.price.final" remove="true"/>
+
+        <referenceContainer name="product.info.main">
+            <block class="Magento\Catalog\Block\Product\View\AbstractView" name="product.info.main.configurable.description" before="-" template="Magento_Catalog::product/view/descr.phtml"></block>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Econsor\Schallenkammer\Block\Product\View\AlternativeProducts" name="product.info.configurable.econsor.products" after="product.info.details" template="Magento_Catalog::product/view/alternativeProducts.phtml"></block>
+        </referenceContainer>
+        <referenceBlock name="product.info.addto">
+            <block class="Magento\Wishlist\Block\Item\Configure" name="view.addto.wishlist"
+                   template="Magento_Wishlist::item/configure/addto/wishlist.phtml" />
+        </referenceBlock>
+
+    </body>
+</page>
+

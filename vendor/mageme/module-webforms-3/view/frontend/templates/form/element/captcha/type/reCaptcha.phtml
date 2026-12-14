@@ -1,0 +1,43 @@
+<?php
+/** @var \MageMe\WebForms\Block\Form\Element\Captcha\Type\Recaptcha $block */
+
+use MageMe\WebForms\Config\CssOrder;
+use MageMe\WebForms\Model\Captcha\Type\Recaptcha;
+
+?>
+<?php
+/** @var Recaptcha $recaptcha 1*/
+$recaptcha = $block->getCaptcha();
+?>
+<script type="text/x-magento-init">
+{
+    "#captcha-container-<?= /* @noEscape */ $block->getUid() ?>": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "<?= $block->getUid() ?>": {
+                    "component": "webformsReCaptcha",
+                    "version": "<?= $recaptcha->getVersion() ?>",
+                    "publicKey": "<?= $recaptcha->getPublicKey() ?>",
+                    "position": "<?= $recaptcha->getPosition() ?>",
+                    "theme": "<?= $recaptcha->getTheme() ?>",
+                    "languageCode": "<?= $block->getLocale() ?>",
+                    "responseFieldName": "<?= $recaptcha->getResponseName() ?>",
+                    "action": "<?= $recaptcha->getAction() ?>",
+                    "checkboxChallenge": <?= $recaptcha->getCheckboxChallenge() ? 'true' : 'false' ?>
+                }
+            }
+        }
+    }
+}
+</script>
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/recaptcha.css'); ?>',
+            '<?= CssOrder::OTHER; ?>'
+        );
+    })();
+</script>

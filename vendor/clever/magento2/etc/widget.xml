@@ -1,0 +1,16 @@
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget class="CleverReach\CleverReachIntegration\Block\Widget\Form"
+            id="CleverReach_CleverReachIntegration_Form_Widget">
+        <label>CleverReach form widget</label>
+        <description>CleverReach form widget</description>
+        <parameters>
+            <parameter name="cr_select_form" xsi:type="select" visible="true"
+                       source_model="CleverReach\CleverReachIntegration\Services\BusinessLogic\Forms\Widget\Form"
+                       sort_order="10" required="true">
+                <label>Select form</label>
+                <description>Forms from CleverReach</description>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

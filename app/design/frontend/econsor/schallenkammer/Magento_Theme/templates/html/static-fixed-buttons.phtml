@@ -1,0 +1,21 @@
+<div class="fixed-buttons">
+<a href="<?= $escaper->escapeUrl($block->getBaseUrl() . 'kontakt') ?>" title="Schallenkammer – <?php echo __('Kontakt zu uns') ?>" id="action-contact" class="fixed action-request"><span class="fixed-button-contact"><?php echo __('Kontakt zu uns') ?></span>
+        <?php /*
+        echo $this->getLayout()->createBlock(
+            'VladimirPopov\WebForms\Block\Widget\Button',
+            null,
+            ['data' => [
+                'webform_id' => 12,
+                'template' => 'webforms/button/custom-contact-form.phtml',
+                'form_template' => 'webforms/form/custom-form.phtml',
+                'button_text' => __('Contact us'),
+                'button_css_class' => 'fixed action-contact',
+                'scroll_to' => 0,
+                'after_submission_form' => 0,
+                'async_load' => 1,
+            ]]
+        )->toHtml();
+        */?>
+  	</a>
+
+</div>

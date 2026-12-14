@@ -1,0 +1,1072 @@
+SCHALLENKAMMER - ENGLISH SEO FINAL CORRECTIONS
+German V45 is final and unchanged.
+English Store View ID: 2
+Products in source: 2163
+Status: REVIEW ONLY
+
+========================================
+SKU: 1107307001
+ID: 50538
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: KVP-Erfolgsausweis, B: 210 mm, H: 297 mm, beschreibbar
+EN NAME: CIP proof of success, W: 210 mm, H: 297 mm, writable
+DE TITLE: KVP-Erfolgsausweis 210×297 | B2B Schallenkammer
+DE DESCRIPTION: KVP-Erfolgsausweis, 210 × 297 mm. Jetzt online bestellen.
+EN V5 TITLE: CIP proof of success | B2B Schallenkammer
+EN V5 DESCRIPTION: CIP proof of success. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic foil 165, semi-anisotropicone side multipolarly magnetizedThickness: 1,0 mmDimension: 210 x 297 mm (DIN A4)Specification: non-magnetic side laminated withblack PVC-foil and digitally printed (proof of success)whiteboard surface writablerounded edges R6
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11080
+ID: 50573
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Ampel-Set, B: 120 mm, H: 300 mm, mit Farbsymbolen rot, gelb, grün
+EN NAME: Traffic light set, W: 120 mm, H: 300 mm, with colored symbols red, yellow, green
+DE TITLE: Ampel-Set 120×300 grün | B2B Schallenkammer
+DE DESCRIPTION: Ampel-Set, 120 × 300 mm, grün. Jetzt online bestellen.
+EN V5 TITLE: Traffic light set red | B2B Schallenkammer
+EN V5 DESCRIPTION: Traffic light set red. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Traffic light 300, magnetic foil 200, anisotropicmagnetic on both sidesThickness: 1,1 mmDimension: 300 x 120 mmSpecification: non-magnetic side laminated withblack PVC-foilincl. 3 discs Ø 95 mm of colored iron paper(ea. 1 pc. red/green/yellow)
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11510
+ID: 50585
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Wendemagnet "MagneToni", B: 98 mm, H: 105 mm, beidseitig haftend, grün/rot
+EN NAME: Turnable magnet "MagneToni", W: 98 mm, H: 105 mm, magnetic on both sides, green/red
+DE TITLE: Wendemagnet "MagneToni" 98×105 grün | B2B Schallenkammer
+DE DESCRIPTION: Wendemagnet "MagneToni", 98 × 105 mm, grün. Jetzt online bestellen.
+EN V5 TITLE: Turnable magnet "MagneToni" green | B2B Schallenkammer
+EN V5 DESCRIPTION: Turnable magnet "MagneToni" green. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic figure "MagneToni"magnetic on both sidesThickness: 1,2 mmDimension: 98 x 105 mmSpecification: one side laminated with PVC-foil redone side laminated with PVC-foil green1 PG = 5 pieces
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11530
+ID: 50592
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Wendemagnet "Pfeil", B: 125 mm, H:80/40 mm, beidseitig haftend, grün/rot
+EN NAME: Turnable magnet "Arrow", W: 125 mm, H: 80/40 mm, magnetic on both sides, green/red
+DE TITLE: Wendemagnet "Pfeil" grün | B2B Schallenkammer
+DE DESCRIPTION: Wendemagnet "Pfeil", grün. Jetzt online bestellen.
+EN V5 TITLE: Turnable magnet "Arrow" green | B2B Schallenkammer
+EN V5 DESCRIPTION: Turnable magnet "Arrow" green. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic arrowmagnetic on both sidesThickness: 1,2 mmDimension: 125 x 80 mmSpecification: one side laminated with PVC-foil redone side laminated with PVC-foil green1 PG = 5 pieces
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1154504
+ID: 50597
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Wendemagnet "Smiley", D: 50 mm, beidseitig haftend, grün/rot
+EN NAME: Turnable magnet "Smiley", D: 50 mm, magnetic on both sides, green/red
+DE TITLE: Wendemagnet "Smiley" Ø50 grün | B2B Schallenkammer
+DE DESCRIPTION: Wendemagnet "Smiley", Ø 50 mm, grün. Jetzt online bestellen.
+EN V5 TITLE: Turnable magnet "Smiley" Ø50mm green | B2B Schallenkammer
+EN V5 DESCRIPTION: Turnable magnet "Smiley" Ø50mm green. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic symbol "Smiley"magnetic on both sidesThickness: 1,2 mmDimension: 50 mmSpecification: one side red, printed with sad smileyone side green, printed with laughing smiley1 PG = 5 pieces
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1154701
+ID: 50598
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Wendemagnet "Smiley", D: 100 mm, beidseitig haftend, grün/rot
+EN NAME: Turnable magnet "Smiley", D: 100 mm, magnetic on both sides, green/red
+DE TITLE: Wendemagnet "Smiley" Ø100 grün | B2B Schallenkammer
+DE DESCRIPTION: Wendemagnet "Smiley", Ø 100 mm, grün. Jetzt online bestellen.
+EN V5 TITLE: Turnable magnet "Smiley" Ø100mm green | B2B Schallenkammer
+EN V5 DESCRIPTION: Turnable magnet "Smiley" Ø100mm green. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic symbol "Smiley"magnetic on both sidesThickness: 1,2 mmDimension: Ø 100 mmSpecification: one side green, printed with laughing smileyone side red, printed with sad smiley
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14570
+ID: 51037
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Stifte-Set mit 4 Farben: blau, rot, grün, schwarz
+EN NAME: Pen set with 4 colors: blue, red, green, black
+DE TITLE: Stifte-Set mit 4 Farben: blau schwarz | B2B Schallenkammer
+DE DESCRIPTION: Stifte-Set mit 4 Farben: blau, schwarz. Jetzt online bestellen.
+EN V5 TITLE: Pen set with 4 colors: blue | B2B Schallenkammer
+EN V5 DESCRIPTION: Pen set with 4 colors: blue. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Pen set, 4 colorscolours: blue, red, green, blackwet erase, magnetic foil on the back
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 15300
+ID: 51071
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Einsteckhülle für DIN A3 quer, mit Vorder- und rückseitiger Tasche, weiß/transparent
+EN NAME: Protective cover for format DIN A3 landscape, with front and back pocket, white/transparent
+DE TITLE: Einsteckhülle für DIN A3 quer weiß | B2B Schallenkammer
+DE DESCRIPTION: Einsteckhülle für DIN A3 quer, weiß, transparent. Jetzt online bestellen.
+EN V5 TITLE: Protective cover for format DIN A3 landscape | B2B Schallenkammer
+EN V5 DESCRIPTION: Protective cover for format DIN A3 landscape. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Protective cover for format DIN A3filing strip with punching: centeredfor 4-ring mechanismback white,with transparent welded pocket on the frontand the back, open small side
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 15304
+ID: 51072
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Register für DIN A4 quer, 5-farbig mit Vorder- und rückseitiger Tasche, B:310 mm, H: 255 mm
+EN NAME: Plugging register for DIN A4, 5-colored, with front and back pocket, W: 310 mm, H: 255 mm
+DE TITLE: Register für DIN A4 quer 310×255 | B2B Schallenkammer
+DE DESCRIPTION: Register für DIN A4 quer, 310 × 255 mm. Jetzt online bestellen.
+EN V5 TITLE: Plugging register for DIN A4 | B2B Schallenkammer
+EN V5 DESCRIPTION: Plugging register for DIN A4. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Plugging register, format DIN A4 withreinforced binding with punching:centrally for 4-ring mechanismback of the register out of hard foil in white,blue, red, yellow, greenwith transparent welded pocket on thefront and on the backopen small side
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 22001
+ID: 51163
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Ablagewinkel aus Metall, magnetisch haftend, B: 250 mm, H: 145 mm
+EN NAME: Angle of deposit, magnetic, W: 250 mm, H: 145 mm
+DE TITLE: Ablagewinkel aus Metall 250×145 | B2B Schallenkammer
+DE DESCRIPTION: Ablagewinkel aus Metall, 250 × 145 mm. Jetzt online bestellen.
+EN V5 TITLE: Angle of deposit | B2B Schallenkammer
+EN V5 DESCRIPTION: Angle of deposit. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Angle of deposit magneticDimension: 250 x 145 x 100 mmColor: dark grey, similar RAL 9023Specification: with anti-slip mat
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3892003
+ID: 51938
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Kunststoffgriff, D: 20 mm, H: 30 mm, M6 x 18 mm
+EN NAME: Plastic handle, D: 20 mm, H: 30 mm, M6 x 18 mm
+DE TITLE: Kunststoffgriff M6×18 | B2B Schallenkammer
+DE DESCRIPTION: Kunststoffgriff, Ø 20 × 30 mm, M6 × 18. Jetzt online bestellen.
+EN V5 TITLE: Plastic handle M6 Ø20mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Plastic handle M6 Ø20mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Plastic handle black, Ø 20 x 30 mmwith inner thread M6 x 18 mm
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 50004
+ID: 52147
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Sensorfolie 304,8 x 304,8 mm
+EN NAME: Sensor foil 304.8 x 304.8 mm
+DE TITLE: Sensorfolie 304 304,8×304,8 | B2B Schallenkammer
+DE DESCRIPTION: Sensorfolie 304, 304,8 × 304,8 mm. Jetzt online bestellen.
+EN V5 TITLE: Sensor foil 304.8 x 304.8 mm 304.8×304.8mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Sensor foil 304.8 x 304.8 mm 304.8×304.8mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Sensor foil304.8 x 304.8 mmfor visualizing the magnetization typeand direction of magnets and magnetic foils
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 50014
+ID: 52150
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Elektronischer Polprüfer
+EN NAME: Electronic pole tester
+DE TITLE: Elektronischer Magnetpolprüfer | B2B Schallenkammer
+DE DESCRIPTION: Elektronischer Polprüfer zur Prüfung magnetischer Pole. Jetzt online bestellen.
+EN V5 TITLE: Electronic pole tester | B2B Schallenkammer
+EN V5 DESCRIPTION: Electronic pole tester. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Electronic pole testerRed = north pole, Green = south pole
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 21160
+ID: 52203
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Reinigungsspray
+EN NAME: Cleaning spray
+DE TITLE: Reinigungsspray | B2B Schallenkammer
+DE DESCRIPTION: Reinigungsspray für die Reinigung. Jetzt online bestellen.
+EN V5 TITLE: Cleaning spray | B2B Schallenkammer
+EN V5 DESCRIPTION: Cleaning spray. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Cleaning spray for whiteboard surfacese.g.: magnetic sticky notes orFerroPad surfaces that can be writtenon with water-soluble penspH-neutral, without alcohol, with antistatic agentContents: 100 ml
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11081
+ID: 52204
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetschild "nächstes Audit", B: 150 mm, H: 50 mm, gelb, beschreibbar
+EN NAME: Magnetschild "nächstes Audit", B: 150 mm, H: 50 mm, gelb, beschreibbar
+DE TITLE: Magnetschild "nächstes Audit" 150×50 gelb | B2B Schallenkammer
+DE DESCRIPTION: Magnetschild "nächstes Audit", 150 × 50 mm, gelb. Jetzt online bestellen.
+EN V5 TITLE: Magnetschild "nächstes Audit" | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetschild "nächstes Audit". Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetschild "nächstes Audit"150 x 50 mm, gelb, mit DruckOberfläche mit trocken oder feuchtabwischbaren Stiften beschreibbar1 PG = 5 Stück
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14575
+ID: 52219
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetischer Stifthalter aus Metall
+EN NAME: Metal pen holder, magnetic
+DE TITLE: Magnetischer Stifthalter aus Metall | B2B Schallenkammer
+DE DESCRIPTION: Magnetischer Stifthalter aus Metall. Jetzt online bestellen.
+EN V5 TITLE: Metal pen holder | B2B Schallenkammer
+EN V5 DESCRIPTION: Metal pen holder. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Metal pen holder, magnetic,with flexible loop for pens up toabout 16 mm in diameterFoot with NdFeB-magnet Ø 18 mm
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 22008
+ID: 52225
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Aufbewahrungsbox 57 x 57 x 60 mm, silber, magnetisch haftend
+EN NAME: Storage Box 57 x 57 x 60 mm, silver, magnetic
+DE TITLE: Aufbewahrungsbox 57×57×60 silber | B2B Schallenkammer
+DE DESCRIPTION: Aufbewahrungsbox, 57 × 57 × 60 mm, silber. Jetzt online bestellen.
+EN V5 TITLE: Storage Box 57 x 57 x 60 mm 57×57×60mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Storage Box 57 x 57 x 60 mm 57×57×60mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic storage boxe.g. for cleaning spray and penscolour: silvermaterial: tinplateOuter dimension: 57 x 57 x 60 mmInner dimension: 53 x 53 x 57 mm
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1100010GP
+ID: 52228
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetpapier für Tintenstrahldrucker
+EN NAME: Magnetic paper for ink jet printers
+DE TITLE: Magnetpapier für Tintenstrahldrucker | B2B Schallenkammer
+DE DESCRIPTION: Magnetpapier für Tintenstrahldrucker. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Magnetic paper for ink jet printers | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetic paper for ink jet printers. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: The magnetic paper for ink jet printers holds on all ferrous surfaces. The coating of the non-magnetic side is printable by all ink jet printers. You design the shape by cutting the magnetic paper by scissors or other cutting tools. Create your own magnetic business cards, symbols, information signs or labels. Attention: For laser printers it is only suitable to a limited extend.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1108501WBGP
+ID: 52231
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® magnetische Haftnotiz, B: 75 mm, H: 75 mm
+EN NAME: GraviFlex® magnetic sticky note, W: 75 mm, H: 75 mm
+DE TITLE: GraviFlex® magnetische Haftnotiz 75×75 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex®, 75 × 75 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® magnetic sticky note | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® magnetic sticky note. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Sticky paper notes have proven themselves in everyday office life. Now they are also available made of writable magnetic foil, that sticks on ferrous surfaces, e.g. Whiteboards, machines or on control cabinets. Therefore important information are directly on the spot and can be replaced easily. They can be labeled with a nonpermanent pen (wipe off with a wet or dry cloth).
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11450GP
+ID: 52233
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: MagnetWrite M, B: 600 mm, H: 1.000 mm
+EN NAME: MagnetWrite M, B: 600 mm, H: 1.000 mm
+DE TITLE: MagnetWrite M 600×1000 | B2B Schallenkammer
+DE DESCRIPTION: MagnetWrite M, 600 × 1000 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: MagnetWrite M | B2B Schallenkammer
+EN V5 DESCRIPTION: MagnetWrite M. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: MagnetWrite M. Magnetic foil with Whiteboard surface sticks on ferrous surfaces, e.g. steel doors or switchboards that it can be used as a writing surface – it can be labelled by a non-permanent pen (wipe off with a wet or dry cloth).
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1152001GP
+ID: 52234
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Wolken - Für Gedanken die haften bleiben
+EN NAME: Clouds - For thoughts that stick
+DE TITLE: Wolken - Für Gedanken die haften bleiben | B2B Schallenkammer
+DE DESCRIPTION: Wolken - Für Gedanken die haften bleiben. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Clouds - For thoughts that stick | B2B Schallenkammer
+EN V5 DESCRIPTION: Clouds - For thoughts that stick. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Thoughts are like clouds. In order to not let them pass by and be forgotten: use the magnetic symbol cloud. It can be labeled with a non-permanent pen (wipe off with a wet or dry cloth) and can express different thoughts, ideas and information in different colors.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11540GP
+ID: 52235
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Kreis, D: 95 mm
+EN NAME: Circle, D: 95 mm
+DE TITLE: Kreis Ø95 | B2B Schallenkammer
+DE DESCRIPTION: Kreis, Ø 95 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Circle Ø95mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Circle Ø95mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Circle with 95 mm diameter, a round thing. Set accents or markings with brightly colored magnetic circles.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11551GP
+ID: 52237
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Ferro-Smileys für Magnete
+EN NAME: Ferro-Smileys for magnets
+DE TITLE: Ferro-Smileys für Magnete | B2B Schallenkammer
+DE DESCRIPTION: Ferro-Smileys für Magnete. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Ferro-Smileys for magnets | B2B Schallenkammer
+EN V5 DESCRIPTION: Ferro-Smileys for magnets. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Ferro-Smileys for plain and rough surfaces as holding surface for magnets.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1170005GP
+ID: 52238
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: ToDo - Board
+EN NAME: ToDo - Board
+DE TITLE: ToDo - Board | B2B Schallenkammer
+DE DESCRIPTION: ToDo - Board. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: ToDo - Board | B2B Schallenkammer
+EN V5 DESCRIPTION: ToDo - Board. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Can be labeled by a non-permanent pen (wet or dry erase). 15 boxes 75 x 75 mm , suitable for magnetic memo. Pens, pencil holder and magnetic memos are not included.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 2160002GP
+ID: 52243
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Metallband für Magnete - dünn, selbstklebend und zuschneidbar
+EN NAME: Metal tape for magnets - thin, self-adhesive and can be cut to size
+DE TITLE: Metallband für Magnete - dünn selbstklebend | B2B Schallenkammer
+DE DESCRIPTION: Metallband für Magnete - dünn, selbstklebend. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Metal tape for magnets - thin self-adhesive | B2B Schallenkammer
+EN V5 DESCRIPTION: Metal tape for magnets - thin self-adhesive. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Flexible, thin metal tape, surface light grey, self-adhesive on the back (foam).
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14555075GP
+ID: 52251
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: VisuFlex® Klemmschiene
+EN NAME: VisuFlex® clamping rail
+DE TITLE: VisuFlex® Klemmschiene | B2B Schallenkammer
+DE DESCRIPTION: VisuFlex® Klemmschiene. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: VisuFlex® clamping rail | B2B Schallenkammer
+EN V5 DESCRIPTION: VisuFlex® clamping rail. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: The VisuFlex® U-clamp finds its place where quickly replaceable inscriptions and markings should optimize the information and material flow. The magnetic tape on the back holds on all ferrous surfaces and the transparent U-clamp made of flexible plastic takes up all types of forms and information papers – no matter whether standing or hanging. If there is no ferrous surface you can combine the U-clamp with holding surfaces like holding rails, metal tape or FerroPad®.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 15304BLGP
+ID: 52257
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Einsteckhülle für DIN A4, B: 310 mm, H: 242 mm
+EN NAME: Pocket for DIN A4, W: 310 mm, H: 242 mm
+DE TITLE: Einsteckhülle für DIN A4 310×242 | B2B Schallenkammer
+DE DESCRIPTION: Einsteckhülle für DIN A4, 310 × 242 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Pocket for DIN A4 | B2B Schallenkammer
+EN V5 DESCRIPTION: Pocket for DIN A4. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Plugging envelope for format DIN A4 landscape, with welded pocket on both sides
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 15310BLGP
+ID: 52258
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: SHERPA® Sichttafel für DIN A4 hoch
+EN NAME: SHERPA® display panel for DIN A4 portrait
+DE TITLE: SHERPA® Sichttafel DIN A4 hoch | B2B Schallenkammer
+DE DESCRIPTION: SHERPA® Sichttafel für DIN A4 hoch. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: SHERPA® display panel for DIN A4 portrait | B2B Schallenkammer
+EN V5 DESCRIPTION: SHERPA® display panel for DIN A4 portrait. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: SHERPA® Display panel DIN A4 portrait, SHERPA® is a brand of DURABLE®
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 30116GP
+ID: 52269
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Metallscheiben, selbstklebend
+EN NAME: Metal discs, self-adhesive
+DE TITLE: Metallscheiben selbstklebend | B2B Schallenkammer
+DE DESCRIPTION: Metallscheibe, selbstklebend. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Metal discs self-adhesive | B2B Schallenkammer
+EN V5 DESCRIPTION: Metal discs self-adhesive. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Metal discs. Holding surface for magnets: steel plate, galvanized or lacquered in white, with double-sided adhesive tape.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 30124GP
+ID: 52270
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Metallscheibe mit Bohrung
+EN NAME: Metal disk with hole
+DE TITLE: Metallscheibe mit Bohrung | B2B Schallenkammer
+DE DESCRIPTION: Metallscheibe, mit Bohrung. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Metal disk with hole | B2B Schallenkammer
+EN V5 DESCRIPTION: Metal disk with hole. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Metal discs with borehole and counterbore. Holding surface for magnets.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 30127AKGP
+ID: 52271
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Metallscheibe mit Bohrung und Anschlagkante
+EN NAME: Metal disk with bore and stop edge
+DE TITLE: Metallscheibe Bohrung Anschlagkante | B2B Schallenkammer
+DE DESCRIPTION: Metallscheibe, mit Bohrung, Senkung und Anschlagkante. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Metal disk with bore and stop edge | B2B Schallenkammer
+EN V5 DESCRIPTION: Metal disk with bore and stop edge. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Metal discs with borehole, counterbore and stop edge. The stop edge prevents a possible slipping of the magnet at high loads.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38020GP
+ID: 52285
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Gummischutzkappe für Magnetsysteme
+EN NAME: Protective rubber cap for magnet systems
+DE TITLE: Gummischutzkappe für Magnetsysteme | B2B Schallenkammer
+DE DESCRIPTION: Magnetsystem. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Protective rubber cap for magnet systems | B2B Schallenkammer
+EN V5 DESCRIPTION: Protective rubber cap for magnet systems. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Rubber protective cap for magnetic systems. Protects sensitive surfaces against scratches.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38050GP
+ID: 52288
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Magnetsystem mit Durchgangsbohrung und 90° Senkung, Ferrit
+EN NAME: Magnetic system with through-hole, 90° countersink and magnetic core made of ferrite
+DE TITLE: Magnetsystem mit Durchgangsbohrung und 90° Senkung aus Ferrit | Schallenkammer 
+DE DESCRIPTION: Entdecken Sie unser Magnetsystem mit Durchgangsbohrung & 90° Senkung und Magnetkern aus Ferrit. Erhältlich in verschiedenen Größen. Direkt online konfigurieren und bestellen!
+EN V5 TITLE: Magnetic system with through-hole ferriteee | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetic system with through-hole ferritee. Magnetic holding component for industrial applications.
+EN SOURCE DESCRIPTION: Magnetic system flat, with through-hole and 90° countersink, magnetic core ferrite, anisotropic, galvanized metal housing, max. operating temperature 200 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38051VAGP
+ID: 52289
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Magnetsystem mit Durchgangsbohrung, 90° Senkung, Edelstahlgehäuse und Magnetkern aus Ferrit
+EN NAME: Magnetic system with through-hole, 90° countersink, stainless steel housing and magnetic core made of ferrite
+DE TITLE: Magnetsystem mit Durchgangsbohrung, 90° Senkung, Edelstahlgehäuse und Magnetkern aus Ferrit | Schallenkammer 
+DE DESCRIPTION: Entdecken Sie unser Magnetsystem mit Durchgangsbohrung, 90° Senkung, Edelstahlgehäuse und Magnetkern aus Ferrit. In verschiedenen Größen erhältlich. Online konfigurieren & bestellen!
+EN V5 TITLE: Magnetic system with through-hole ferriteee | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetic system with through-hole ferritee. Magnetic holding component for industrial applications.
+EN SOURCE DESCRIPTION: Magnetic system flat, with through-hole and 90° countersink, magnetic core ferrite, anisotropic, stainless steel housing, max. operating temperature 220 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38160GP
+ID: 52298
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Metallklammer für flexible Befestigungen
+EN NAME: Metal clamp for flexible fastenings
+DE TITLE: Metallklammer für flexible Befestigungen | B2B Schallenkammer
+DE DESCRIPTION: Metallklammer für flexible Befestigungen. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Metal clamp for flexible fastenings | B2B Schallenkammer
+EN V5 DESCRIPTION: Metal clamp for flexible fastenings. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Metal clip. A perfect combination for magnetic and therefore flexible hold of pipes, cables etc.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38400GP
+ID: 52310
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Magnetsystem mit Passungstoleranz h6, SmCo
+EN NAME: Magnet system with fit tolerance h6, SmCo
+DE TITLE: SmCo Magnetsystem h6 Messinggehäuse | B2B Schallenkammer
+DE DESCRIPTION: Zylindrisches SmCo-Magnetsystem mit Passungstoleranz h6 und Messinggehäuse. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Magnet system with fit tolerance h6 SmCo | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnet system with fit tolerance h6 SmCo. Samarium cobalt magnetic component for technical applications.
+EN SOURCE DESCRIPTION: Magnetic system cylindrical, with fitting tolerance h6, magnetic core SmCo, brass housing, operating temperature up to 200 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38475GP
+ID: 52313
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Magnetsystem mit Passungstoleranz h6, SmCo
+EN NAME: Magnet system with fit tolerance h6, SmCo
+DE TITLE: SmCo Magnetsystem h6 Metallgehäuse | B2B Schallenkammer
+DE DESCRIPTION: Zylindrisches SmCo-Magnetsystem mit Passungstoleranz h6 und Metallgehäuse. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Magnet system with fit tolerance h6 SmCo | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnet system with fit tolerance h6 SmCo. Samarium cobalt magnetic component for technical applications.
+EN SOURCE DESCRIPTION: Magnetic system cylindrical, with fitting tolerance h6, magnetic core SmCo, metal housing, operating temperature up to 200 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38820GP
+ID: 52318
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: AlNiCo-Magnete in Brückenform, rot lackiert
+EN NAME: AINiCo magnets in bridge shape, painted red
+DE TITLE: AINiCo-Magnete in Brückenform, rot lackiert
+DE DESCRIPTION: Entdecken Sie unsere brückenförmige rote Magnete aus AlNiCo für den Einsatz bei Temperaturen bis zu 180°C. Direkt online konfigurieren & bestellen!
+EN V5 TITLE: AINiCo magnets in bridge shape red | B2B Schallenkammer
+EN V5 DESCRIPTION: AINiCo magnets in bridge shape red. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Horseshoe magnet, AINiCo 500, bridge shape, lacquered in red, operating temperature up to 180 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38820RGP
+ID: 52319
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: AlNiCo-Magnete in Brückenform, nicht lackiert
+EN NAME: AINiCo magnets in bridge form, not lacquered
+DE TITLE: Hufeisenmagnet aus AINiCo 500 in Brückenform
+DE DESCRIPTION: Entdecken Sie unser Hufeisenmagnet aus AINiCo 500 in Brückenform und hitzebeständig bis 450°C. Direkt online konfigurieren & bestellen!
+EN V5 TITLE: AINiCo magnets in bridge form | B2B Schallenkammer
+EN V5 DESCRIPTION: AINiCo magnets in bridge form. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Horseshoe magnet, AINiCo 500, bridge shape, not lacquered, operating temperature – 270 °C to + 450 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 38920GP
+ID: 52320
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Griff mit Gewindezapfen
+EN NAME: Handle with threaded pin
+DE TITLE: Griff mit Gewindezapfen | B2B Schallenkammer
+DE DESCRIPTION: Griff mit Gewindezapfen. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Handle with threaded pin | B2B Schallenkammer
+EN V5 DESCRIPTION: Handle with threaded pin. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Handle with threaded ooin. Other specifications on request.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 39127GP
+ID: 52324
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: GraviFlex® mit Gewindebuchse, Neodym
+EN NAME: GraviFlex® with threaded socket, neodymium
+DE TITLE: GraviFlex® Gewindebuchse Neodym | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® Magnetsystem mit Gewindebuchse, Neodym-Kern und Gummiummantelung. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® with threaded socket neodymiumium | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® with threaded socket neodymiumium. Neodymium magnet for industrial magnetic applications.
+EN SOURCE DESCRIPTION: GraviFlex® magnetic system, with threaded socket, magnetic core NdFeB. Magnetic system with rubber coating, operating temperature up to 60 °C.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914601GP
+ID: 52327
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - mit Griff, D: 43 mm, H: 31 mm
+EN NAME: GraviFlex® - with handle, D: 43 mm, H: 31 mm
+DE TITLE: GraviFlex® Magnet mit Griff Ø43×31 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex®, Ø 43 × 31 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - with handle Ø43mm | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - with handle Ø43mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Mounting magnet with handle out of stainless steel. A strong magnet with handle also allows the mounting of heavy objects. Furthermore the handle can be used as a hanger.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914602GP
+ID: 52328
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - mit Doppelgriff, B: 165 mm
+EN NAME: GraviFlex® - with double handle, W: 165 mm
+DE TITLE: GraviFlex® Doppelgriff 165 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® mit Doppelgriff, Breite 165 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - with double handle | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - with double handle. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Power magnets with double handle. The magnetic double handle is useful and flexible to mount several objects.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914604GP
+ID: 52329
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - mit Doppelhaken, B: 160 mm
+EN NAME: GraviFlex® - with double hook, W: 160 mm
+DE TITLE: GraviFlex® Doppelhaken 160 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® mit Doppelhaken, Breite 160 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - with double hook | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - with double hook. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Power magnets with double hook. This organization assistant is always ready to use on ferrous surfaces, e.g. on metal doors, lockers or shelves.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914605GP
+ID: 52330
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - mit Vierfachhaken, B: 335 mm
+EN NAME: GraviFlex® - with quadruple hook, W: 335 mm
+DE TITLE: GraviFlex® Vierfachhaken 335 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® mit Vierfachhaken, Breite 335 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - with quadruple hook | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - with quadruple hook. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Four hook with magnetic power. Creating hanging possibilities without drilling, screwing or sticking. So metal doorshelves can be quickly used as a wardrobe.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914606GP
+ID: 52331
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - mit Haken, D: 43 mm, H: 27 mm
+EN NAME: GraviFlex® - with hook, D: 43 mm, H: 27 mm
+DE TITLE: GraviFlex® Magnet mit Haken Ø43×27 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex®, Ø 43 × 27 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - with hook Ø43mm | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - with hook Ø43mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Practical magnet with hook. A hook with thread transforms the magnet to a hanger for small objects.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914607GP
+ID: 52332
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - mit Doppelbogen, D: 50 mm, B: 120 mm
+EN NAME: GraviFlex® - with double bend, D: 50 mm, W: 120 mm
+DE TITLE: GraviFlex® Magnet mit Doppelbogen 120 mm | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex®, Ø 50 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - with double bend Ø50mm | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - with double bend Ø50mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Double arch with magnetic adhesion. Power magnets with double arch which can be used as wardrobe hook on metal doors or lockers.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914610GP
+ID: 52333
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - Ringbuchmechanik 4D-25, H: 48 mm
+EN NAME: GraviFlex® - Ring binder mechanism 4D-25, H: 48 mm
+DE TITLE: GraviFlex® Ringbuchmechanik 4D-25 48 mm | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® mit Ringbuchmechanik 4D-25, Höhe 48 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - Ring binder mechanism 4D-25 | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - Ring binder mechanism 4D-25. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Power magnets with 4 ring binder mechanism, R8. Directly access to documents.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914613GP
+ID: 52334
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - Ringbuchmechanik 2D-25, B: 160 mm, H: 48 mm
+EN NAME: GraviFlex® - Ring binder mechanism 2D-25, W: 160 mm, H: 48 mm
+DE TITLE: GraviFlex® Ringbuchmechanik 160 mm | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® mit Ringbuchmechanik, Breite 160 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - Ring binder mechanism 2D-25 | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - Ring binder mechanism 2D-25. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Power magnets with 2 ring binder mechanism, D25. Directly access to documents.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914620GP
+ID: 52335
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® Magnetklemme, B: 130 mm, H: 43 mm
+EN NAME: GraviFlex® Magnetic clamp, W: 130 mm, H: 43 mm
+DE TITLE: GraviFlex® Magnetklemme 130×43 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex®, 130 × 43 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® Magnetic clamp | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® Magnetic clamp. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Notes, instructions, notices, plans and much more can be quickly attached on site with the clamp on two magnets, e.g. the operating instructions or DIN A0 drawings directly on the machine.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914701GP
+ID: 52336
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - im Doppelpack, D: 43 mm
+EN NAME: GraviFlex® - in a double pack, D: 43 mm
+DE TITLE: GraviFlex® Magnete im Doppelpack Ø43 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex®, Ø 43 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - in a double pack Ø43mm | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - in a double pack Ø43mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic power in a double pack If you join two magnets together with the screw thread, you have a double-sided adhesive magnet. This means that ferrous objects can be attached to a ferrous surface.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3915500GP
+ID: 52337
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetsystem aus Edelstahl mit Außengewinde
+EN NAME: Stainless steel magnet system with external thread
+DE TITLE: Magnetsystem Außengewinde | B2B Schallenkammer
+DE DESCRIPTION: Magnetsystem mit Außengewinde. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Stainless Steel System External Thread | B2B Schallenkammer
+EN V5 DESCRIPTION: Stainless Steel System External Thread. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic system, with outer thread, magnetic core NdFeB, stainless steel housing, holding surface rubber coated, operating temperature up to 80 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 39330GP
+ID: 52343
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: SHERPA® magnetische Wandhalter für Sichtafeln
+EN NAME: SHERPA® magnetic wall holder for display boards
+DE TITLE: SHERPA® Wandhalter Sichttafeln | B2B Schallenkammer
+DE DESCRIPTION: SHERPA® magnetische Wandhalter für Sichtafeln. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: SHERPA® Magnetic Wall Display Holder | B2B Schallenkammer
+EN V5 DESCRIPTION: SHERPA® Magnetic Wall Display Holder. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: SHERPA® magnetic bracket for display panels, SHERPA® is a brand name of DURABLE®
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 45210GP
+ID: 52346
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Profilmagnet für ITEM-Profil
+EN NAME: Profile magnet for ITEM profile
+DE TITLE: Profilmagnet für ITEM-Profil | Schallenkammer 
+DE DESCRIPTION: Entdecken Sie die Profilmagnete für ITEM-Profil von Schallenkammer. Erhältlich mit unterschiedlicher Haftkraft sowie in verschiedenen Maßen. Einfach online konfigurieren & bestellen!
+EN V5 TITLE: Profile magnet for ITEM profile | B2B Schallenkammer
+EN V5 DESCRIPTION: Profile magnet for ITEM profile. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Mounting rail magnet for ITEM-profile, magnetic core NdFeB
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 45220GP
+ID: 52347
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Profilmagnet für BOSCH-Profil
+EN NAME: Profile magnet for BOSCH profile
+DE TITLE: Profilmagnet für BOSCH-Profil | Schallenkammer 
+DE DESCRIPTION: Entdecken Sie die Profilmagnete für BOSCH-Profil von Schallenkammer. Erhältlich in verschiedenen Maßen sowie mit unterschiedlich starker Haftkraft. Online konfigurieren & bestellen!
+EN V5 TITLE: Profile magnet for BOSCH profile | B2B Schallenkammer
+EN V5 DESCRIPTION: Profile magnet for BOSCH profile. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Mounting rail magnet for BOSCH-profile, magnetic core NdFeB
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 50001GP
+ID: 52354
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Sensorfolie zeigt den Polwechsel
+EN NAME: Sensor foil shows the pole change
+DE TITLE: Sensorfolie zeigt den Polwechsel | B2B Schallenkammer
+DE DESCRIPTION: Sensorfolie zur Anzeige von Polwechsel und Magnetisierungsart. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Sensor foil shows the pole change | B2B Schallenkammer
+EN V5 DESCRIPTION: Sensor foil shows the pole change. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: A film with enclosed iron particles indicates the pole change and the type of magnetization. When the sensor film is placed on a magnet or a magnet system, the magnetic poles turn dark. The dividing lines between the north and south poles appear light.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 15372GP
+ID: 52355
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: VisuFlex® Magnettasche, mit Zipp-Verschluss schützt vor Feuchtigkeit
+EN NAME: VisuFlex® magnetic pouch, with zip fastener protects against moisture
+DE TITLE: VisuFlex® Magnettasche mit Zipp-Verschluss | B2B Schallenkammer
+DE DESCRIPTION: VisuFlex® Magnettasche mit Zipp-Verschluss zum Schutz vor Feuchtigkeit. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: VisuFlex® magnetic pouch | B2B Schallenkammer
+EN V5 DESCRIPTION: VisuFlex® magnetic pouch. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: VisuFlex® magnetic pocket, extra strong adhesive, transparent and with zip fastener to protect your documents from moisture. The robust and extra strong magnetic pockets are perfect aids for industry, trade and commerce. The pockets are made of weatherproof, tear-resistant and wipe-clean PVC film, into which four high-energy magnets are welded. They offer stability and flexibility in everyday working life.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11082xxGP
+ID: 52356
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetpfeile farbig, bedruckt, beschreibbar, stark haftend
+EN NAME: Magnetpfeile farbig, bedruckt, beschreibbar, stark haftend
+DE TITLE: Magnetpfeile farbig | B2B Schallenkammer
+DE DESCRIPTION: Magnetpfeile farbig. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Magnetpfeile coloured | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetpfeile coloured. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetpfeile in unterschiedlichen Farben zum Hervorheben wichtiger Punkte. Pfeilspitze zeigt nach links oder rechts. Stark haftende Magnetfolie mit beschreibbarer Oberfläche.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 300GP2
+ID: 52361
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Organisationsmagnet rund
+EN NAME: Organization magnet round
+DE TITLE: Organisationsmagnet rund | B2B Schallenkammer
+DE DESCRIPTION: Runder Organisationsmagnet. Verschiedene Ausführungen konfigurieren und bestellen.
+EN V5 TITLE: Organization magnet round | B2B Schallenkammer
+EN V5 DESCRIPTION: Organization magnet round. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: The classic round magnet. You can choose the magnet by size, color and holding force especially for your purpose.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 301GP2
+ID: 52362
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Organisationsmagnet
+EN NAME: Organization magnet
+DE TITLE: Organisationsmagnet | B2B Schallenkammer
+DE DESCRIPTION: Organisationsmagnet. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Organization magnet | B2B Schallenkammer
+EN V5 DESCRIPTION: Organization magnet. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Organization magnets, square. Square shapes can be labelled with notes. You can choose size and color especially for your purpose.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11078GP
+ID: 52368
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Ampeln
+EN NAME: Traffic lights
+DE TITLE: Ampeln | B2B Schallenkammer
+DE DESCRIPTION: Magnetische Ampeln in Rot, Gelb und Grün auf bedruckter Magnetfolie zur Kennzeichnung und Steuerung von Vorgängen. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Traffic lights | B2B Schallenkammer
+EN V5 DESCRIPTION: Traffic lights. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Traffic light Red, yellow or green – you can control operations with the proven principle of traffic lights. The traffic lights are printed on magnetic foil and you can use them single or on top of each other.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 11545GP
+ID: 52369
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Wendemagnet "Kreis
+EN NAME: Turning magnet "Circle
+DE TITLE: Wendemagnet Kreis | B2B Schallenkammer
+DE DESCRIPTION: Wendemagnet Kreis. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Turning magnet "Circle | B2B Schallenkammer
+EN V5 DESCRIPTION: Turning magnet "Circle. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: The turnable circles show if everything’s all right or not. They mark progress, skills or competence and can be used on boards, doors, machines etc.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 17600GP
+ID: 52421
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetgummi 150
+EN NAME: Magnetic rubber 150
+DE TITLE: Magnetgummi 150 | B2B Schallenkammer
+DE DESCRIPTION: Magnetgummi 150. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Magnetic rubber 150 17600GP | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetic rubber 150. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic rubber 150 - Flexible material for special applications, multipole magnetized on one side, operating temperature up to 100°C, inexpensive alternative to ceramic magnets, splinter-free processing
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 17700GP
+ID: 52422
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetgummi 180
+EN NAME: Magnetic rubber 180
+DE TITLE: Magnetgummi 180 | B2B Schallenkammer
+DE DESCRIPTION: Magnetgummi 180. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Magnetic rubber 180 | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetic rubber 180. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic rubber 180 - Flexible material for special applications, multipole magnetized on one side, operating temperature up to 100°C, inexpensive alternative to ceramic magnets, splinter-free processing
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3914617GP
+ID: 52511
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® - Ringbuchmechanik R8, H: 25 mm
+EN NAME: GraviFlex® - Ring binder mechanism R8, H: 25 mm
+DE TITLE: GraviFlex® Ringbuchmechanik 25 mm | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® mit Ringbuchmechanik, Höhe 25 mm. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® - Ring binder mechanism R8 | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® - Ring binder mechanism R8. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Power magnets with 4-fold ring binder mechanism, R8 Direct access to documents that are held in place by the 4-fold perforation.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 39162BGP
+ID: 52513
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® mit Bohrung D:5,5 mm, L: 70 mm, B: 50 mm, H: 13 mm
+EN NAME: GraviFlex® with hole D:5.5 mm, L: 70 mm, W: 50 mm, H: 13 mm
+DE TITLE: GraviFlex® Bohrung 70×50 Ø5,5 | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® Magnet mit Bohrung. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® with hole D:5.5 mm 70×50×13mm | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® with hole D:5.5 mm 70×50×13mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: GraviFlex® magnet system, with hole, rectangular, black, magnet system with rubber coating, magnetic core ferrite or neodymium
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1287850GP
+ID: 52514
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Smileys - lachend, neutral und ärgerlich
+EN NAME: Smileys - green, yellow, red, D: 50 mm
+DE TITLE: Smileys - lachend | B2B Schallenkammer
+DE DESCRIPTION: Smileys - lachend. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Smileys - green Ø50mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Smileys - green Ø50mm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Smileys, laughing, sad or angry show your mood.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3915118GP
+ID: 52517
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: GraviFlex® Magnet für Kabelbinder
+EN NAME: GraviFlex® magnet for cable ties
+DE TITLE: GraviFlex® Kabelbinder | B2B Schallenkammer
+DE DESCRIPTION: GraviFlex® Magnet für Kabelbinder. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® magnet for cable ties | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® magnet for cable ties. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: GraviFlex® rubberized magnetic base with eyelets for cable ties
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 391690xGP
+ID: 52518
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: GraviFlex® mit Gewindebuchse, Neodym
+EN NAME: GraviFlex® with threaded socket, neodymium
+DE TITLE: GraviFlex® rechteckig mit Gewindebuchse | B2B Schallenkammer
+DE DESCRIPTION: Rechteckiges GraviFlex® Magnetsystem mit Gewindebuchse, Neodym-Kern und Gummiummantelung. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: GraviFlex® with threaded socket neodymiumium | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® with threaded socket neodymiumium. Neodymium magnet for industrial magnetic applications.
+EN SOURCE DESCRIPTION: GraviFlex® magnet system, with threaded socket, rectangular, magnetic core NdFeB, magnet system with rubber coating, max. operating temperature 60 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 3915600GP
+ID: 52520
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Magnetsystem VA mit Innengewinde
+EN NAME: Stainless steel magnet system with internal thread
+DE TITLE: Magnetsystem Innengewinde | B2B Schallenkammer
+DE DESCRIPTION: Magnetsystem mit Innengewinde. Jetzt konfigurieren und bestellen.
+EN V5 TITLE: Stainless Steel System Internal Thread | B2B Schallenkammer
+EN V5 DESCRIPTION: Stainless Steel System Internal Thread. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic system, with internal thread, magnetic core NdFeB, stainless steel housing, rubberized holding surface, max. application temperature 80 °C
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14590roh
+ID: 52533
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Prospektbox für DIN A4 hoch, B: 218 mm, H: 245 mm, T: 32 mm, glasklar
+EN NAME: Brochure box for DIN A4 portrait, W: 218 mm, H: 245 mm, D: 32 mm, crystal clear
+DE TITLE: Prospektbox DIN A4 hoch glasklar | B2B Schallenkammer
+DE DESCRIPTION: Prospektbox für DIN A4 hoch, 218 × 245 mm, glasklar. Jetzt online bestellen.
+EN V5 TITLE: Brochure box for DIN A4 portrait Ø32mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Brochure box for DIN A4 portrait Ø32mm. Display box for presenting brochures and information.
+EN SOURCE DESCRIPTION: VisuFlex® Brochure box for DIN A4 portraitPolystyrol, crystal clearInner dimension: 218 x 32 x 245 mm (WxDxH)
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14592roh
+ID: 52534
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Prospektbox für DIN A5 hoch, B: 156 mm, H: 162 mm, T: 34 mm, glasklar
+EN NAME: Brochure box for DIN A5 portrait, W: 156 mm, H: 162 mm, D: 34 mm, crystal clear
+DE TITLE: Prospektbox DIN A5 hoch glasklar | B2B Schallenkammer
+DE DESCRIPTION: Prospektbox für DIN A5 hoch, 156 × 162 mm, glasklar. Jetzt online bestellen.
+EN V5 TITLE: Brochure box for DIN A5 portrait Ø34mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Brochure box for DIN A5 portrait Ø34mm. Display box for presenting brochures and information.
+EN SOURCE DESCRIPTION: VisuFlex® Brochure box for DIN A5 portraitPolystyrol, crystal clear,Inner dimension: 156 x 34 x 162 mm (WxDxH)
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14594roh
+ID: 52536
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Prospektbox für DIN A6 hoch, B: 105 mm, H: 159 mm, T: 35 mm, glasklar
+EN NAME: Brochure box for DIN A6 portrait,W: 105 mm, H: 159 mm, D: 35 mm, crystal clear
+DE TITLE: Prospektbox DIN A6 hoch glasklar | B2B Schallenkammer
+DE DESCRIPTION: Prospektbox für DIN A6 hoch, 105 × 159 mm, glasklar. Jetzt online bestellen.
+EN V5 TITLE: Brochure box for DIN A6 portrait Ø35mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Brochure box for DIN A6 portrait Ø35mm. Display box for presenting brochures and information.
+EN SOURCE DESCRIPTION: VisuFlex® Brochure box for DIN A6 portraitDIN long, Polystyrol, crystal clear,Inner dimension: 105 x 35 x 159 mm (WxDxH)
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 1459507roh
+ID: 52537
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Prospektbox für DIN A4 quer, B: 310 mm, H: 90 mm, T: 30 mm, glasklar
+EN NAME: Brochure box for DIN A4 landscape, W: 310 mm, H: 190 mm, D: 30 mm, crystal clear
+DE TITLE: Prospektbox DIN A4 quer glasklar | B2B Schallenkammer
+DE DESCRIPTION: Prospektbox für DIN A4 quer, 310 × 90 mm, glasklar. Jetzt online bestellen.
+EN V5 TITLE: Brochure box for DIN A4 landscape Ø30mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Brochure box for DIN A4 landscape Ø30mm. Display box for presenting brochures and information.
+EN SOURCE DESCRIPTION: VisuFlex® Brochure box for DIN A4 landscapeacrylic glass, crystal clearInner dimension: 310 x 30 x 190 mm (WxDxH)
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 14595roh
+ID: 52538
+REVIEW: DUPLICATE_TITLE_REVIEW
+DE NAME: Prospektbox für DIN A6 quer/DIN lang, B: 218 mm, H: 75 mm, T: 30 mm, glasklar
+EN NAME: Brochure box for DIN A6 landscape, W: 218 mm, H: 75 mm, D: 30 mm, crystal clear
+DE TITLE: Prospektbox A6 quer/DIN lang glasklar | B2B Schallenkammer
+DE DESCRIPTION: Prospektbox für DIN A6 quer/DIN lang, 218 × 75 mm, glasklar. Jetzt online bestellen.
+EN V5 TITLE: Brochure box for DIN A6 landscape Ø30mm | B2B Schallenkammer
+EN V5 DESCRIPTION: Brochure box for DIN A6 landscape Ø30mm. Display box for presenting brochures and information.
+EN SOURCE DESCRIPTION: VisuFlex® Brochure box for DIN A6 landscapeDIN long, Polystyrol, crystal clearBackside fully self-adhesiveInner dimension: 218 x 30 x 75 mm (WxDxH)
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 39147xxGP
+ID: 52571
+REVIEW: GERMAN_TERMINOLOGY_REVIEW
+DE NAME: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN NAME: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+DE DESCRIPTION: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN V5 TITLE: GraviFlex® Magnetsystem beidseitig haftend | B2B Schallenkammer
+EN V5 DESCRIPTION: GraviFlex® Magnetic system double-sided magnetic. Magnetic holding component for industrial applications.
+EN SOURCE DESCRIPTION: Magnetsystem mit Gummiummantelung, Einsatztemperatur max. 80 °C
+EN SHORT DESCRIPTION: GraviFlex® Magnete mit beidseitiger Haftung bieten mehr als eine einfache Befestigungslösung. Dank ihrer starken Haftkraft verbinden sie zwei Oberflächen zuverlässig. Der robuste Gummimantel schützt sowohl die Magnete als auch die Oberflächen vor Kratzern. Ideal für lackierte oder empfindliche metallische Untergründe. Praktisch zur Befestigung von Werkzeugen am Maschinengehäuse und zur Verbindung aller anderen ferromagnetische Gegenstände (Metalle auf denen Magnete haften) untereinander.
+
+========================================
+SKU: 213120090KT
+ID: 52838
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Softline 16mm Kombiboard 120 x 90 cm, Keramik weiß und Pinnoberfläche
+EN NAME: Magnetic board, 120 x 90 cm, writing surface lacquered steel,white and pin surface
+DE TITLE: Softline 16mm Kombiboard 120 x 90 cm, Keramik weiß und Pinnoberfläche
+DE DESCRIPTION: Whiteboard, Magnettafel, Keramik und Pinnoberfläche 120cm x 90cm und 30cm Ablageschale,  direkt online bestellen.
+EN V5 TITLE: Magnetic board white 213120090KT | B2B Schallenkammer
+EN V5 DESCRIPTION: Magnetic board white. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Magnetic board, 120 x 90 cm,writing surface lacqeured steel, whiteand pin surfacewith aluminium frame, grey cornersand 30 cm holder tray
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 212200120WTKP
+ID: 52877
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Kombi Projekionstafel 200 x 120 cm, beidseitig Keramik, einseitig Projektion, weiß
+EN NAME: Reversible board 200x120 cm, ceramic on both sides, projection on one side
+DE TITLE: Kombi Projekionstafel 200 x 120 cm, beidseitig Keramik, einseitig Projektion, weiß
+DE DESCRIPTION: Kombi Projektionstafel, magnethaftend, Keramik-Schreibfläche und Projektionsfläche 200cm x 120cm, direkt online bestellen.
+EN V5 TITLE: Reversible board 200x120 cm | B2B Schallenkammer
+EN V5 DESCRIPTION: Reversible board 200x120 cm. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Reversible board 200 x 120 cm, two ceramic surfaces, projection on one sidewith white aluminium frame, grey cornersmobile steel frame (white) with 4 castors (2 lockable).
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 212120090GP
+ID: 53966
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Beidseitige Drehtafel, Drehgestell, fahrbar
+EN NAME: Double-sided rotating panel, rotating frame, mobile
+DE TITLE: Beidseitige Drehtafel, Drehgestell, fahrbar
+DE DESCRIPTION: Beidseitige Drehtafel, Drehgestell, fahrbar
+EN V5 TITLE: Double-sided rotating panel | B2B Schallenkammer
+EN V5 DESCRIPTION: Double-sided rotating panel. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: 
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: 212120075GP
+ID: 54081
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: Beidseitiges Work Board Keramik, weiß, rollbar
+EN NAME: Double-sided ceramic work board, white, on wheels
+DE TITLE: Beidseitiges Work Board Keramik, weiß, rollbar
+DE DESCRIPTION: Beidseitiges Work Board, magnethaftend, Keramik-Schreibfläche, direkt online bestellen.
+EN V5 TITLE: Double-sided ceramic work board white | B2B Schallenkammer
+EN V5 DESCRIPTION: Double-sided ceramic work board white. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: 
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: Magnetetiketten - individueller Zuschnitt
+ID: 54083
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: MAGNETETIKETTEN - INDIVIDUELLER ZUSCHNITT
+EN NAME: MAGNETIC LABELS - CUSTOM CUTS
+DE TITLE: Individueller Schnitt - unbegrenzte Möglichkeiten
+DE DESCRIPTION: Individueller Schnitt - unbegrenzte Möglichkeiten
+EN V5 TITLE: MAGNETIC LABELS - CUSTOM CUTS | B2B Schallenkammer
+EN V5 DESCRIPTION: MAGNETIC LABELS - CUSTOM CUTS. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Are you looking for magnetic labels that are perfectly suited to your application? With our custom cutting service, we produce magnetic labels exactly according to your specifications – in the shape, color, and size of your choice. Thanks to modern die-cutting and production technology, any shape or contour is possible—whether round, oval, rectangular, or completely custom. Simply send us your sketch, file, or design, and we’ll create a personalized quote that’s tailored exactly to your needs.
+EN SHORT DESCRIPTION: 
+
+========================================
+SKU: MAGNETETIKETTEN - INDIVIDUELLER DRUCK
+ID: 54086
+REVIEW: DESCRIPTION_EDITORIAL_REVIEW | GENERIC_DESCRIPTION_REVIEW
+DE NAME: MAGNETETIKETTEN - INDIVIDUELLER DRUCK
+EN NAME: MAGNETIC LABELS - CUSTOM PRINTING
+DE TITLE: MAGNETETIKETTEN - INDIVIDUELLER DRUCK
+DE DESCRIPTION: MAGNETETIKETTEN - INDIVIDUELLER DRUCK
+EN V5 TITLE: MAGNETIC LABELS - CUSTOM PRINTING | B2B Schallenkammer
+EN V5 DESCRIPTION: MAGNETIC LABELS - CUSTOM PRINTING. Explore this product for industrial and commercial applications.
+EN SOURCE DESCRIPTION: Are you looking for magnetic labels that are perfectly suited to your needs? With our custom printing, we design your magnetic labels exactly according to your specifications—with your choice of design, color, and text. Thanks to modern printing and production technology, any design and color is possible—whether it’s a logo, photo, lettering, or a complete design based on your layout. This way, you’ll receive magnetic labels that perfectly match your project in shape, color, and design. Simply send us your sketch, file, or design, and we’ll create a personalized quote tailored exactly to your requirements.
+EN SHORT DESCRIPTION: 
+

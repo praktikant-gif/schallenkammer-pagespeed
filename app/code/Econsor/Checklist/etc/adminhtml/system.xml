@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="econsor"  sortOrder="10">
+            <label>econsor</label>
+        </tab>
+        <section id="helloworld"  sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Checklist</label>
+            <tab>econsor</tab>
+
+            <resource>Econsor_Checklist::configuration</resource>
+
+            <group id="general1"  type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Marketing -> SEO/Search -> New Site Map</label>
+
+                <field id="filename"  type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Filename:</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="path" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Path:/</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    
+                </field>
+            </group>
+
+            <group id="general2"  type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Stores -> Configuration -> Sales -> Sales</label>
+
+                <field id="invoice_packing"  type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Invoice and Packing Slip Design</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="general3"  type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Stores -> Configuration -> Advanced -> System</label>
+
+                <field id="mail_sending_settings"  type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Mail Sending Settings -> Set Return-Path: Specified (KD E-Mail-Adresse) </label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+        </section>
+    </system>
+</config>

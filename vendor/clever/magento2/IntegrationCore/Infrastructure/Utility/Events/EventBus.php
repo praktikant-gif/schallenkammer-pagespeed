@@ -1,0 +1,65 @@
+<?php
+
+namespace CleverReach\CleverReachIntegration\IntegrationCore\Infrastructure\Utility\Events;
+
+/**
+ * Class EventBus
+ * @package CleverReach\CleverReachIntegration\IntegrationCore\Infrastructure\Utility\Events
+ */
+class EventBus extends EventEmitter
+{
+    /**
+     * Fully qualified name of this class.
+     */
+    const CLASS_NAME = __CLASS__;
+    /**
+     * Singleton instance of this class.
+     *
+     * @var EventBus|null
+     */
+    protected static $instance;
+
+    /**
+     * EventBus constructor.
+     */
+    protected function __construct()
+    {
+    }
+
+    /**
+     * Returns singleton instance of EventBus.
+     *
+     * @return EventBus Instance of EventBus class.
+     */
+    public static function getInstance()
+    {
+        if (static::$instance === null) {
+            static::$instance = new static();
+        }
+
+        return static::$instance;
+    }
+
+    /**
+     * Resets singleton instance. Required for proper tests.
+     *
+     * @return void
+     */
+    public static function resetInstance()
+    {
+        static::$instance = null;
+    }
+
+    /**
+     * Fires requested event by calling all its registered handlers.
+     *
+     * @param \CleverReach\CleverReachIntegration\IntegrationCore\Infrastructure\Utility\Events\Event $event Event to fire.
+     *
+     * @return void
+     */
+    public function fire(Event $event)
+    {
+        // just changed access type from protected to public
+        parent::fire($event);
+    }
+}

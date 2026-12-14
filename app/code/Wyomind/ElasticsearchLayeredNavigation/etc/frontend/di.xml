@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright © 2019 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="elasticsearchlayerednavigation" xsi:type="array">
+                    <item name="class" xsi:type="string">Wyomind\ElasticsearchLayeredNavigation\Controller\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">98</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+
+    <type name="Magento\Framework\View\Model\Layout\Update\Validator">
+        <plugin name="wyomind_elasticsearchlayerednavigation_plugin_framework_view_model_layout_update_validator" type="Wyomind\ElasticsearchLayeredNavigation\Plugin\Framework\View\Model\Layout\Update\Validator"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Output">
+        <plugin name="wyomind_elasticsearchlayerednavigation_plugin_catalog_helper_output" type="Wyomind\ElasticsearchLayeredNavigation\Plugin\Catalog\Helper\Output"/>
+    </type>
+    <type name="Magento\Catalog\Controller\Product\Compare\Add">
+        <plugin name="wyomind_elasticsearchlayerednavigation_plugin_catalog_controller_product_compare_add" type="Wyomind\ElasticsearchLayeredNavigation\Plugin\Catalog\Controller\Compare\Add"/>
+    </type>
+
+    <preference for="Magento\CatalogSearch\Block\SearchResult\ListProduct" type="Wyomind\ElasticsearchLayeredNavigation\Block\ListProduct\Magento"/>
+    <preference for="Magento\Catalog\Block\Product\ListProduct" type="Wyomind\ElasticsearchLayeredNavigation\Block\ListProduct\Magento"/>
+    <preference for="Magento\Framework\View\Layout\Reader\Block" type="Wyomind\ElasticsearchLayeredNavigation\Magento\Framework\View\Layout\Reader\Block" />
+
+</config>

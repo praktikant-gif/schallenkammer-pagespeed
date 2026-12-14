@@ -1,0 +1,195 @@
+.checkout-success-mockup {
+    background: @spl-color-light;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-areas:
+        'label-available label-available'
+        'available available'
+        'success-page success-page'
+        'container-top container-top'
+        'container-middleleft container-middleright'
+        'container-bottom container-bottom';
+    grid-template-columns: 1fr 1fr;
+    padding: 1.5rem;
+
+    [data-type="container"] {
+        align-content: start;
+        background: #fff;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        min-height: 4rem;
+        margin: 0;
+        padding: 1.5rem;
+
+        &[data-name="available"] {
+            grid-area: available;
+            height: 0;
+            min-height: 0;
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform .1s, height .1s, min-height .1s, margin .1s;
+            padding: 0;
+        }
+
+        &[data-name="top"] {
+            grid-area: container-top
+        }
+
+        &[data-name="middleleft"] {
+            grid-area: container-middleleft;
+            min-height: 8rem;
+        }
+
+        &[data-name="middleright"] {
+            grid-area: container-middleright;
+            min-height: 8rem;
+        }
+
+        &[data-name="bottom"] {
+            grid-area: container-bottom;
+        }
+    }
+
+    [data-label-for] {
+        font-weight: 600;
+        margin: 0;
+    }
+
+    [data-label-for="available"] {
+        grid-area: label-available;
+        height: 0;
+        transform: scaleY(0);
+        transition: transform .1s, height .1s;
+        transform-origin: top;
+    }
+
+    [data-label-for="success-page"] {
+        grid-area: success-page;
+    }
+
+    [data-type="block"],
+    .ui-sortable-placeholder {
+        background: @spl-color-light;
+        border-radius: .5rem;
+        padding: 1rem 2rem 1rem 0;
+    }
+
+    .handle {
+        align-items: center;
+        bottom: 0;
+        cursor: move;
+        cursor: grab;
+        display: inline;
+        padding: 0 .25rem 0 .75rem;
+
+        &::after {
+            content: '\e617';
+            font-family: 'Admin Icons';
+            font-style: normal;
+            font-weight: normal;
+            line-height: 1;
+            opacity: .4;
+            speak: none;
+        }
+    }
+
+    [data-type="block"] {
+        position: relative;
+        overflow: hidden;
+
+        .button-action {
+            background: @spl-color-light;
+            border: 0;
+            padding: 0 .5rem;
+            margin: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            transform: ~'translateX(calc(100% + 1rem))';
+            transition: transform .2s;
+
+            &::before {
+                background: linear-gradient(90deg, transparent 0%, @spl-color-light 100%);
+                content: '';
+                display: block;
+                height: 100%;
+                left: -1rem;
+                position: absolute;
+                top: 0;
+                width: 1rem;
+            }
+
+            &::after {
+                color: rgb(59, 130, 246);
+                content: '\e630';
+                font-family: 'Admin Icons';
+                font-style: normal;
+                font-weight: normal;
+                line-height: 1;
+                speak: none;
+            }
+        }
+
+        .button-settings {
+            display: none;
+            right: 2.5rem;
+            transform: ~'translateX(calc(100% + 1rem + 2.5rem))';
+            z-index: 1;
+
+            &::after {
+                content: '\e610';
+            }
+        }
+
+        &[data-name="cms\.block"] {
+            .button-settings {
+                display: block;
+            }
+        }
+
+        &:hover {
+            box-shadow: 0 0 0 2px rgb(59, 130, 246);
+
+            .handle,
+            .button-action {
+                transform: translateX(0);
+
+                &::after {
+                    color: rgb(59, 130, 246);
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    .ui-sortable-placeholder {
+        visibility: visible !important;
+        opacity: .4;
+
+        .button-action {
+            display: none;
+        }
+    }
+
+    [data-name="available"] {
+        .button-action {
+            display: none !important;
+        }
+    }
+
+    &.show--allowed-blocks {
+        [data-type="container"][data-name="available"] {
+            margin: 0 0 2.5rem;
+            height: auto;
+            padding: 1.5rem;
+            transform: scaleY(1);
+        }
+
+        [data-label-for="available"] {
+            height: auto;
+            transform: scaleY(1);
+        }
+    }
+}

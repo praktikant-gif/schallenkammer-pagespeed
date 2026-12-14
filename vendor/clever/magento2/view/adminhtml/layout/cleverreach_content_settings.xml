@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-initial-sync-settings.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-settings.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-ui-components.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-font-awesome.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-icofont.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.settings.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.blacklist.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.interval.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Settings"
+                   name="cleverreach_block_adminhtml_settings"
+                   template="CleverReach_CleverReachIntegration::settings.phtml">
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Settings\ViewModel
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

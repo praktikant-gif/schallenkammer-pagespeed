@@ -1,0 +1,21 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Product Attachments Base for Magento 2
+ */
+/** @var \Amasty\ProductAttachment\Block\Adminhtml\Import $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="messages no-display" data-amattach-import-message>
+    <div class="message message-notice notice">
+        <div data-ui-id="messages-message-notice">
+            <?= $escaper->escapeHtml(
+                __('Product Attachments cannot be imported using the default Magento import. To upload and manage attachments, please use')
+            ) ?>
+            <a href="<?= $escaper->escapeUrl($block->getFinishLink()) ?>">
+                <?= $escaper->escapeHtml('Amasty Mass Attachment Import.') ?>
+            </a>
+        </div>
+    </div>
+</div>

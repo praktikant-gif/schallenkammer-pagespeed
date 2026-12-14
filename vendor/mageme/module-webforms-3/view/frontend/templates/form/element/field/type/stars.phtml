@@ -1,0 +1,63 @@
+<?php
+/**
+ * @var Stars $block
+ */
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Block\Form\Element\Field\Type\Stars;
+
+$validationRules        = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+?>
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/field/rating.css')?>
+
+<select id='<?= $block->getFieldId() ?>'
+        name='<?= $block->getFieldName() ?>'
+        class='<?= $block->getFieldClass() ?>'
+        <?php if ($validationRules) { ?>
+            data-validate="{<?= implode(", ", $validationRules); ?>}"
+        <?php } ?>
+        <?php foreach ($validationDescriptions as $key => $data) {
+            echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+        }
+        ?>
+        data-uid="<?= $block->getFieldUid() ?>"
+        style="opacity: 0;"
+>
+</select>
+<script>
+    require(['MageMe_WebForms/js/rating'], function (rating) {
+        const select = document.getElementById('<?= $block->getFieldId() ?>');
+        if (select) {
+            new rating(select, {
+                initialValue: <?php var_export($block->getFieldValue()) ?>,
+                maxValue: <?php var_export($block->getMaxStars()) ?>,
+                allowEmpty: true,
+            });
+        }
+    });
+</script>
+<script>
+    'use strict';
+    (() => {
+        const input = document.getElementById('<?= $block->getFieldId() ?>');
+        if (input) {
+            input.loadData = function (val) {
+                input.value = val;
+                const star = input.parentElement.querySelector("li[data-value='" + val + "']");
+                if (star) {
+                    star.click();
+                }
+            }
+            input.initValidation = function (form) {
+                input.parentElement.addEventListener('focusout', () => {
+                    if (!input.value && !form.validateRequired) {
+                        return;
+                    }
+                    form.validateField(input);
+                });
+                input.parentElement.tabIndex = -1;
+            }
+        }
+    })();
+</script>

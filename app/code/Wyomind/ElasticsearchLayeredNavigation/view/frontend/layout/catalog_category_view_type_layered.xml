@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Wyomind_ElasticsearchLayeredNavigation::css/layer.css"/>
+    </head>
+
+
+    <!-- Layered Navigation for the Category Listing Page -->
+
+    <body>
+
+        <referenceContainer name="root">
+            <!-- LAYERS MOBILE VIEW -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.filters.mobile" before="-" template="Wyomind_ElasticsearchLayeredNavigation::layer/filters.phtml">
+                <!-- BREADCRUMB -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.breadcrumb.mobile" as="wyo_eln_layer_breadcrumb_mobile" template="Wyomind_ElasticsearchLayeredNavigation::layer/breadcrumb.phtml">
+                    <arguments>
+                        <argument name="type" xsi:type="string">category</argument>
+                        <argument name="additional_class" xsi:type="string">mobile</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.count.mobile" as="wyo_eln_layer_count_mobile" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/count.phtml"/>
+                <arguments>
+                    <argument name="additional_class" xsi:type="string">vertical</argument>
+                    <argument name="uid" xsi:type="string">mobile</argument>
+                    <argument name="type" xsi:type="string">category</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+
+        <!-- PRODUCTS GRID -->
+        <referenceContainer name="content">
+
+            <!-- BREADCRUMB -->
+            <block class="Magento\Framework\View\Element\Template" as="wyo_eln_layer_breadcrumb_top"
+                   name="wyo.eln.layer.breadcrumb" before="-"
+                   template="Wyomind_ElasticsearchLayeredNavigation::layer/breadcrumb.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">category</argument>
+                    <argument name="additional_class" xsi:type="string">top</argument>
+                </arguments>
+            </block>
+
+            <!-- HORIZONTAL FILTERS -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"
+                   class="Wyomind\ElasticsearchLayeredNavigation\Block\Filters"
+                   name="wyo.eln.layer.filters.horizontal"
+                   after="wyo_eln_layer_breadcrumb_top"
+                   before="wyo.eln.category.products"
+                   template="Wyomind_ElasticsearchLayeredNavigation::layer/filters.phtml">
+                <arguments>
+                    <argument name="additional_class" xsi:type="string">horizontal</argument>
+                    <argument name="uid" xsi:type="string">top</argument>
+                    <argument name="type" xsi:type="string">category</argument>
+                    <argument name="ifconfig" xsi:type="string">wyomind_elasticsearchlayerednavigation/settings/display/category/layer/top/enable</argument>
+                </arguments>
+            </block>
+
+        </referenceContainer>
+
+
+
+        <!-- LEFT -->
+        <referenceContainer name="sidebar.main" htmlTag="div" htmlClass="wyomind-bg-secondary">
+
+
+            <!--<block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"-->
+                   <!--class="Wyomind\ElasticsearchLayeredNavigation\Block\Categories"-->
+                   <!--name="wyo.eln.categories" as="wyo_eln_categories" before="catalogsearch.leftnav"-->
+                   <!--template="Wyomind_ElasticsearchLayeredNavigation::layer/categories.phtml">-->
+                <!--<arguments>-->
+                    <!--<argument name="type" xsi:type="string">catalog</argument>-->
+                    <!--&lt;!&ndash;<argument name="ifconfig" xsi:type="string">wyomind_elasticsearchlayerednavigation/settings/display/category/layer/left/categories_block</argument>&ndash;&gt;-->
+                <!--</arguments>-->
+            <!--</block>-->
+
+            <referenceBlock name="catalog.leftnav">
+                <action ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" method="setTemplate">
+                    <argument name="template" xsi:type="string">Wyomind_ElasticsearchLayeredNavigation::empty.phtml</argument>
+                </action>
+            </referenceBlock>
+
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"
+                   class="Magento\Framework\View\Element\Template"
+                   name="wyo.eln.search.by" as="wyo_eln_search_by" before="catalogsearch.leftnav"
+                   template="Wyomind_ElasticsearchLayeredNavigation::searchby.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">catalog</argument>
+                </arguments>
+            </block>
+
+            <!-- BREADCRUMB -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"
+                   class="Magento\Framework\View\Element\Template"
+                   name="wyo.eln.layer.breadcrumb.left" as="wyo_eln_layer_breadcrumb_left" after="wyo_eln_search_by"
+                   template="Wyomind_ElasticsearchLayeredNavigation::layer/breadcrumb.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">category</argument>
+                    <argument name="additional_class" xsi:type="string">left</argument>
+                </arguments>
+            </block>
+
+            <!-- VERTICAL FILTERS -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"
+                   class="Wyomind\ElasticsearchLayeredNavigation\Block\Filters" name="wyo.eln.layer.filters.left" after="-"
+                   template="Wyomind_ElasticsearchLayeredNavigation::layer/filters.phtml">
+                <arguments>
+                    <argument name="additional_class" xsi:type="string">vertical</argument>
+                    <argument name="uid" xsi:type="string">left</argument>
+                    <argument name="type" xsi:type="string">category</argument>
+                    <argument name="ifconfig" xsi:type="string">wyomind_elasticsearchlayerednavigation/settings/display/category/layer/left/enable</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <!-- RIGHT -->
+        <referenceContainer name="sidebar.additional">
+            <!-- VERTICAL FILTERS -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"
+                   class="Wyomind\ElasticsearchLayeredNavigation\Block\Filters" name="wyo.eln.layer.filters.right" before="-"
+                   template="Wyomind_ElasticsearchLayeredNavigation::layer/filters.phtml">
+                <arguments>
+                    <argument name="additional_class" xsi:type="string">vertical</argument>
+                    <argument name="uid" xsi:type="string">right</argument>
+                    <argument name="type" xsi:type="string">category</argument>
+                    <argument name="ifconfig" xsi:type="string">wyomind_elasticsearchlayerednavigation/settings/display/category/layer/right/enable</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <!-- Infortis Ultimo -->
+        <referenceBlock name="umm.sidemenu.catalog_category_view.main">
+            <action ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" method="setTemplate">
+                <argument name="template" xsi:type="string">Wyomind_ElasticsearchLayeredNavigation::empty.phtml</argument>
+            </action>
+        </referenceBlock>
+
+        <!-- UNDERSCORE JS TEMPLATES -->
+        <referenceContainer name="before.body.end">
+            <!-- FILTERS -->
+            <!-- text swatch -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.text_swatch" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/textSwatch.phtml"/>
+            <!-- visual swatch -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.visual_swatch" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/visualSwatch.phtml"/>
+            <!-- boolean -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.boolean" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/boolean.phtml"/>
+            <!-- ratings -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.rating" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/rating.phtml"/>
+            <!-- price -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.price" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/price.phtml"/>
+            <!-- categories -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.categories" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/categories.phtml"/>
+            <!-- other attributes -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.renderer.attribute" template="Wyomind_ElasticsearchLayeredNavigation::layer/renderer/attribute.phtml"/>
+            <!-- breadcrumb -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.layer.breadcrumb.tmpl" as="wyo_eln_layer_breadcrumb.tmpl"
+                   template="Wyomind_ElasticsearchLayeredNavigation::layer/breadcrumb.tmpl.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">category</argument>
+                </arguments>
+            </block>
+
+        </referenceContainer>
+
+    </body>
+</page>

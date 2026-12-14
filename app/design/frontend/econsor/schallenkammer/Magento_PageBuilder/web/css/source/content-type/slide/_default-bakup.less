@@ -1,0 +1,55 @@
+// /**
+//  * Copyright © Magento, Inc. All rights reserved.
+//  * See COPYING.txt for license details.
+//  */
+
+//
+//  Default appearance styles
+//  _____________________________________________
+
+& when (@media-common = true) {
+    body div[data-content-type='slider'] {
+        .slick-list,
+        .slick-track,
+        .slick-slide {
+            > div {
+                line-height: 1;
+            }
+        }
+    }
+    .cms-index-index {
+        .pagebuilder-slide-wrapper {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+            .pagebuilder-overlay {
+
+                &.pagebuilder-poster-overlay {
+                }
+
+                &:not(.pagebuilder-poster-overlay) {
+                    position: relative;
+                    max-width: @layout__max-width;
+                    width: 100%;
+                    margin: auto;
+                    padding: 0 @layout-indent__width;
+                }
+            }
+        }
+    }
+}
+
+//
+//  Mobile (style-m.css)
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    .pagebuilder-slide-wrapper {
+        .pagebuilder-overlay:not(.pagebuilder-poster-overlay) {
+            max-width: none;
+        }
+    }
+}

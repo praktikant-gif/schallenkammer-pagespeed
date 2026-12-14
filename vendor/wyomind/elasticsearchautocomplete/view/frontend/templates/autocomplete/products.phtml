@@ -1,0 +1,114 @@
+<?php
+$configHelper = $this->helper('\Wyomind\ElasticsearchCore\Helper\Config');
+$imageSize = $configHelper->getStoreConfig('wyomind_elasticsearchcore/types/product/image_size');
+?>
+
+<script id="ea-products-template" type="text/x-magento-template">
+    <% if (enabled) { %>
+    <span class="section wyomind-primary-bgcolor">
+<span class="section-name"><%= title %></span>
+<span aria-hidden="true" class="section-amount"><%= count %></span>
+</span>
+    <div class="ea-products-grid">
+        <% let normalPrice, reducedPrice; %>
+        <% _.each(products,function(doc) { %>
+        <div class="ea-product wyomind-primary-color-hover">
+            <a href="<% if (typeof doc.shortest_url != "undefined") { %><%- doc.shortest_url %><% } else { %><%- doc.url %><% } %>">
+                <% if (doc.image) { %>
+                <div class="ea-image">
+                    <img src="<%- doc.image %>" width="<?= /* @noEscape */$imageSize?>" height="<?= /* @noEscape */$imageSize?>"/>
+                </div>
+                <% } %>
+                <div class="info">
+                    <span class="name"><%= doc.name %></span>
+                    <span class="category"><?= /* @noEscape */ __('in') ?> <%= doc.category %></span>
+                    <!--                <% if (typeof doc.highlight != "undefined" && typeof doc.highlight.description != "undefined") { %>-->
+                    <!--                <span class="description"><%= doc.description %></span>-->
+                    <!--                <% } %>-->
+                    <span class="price">
+                        <div class="price-box">
+                            <% if (typeof doc['prices_'+customerGroupId] !== "undefined") { %>
+                                <% doc.prices = doc['prices_'+customerGroupId]; %>
+                                <% if (doc.type_id == 'bundle') { %>
+                                    <p class="price-from">
+                                        <span class="price-label">From:&nbsp;</span>
+                                        <span class="price"><%= _.getFormattedPrice(doc.prices.min_price, doc.tax_class_id) %></span>
+                                    </p>
+                                    <p class="price-to">
+                                        <span class="price-label">To:&nbsp;</span>
+                                        <span class="price"><%= _.getFormattedPrice(doc.prices.max_price, doc.tax_class_id) %></span>
+                                    </p>
+                                <% } else if (doc.type_id == 'grouped') { %>
+                                    <p class="minimal-price">
+                                        <span class="price-label">Starting at:&nbsp;</span>
+                                        <span class="price"><%= _.getFormattedPrice(doc.prices.min_price, doc.tax_class_id) %></span>
+                                    </p>
+                                <% } else { %>
+                                    <% normalPrice = doc.prices.price; %>
+                                    <% reducedPrice = null; %>
+                                    <% special_from_date = null; %>
+                                    <% special_to_date = null; %>
+                                    <?php /* special price */ ?>
+                                    <% if (parseFloat(doc.prices.final_price) < parseFloat(doc.prices.price)) { %>
+                                        <% if (typeof doc.special_from_date != "undefined") {
+                                            tmp =  doc.special_from_date.split(/[- :]/);
+                                            special_from_date = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                        } %>
+                                        <% if (typeof doc.special_to_date != "undefined") {
+                                            tmp =  doc.special_to_date.split(/[- :]/);
+                                            special_to_date = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                        } %>
+
+                                        <% if (((special_from_date != null && special_from_date <= Date.now()) && (special_to_date != null && Date.now() <= special_to_date))
+                                            || (special_from_date != null && special_to_date == null && special_from_date <= Date.now())
+                                            || (special_to_date != null && special_from_date == null && Date.now() <= special_to_date)
+                                            || (special_to_date == null && special_from_date == null)) {
+                                            reducedPrice = doc.prices.final_price;
+                                        } %>
+                                    <% } %>
+
+                                    <?php /* rule price */ ?>
+                                    <% if (parseFloat(doc.prices.rule_price) < parseFloat(doc.prices.price)
+                                        && (reducedPrice === null || parseFloat(reducedPrice) > parseFloat(doc.prices.rule_price))) { %>
+                                        <% latest_start_date = null; %>
+                                        <% earliest_end_date = null; %>
+                                        <% if (typeof doc.prices.latest_start_date != "undefined") {
+                                            tmp =  doc.prices.latest_start_date.split(/[- :]/);
+                                            latest_start_date = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                        } %>
+                                        <% if (typeof doc.prices.earliest_end_date != "undefined") {
+                                            tmp =  doc.prices.earliest_end_date.split(/[- :]/);
+                                            earliest_end_date = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                        } %>
+
+                                        <% if (((latest_start_date != null && latest_start_date <= Date.now()) && (earliest_end_date != null && Date.now() <= earliest_end_date))
+                                            || (latest_start_date != null && earliest_end_date == null && latest_start_date <= Date.now())
+                                            || (earliest_end_date != null && latest_start_date == null && Date.now() <= earliest_end_date)
+                                            || (earliest_end_date == null && latest_start_date == null)) {
+                                            reducedPrice = doc.prices.rule_price;
+                                        } %>
+                                    <% } %>
+
+                                    <% if (reducedPrice !== null) { %>
+                                        <p class="old-price">
+                                            <span class="price"><%= _.getFormattedPrice(normalPrice, doc.tax_class_id) %></span>
+                                        </p>
+                                        <p class="special-price">
+                                            <span class="price"><%= _.getFormattedPrice(reducedPrice, doc.tax_class_id) %></span>
+                                        </p>
+                                    <% } else { %>
+                                        <span class="regular-price">
+                                            <span class="price"><%= _.getFormattedPrice(normalPrice, doc.tax_class_id) %></span>
+                                        </span>
+                                    <% } %>
+                                <% } %>
+                            <% }%>
+                        </div>
+                    </span>
+                </div>
+            </a>
+        </div>
+        <% }) %>
+    </div>
+    <% } %>
+</script>

@@ -1,0 +1,241 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\AbandonedCart;
+use CleverReach\CleverReachIntegration\ViewModel\AbandonedCart\ViewModel;
+
+/** @var $block AbandonedCart */
+
+$abandonedCartConfig = $block->getAbandonedCartConfig();
+
+/** @var ViewModel $viewModel */
+$viewModel = $block->getData('viewModel');
+
+/**
+ * Path to CleverReach logo
+ */
+$logoUrl = 'https://cloud-files.crsend.com/images/cleverreach-logo.png';
+?>
+
+<div class="cr-logo-content">
+    <img class="cr-logo" src="<?= $block->escapeHtmlAttr($logoUrl) ?>" alt="cleverreach-logo"/>
+    <h1> | <?= $block->escapeHtml(__('Abandoned Cart')) ?></h1>
+</div>
+
+<input type="hidden" id="crCreateUrl" value="<?= $abandonedCartConfig['createUrl'] ?>">
+<input type="hidden" id="crDeleteUrl" value="<?= $abandonedCartConfig['deleteUrl'] ?>">
+<input type="hidden" id="crUpdateUrl" value="<?= $abandonedCartConfig['updateUrl'] ?>">
+<input type="hidden" id="acPageUrl" value="<?= $abandonedCartConfig['acPageUrl'] ?>">
+<input type="hidden" id="crFetchSettingsUrl" value="<?= $abandonedCartConfig['fetchSettingsUrl'] ?>">
+<input type="hidden" id="crEditEmailUrl" value="<?= $abandonedCartConfig['editEmailUrl'] ?>">
+<input type="hidden" id="crEditInSettingsUrl" value="<?= $abandonedCartConfig['editInSettingsUrl'] ?>">
+<input type="hidden" id="crRedirectUrl" value="<?= $abandonedCartConfig['redirectUrl'] ?>">
+<input type="hidden" id="crTheaStatusCheckUrl" value="<?= $abandonedCartConfig['theaStatusCheckUrl'] ?>">
+<input type="hidden" id="crAutomationStatusCheckUrl" value="<?= $abandonedCartConfig['automationStatusCheckUrl'] ?>">
+<input type="hidden" id="crActiveStoreId" value="<?= $viewModel->getActiveStoreId() ?>">
+
+<div class="cr-container">
+    <!-- Button Bar-->
+    <div class="page-main-actions">
+        <div class="page-actions-inner">
+            <div class="page-actions-buttons">
+                <button id="crSave" class="action-primary">
+                    <?= $block->escapeHtml(__('Save')) ?>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!--Button Bar END-->
+
+    <!-- Warning panel   -->
+    <div id="crAcWarning" class="message message-warning warning" hidden>
+        <div data-ui-id="messages-message-warning">
+            <p>
+                <?= $block->escapeHtml(__('Turn off any other abandoned cart functions!')) ?>
+            </p>
+            <p>
+                <?= $block->escapeHtml(__('You have to disable any other abandoned cart features in Magento to send emails properly. Be aware of any activated third party features!')) ?>
+            </p>
+        </div>
+    </div>
+    <!-- Warning panel END   -->
+
+    <!-- Error panel   -->
+    <div id="crAcError" class="message message-error error" hidden>
+        <div data-ui-id="messages-message-error">
+            <p>
+                <?= $block->escapeHtml(__('Error while creating automation. Please try again.')) ?>
+            </p>
+        </div>
+    </div>
+    <!-- Error panel END   -->
+
+    <div class="cr-main">
+
+        <div class="cr-main-left">
+            <ul id="crActiveStores" class="admin__page-nav-items items" data-role="content" role="tabpanel"
+                aria-hidden="false">
+                <?php foreach ($viewModel->getActiveStores() as $store) { ?>
+                    <li class="admin__page-nav-item item <?= $store['id'] === $viewModel->getActiveStoreId() ? '_active' : '' ?>"
+                        data-store-id="<?= $store['id'] ?>">
+                        <a href="#"
+                           class="admin__page-nav-link item-nav">
+                        <span>
+                            <?= $block->escapeHtml($store['name']) ?>
+                        </span>
+                        </a>
+                    </li>
+                <?php } ?>
+            </ul>
+        </div>
+
+        <div class="cr-main-content">
+            <div class="cr-main-content-item cr-ac-loader">
+                <h3><?= $block->escapeHtml(__('Abandoned cart functions')) ?></h3>
+                <div>
+                    <div>
+                        <p> <?= $block->escapeHtml(__('Send automated emails to customers, who abandoned their checkout.')) ?></p>
+                        <?php if ($viewModel->isAcFunctionsEnabled()) { ?>
+                            <p class="cr-abandoned-cart-records-link"> <?= $block->escapeHtml(__('You will find an overview in the menu at Sales > ')) ?> <a href="<?= $abandonedCartConfig['abandonedCartOverviewUrl']?>"><?= $block->escapeHtml(__('Abandoned Cart')) ?></a>.</p>
+                        <?php } ?>
+                    </div>
+                    <div class="admin__actions-switch" data-role="switcher">
+                        <input type="checkbox" class="admin__actions-switch-checkbox"
+                               id="crAc"
+                               name="crAc"
+                            <?= $viewModel->isAcFunctionsEnabled() ? 'checked' : '' ?>
+                               value="1"
+                        >
+                        <label class="admin__actions-switch-label"
+                               for="crAc">
+                        <span class="admin__actions-switch-text"
+                              data-text-on="Enabled" data-text-off="Disabled"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="cr-main-content-item">
+                <h3><?= $block->escapeHtml(__('THEA Automation')) ?></h3>
+                <div>
+                    <p> <?= $block->escapeHtml(__('To send emails, this option must be enabled!')) ?></p>
+                    <div class="cr-edit-email">
+                        <div class="page-actions-buttons">
+                            <button id="crEditEmail"
+                                    data-thea-id="<?= $viewModel->getTheaId() ?>"
+                                    class="action-secondary crEditEmail <?= $viewModel->isAcFunctionsEnabled() ? '' : 'cr-disabled' ?>">
+                                <?= $block->escapeHtml(__('Edit email')) ?>
+                            </button>
+                        </div>
+                        <div class="admin__actions-switch">
+                            <input type="checkbox" class="admin__actions-switch-checkbox"
+                                   id="crTHEA"
+                                   name="crTHEA"
+                                <?= $viewModel->isTheaActive() ? 'checked' : '' ?>
+                                   disabled
+                                   value="1"
+                            >
+                            <label class="admin__actions-switch-label crEditEmail"
+                                   for="crTHEA">
+                            <span class="admin__actions-switch-text"
+                                  data-text-on="Enabled" data-text-off="Disabled"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3><?= $block->escapeHtml(__('Send email after')) ?></h3>
+                <p>
+                    <?= $block->escapeHtml(__('If the customer abandons their checkout, send them an email reminder to complete their order after:')) ?>
+                </p>
+                <div id="crAcDelayContainer" class="<?= $viewModel->isTheaActive() ? '' : 'cr-disabled' ?>">
+                    <div class="admin__field admin__field-option">
+                        <input class="admin__control-radio" type="radio" id="1" value="1"
+                               name="hours" <?= $viewModel->getDelay() === 1 ? 'checked' : '' ?> >
+                        <label class="admin__field-label"
+                               for="1"><?= $block->escapeHtml(__('1 Hour')) ?></label>
+                    </div>
+
+                    <div class="admin__field admin__field-option">
+                        <input class="admin__control-radio" type="radio" id="3" value="3" name="hours"
+                            <?= $viewModel->getDelay() === 3 ? 'checked' : '' ?> >
+                        <label class="admin__field-label"
+                               for="3"><?= $block->escapeHtml(__('3 Hours')) ?> <?= $block->escapeHtml(__('(Recommended)')) ?></label>
+                    </div>
+
+                    <div class="admin__field admin__field-option">
+                        <input class="admin__control-radio" type="radio" id="10" value="10" name="hours"
+                            <?= $viewModel->getDelay() === 10 ? 'checked' : '' ?> >
+                        <label class="admin__field-label"
+                               for="10"><?= $block->escapeHtml(__('10 Hours')) ?></label>
+                    </div>
+
+                    <div class="admin__field admin__field-option">
+                        <input class="admin__control-radio" type="radio" id="24" value="24" name="hours"
+                            <?= $viewModel->getDelay() === 24 ? 'checked' : '' ?> >
+                        <label class="admin__field-label"
+                               for="24"><?= $block->escapeHtml(__('24 Hours')) ?></label>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3><?= $block->escapeHtml(__('Send emails to')) ?></h3>
+                <div style="display: flex; justify-content: space-between">
+                    <p><?= $block->escapeHtml(__('Edit recipients in settings')) ?></p>
+                    <div class="page-actions-buttons">
+                        <button id="crEditInSettings" class="action-secondary">
+                            <?= $block->escapeHtml(__('Edit in settings')) ?>
+                        </button>
+                    </div>
+                </div>
+                <div class="cr-initial-sync-settings-items-wrapper">
+                    <div class="cr-initial-sync-settings-item" id="crSubscribersItemWrapper">
+                        <div class="cr-checkbox-wrapper">
+                            <input type="checkbox" id="crSubscribersCheckbox" checked value="1" readonly>
+                        </div>
+                        <div class="cr-item-text">
+                            <p>
+                                <b><?= $block->escapeHtml(__('Subscriber')) ?></b>
+                            </p>
+                            <p><?= $block->escapeHtml(__('Subscribed to your newsletter.')) ?></p>
+                        </div>
+
+                    </div>
+
+                    <div class="cr-initial-sync-settings-item" id="crBuyersItemWrapper">
+                        <div class="cr-checkbox-wrapper">
+                            <input type="checkbox" id="crBuyersCheckbox">
+                        </div>
+                        <div class="cr-item-text">
+                            <p>
+                                <b><?= $block->escapeHtml(__('Buyer')) ?></b>
+                            </p>
+                            <p><?= $block->escapeHtml(__('Bought something from your store.')) ?></p>
+                        </div>
+                    </div>
+
+                    <div class="cr-initial-sync-settings-item" id="crContactsItemWrapper">
+                        <div class="cr-checkbox-wrapper">
+                            <input type="checkbox" id="crContactsCheckbox">
+                        </div>
+                        <div class="cr-item-text">
+                            <p>
+                                <b><?= $block->escapeHtml(__('Contacts')) ?></b>
+                            </p>
+                            <p><?= $block->escapeHtml(__('Stored their email address.')) ?></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<?php
+/* @var Popup $block */
+
+use MageMe\WebForms\Block\Popup;
+
+?>
+<div id="<?= $block->getContainerId() ?>" class="webforms-popup <?= $block->getCssClass() ?>">
+    <?php if ($block->getTitle()) { ?>
+        <h2 class="webforms-popup-title"><?= $block->escapeHtml($block->getTitle()) ?></h2>
+    <?php } ?>
+    <?= $block->getChildHtml()?>
+</div>

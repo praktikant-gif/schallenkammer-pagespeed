@@ -1,0 +1,116 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\InitialSyncSettings;
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Settings;
+use CleverReach\CleverReachIntegration\ViewModel\InitialSyncSettings\ReceiversData;
+
+/** @var $block InitialSyncSettings */
+
+$config = $block->getConfig();
+
+/** @var ReceiversData $receiverDataModel */
+$receiverDataModel = $block->getData('receiversData');
+
+/**
+ * Path to CleverReach logo
+ */
+$logoUrl = 'https://cloud-files.crsend.com/images/cleverreach-logo.png';
+?>
+
+<div class="cr-logo-content">
+    <img class="cr-logo" src="<?= $block->escapeHtmlAttr($logoUrl) ?>" alt="cleverreach-logo"/>
+</div>
+
+<input type="hidden" id="crSaveSettingsBeforeUrl" value="<?= $config['saveSettingsUrl'] ?>">
+<input type="hidden" id="crCancelSettingsBeforeUrl" value="<?= $config['cancelUrl'] ?>">
+
+<input type="hidden" id="crSubscribersExists" value="<?= $receiverDataModel->getSubscribersExists() ?>">
+
+<div class="cr-container">
+
+    <div class="page-main-actions">
+        <div class="page-actions-inner">
+            <div class="page-actions-buttons">
+                <button id="crInitialSyncSettingsCancelButton" class="action-secondary">
+                    <?= $block->escapeHtml(__('Cancel')) ?>
+                </button>
+                <button id="crInitialSyncSettingsImportButton" class="action-primary">
+                    <?= $block->escapeHtml(__('Import recipients')) ?>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cr-notifications"></div>
+
+    <h3><b><?= $block->escapeHtml(__('Import recipients')) ?></b></h3>
+
+    <div class="cr-initial-sync-settings-text">
+        <p>
+            <?= $block->escapeHtml(__('Select the recipients to import. Observe the guidelines of the General Data Protection Regulation.')) ?>
+            <br/>
+            <a href=" <?= $block->escapeHtmlAttr(__('https://support.cleverreach.de/hc/en-us/articles/360013571280')) ?>"
+               target="_blank">
+                <?= $block->escapeHtml(__('Learn more about the GDPR.')) ?>
+                <sup class="cr-icon cr-icofont-external-link"></sup>
+            </a>
+        </p>
+    </div>
+
+    <div class="cr-initial-sync-settings-items-wrapper">
+
+        <div class="cr-initial-sync-settings-item" id="crSubscribersItemWrapper">
+            <div class="cr-checkbox-wrapper">
+                <input type="checkbox" id="crSubscribersCheckbox" checked value="1" readonly>
+            </div>
+            <div class="cr-item-text">
+                <p>
+                    <b>
+                        <?= $block->escapeHtml(__('Subscriber')) ?> (<?= $receiverDataModel->getSubscribersCount() ?>)
+                    </b>
+                </p>
+                <p>
+                    <?= $block->escapeHtml(__('Subscribed to your newsletter.')) ?>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="cr-initial-sync-settings-item" id="crBuyersItemWrapper">
+            <div class="cr-checkbox-wrapper">
+                <input type="checkbox" id="crBuyersCheckbox">
+            </div>
+            <div class="cr-item-text" data-buyers="<?= $receiverDataModel->getBuyersCount() ?>">
+                <p>
+                    <b>
+                        <?= $block->escapeHtml(__('Buyer')) ?> (<?= $receiverDataModel->getBuyersCount() ?>)
+                    </b>
+                </p>
+                <p>
+                    <?= $block->escapeHtml(__('Bought something from your store.')) ?>
+                </p>
+            </div>
+        </div>
+
+        <div class="cr-initial-sync-settings-item" id="crContactsItemWrapper">
+            <div class="cr-checkbox-wrapper">
+                <input type="checkbox" id="crContactsCheckbox">
+            </div>
+            <div class="cr-item-text" data-contacts="<?= $receiverDataModel->getContactsCount() ?>">
+                <p>
+                    <b>
+                        <?= $block->escapeHtml(__('Contacts')) ?> (<?= $receiverDataModel->getContactsCount() ?>)
+                    </b>
+                </p>
+                <p>
+                    <?= $block->escapeHtml(__('Stored their email address.')) ?>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="cr-hr">
+    <?=  $block->getLayout()->createBlock(Settings::class)
+        ->setTemplate("CleverReach_CleverReachIntegration::blacklist.phtml")->toHtml();
+    ?>
+</div>

@@ -1,0 +1,160 @@
+<?php
+
+/** @var SlideOutForm $block */
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Block\SlideOutForm;
+
+$_position = $block->getSliderPosition();
+$_uid      = $block->getUid();
+$_form     = $block->getForm();
+
+// Button
+$_buttonText      = $block->getButtonText();
+$_buttonIcon      = $block->getButtonIcon();
+$_buttonColor     = $block->getButtonColor();
+$_buttonTextColor = $block->getButtonTextColor();
+$_buttonWidth     = $block->getButtonWidth();;
+$_buttonHeight = $block->getButtonHeight();;
+
+// Content
+$_background  = $block->getBackgroundColor();
+$_borderColor = $block->getBorderColor();
+$_width       = $block->getFormWidth();
+$_overlay     = $block->getOverlay();
+
+if (is_numeric($_width)) {
+    $_width .= 'px';
+}
+?>
+<style>
+    #webform-slide-out-<?= $_uid ?> {
+        background: <?= $_background ?>;
+        border-color: <?= $_borderColor ?>;
+        width: 100%;
+    }
+
+    @media (min-width: 768px) {
+        #webform-slide-out-<?= $_uid ?> {
+            width: <?= $_width ?>;
+        }
+    }
+
+    #webform-slide-out-button-<?= $_uid ?> {
+        background: <?= $_buttonColor ?>;
+        color: <?= $_buttonTextColor ?>;
+        width: <?= $_buttonWidth ?>px;
+        height: <?= $_buttonHeight ?>px;
+    }
+    .slide-out-button-icon {
+        fill: <?= $_buttonTextColor ?>;
+    }
+</style>
+
+<?= $block->getLayout()->createBlock(Init::class)->toHtml() ?>
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/form.css'); ?>
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/slide_out.css'); ?>
+
+<!-- Slide-out form -->
+<div id="webform-slide-out-<?= $_uid ?>" class="slide-out-form <?= $_position ?>">
+    <div class="slide-out-form-content">
+        <!-- Close button -->
+        <button id="webform-slide-out-closeButton<?= $_uid ?>" class="slide-out-close-button">
+            <svg class="slide-out-close-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <?php if($_form->getTitle()){ ?>
+            <h2><?= $block->applyTranslation($_form->getTitle()); ?></h2>
+        <?php } ?>
+
+        <?php
+        if ($block->isAjax()) { ?>
+            <div id="webform_<?= $_uid ?>_success_text" class="std webforms-success-text"
+                 style="display:none"></div>
+        <?php } ?>
+
+        <?php
+        if ($block->getSuccess()) {
+            ?>
+            <div class="success-message">
+                <?= $block->getSuccessText() ?>
+            </div>
+            <script>
+                <?= $block->getAfterSubmissionScript(); ?>
+            </script>
+            <?php
+        }
+        if (!$block->getSuccess() || $_form->getIsDisplayedAfterSubmission()) {
+            ?>
+            <?php if ($messages = $block->getErrorMessages()): ?>
+                <div class="error-message">
+                    <div>
+                        <?php foreach ($messages as $message): ?>
+                            <?php /* @escapeNotVerified */
+                            echo $message ?><br/>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <div id="webform_<?= $_uid ?>_form" class="webforms webform-slide-out-form">
+
+                <?php if ($block->getDescription()) { ?>
+                    <div id="<?= $_uid ?>form_description" class="webforms-description-text">
+                        <?= $block->getDescription(); ?>
+                    </div>
+                <?php } ?>
+
+                <?= $block->getFormBlock()->toHtml() ?>
+
+                <?php if ($_form->getBelowText()) { ?>
+                    <div id="<?= $_uid ?>form_below_text" class="webforms-below-text">
+                        <?= $block->applyTranslation($_form->getBelowText()); ?>
+                    </div>
+                <?php } ?>
+
+            </div>
+
+            <?= $block->getScriptBlock()->toHtml() ?>
+
+            <?php
+        } // if(show_success)
+        ?>
+    </div>
+</div>
+
+<div id="webform-slide-out-button-<?= $_uid ?>" class="slide-out-button <?= $_position ?>">
+  <span class="slide-out-button-text">
+      <?php if($_buttonIcon) { echo $block->getLayout()->createBlock(Init::class)->getAssetContent('MageMe_WebForms::images/icon/'.$_buttonIcon.'.svg');} ?>
+      <?= $block->applyTranslation($_buttonText)?>
+  </span>
+</div>
+
+<?php if($_overlay) { ?>
+<div id="webform-slide-out-overlay<?= $_uid ?>" class="slide-out-overlay" style="display:none"></div>
+<?php } ?>
+
+<script>
+    (() => {
+        const form = document.getElementById('webform-slide-out-<?= $_uid ?>');
+        const tab = document.getElementById('webform-slide-out-button-<?= $_uid ?>');
+        <?php if($_overlay) { ?> const overlay = document.getElementById('webform-slide-out-overlay<?= $_uid ?>');<?php } ?>
+        const closeButton = document.getElementById('webform-slide-out-closeButton<?= $_uid ?>');
+
+        function openSlideOut() {
+            form.classList.add('open');
+            <?php if($_overlay) { ?>overlay.style.display = 'block';<?php } ?>
+        }
+
+        function closeSlideOut() {
+            form.classList.remove('open');
+            <?php if($_overlay) { ?>overlay.style.display = 'none';<?php } ?>
+        }
+
+        tab.addEventListener('click', openSlideOut);
+        closeButton.addEventListener('click', closeSlideOut);
+        <?php if($_overlay) { ?>overlay.addEventListener('click', closeSlideOut);<?php } ?>
+    })();
+</script>

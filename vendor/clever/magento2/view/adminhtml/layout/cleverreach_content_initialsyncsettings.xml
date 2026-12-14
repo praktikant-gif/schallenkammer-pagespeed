@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-initial-sync-settings.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-font-awesome.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-icofont.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.initial-sync-settings.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.blacklist.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\InitialSyncSettings"
+                   name="cleverreach_block_adminhtml_initial_sync_settings"
+                   template="CleverReach_CleverReachIntegration::initial-sync-settings.phtml">
+                <arguments>
+                    <argument name="receiversData" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\InitialSyncSettings\ReceiversData
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

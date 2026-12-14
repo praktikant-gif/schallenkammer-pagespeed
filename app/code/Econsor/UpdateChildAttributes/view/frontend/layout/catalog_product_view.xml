@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main" htmlClass="product-info-main child-update-frame"/>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="attribute.update.init" template="Econsor_UpdateChildAttributes::product/view/attribute-update-init.phtml" after="-">
+                <arguments>
+                    <argument name="json_serializer" xsi:type="object">Econsor\UpdateChildAttributes\ViewModel\JsonSerializer</argument>
+                    <argument name="config_provider" xsi:type="object">Econsor\UpdateChildAttributes\ViewModel\ConfigProvider</argument>
+                    <argument name="attribute_values_provider" xsi:type="object">Econsor\UpdateChildAttributes\ViewModel\Product\View\AttributeValuesProvider</argument>
+                    <argument name="main_product_id_provider" xsi:type="object">Econsor\UpdateChildAttributes\ViewModel\Product\View\MainProductIdProvider</argument>
+                    <argument name="widget" xsi:type="string">Econsor_UpdateChildAttributes/js/attribute-update</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

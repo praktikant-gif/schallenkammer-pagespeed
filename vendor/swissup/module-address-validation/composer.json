@@ -1,0 +1,28 @@
+{
+    "name": "swissup/module-address-validation",
+    "description": "Shipping address validation and verification at checkout page",
+    "keywords": [
+        "address",
+        "validation"
+    ],
+    "type": "magento2-module",
+    "version": "1.0.4",
+    "license": "OSL-3.0",
+    "require": {
+        "swissup/module-checkout": "^1.5.2"
+    },
+    "autoload": {
+        "files": [ "registration.php" ],
+        "psr-4": {
+            "Swissup\\AddressValidation\\": ""
+        }
+    },
+    "extra": {
+        "swissup": {
+            "links": {
+                "docs"     : "http://docs.swissuplabs.com/m2/extensions/address-validation/",
+                "changelog": "http://docs.swissuplabs.com/m2/extensions/address-validation/changelog/"
+            }
+        }
+    }
+}

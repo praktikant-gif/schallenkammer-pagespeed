@@ -1,0 +1,83 @@
+<?php
+/** @var Tooltip $block */
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Block\Form\Element\Field\Tooltip;
+?>
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/field/tooltip.css'); ?>
+<div id="tooltip-wrapper-<?= $block->getHtmlId() ?>" class="tooltip-wrapper">
+    <span
+            id="<?= $block->getHtmlId() ?>"
+            class="tooltip-trigger"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" class="tooltip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+    </span>
+
+    <div id="tooltip-content-<?= $block->getHtmlId() ?>" class="tooltip-content">
+        <?= $block->getTooltip() ?>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const tooltipWrapper = document.getElementById('tooltip-wrapper-<?= $block->getHtmlId() ?>');
+        const tooltipTrigger = document.getElementById('<?= $block->getHtmlId() ?>');
+        const tooltipContent = document.getElementById('tooltip-content-<?= $block->getHtmlId() ?>');
+        let isTooltipVisible = false;
+
+        function updateTooltipPosition() {
+            const iconRect = tooltipTrigger.getBoundingClientRect();
+            const tooltipRect = tooltipContent.getBoundingClientRect();
+
+            let left = iconRect.left + (iconRect.width / 6) - (tooltipRect.width / 6);
+            let top = iconRect.top - tooltipRect.height - 5;
+
+            left = Math.max(10, Math.min(left, window.innerWidth - tooltipRect.width - 10));
+            if (top < 10) {
+                top = iconRect.bottom + 5;
+            }
+
+            tooltipContent.style.left = `${Math.round(left)}px`;
+            tooltipContent.style.top = `${Math.round(top)}px`;
+        }
+
+        function showTooltip() {
+            if (!isTooltipVisible) {
+                isTooltipVisible = true;
+                tooltipContent.classList.add('tooltip-visible');
+                requestAnimationFrame(() => {
+                    updateTooltipPosition();
+                });
+            }
+        }
+
+        function hideTooltip() {
+            isTooltipVisible = false;
+            tooltipContent.classList.remove('tooltip-visible');
+        }
+
+        tooltipWrapper.addEventListener('mouseenter', showTooltip);
+        tooltipWrapper.addEventListener('mouseleave', hideTooltip);
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        const debouncedUpdatePosition = debounce(updateTooltipPosition, 100);
+
+        window.addEventListener('resize', debouncedUpdatePosition);
+        window.addEventListener('scroll', debouncedUpdatePosition);
+    })();
+</script>

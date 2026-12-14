@@ -1,0 +1,51 @@
+/*
+ * MageMe
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the MageMe.com license that is
+ * available through the world-wide-web at this URL:
+ * https://mageme.com/license
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this extension to a newer
+ * version in the future.
+ *
+ * Copyright (c) MageMe (https://mageme.com)
+ */
+.data-grid {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  max-width: 100%;
+  margin-bottom: 20px;
+
+  th, td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #e5e5e5;
+    background-color: #f5f5f5;
+    font-weight: bold;
+  }
+
+  tbody + tbody {
+    border-top: 2px solid #e5e5e5;
+  }
+
+  // Zebra-striping
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  // Hover effect
+  tbody tr:hover {
+    background-color: #f5f5f5;
+  }
+}

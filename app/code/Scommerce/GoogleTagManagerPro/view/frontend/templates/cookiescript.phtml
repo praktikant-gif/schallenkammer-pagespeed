@@ -1,0 +1,24 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Scommerce\GoogleTagManagerPro\Block\CookieScript $viewModel */
+$viewModel = $block->getData('view_model');
+$cookiesToSet = $viewModel->cookiesToSet();
+if (!$viewModel->isEnabled() || !count($cookiesToSet)) {
+    return;
+}
+?>
+
+<script type="text/javascript"<?= $viewModel->getNonce(); ?>>
+    require([
+        'jquery',
+        'jquery/jquery.cookie',
+        'domReady!'
+    ], function($) {
+        var date = new Date();
+        var lifetime = <?php echo $viewModel->cookieLifeTime(); ?>;
+        date.setTime(date.getTime() + (lifetime * 24 * 60 * 60 * 1000));
+        <?php foreach ($cookiesToSet as $cookie => $value) : ?>
+        $.cookie('<?php echo $cookie ?>', '<?php echo $value ?>', {expires: date}); // Set Cookie Expiry Time
+        <?php endforeach; ?>
+    });
+</script>

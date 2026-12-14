@@ -1,0 +1,449 @@
+<?php
+
+use MageMe\WebForms\Block\Form\Element\Script\Validation;
+
+/** @var Validation $block */
+
+?>
+<?= $block->fetchView($block->getTemplateFile('MageMe_WebForms::form/element/script/validation/advanced-form-validation.phtml')) ?>
+
+<script id="mm_validation">
+    'use strict';
+    (() => {
+        const messages = {
+            "validate-match-value": "<?= __('Please make sure your input matches the <i>%1</i>.') ?>",
+            "required-dropzone-file": "<?= __('Please select a file.') ?>",
+            "validate-options-checkbox-min": "<?= __('Please check at least %1 options') ?>",
+            "validate-options-checkbox-max": "<?= __('Please check not more than %1') ?>",
+            "validate-length-min": "<?= __('Please enter more or equal than %1 symbols.') ?>",
+            "validate-length-max": "<?= __('Please enter less or equal than %1 symbols.') ?>",
+            "required-entry": "<?= __('This is a required field.') ?>",
+            "pattern": "<?= __('Invalid format.') ?>",
+            "validate-email": "<?= __('Please enter a valid email address (Ex: johndoe@domain.com).') ?>",
+            "validate-number": "<?= __('Please enter a valid number in this field.') ?>",
+            "validate-number-range": "<?= __('The value is not within the specified range.') ?>",
+            "validate-customer-password": "<?= __('Minimum length of this field must be equal or greater than %1 symbols. Leading and trailing spaces will be ignored.') ?>",
+            "validate-customer-password-cl": "<?= __('Minimum of different classes of characters in password is %1. Classes of characters: Lower Case, Upper Case, Digits, Special Characters.') ?>",
+            "validate-select": "<?= __('Please select an option.') ?>",
+            "validate-one-required-by-name": "<?= __('Please select one of the options.') ?>",
+            "time": "<?= __('Please enter a valid time, between 00:00 and 23:59') ?>",
+            "validate-url": "<?= __('Please enter a valid URL. Protocol is required (http://, https:// or ftp://).') ?>",
+        };
+
+        // region Webforms
+        MageMe.WebForms.formValidation.addRule(
+            'validate-match-value', function (value, options, field, context) {
+                const matchInputId = field.element.getAttribute('data-match-id');
+                let validateMessage = "<?= __('Incorrect match validation data, please check validation rules.')?>";
+                if (!matchInputId) {
+                    return validateMessage;
+                }
+                const matchInput = document.getElementById(matchInputId);
+                if (!matchInput) {
+                    return validateMessage;
+                }
+                const label = document.querySelector("label[for='" + matchInputId + "']");
+                const fieldLabel = label.value ? label.value : matchInput.getAttribute('placeholder');
+                validateMessage = messages["validate-match-value"].replace('%1', fieldLabel);
+                return matchInput.value === value ? true : validateMessage;
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-dropzone', function (value, options, field, context) {
+                const uid = field.element.dataset.uid;
+                if (!uid) {
+                    return messages["validate-dropzone"];
+                }
+                return !document.getElementById('field' + uid + '_preview').querySelectorAll('.drop-zone-error').length ?
+                    true : messages["validate-dropzone"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-dropzone-required', function (value, options, field, context) {
+                let result = false;
+                const uid = field.element.dataset.uid;
+                if (!uid) {
+                    return messages["validate-dropzone-required"];
+                }
+                if (document.getElementById('field' + uid + '_preview').querySelectorAll('.drop-zone-preview-file').length) {
+                    result = true;
+                }
+                if (!result) {
+                    if (getDropzoneUploadedCount(uid)) {
+                        result = true;
+                    }
+                }
+                return result ? true : messages["validate-dropzone-required"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-dropzone-max-files', function (value, options, field, context) {
+                const uid = field.element.dataset.uid,
+                    max = field.element.getAttribute('data-max-files');
+                if (!uid) {
+                    return messages["validate-dropzone-max-files"];
+                }
+                if (!max) {
+                    return true;
+                }
+                const newFiles = document.getElementById('field' + uid + '_preview').querySelectorAll('.drop-zone-preview-file').length;
+                const uploaded = getDropzoneUploadedCount(uid);
+                return (newFiles + uploaded <= max) ? true : messages["validate-dropzone-max-files"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'required-dropzone-file', function (value, options, field, context) {
+                let result = isEmptyNoTrim(value),
+                    ovId,
+                    uid = field.element.dataset.uid;
+
+                if (!result) {
+                    ovId = document.getElementById(field.element.getAttribute('id') + '_value');
+
+                    if (ovId) {
+                        result = isEmptyNoTrim(ovId.value);
+                    }
+                }
+
+                if (!result && uid) {
+                    if (getDropzoneUploadedCount(uid)) {
+                        result = true;
+                    }
+                }
+
+                return result ? true : messages["required-dropzone-file"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-options-checkbox-min',
+            function (value, options, field, context) {
+                const uid = field.element.dataset.uid,
+                    count = parseInt(options);
+                if (isNaN(count)) {
+                    return "<?= __('Incorrect min value, please check validation rules.'); ?>";
+                }
+                const counter = document.getElementById('field_'+uid).querySelectorAll('input:checked').length;
+                return (counter === 0 || counter >= count) ? true : messages["validate-options-checkbox-min"].replace('%1', count);
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-options-checkbox-max',
+            function (value, options, field, context) {
+                const uid = field.element.dataset.uid,
+                    count = parseInt(options);
+                if (isNaN(count)) {
+                    return "<?= __('Incorrect max value, please check validation rules.'); ?>";
+                }
+                const counter = document.getElementById('field_'+uid).querySelectorAll('input:checked').length;
+                return (counter === 0 || counter <= count) ? true : messages["validate-options-checkbox-max"].replace('%1', count);
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-length-min',
+            function (value, options, field, context) {
+                const length = parseInt(options);
+                if (isNaN(length)) {
+                    return "<?= __('Incorrect min value, please check validation rules.'); ?>";
+                }
+                if (length <= 0 || !value) {
+                    return true;
+                }
+                return value.length >= length ? true : messages["validate-length-min"].replace('%1', length);
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-length-max',
+            function (value, options, field, context) {
+                const length = parseInt(options);
+                if (isNaN(length)) {
+                    return "<?= __('Incorrect max value, please check validation rules.'); ?>";
+                }
+                if (!value) {
+                    return true;
+                }
+                return value.length <= length ? true : messages["validate-length-max"].replace('%1', length);
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-intl-phone-number',
+            function (value, options, field, context) {
+                if (!window.intlTelInput) {
+                    return true;
+                }
+                if (!value) {
+                    return true;
+                }
+                const phone = window.intlTelInputGlobals.getInstance(field.element);
+                return phone.isValidNumber() ? true : "<?= __('Incorrect number.'); ?>";
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-input-mask-complete',
+            function (value, options, field, context) {
+                if (!window.Inputmask) {
+                    return true;
+                }
+                if (!value) {
+                    return true;
+                }
+                return field.element.inputmask.isComplete() ? true : "<?= __('Incorrect value.'); ?>";
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'mm-pattern',
+            function (value, options, field, context) {
+                const pattern = options;
+                const flags = field.element.getAttribute('data-mm-pattern-flags') ?? '';
+                if (!value) {
+                    return true;
+                }
+                return new RegExp(pattern, flags).test(value) ? true : "<?= __('Invalid format.'); ?>";
+            }
+        );
+        // endregion
+
+        // region mage methods
+        MageMe.WebForms.formValidation.addRule(
+            'required-entry', function (value, options, field, context) {
+                return !isEmpty(value) ? true : messages["required-entry"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'pattern', function (value, options, field, context) {
+                if (isEmptyNoTrim(value)) {
+                    return true;
+                }
+                return new RegExp(options).test(value) ? true : messages["pattern"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-email', function (value, options, field, context) {
+                if (isEmptyNoTrim(value)) {
+                    return true;
+                }
+                return /^([a-z0-9,!\#\$%&'\*\+\/=\?\^_`\{\|\}~-]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+(\.([a-z0-9,!\#\$%&'\*\+\/=\?\^_`\{\|\}~-]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+)*@([a-z0-9-]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+(\.([a-z0-9-]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+)*\.(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]){2,})$/i.test(value) ?
+                    true : messages["validate-email"];
+
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-number', function (value, options, field, context) {
+                if (isEmptyNoTrim(value)) {
+                    return true;
+                }
+                return (!isNaN(parseNumber(value)) && /^\s*-?\d*(\.\d*)?\s*$/.test(value)) ? true : messages["validate-number"];
+
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-number-range', function (value, options, field, context) {
+                let numValue, dataAttrRange, classNameRange, result, range, m, classes, ii;
+
+                if (isEmptyNoTrim(value)) {
+                    return true;
+                }
+
+                numValue = parseNumber(value);
+
+                if (isNaN(numValue)) {
+                    return messages["validate-number-range"];
+                }
+
+                dataAttrRange = /^(-?[\d.,]+)?-(-?[\d.,]+)?$/;
+                classNameRange = /^number-range-(-?[\d.,]+)?-(-?[\d.,]+)?$/;
+                result = true;
+                range = options;
+
+                if (typeof range === 'string') {
+                    m = dataAttrRange.exec(range);
+
+                    if (m) {
+                        result = result && isBetween(numValue, m[1], m[2]);
+                    } else {
+                        result = false;
+                    }
+                } else if (field.element && field.element.className) {
+                    classes = field.element.className.split(' ');
+                    ii = classes.length;
+
+                    while (ii--) {
+                        range = classes[ii];
+                        m = classNameRange.exec(range);
+
+                        if (m) { //eslint-disable-line max-depth
+                            result = result && isBetween(numValue, m[1], m[2]);
+                            break;
+                        }
+                    }
+                }
+
+                return result ? true : messages["validate-number-range"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-customer-password', function (value, options, field, context) {
+                let counter = 0;
+                const passwordMinLength = field.element.getAttribute('data-password-min-length'),
+                    passwordMinCharacterSets = field.element.getAttribute('data-password-min-character-sets'),
+                    pass = value.trim();
+
+                if (pass.length < passwordMinLength) {
+                    return messages["validate-customer-password"].replace('%1', passwordMinLength);
+                }
+
+                if (pass.match(/\d+/)) {
+                    counter++;
+                }
+
+                if (pass.match(/[a-z]+/)) {
+                    counter++;
+                }
+
+                if (pass.match(/[A-Z]+/)) {
+                    counter++;
+                }
+
+                if (pass.match(/[^a-zA-Z0-9]+/)) {
+                    counter++;
+                }
+
+                if (counter < passwordMinCharacterSets) {
+                    return messages["validate-customer-password-cl"].replace('%1', passwordMinCharacterSets); //eslint-disable-line max-len
+                }
+
+                return true;
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-select', function (value, options, field, context) {
+                return (value !== 'none' && value != null && value.length !== 0) ? true : messages["validate-select"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-one-required-by-name', function (value, options, field, context) {
+                const name = field.element.name.replace(/([\\"])/g, '\\$1');
+                options = options === true ? 'input[name="' + name + '"]:checked' : options;
+                return field.element.form.querySelectorAll(options).length ? true : messages["validate-one-required-by-name"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'time', function (value, options, field, context) {
+                if (isEmptyNoTrim(value)) {
+                    return true;
+                }
+                return /^([01]\d|2[0-3])(:[0-5]\d){0,2}$/.test(value) ? true : messages["time"];
+            }
+        );
+        MageMe.WebForms.formValidation.addRule(
+            'validate-url', function (value, options, field, context) {
+                if (isEmptyNoTrim(value)) {
+                    return true;
+                }
+                value = (value || '').replace(/^\s+/, '').replace(/\s+$/, '');
+
+                return (/^(http|https|ftp):\/\/(([A-Z0-9]([A-Z0-9_-]*[A-Z0-9]|))(\.[A-Z0-9]([A-Z0-9_-]*[A-Z0-9]|))*)(:(\d+))?(\/[A-Z0-9~](([A-Z0-9_~-]|\.)*[A-Z0-9~]|))*\/?(.*)?$/i).test(value) ?
+                    true : messages["validate-url"];
+            }
+        );
+
+        /**
+         * Uploaded count
+         *
+         * @param uid - From uid
+         * @returns {number}
+         */
+        function getDropzoneUploadedCount(uid) {
+            const selectAll = document.getElementById(uid + 'selectall');
+            if (selectAll && selectAll.checked) {
+                return 0;
+            }
+            const filePool = document.getElementById(uid + 'filepool');
+            return filePool ? filePool.querySelectorAll("input[name^='delete_file_']:not(:checked)").length : 0;
+        }
+
+        /**
+         * Check if string is empty with trim.
+         *
+         * @param {String} value
+         * @return {Boolean}
+         */
+        function isEmpty(value) {
+            return value === '' || value == null || value.length === 0 || /^\s+$/.test(value);
+        }
+
+        /**
+         * Check if string is empty no trim.
+         *
+         * @param {String} value
+         * @return {Boolean}
+         */
+        function isEmptyNoTrim(value) {
+            return value === '' || value == null || value.length === 0;
+        }
+
+        /**
+         * Checks if {value} is between numbers {from} and {to}.
+         *
+         * @param {String} value
+         * @param {String} from
+         * @param {String} to
+         * @return {Boolean}
+         */
+        function isBetween(value, from, to) {
+            return (from === null || from === '' || value >= parseNumber(from)) &&
+                (to === null || to === '' || value <= parseNumber(to));
+        }
+
+        /**
+         * Parse price string.
+         *
+         * @param {String} value
+         * @return {Number}
+         */
+        function parseNumber(value) {
+            let isDot, isComa;
+
+            if (typeof value !== 'string') {
+                return parseFloat(value);
+            }
+            isDot = value.indexOf('.');
+            isComa = value.indexOf(',');
+
+            if (isDot !== -1 && isComa !== -1) {
+                if (isComa > isDot) {
+                    value = value.replace('.', '').replace(',', '.');
+                } else {
+                    value = value.replace(',', '');
+                }
+            } else if (isComa !== -1) {
+                value = value.replace(',', '.');
+            }
+
+            return parseFloat(value);
+        }
+
+        /**
+         * Removes HTML tags and space characters, numbers and punctuation.
+         *
+         * @param {String} value -  Value being stripped.
+         * @return {String}
+         */
+        function stripHtml(value) {
+            return value.replace(/<.[^<>]*?>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ')
+                .replace(/[0-9.(),;:!?%#$'"_+=\/-]*/g, '');
+        }
+
+        MageMe.WebForms.formValidation.utils = {
+            getDropzoneUploadedCount: getDropzoneUploadedCount,
+            isEmpty: isEmpty,
+            isEmptyNoTrim: isEmptyNoTrim,
+            isBetween: isBetween,
+            parseNumber: parseNumber,
+            stripHtml: stripHtml
+        };
+    })();
+</script>
+
+<?php foreach ($block->getAdditionalValidationTemplates() as $template) { ?>
+<?= $block->fetchView($block->getTemplateFile($template)); ?>
+<?php } ?>

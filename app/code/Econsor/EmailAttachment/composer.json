@@ -1,0 +1,22 @@
+{
+  "name": "econsor/email-attachment",
+  "description": "Econsor Email-Attachment Extension",
+  "type": "magento2-module",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Nebie Herrmann",
+      "email": "nebie.herrmann@econsor.dev",
+      "homepage": "https://www.econsor.de",
+      "role": "Developer"
+    }
+  ],
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Econsor\\EmailAttachment\\": ""
+    }
+  }
+}

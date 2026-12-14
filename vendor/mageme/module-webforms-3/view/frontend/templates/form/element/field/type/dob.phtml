@@ -1,0 +1,138 @@
+<?php
+/**
+ * @var Dob $block
+ */
+
+use MageMe\WebForms\Block\Form\Element\Field\Type\Dob;
+use MageMe\WebForms\Config\CssOrder;
+
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+?>
+<div class="input-box customer-dob customer-dob<?= $block->getFieldId() ?>"
+     role="group"
+     <?php if ($block->getIsLabelHidden()) { ?>aria-label="<?= $block->getFieldLabel() ?>"
+    <?php } else { ?> aria-labelledby="label_<?= $block->getFieldId() ?>" <?php } ?>
+>
+    <div class="webforms-datepicker">
+        <?php
+        $block->setDateInput('d',
+            '<div class="dob-day">
+             <input id="day' . $block->getFieldId() . '"
+                    name="day' . $block->getFieldId() . '"
+                    type="text"
+                    class="input-text dob-dd"
+                    title="' . __('Day') . '"
+                    value="' . $block->getDay() . '"
+                    data-validate="{\'validate-dobd\':true}"
+                    data-validation-container="#message-container'. $block->getFieldId() .'"
+                    ' . htmlspecialchars((string)$block->getCustomAttributes()) . '
+             />
+             <label for="day' . $block->getFieldId() . '">' . __('DD') . '</label>
+         </div>'
+        );
+
+        $block->setDateInput('m',
+            '<div class="dob-month">
+             <input id="month' . $block->getFieldId() . '"
+                    name="month' . $block->getFieldId() . '"
+                    type="text"
+                    class="input-text dob-mm"
+                    title="' . __('Month') . '"
+                    value="' . $block->getMonth() . '"
+                    data-validate="{\'validate-dobm\':true}"
+                    data-validation-container="#message-container'. $block->getFieldId() .'"
+                    ' . htmlspecialchars((string)$block->getField()->getCustomAttributes()) . '
+             />
+             <label for="month' . $block->getFieldId() . '">' . __('MM') . '</label>
+         </div>'
+        );
+
+        $block->setDateInput('y',
+            '<div class="dob-year">
+             <input id="year' . $block->getFieldId() . '"
+                    name="year' . $block->getFieldId() . '"
+                    type="text"
+                    class="input-text dob-yyyy"
+                    title="' . __('Year') . '"
+                    value="' . $block->getYear() . '"
+                    data-validate="{\'validate-doby\':true}"
+                    data-validation-container="#message-container'. $block->getFieldId() .'"
+                    ' . htmlspecialchars((string)$block->getField()->getCustomAttributes()) . '
+             />
+             <label for="year' . $block->getFieldId() . '">' . __('YYYY') . '</label>
+         </div>'
+        );
+        ?>
+        <?= $block->getSortedDateInputs() ?>
+        <div class="dob-full"
+             style="display:none;">
+            <input id='<?= $block->getFieldId() ?>'
+                   name='<?= $block->getFieldName() ?>'
+                   type="hidden"
+                   class="validate-hidden"
+                   <?php if ($validationRules) { ?>
+                       data-validate="{<?= implode(", ", $validationRules); ?>}"
+                   <?php } ?>
+                    <?php foreach ($validationDescriptions as $key => $data) {
+                        echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+                    }
+                    ?>
+                   data-validation-container="#message-container<?= $block->getFieldId()?>"
+                   <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+            />
+        </div>
+    </div>
+</div>
+<div id="message-container<?= $block->getFieldId()?>"></div>
+<script type="text/javascript">
+    //<![CDATA[
+    require([
+            'MageMe_WebForms/js/dob'
+        ], function (mmWebformsDob) {
+            MageMe.WebForms.loadValidation().then(() => {
+                mmWebformsDob({
+                    id: <?php var_export($block->getFieldId()) ?>,
+                    isRequired: <?php var_export($block->getIsRequired()) ?>,
+                    dateFormat: <?php var_export($block->getDateFormat()) ?>,
+                    messageValidDayInMonth: '<?= __('Please enter a valid day (1-%1).')?>',
+                    messageValidMonth: '<?= __('Please enter a valid month.')?>',
+                    messageValidYear: '<?= __('Please enter a valid year (1900-%1).')?>',
+                    messageDateFromThePast: '<?= __('Please enter a date from the past.')?>',
+                })
+            });
+        }
+    );
+    //]]>
+</script>
+<script>
+    'use strict';
+    (() => {
+        const day = document.getElementById('day<?= $block->getFieldId() ?>');
+        const month = document.getElementById('month<?= $block->getFieldId() ?>');
+        const year = document.getElementById('year<?= $block->getFieldId() ?>');
+        const full = document.getElementById('<?= $block->getFieldId() ?>');
+        if (full) {
+            if (day) {
+                addValidation(day);
+            }
+            if (month) {
+                addValidation(month);
+            }
+            if (year) {
+                addValidation(year);
+            }
+        }
+        function addValidation(field) {
+            field.initValidation = function (form) {
+                field.addEventListener('focusout', () => {
+                    if (!field.value && !form.validateRequired) {
+                        return;
+                    }
+                    form.validateField(field);
+                    form.validateField(full);
+                });
+            }
+        }
+    })();
+</script>

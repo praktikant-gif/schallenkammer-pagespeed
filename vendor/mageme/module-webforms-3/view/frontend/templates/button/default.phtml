@@ -1,0 +1,38 @@
+<?php
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Block\Widget\Button;
+use MageMe\WebForms\Config\CssOrder;
+
+/** @var Button $block */
+$containerId = str_replace('"', '\"', (string)$block->getContainerId());
+?>
+<?= $block->getLayout()->createBlock(Init::class)->toHtml() ?>
+
+<button class="primary <?= $block->escapeHtml($block->getButtonCssClass()) ?>"
+        data-mage-init='{
+            "MageMe_WebForms/js/popup": {
+                "url": "<?= $block->escapeUrl($block->getAjaxUrl()) ?>",
+                "containerId": "<?= $containerId ?>"
+            }
+        }'
+        type="button" title="<?= $block->escapeHtml($block->getButtonText()) ?>">
+    <span><?= $block->escapeHtml(__($block->getButtonText())) ?></span>
+</button>
+<script>
+    (() => {
+        window.addEventListener("mm_button_webform_loading<?= $containerId ?>", () => {
+            if (!window.MageMe || !MageMe.loader) {
+                return;
+            }
+            MageMe.loader.addCssOrdered(
+                '<?= $block->getViewFileUrl('MageMe_Core::css/lib/tingle.css'); ?>',
+                '<?= CssOrder::LIBS; ?>'
+            );
+            MageMe.loader.addCssOrdered(
+                '<?= $block->getViewFileUrl('MageMe_WebForms::css/popup.css'); ?>',
+                '<?= CssOrder::FORMS; ?>'
+            );
+        }, {once: true});
+    })();
+</script>

@@ -1,0 +1,45 @@
+//
+//  Flex
+//  ---------------------------------------------
+
+//
+//  Common (styles-m.css)
+//  _____________________________________________
+& when (@media-common = true) {
+  // CODE
+}
+
+//
+//  480px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__s) {
+  // CODE
+}
+
+
+//
+//  768px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+  // CODE
+}
+
+
+//
+//  1024px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
+  // CODE
+}
+
+
+//
+//  1440px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__xl) {
+  // CODE
+}

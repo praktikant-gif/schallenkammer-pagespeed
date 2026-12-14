@@ -1,0 +1,249 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Dashboard;
+use CleverReach\CleverReachIntegration\ViewModel\Dashboard\ImportStatistics;
+use CleverReach\CleverReachIntegration\ViewModel\Dashboard\InitialSyncState;
+use CleverReach\CleverReachIntegration\ViewModel\Dashboard\ReceiverStatistics;
+use CleverReach\CleverReachIntegration\ViewModel\Dashboard\UserInfo;
+
+/** @var $block Dashboard */
+
+$dashboardConfig = $block->getDashboardConfig();
+$deepLinks = $block->getDeepLinks();
+
+/** @var ImportStatistics $importStatisticsModel */
+$importStatisticsModel = $block->getData('importStatistics');
+
+/** @var InitialSyncState $initialSyncState */
+$initialSyncState = $block->getData('initialSyncState');
+
+/** @var ReceiverStatistics $receiverStatisticsModel */
+$receiverStatisticsModel = $block->getData('receiverStatistics');
+
+/** @var UserInfo $userInfoModel */
+$userInfoModel = $block->getData('userInfo');
+
+/**
+ * Path to CleverReach logo
+ */
+$logoUrl = 'https://cloud-files.crsend.com/images/cleverreach-logo.png';
+?>
+
+<div class="cr-logo-content">
+    <img class="cr-logo" src="<?= $block->escapeHtmlAttr($logoUrl) ?>" alt="cleverreach-logo"/>
+    <h1> | <?= $block->escapeHtml(__('Dashboard')) ?></h1>
+</div>
+
+<input type="hidden" id="popupTitle" value="<?= __('You are about to disconnect your CleverReach® account!') ?>">
+<input type="hidden" id="popupContent" value="<?= __('If your account is disconnected no synchronization between Magento and CleverReach® is possible!') ?>">
+
+<input type="hidden" id="crHelpUrl" value="<?= $dashboardConfig['helpUrl'] ?>">
+
+<input type="hidden" id="crUninstallUrl" value="<?= $dashboardConfig['uninstallUrl'] ?>">
+<input type="hidden" id="crRetrySyncUrl" value="<?= $dashboardConfig['retrySyncUrl'] ?>">
+<input type="hidden" id="crRedirectUrl" value="<?= $dashboardConfig['redirectUrl'] ?>">
+
+<input type="hidden" id="crDisplayParamsUrl" value="<?= $dashboardConfig['displaySupportParamsUrl'] ?>">
+<input type="hidden" id="crUpdateParamsUrl" value="<?= $dashboardConfig['updateSupportParamsUrl'] ?>">
+
+<input type="hidden" id="crAdminStatusCheckUrl" value="<?= $dashboardConfig['statusCheckUrl'] ?>">
+
+<div class="cr-container">
+
+    <!-- Button Bar-->
+    <div class="page-main-actions">
+        <div class="page-actions-inner">
+            <div class="page-actions-buttons">
+                <button id="crBuildEmail-primary"
+                        class="action-primary" data-url="<?= $deepLinks['createNewsletterUrl'] ?>">
+                    <?= $block->escapeHtml(__('Create newsletter')) ?></button>
+            </div>
+        </div>
+    </div>
+    <!--Button Bar END-->
+
+    <!-- Navigation Panel Area-->
+    <div id="crNotifications">
+        <!--        Progress panel-->
+        <?php if ($initialSyncState->isInitialSyncInProgress()) { ?>
+            <div id="crProgressPanel">
+                <div class="cr-progress-icon">
+                    <span class="cr-icon cr-icofont-info-circle"></span>
+                </div>
+                <div class="cr-progress-content">
+                    <h4>
+                        <?= $block->escapeHtml(__('Account setup is running in the background')) ?>
+                    </h4>
+                    <ol>
+                        <li id="subscriberlist">
+                            <?= $block->escapeHtml(__('Create recipient list in CleverReach®')) ?>
+                        </li>
+                        <li id="add_fields">
+                            <?= $block->escapeHtml(__('Add data fields, segments and tags to recipient list')) ?>
+                        </li>
+                        <li id="recipient_sync">
+                            <?= $initialSyncState->getSyncTaskTitle() ?>
+                        </li>
+                    </ol>
+                    <div class="cr-progress-bar">
+                        <div id="crProgress"></div>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+        <!--        Progress panel END-->
+
+        <!--        Error panel-->
+        <?php if ($initialSyncState->isInitialSyncFailed()) { ?>
+            <div id="crErrorPanel"
+                 class="cr-np-container">
+                <div class="cr-np error">
+                    <div class="cr-np-main">
+                        <h3 class="cr-icofont-close"><?= $block->escapeHtml(__('An error occurred during synchronization.')) ?></h3>
+                        <p><?= __('You can retry now. If the problem occurs again %1 at CleverReach help center.', '<a>' . __('please create a support ticket') . '<sup class="cr-icon cr-icofont-external-link"></sup></a>') ?></p>
+                        <p><?= $block->escapeHtml(__('Error description:') . ' ' . $initialSyncState->getFailureDescription()) ?></p>
+                    </div>
+                    <button id="crRetrySync" class="action-secondary">
+                        <?= $block->escapeHtml(__('Retry synchronization')) ?>
+                    </button>
+                </div>
+            </div>
+        <?php } ?>
+        <!--        Error panel ENV-->
+
+        <!--        Report Panel -->
+        <?php if ($initialSyncState->shouldDisplayImportStats()) { ?>
+            <div id="crReportPanel">
+                <span id="crReportClose" class="cr-icon cr-icofont-close"></span>
+                <div class="cr-icon-column">
+                    <span class="cr-icon cr-icofont-check-circled"></span>
+                </div>
+                <div class="cr-report-content-column">
+                    <h2>
+                        <b><?= $block->escapeHtml(__('Set up was successful!')) ?></b>
+                    </h2>
+                    <div class="cr-report-panel-data">
+                        <p><?= $block->escapeHtml(__('Synchronized recipients')) ?>: <?= $block->escapeHtml($importStatisticsModel->getNumberOfSyncedRecipients()) ?></p>
+                        <p><?= $block->escapeHtml(__('Created recipient list')) ?>: <?= $block->escapeHtml($importStatisticsModel->getIntegrationName()) ?></p>
+                        <p><?= $block->escapeHtml(__('Created segments')) ?>: <?= $importStatisticsModel->getSegments() ?></p>
+                        <p><?= $block->escapeHtml(__('Created signup form')) ?>: <?= $block->escapeHtml($importStatisticsModel->getSignUpForm()) ?></p>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+        <!--        Report Panel END-->
+    </div>
+    <!-- Navigation Panel Area END-->
+
+    <!--    CR Modules Area-->
+    <div id="crModules">
+        <div class="cr-notification-row">
+            <div id="crBuildEmail" class="cr-notification-item"
+                 data-url="<?= $deepLinks['createNewsletterUrl'] ?>">
+                <div class="a-icon aicon-MagentoMail"></div>
+                <div>
+                    <h3><?= $block->escapeHtml(__('Create newsletter')) ?></h3>
+                    <p><?= $block->escapeHtml(__('Create a new mailing now!')) ?></p>
+                </div>
+            </div>
+
+            <div id="crReports" class="cr-notification-item"
+                 data-url="<?= $deepLinks['reportsUrl'] ?>">
+                <div class="a-icon aicon-MagentoReports"></div>
+                <div>
+                    <h3><?= $block->escapeHtml(__('Reports')) ?></h3>
+                    <p><?= $block->escapeHtml(__('Analyze your newsletter campaigns.')) ?></p>
+                </div>
+            </div>
+
+            <div id="crForms" class="cr-notification-item"
+                 data-url="<?= $deepLinks['formsUrl'] ?>">
+                <div class="a-icon aicon-MagentoAdd"></div>
+                <div>
+                    <h3><?= $block->escapeHtml(__('Forms')) ?></h3>
+                    <p><?= $block->escapeHtml(__('Create and edit forms.')) ?></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cr-notification-row">
+            <div id="crThea" class="cr-notification-item"
+                 data-url="<?= $deepLinks['theaUrl'] ?>">
+                <div class="a-icon aicon-MagentoArrowRight"></div>
+                <div>
+                    <h3><?= $block->escapeHtml(__('Automation THEA')) ?></h3>
+                    <p><?= $block->escapeHtml(__('Create automated email campaigns.')) ?></p>
+                </div>
+            </div>
+
+            <div id="crEmails" class="cr-notification-item"
+                 data-url="<?= $deepLinks['emailsUrl'] ?>">
+                <div class="a-icon aicon-MagentoFolder"></div>
+                <div>
+                    <h3><?= $block->escapeHtml(__('Emails')) ?></h3>
+                    <p><?= $block->escapeHtml(__('Overview of your emails.')) ?></p>
+                </div>
+            </div>
+
+            <div id="crPush" class="cr-notification-item"
+                 data-url="<?= $block->escapeHtml(__($deepLinks['pushUrl'])) ?>">
+                <div class="a-icon aicon-MagentoInfo"></div>
+                <div>
+                    <h3><?= $block->escapeHtml(__('PUSH')) ?>///</h3>
+                    <p><?= $block->escapeHtml(__('Tips and tricks from our blog.')) ?></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--    CR Modules Area END-->
+
+    <!--    Connected Account Area -->
+    <div id="crAccountInformation">
+        <h3><?= $block->escapeHtml(__('Your CleverReach-Account')) ?></h3>
+        <div class="cr-info">
+            <div>
+                <p><?= $block->escapeHtml(__('Your connected email and ID')) ?></p>
+            </div>
+
+            <div>
+                <p><?= $block->escapeHtml(__('Email:')) . ' ' . $userInfoModel->getEmail() ?> </p>
+                <p><?= $block->escapeHtml(__('Account ID:')) . ' ' . $userInfoModel->getId() ?></p>
+            </div>
+
+            <div class="page-actions-buttons">
+                <button id="crDisconnect" class="action-secondary" style="margin-right: 20px">
+                    <?= $block->escapeHtml(__('Disconnect')) ?></button>
+                <button id="crHelp" class="action-secondary"><?= $block->escapeHtml(__('Help & Support')) ?></button>
+            </div>
+        </div>
+    </div>
+    <!--    Connected Account Area END-->
+
+    <!--    Sync status area-->
+    <?php if ($initialSyncState->shouldDisplayStatistics()) { ?>
+        <div id="crSyncStats">
+            <h3><?= $block->escapeHtml(__('Sync Status')) ?></h3>
+            <div class="cr-stats-content">
+                <div class="cr-total-recipients">
+                    <h4><?= $block->escapeHtml(__('Total recipients')) ?></h4>
+                    <h2><b><?= $receiverStatisticsModel->getCustomers() ?></b></h2>
+                </div>
+                <div class="cr-last-days">
+                    <b><?= $block->escapeHtml(__('Last 30 days')) ?></b>
+                </div>
+                <div class="cr-stats">
+                    <p><?= $block->escapeHtml(__('Subscribed')) ?></p>
+                    <h2><b><?= $receiverStatisticsModel->getSubscribed() ?></b></h2>
+                </div>
+                <div class="cr-stats">
+                    <p><?= $block->escapeHtml(__('Unsubscribed')) ?></p>
+                    <h2><b><?= $receiverStatisticsModel->getUnsubscribed() ?></b></h2>
+                </div>
+                <div class="cr-last-sync-date">
+                    <p><?= $block->escapeHtml(__('Last synchronization:')) . ' ' . $receiverStatisticsModel->getLastSyncTime() ?></p>
+                </div>
+            </div>
+        </div>
+    <?php } ?>
+    <!--    Sync status area END-->
+</div>

@@ -1,0 +1,75 @@
+<?php
+
+/** @var MageMe\WebForms\Block\Form $block */
+
+use MageMe\WebForms\Block\Init;
+
+$_uid     = $block->getUid();
+$_form    = $block->getForm();
+$_captcha = $_form->getCaptcha();
+?>
+<?= $block->getLayout()->createBlock(Init::class)->toHtml() ?>
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/form.css'); ?>
+
+<div class="block widget block-webforms-form">
+    <?php if ($_form->getTitle()) { ?>
+    <div class="block-title">
+        <strong><?= $block->applyTranslation($_form->getTitle()); ?></strong>
+    </div>
+    <?php } ?>
+    <div class="block-content">
+    <?php
+        if ($block->isAjax()) { ?>
+            <div id="webform_<?= $_uid ?>_success_text" class="std webforms-success-text"
+                 style="display:none"></div>
+        <?php } ?>
+
+        <?php
+        if ($block->getSuccess()) {
+            ?>
+            <div class="webforms-success-text">
+                <?= $block->getSuccessText() ?>
+            </div>
+            <script>
+                <?= $block->getAfterSubmissionScript(); ?>
+            </script>
+            <?php
+        }
+        if (!$block->getSuccess() || $_form->getIsDisplayedAfterSubmission()) {
+            ?>
+            <?php if ($messages = $block->getErrorMessages()): ?>
+                <div class="message error">
+                    <div>
+                        <?php foreach ($messages as $message): ?>
+                            <?php /* @escapeNotVerified */
+                            echo $message ?><br/>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <div id="webform_<?= $_uid ?>_form" class="webforms">
+
+                <?php if ($block->getDescription()) { ?>
+                    <div id="<?= $_uid ?>form_description" class="webforms-description-text">
+                        <?= $block->getDescription(); ?>
+                    </div>
+                <?php } ?>
+
+                <?= $block->getFormBlock()->toHtml() ?>
+
+                <?php if ($_form->getBelowText()) { ?>
+                    <div id="<?= $_uid ?>form_below_text" class="webforms-below-text">
+                        <?= $block->applyTranslation($_form->getBelowText()); ?>
+                    </div>
+                <?php } ?>
+
+            </div>
+
+            <?= $block->getScriptBlock()->toHtml() ?>
+
+            <?php
+        } // if(show_success)
+        ?>
+    </div>
+</div>

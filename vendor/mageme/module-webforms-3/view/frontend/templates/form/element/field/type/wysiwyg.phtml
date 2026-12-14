@@ -1,0 +1,42 @@
+<?php
+/**
+ * @var Wysiwyg $block
+ */
+
+use MageMe\WebForms\Block\Form\Element\Field\Type\Wysiwyg;
+
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+?>
+<textarea id='field<?= $block->getFieldUid() ?>'
+          name='<?= $block->getFieldName() ?>'
+          class='<?= $block->getFieldClass() ?>'
+          style='<?= $block->getFieldStyle() ?>'
+          <?php if ($validationRules) { ?>
+              data-validate="{<?= implode(", ", $validationRules); ?>}"
+          <?php } ?>
+          <?php foreach ($validationDescriptions as $key => $data) {
+              echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+          }
+          ?>
+          data-uid="<?= $block->getFieldUid() ?>"
+          <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+><?= $block->getFieldValue(); ?></textarea>
+
+<script>
+    'use strict';
+    (() => {
+        const input = document.getElementById('field<?= $block->getFieldUid() ?>');
+        if (input) {
+            input.initValidation = function (form) {
+                const iframe = input.parentElement.querySelector('iframe');
+                if (iframe) {
+                    const editor = input.parentElement.querySelector('iframe').contentDocument.querySelector('body');
+                    editor.addEventListener('blur', () => {
+                        form.validateField(input);
+                    });
+                }
+            }
+        }
+    })();
+</script>

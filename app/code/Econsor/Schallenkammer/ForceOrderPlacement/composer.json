@@ -1,0 +1,18 @@
+{
+  "name": "econsor/schallenkammer-force-order-placement",
+  "description": "Force order placement if frontend fails",
+  "require": {
+    "php": ">=7.4"
+  },
+  "type": "magento2-module",
+  "version": "1.0.0",
+  "license": "proprietary",
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Econsor\\Schallenkammer\\ForceOrderPlacement\\": ""
+    }
+  }
+}

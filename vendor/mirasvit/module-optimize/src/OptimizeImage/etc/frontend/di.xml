@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Block\Product\View\Gallery">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpInProductGallery" type="Mirasvit\OptimizeImage\Plugin\ReplaceWebpInProductGalleryPlugin"/>
+    </type>
+
+    <type name="Magento\ConfigurableProduct\Block\Product\View\Type\Configurable">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpInSwatches" type="Mirasvit\OptimizeImage\Plugin\ReplaceSwatchesWithWebpPlugin"/>
+    </type>
+    <type name="Magento\Swatches\Block\Product\Renderer\Configurable">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpInSwatches2" type="Mirasvit\OptimizeImage\Plugin\ReplaceSwatchesWithWebpPlugin"/>
+    </type>
+
+    <type name="Magento\Catalog\Model\Product\Image\UrlBuilder">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpOnGetImageUrl" type="Mirasvit\OptimizeImage\Plugin\ReplaceWebpOnBuildImageUrlPlugin"/>
+    </type>
+
+    <type name="Magento\Catalog\Helper\Image">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpOnGetImageUrl2" type="Mirasvit\OptimizeImage\Plugin\ReplaceWebpOnBuildImageUrlPlugin"/>
+    </type>
+
+    <type name="Magento\Catalog\Model\View\Asset\Image">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpOnGetImageUrl3" type="Mirasvit\OptimizeImage\Plugin\ReplaceWebpOnBuildImageUrlPlugin"/>
+    </type>
+
+    <type name="Magento\Catalog\Model\Product">
+        <plugin name="Mirasvit_OptimizeImage::replaceWebpOnGetImageUrl4" type="Mirasvit\OptimizeImage\Plugin\ReplaceWebpInProductModelPlugin"/>
+    </type>
+</config>

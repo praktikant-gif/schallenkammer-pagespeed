@@ -1,0 +1,35 @@
+SCHALLENKAMMER - V45 ABSCHLUSSPRUEFUNG
+Datum: 2026-11-19 12:44:21
+Basis: seo_preview_v45.php
+Store 0 / Keine Magento-Schreibzugriffe
+
+=== PRODUKTE ===
+Produkte geprueft: 2163
+Warnungsprodukte: 34
+Neue Title-Felder: 1927
+Bestehende Title-Felder geschuetzt: 236
+Neue Description-Felder: 1927
+Bestehende Description-Felder geschuetzt: 236
+
+=== STORE VIEWS ===
+Shop-Ansichten: 2
+Produkte mit Overrides: 1
+Explizite Meta-Overrides: 2
+Betroffene Produkte in CSV markiert: 1
+Store 1: Germany
+Store 2: English
+
+=== GENERATORQUALITAET ===
+Aktive Produkte geprüft: 2163
+Produkte mit Warnungen: 34
+TITLE > 65 Zeichen: 0
+DESCRIPTION > 160 Zeichen: 0
+Doppelter TITLE-Vorschlag: 19
+Doppelter DESCRIPTION-Vorschlag: 13
+
+=== SICHERHEIT ===
+Bestehende Meta-Felder bleiben erhalten.
+Store-View-Overrides werden nicht ueberschrieben.
+CSV ist eine Pruefvorschau, keine direkte Importdatei.
+Keine Produktdaten geschrieben.
+Kein Cache-Leeren und kein Git-Push.

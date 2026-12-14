@@ -1,0 +1,153 @@
+& when (@media-common = true) {
+    .account{
+        .block-collapsible-nav{
+            .nav.items{
+                list-style: none;
+                padding-left: 0;
+            }
+        }
+
+        .items.order-links{
+            margin-bottom: 0;
+            list-style: none;
+            padding-left: 0;
+        }
+        &.sales-order-view {
+            .item-options {
+                .flex-display;
+                flex-wrap: wrap;
+                dt {
+                    flex-basis: 30%;
+                }
+                dd {
+                    flex-basis: 70%;
+                }
+            }
+        }
+    }
+
+    .account.wishlist-index-index{
+        .products-grid.wishlist{
+            .product-items{
+                margin: 0 -4px !important;
+                .product-item{
+                    width: calc(~"50% - 8px") !important;
+                    margin: 0 4px !important;
+                    .product-item-info{
+                        .product-item-name,
+                        .product-item-description,
+                        .price-box,
+                        .product-item-tooltip {
+                            margin-left: 0px !important;
+                        }
+                        .product-item-photo{
+                            float: none !important;
+                            margin: 0;
+                            .product-image-container {
+                                max-width: none !important;
+                            }
+                        }
+                    }
+                    .product-item-inner{
+                        position: static !important;
+                        box-shadow: none;
+                        padding: 0;
+                        border: none;
+                        margin: 0;
+                        .field.comment-box{
+                            margin-top: 0;
+                        }
+                        .product-item-actions{
+                            .actions-primary{
+                                button{
+                                    padding: 10px 24px;
+                                }
+                            }
+                        }
+                        .fieldset{
+                            display: block !important;
+                            .field.qty,
+                            .actions-primary{
+                                display: block !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.customer-account-create {
+    .form-create-account {
+        .field-name-prefix {
+            #prefix {
+                min-width: 90px;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+
+    .account.wishlist-index-index{
+        .products-grid.wishlist{
+            .product-items{
+                margin: 0 -24px !important;
+                .product-item{
+                    width: calc(~"33% - 48px") !important;
+                    margin: 0 24px !important;
+                    .product-item-inner{
+                        .product-item-actions{
+                            .actions-primary{
+                                button{
+                                    padding: 10px 9px;
+                                }
+                            }
+                        }
+                        .fieldset{
+                            display: table !important;
+                            .field.qty,
+                            .actions-primary{
+                                display: table-cell !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__xl) {
+
+    .account.wishlist-index-index{
+        .products-grid.wishlist{
+            .product-items{
+                margin: 0 -24px !important;
+                .product-item{
+                    width: calc(~"25% - 48px") !important;
+                    margin: 0 24px !important;
+                    .product-item-inner{
+                        .product-item-actions{
+                            .actions-primary{
+                                button{
+                                    padding: 10px 24px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+
+    .block-collapsible-nav {
+        top: -1px;
+    }
+}
+
+

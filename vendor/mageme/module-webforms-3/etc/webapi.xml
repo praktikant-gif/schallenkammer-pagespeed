@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/webforms/result/:id" method="GET">
+        <service class="MageMe\WebForms\Api\ResultRepositoryInterface"
+                 method="getDataById"/>
+        <resources>
+            <resource ref="MageMe_WebForms::api_info"/>
+        </resources>
+    </route>
+    <route url="/V1/webforms/form/:id" method="GET">
+        <service class="MageMe\WebForms\Api\FormRepositoryInterface"
+                 method="getDataById"/>
+        <resources>
+            <resource ref="MageMe_WebForms::api_info"/>
+        </resources>
+    </route>
+    <route url="/V1/webforms/form/:id/results" method="GET">
+        <service class="MageMe\WebForms\Api\FormRepositoryInterface"
+                 method="getResultsById"/>
+        <resources>
+            <resource ref="MageMe_WebForms::api_info"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="false">%customer_id%</parameter>
+            <parameter name="filter" force="false">%filter%</parameter>
+        </data>
+    </route>
+    <route url="/V1/webforms/form/:id/submit" method="POST">
+        <service class="MageMe\WebForms\Api\FormRepositoryInterface"
+                 method="submitById"/>
+        <resources>
+            <resource ref="MageMe_WebForms::api_submission"/>
+        </resources>
+    </route>
+    <route url="/V1/webforms/upload/:id" method="POST">
+        <service class="MageMe\WebForms\Api\Utility\DropzoneApiUploaderInterface"
+                 method="upload"/>
+        <resources>
+            <resource ref="MageMe_WebForms::api_submission"/>
+        </resources>
+    </route>
+</routes>

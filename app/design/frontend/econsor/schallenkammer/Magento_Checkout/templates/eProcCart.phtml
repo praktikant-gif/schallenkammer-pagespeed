@@ -1,0 +1,67 @@
+<?php
+$eProcSessionData = $block->getEProcSession();
+$eProcSessionDataArray = (array) json_decode($eProcSessionData ?? "");
+if(!empty($eProcSessionDataArray)){
+    $hookUrl = urldecode($eProcSessionDataArray["hook_url"]);
+    $itemsData = $block->getCartData();
+    $controllerUrl = $block->getUrl('eprocurement/index/redirection/');
+    $i = 0;
+    ?>
+    <form id="eProcForm" method="post" action="<?= $hookUrl ?>">
+        <?php
+        foreach ($itemsData as $key => $singleItem) {
+            $i++ ;
+            $j = 0;
+            $singleItemKeys = array_keys($singleItem);
+            foreach ($singleItem as $k => $singleItemData) {
+                $j++ ;
+                $currentKey = $j - 1 ;
+                if ($j == 12) { ?>
+                    <input type="hidden" name="<?= $singleItemKeys[$currentKey] . '_' . $i . ':132[]'?>" value="<?= $singleItemData ?>" />
+                <?php }else{ ?>
+                    <input type="hidden" name="<?= $singleItemKeys[$currentKey] . '[' . $i . ']'?>" value="<?= $singleItemData ?>" />
+                <?php
+                }
+            }
+        }
+        ?>
+    </form>
+
+    <button type="submit" form="eProcForm" value="Submit" class="action primary checkout"
+                title="<?= $escaper->escapeHtmlAttr(__('Proceed eProcurement Platform')) ?>" id="wescaleBtn">
+        <span><?= $escaper->escapeHtml(__('Proceed to Wescale')) ?></span>
+    </button>
+
+    <script>
+        require([
+            'jquery',
+            'Magento_Customer/js/customer-data'
+        ], function($, customerData) {
+            window.onload = function(){
+                const paypalButtons = $(".paypal.checkout.paypal-logo.paypal-express-in-context-mini-cart-container");
+                paypalButtons.remove();
+            }
+            $('#wescaleBtn').on('click', function (){
+                document.cookie = 'WescaleUser'+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+                var sections = ['cart'];
+                $.ajax({
+                    url: '<?php echo $block->getUrl(); ?>eprocurement/index/redirection/',
+                    type:'GET',
+                    success: function (data) {
+                        let x = JSON.stringify(data);
+                        console.log(x);
+                        customerData.invalidate(sections);
+                        customerData.reload(sections, true);
+                    },
+
+                    // Error handling
+                    error: function (error) {
+                        console.log(`Error ${error}`);
+                    }
+                });
+            })
+        });
+    </script>
+<?php
+}
+?>

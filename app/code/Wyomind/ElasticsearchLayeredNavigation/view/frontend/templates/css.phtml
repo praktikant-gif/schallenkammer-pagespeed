@@ -1,0 +1,67 @@
+<?php
+
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Config $configHelper */
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+/** @var \Wyomind\ElasticsearchCore\Helper\Data $dataHelper */
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+/** @var \Wyomind\ElasticsearchCore\Helper\Design $designHelper */
+$designHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Design');
+/** @var \Wyomind\ElasticsearchCore\Helper\Theme $themeHelper */
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+
+$storeId = $dataHelper->getCurrentStoreId();
+$mediaUrl = $themeHelper->getMediaBaseUrl($storeId);
+
+$isLayerUpdateEnabled = $configHelper->isLayerUpdateEnabled($block->getType(), $storeId);
+$hideLayerValues = false;
+if ($isLayerUpdateEnabled) {
+    $hideLayerValues = $configHelper->getLayerUpdateMethod($block->getType(), $storeId) == 0;
+}
+
+$loaderImage = $designHelper->getLoaderImage($storeId);
+
+$displayEndOfListMessage = $configHelper->getInfiniteScrollDisplayEndOfList($block->getType());
+
+$primaryColor = $designHelper->getPrimaryColor($storeId);
+?>
+<style>
+
+    <?php if ($hideLayerValues) : ?>
+    div.eln-filter-content a.filter-option.disabled,
+    div.eln-filter-item[attribute-code=categories] li.disabled {
+        display: none !important;
+    }
+    <?php endif; ?>
+
+    <?php if ($loaderImage != "") : ?>
+    div.eln-loader, div.eln-main-loader, div.loader, div.eln-infinite-scroll-loader {
+        background-image: url('<?= $block->escapeUrl($mediaUrl.'/wyomind/elasticsearch/'.$loaderImage) ?>') !important;
+    }
+    <?php endif; ?>
+
+    <?php if (!$displayEndOfListMessage) : ?>
+    div.eln-infinite-scroll-end {
+        display: none !important;
+    }
+    <?php endif; ?>
+
+    .ui-switcher[aria-checked=true] {
+        background-color: <?= $primaryColor ?>;
+    }
+
+    /*.sidebar.sidebar-main {*/
+        /*transition: 1s ease transform, 1s ease opacity;*/
+        /*position: absolute;*/
+    /*}*/
+    /*.column.main {*/
+        /*transition: 1s ease width;*/
+    /*}*/
+    /*.columns.wide .sidebar.sidebar-main {*/
+        /*transform: translateX(calc(-100%));*/
+        /*opacity: 0;*/
+    /*}*/
+    /*.columns.wide .column.main {*/
+        /*width: 100%;*/
+    /*}*/
+
+</style>

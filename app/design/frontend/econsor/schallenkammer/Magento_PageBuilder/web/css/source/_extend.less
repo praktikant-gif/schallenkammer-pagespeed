@@ -1,0 +1,88 @@
+& when (@media-common = true) {
+    /* PageBuilder Product Slider */
+    .custom-product-slider {
+        .slick-track {
+            .slick-slide {
+                padding: 0 2.5rem;
+                .product-item-name{
+                    .product-sku{
+                        display: block;
+                        margin-top: 8px;
+                        color: @gray-500;
+                    }
+                }
+                .actions-primary {
+                    width: 100%;
+                    a {
+                        width: 100%;
+                        text-align: center;
+                    }
+                }
+            }
+        }
+    }
+
+    /* End PageBuilder Product Slider */
+    .pagebuilder-column-group {
+        figure {
+            .flex-display();
+        }
+    }
+}
+
+//Product Slider Item height
+& when (@media-common = true) {
+    div[data-appearance="carousel"] {
+        .slick-slider {
+            height: 100%;
+            .slick-list {
+                height: 100%;
+                .slick-track {
+                    .flex-display();
+                    height: 100%;
+                    .slick-slide {
+                        .flex-display() !important;
+                        .flex-direction(column);
+                        height: 100%;
+                        div {
+                            display: flex;
+                            flex-direction: column;
+                            height: 100%;
+                            .price-box.price-final_price,
+                            .product-item-inner,
+                            .product-item-actions,
+                            .actions-primary{
+                                height: auto;
+                            }
+                            .product-item {
+                                height: 100%;
+                                .product-item-info {
+                                    .flex-display();
+                                    .flex-direction(column);
+                                    height: 100%;
+                                    .product-item-name {
+                                        margin-bottom: 0;
+                                        height: auto;
+                                    }
+                                    .price-box.price-final_price {
+                                        margin-bottom: auto;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .slick-prev {
+        left: 0rem;
+    }
+
+    .slick-next {
+        right: 0rem;
+    }
+}

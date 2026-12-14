@@ -1,0 +1,39 @@
+
+<script id="eln-product-boolean-filter-template" type="text/x-magento-template">
+    <div class="eln-filter-item filter-options-item" attribute-code="<%= attributeCode %>" data-role="eln-product-boolean-filter-content">
+        <div class="filter-options-title" data-role="title" role="tab"><%= filter.label %></div>
+        <div class="eln-filter-content filter-options-content filter-options" role="tabpanel">
+            <div class="swatch-attribute-options clearfix">
+                <div class="swatch-attribute hide-more">
+                    <div class="options-container">
+                            <span
+                                class="eln-filter-option filter-option"
+                                style="display:block"
+                                attribute-code="<%= attributeCode %>"
+                                option-id="true"
+                                option-label="1">
+                                <div id="<%= attributeCode + uid %>" class="switcher-yes-all-no">
+                                    <input id="on" name="state-d" type="radio" <% if (_.has(selected, "1")) { %>checked="checked"<% } %>>
+                                    <input id="na" name="state-d" type="radio" <% if (!_.has(selected, "1") && !_.has(selected, "0")) { %>checked="checked"<% } %>>
+                                    <input id="off" name="state-d" type="radio" <% if (_.has(selected, "0")) { %>checked="checked"<% } %>>
+
+                                    <label class="switcher-option" for="switcher-yes">Yes</label>
+                                    <label class="switcher-option" for="switcher-all">All</label>
+                                    <label class="switcher-option" for="switcher-no">No</label>
+
+                                    <a class="switcher-button
+                                        wyomind-primary-bgcolor
+                                        <% if (_.has(selected, "1")) { %>yes<% } %>
+                                        <% if (_.has(selected, "0")) { %>no<% } %>">
+                                    </a>
+                                </div>
+
+                            <% if (showResultsCount == 1 && filter.values[1].count > 0) { %><span class="count"><%= filter.values[1].count %></span><% } %>
+
+                            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>

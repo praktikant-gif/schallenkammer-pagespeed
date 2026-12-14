@@ -1,0 +1,138 @@
+{
+    "cleverreach_entity": {
+        "column": {
+            "id": true,
+            "type": true,
+            "index_1": true,
+            "index_2": true,
+            "index_3": true,
+            "index_4": true,
+            "index_5": true,
+            "index_6": true,
+            "index_7": true,
+            "index_8": true,
+            "index_9": true,
+            "index_10": true,
+            "data": true
+        },
+        "index": {
+            "CLEVERREACH_ENTITY_TYPE_INDEX_1": true,
+            "CLEVERREACH_ENTITY_TYPE_INDEX_7": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "cleverreach_automation": {
+        "column": {
+            "id": true,
+            "type": true,
+            "index_1": true,
+            "index_2": true,
+            "index_3": true,
+            "index_4": true,
+            "index_5": true,
+            "index_6": true,
+            "index_7": true,
+            "index_8": true,
+            "index_9": true,
+            "index_10": true,
+            "data": true
+        },
+        "index": {
+            "CLEVERREACH_AUTOMATION_TYPE": true,
+            "CLEVERREACH_AUTOMATION_INDEX_1": true,
+            "CLEVERREACH_AUTOMATION_INDEX_2": true,
+            "CLEVERREACH_AUTOMATION_INDEX_3": true,
+            "CLEVERREACH_AUTOMATION_INDEX_4": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "cleverreach_data_resources_entity": {
+        "column": {
+            "id": true,
+            "type": true,
+            "index_1": true,
+            "index_2": true,
+            "index_3": true,
+            "index_4": true,
+            "data": true
+        },
+        "index": {
+            "CLEVERREACH_DATA_RESOURCES_ENTITY_TYPE_INDEX_1": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "cleverreach_buffer_config_entity": {
+        "column": {
+            "id": true,
+            "context": true,
+            "interval_type": true,
+            "interval_time": true,
+            "next_run": true,
+            "has_events": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "cleverreach_events_buffer_entity": {
+        "column": {
+            "id": true,
+            "type": true,
+            "index_1": true,
+            "index_2": true,
+            "data": true
+        },
+        "index": {
+            "CLEVERREACH_EVENTS_BUFFER_ENTITY_INDEX_1_INDEX_2": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "cleverreach_cr_mailing_entity": {
+        "column": {
+            "id": true,
+            "order_id": true,
+            "cr_mailing": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        },
+        "index": {
+            "CLEVERREACH_CR_MAILING_ENTITY_ORDER_ID": true
+        }
+    },
+    "cleverreach_archived_entity": {
+        "column": {
+            "id": true,
+            "type": true,
+            "index_1": true,
+            "index_2": true,
+            "index_3": true,
+            "index_4": true,
+            "index_5": true,
+            "index_6": true,
+            "index_7": true,
+            "index_8": true,
+            "index_9": true,
+            "index_10": true,
+            "data": true
+        },
+        "index": {
+            "CLEVERREACH_ARCHIVED_ENTITY_TYPE": true,
+            "CLEVERREACH_ARCHIVED_ENTITY_INDEX_1": true,
+            "CLEVERREACH_ARCHIVED_ENTITY_INDEX_2": true,
+            "CLEVERREACH_ARCHIVED_ENTITY_INDEX_3": true,
+            "CLEVERREACH_ARCHIVED_ENTITY_INDEX_4": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

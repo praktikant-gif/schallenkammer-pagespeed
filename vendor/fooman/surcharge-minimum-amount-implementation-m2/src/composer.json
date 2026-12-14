@@ -1,0 +1,25 @@
+{
+    "name": "fooman/surcharge-minimum-amount-implementation-m2",
+    "type": "magento2-module",
+    "description": "Add a fee to orders below a certain amount",
+    "version": "105.7.0",
+    "require": {
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
+        "fooman/surcharge-core-m2": "^15.4.0",
+        "fooman/totals-m2": "^11.4.0",
+        "magento/framework": "^103.0.4-p13",
+        "magento/module-backend": "^102.0.4-p12",
+        "magento/module-quote": "~101.2.4-p12"
+    },
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Fooman\\SurchargeMinimumAmount\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

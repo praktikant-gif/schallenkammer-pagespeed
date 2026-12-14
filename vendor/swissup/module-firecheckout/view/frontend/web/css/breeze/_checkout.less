@@ -1,0 +1,28 @@
+& when (@critical) {
+    .fc-hidden {
+        display: none;
+    }
+    .firecheckout:not(.page-layout-checkout) {
+        .page-title-wrapper {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            h1 {
+                .margin(20px auto 20px 0);
+            }
+        }
+    }
+    .firecheckout-layout-empty .page-main,
+    .firecheckout-layout-minimal .page-main {
+        padding-top: 10px;
+    }
+    .firecheckout-header .header {
+        padding: 20px 20px 0;
+        position: static;
+    }
+    .firecheckout #checkout input[type="checkbox"],
+    .firecheckout #checkout input[type="radio"] {
+        margin: 0;
+    }
+}

@@ -1,0 +1,22 @@
+<!--@subject {{var webform_subject}} @-->
+<!--@vars
+{"var webform_subject":"Generated subject from field values",
+"var webform_name":"Web-form name",
+"var webform_result|html":"Detailed result html content",
+"var store_group":"Store Group",
+"var store_name":"Store Name",
+"var ip":"Customer IP address",
+"var customer_name":"Customer name",
+"var customer_email":"Customer email address",
+"var result.field_id.name":"Field name with assigned id or code",
+"var result.field_id.value|raw":"Field value with assigned id or code",
+"var result.field_id.result_label":"Field result label with assigned id or code"}
+@-->
+{{template config_path="design/email/header_template"}}
+{{inlinecss file="MageMe_WebForms::css/email.css"}}
+
+<h1>[{{var webform_name}}]</h1>
+
+{{var webform_result|html}}
+
+{{template config_path="design/email/footer_template"}}

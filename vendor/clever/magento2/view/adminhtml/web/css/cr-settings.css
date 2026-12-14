@@ -1,0 +1,62 @@
+#crSyncSettingsChange {
+    font-size: 1em;
+}
+
+.cr-settings-note {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.cr-order-data-wrapper {
+    padding-top: 30px;
+    margin-top: 30px;
+    margin-bottom: 60px;
+    border-top: solid 1px gray;
+    position: relative;
+}
+
+.cr-disabled {
+    opacity: 0.5;
+    user-select: none;
+    pointer-events: none;
+}
+
+.cr-order-data-wrapper h3 {
+    margin-bottom: 0;
+}
+
+.cr-order-data {
+    margin-top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#syncErrorPanel {
+    margin-bottom: 30px;
+}
+
+.cr-main {
+    position: relative;
+}
+
+.loading-mask {
+    position: absolute;
+    z-index: 0;
+}
+
+.loading-mask .popup {
+    position: absolute;
+}
+
+.cr-interval-selection {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.cr-interval-text {
+    margin-bottom: 15px;
+}

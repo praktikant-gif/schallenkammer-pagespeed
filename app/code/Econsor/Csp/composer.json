@@ -1,0 +1,23 @@
+{
+    "name": "econsor/csp",
+    "description": "E-Mage CSP Extension",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Econsor Technik",
+            "email": "technik@econsor.de",
+			"homepage": "https://www.econsor.de",
+			"role": "Developer"
+
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Econsor\\Csp\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    }
+}

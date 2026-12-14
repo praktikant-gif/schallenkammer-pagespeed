@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!--event for product view by customer-->
+    <event name="model_load_before">
+        <observer name="service_register"
+                  instance="CleverReach\CleverReachIntegration\Observer\ServiceRegisterObserver"/>
+    </event>
+
+    <!-- event for customer create/update -->
+    <event name="customer_save_before">
+        <observer name="customer_saved" instance="CleverReach\CleverReachIntegration\Observer\CustomerSavedObserver"/>
+    </event>
+
+    <!-- event for customer create/update -->
+    <event name="customer_save_commit_after">
+        <observer name="customer_saved" instance="CleverReach\CleverReachIntegration\Observer\CustomerSavedObserver"/>
+    </event>
+
+    <!-- event for customer delete -->
+    <event name="customer_delete_commit_after">
+        <observer name="customer_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerDeletedObserver"/>
+    </event>
+
+    <!-- event for customer address save -->
+    <event name="customer_address_save_commit_after">
+        <observer name="customer_address_changed"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerAddressSavedObserver"/>
+    </event>
+
+    <!-- event for customer address delete -->
+    <event name="customer_address_delete_commit_after">
+        <observer name="customer_address_changed"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerAddressSavedObserver"/>
+    </event>
+
+    <!-- event for newsletter subscription/unsubscription -->
+    <event name="newsletter_subscriber_save_before">
+        <observer name="newsletter_subscribed"
+                  instance="CleverReach\CleverReachIntegration\Observer\NewsletterSubscribedObserver"/>
+    </event>
+
+    <!-- event for subscriber delete -->
+    <event name="newsletter_subscriber_delete_commit_after">
+        <observer name="subscriber_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\SubscriberDeletedObserver"/>
+    </event>
+
+    <!-- event for website deleted before -->
+    <event name="website_delete_before">
+        <observer name="website_deleted" instance="CleverReach\CleverReachIntegration\Observer\WebsiteDeletedObserver"/>
+    </event>
+
+    <!-- event for website deleted after -->
+    <event name="website_delete_commit_after">
+        <observer name="website_deleted" instance="CleverReach\CleverReachIntegration\Observer\WebsiteDeletedObserver"/>
+    </event>
+
+    <!-- event for website created/updated event after-->
+    <event name="website_save_after">
+        <observer name="website_saved" instance="CleverReach\CleverReachIntegration\Observer\WebsiteSavedObserver"/>
+    </event>
+
+    <!-- event for website created/updated event before -->
+    <event name="website_save_before">
+        <observer name="website_saved" instance="CleverReach\CleverReachIntegration\Observer\WebsiteSavedObserver"/>
+    </event>
+
+    <!-- event for store group created/updated event after-->
+    <event name="store_group_save_before">
+        <observer name="store_group_saved"
+                  instance="CleverReach\CleverReachIntegration\Observer\StoreGroupSavedObserver"/>
+    </event>
+
+    <!-- event for store group created/updated event before -->
+    <event name="store_group_save_commit_after">
+        <observer name="store_group_saved"
+                  instance="CleverReach\CleverReachIntegration\Observer\StoreGroupSavedObserver"/>
+    </event>
+
+    <!-- event for store group delete event before-->
+    <event name="store_group_delete_before">
+        <observer name="store_group_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\StoreGroupDeletedObserver"/>
+    </event>
+
+    <!-- event for store group delete event after -->
+    <event name="store_group_delete_commit_after">
+        <observer name="store_group_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\StoreGroupDeletedObserver"/>
+    </event>
+
+    <!-- event for store created/updated event before-->
+    <event name="store_save_before">
+        <observer name="store_saved" instance="CleverReach\CleverReachIntegration\Observer\StoreSavedObserver"/>
+    </event>
+
+    <!-- event for store created/updated event after -->
+    <event name="store_save_commit_after">
+        <observer name="store_saved" instance="CleverReach\CleverReachIntegration\Observer\StoreSavedObserver"/>
+    </event>
+
+    <!-- event for store created/updated event before-->
+    <event name="store_delete_before">
+        <observer name="store_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\StoreDeletedObserver"/>
+    </event>
+
+    <!-- event for store created/updated event after -->
+    <event name="store_delete_commit_after">
+        <observer name="store_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\StoreDeletedObserver"/>
+        <observer name="store_deleted_automation"
+                  instance="CleverReach\CleverReachIntegration\Observer\Automation\StoreDeletedObserver"/>
+    </event>
+
+    <!-- event for customer group created/updated -->
+    <event name="customer_group_save_after">
+        <observer name="customer_group_saved"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerGroupSavedObserver"/>
+    </event>
+
+    <!-- event for customer group created/updated before-->
+    <event name="customer_group_save_before">
+        <observer name="customer_group_saved"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerGroupSavedObserver"/>
+    </event>
+
+    <!-- event for customer group deleted -->
+    <event name="customer_group_delete_before">
+        <observer name="customer_group_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerGroupDeletedObserver"/>
+    </event>
+
+    <!-- event for customer group deleted after -->
+    <event name="customer_group_delete_after">
+        <observer name="customer_group_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\CustomerGroupDeletedObserver"/>
+    </event>
+
+    <!-- event for create order -->
+    <event name="sales_order_save_commit_after">
+        <observer name="order_created" instance="CleverReach\CleverReachIntegration\Observer\OrderCreatedObserver"/>
+    </event>
+
+    <!-- event for create order -->
+    <event name="sales_order_address_save_after">
+        <observer name="order_created" instance="CleverReach\CleverReachIntegration\Observer\OrderCreatedObserver"/>
+    </event>
+
+    <!-- event for storing crmailing -->
+    <event name="catalog_controller_product_view">
+        <observer name="store_crmailing" instance="CleverReach\CleverReachIntegration\Observer\ProductViewObserver"/>
+    </event>
+
+    <event name="admin_system_config_changed_section_newsletter">
+        <observer name="doi_data_saved" instance="CleverReach\CleverReachIntegration\Observer\DOISavedObserver"/>
+    </event>
+
+    <!--    AC Events -->
+    <event name="customer_login">
+        <observer name="customer_login"
+                  instance="CleverReach\CleverReachIntegration\Observer\Automation\CustomerLoginObserver"/>
+    </event>
+    <event name="sales_quote_save_after">
+        <observer name="quota_saved"
+                  instance="CleverReach\CleverReachIntegration\Observer\Automation\QuoteSavedObserver"/>
+    </event>
+
+    <event name="sales_quote_delete_after">
+        <observer name="quota_deleted"
+                  instance="CleverReach\CleverReachIntegration\Observer\Automation\QuoteDeletedObserver"/>
+    </event>
+
+    <!--    Checkout subscriber event -->
+
+    <event name="sales_quote_address_save_after">
+        <observer name="quote_address_save"
+                  instance="CleverReach\CleverReachIntegration\Observer\Automation\CheckoutObserver"/>
+    </event>
+
+</config>

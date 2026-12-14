@@ -1,0 +1,28 @@
+{
+    "name": "swissup/module-orderattachment",
+    "description": "Order Attachment Magento 2 extension",
+    "type": "magento2-module",
+    "version": "1.5.3",
+    "license": ["OSL-3.0"],
+    "require": {
+        "php": ">=7.4.0",
+        "swissup/module-checkout": "^1.5.2"
+    },
+    "autoload": {
+        "files": [ "registration.php" ],
+        "psr-4": {
+            "Swissup\\Orderattachment\\": ""
+        }
+    },
+    "extra": {
+        "marketplace": {
+            "gallery": [
+                "https://docs.swissuplabs.com/images/marketplace/module-orderattachment.png"
+            ],
+            "links": {
+                "docs": "https://docs.swissuplabs.com/m2/extensions/order-attachments/",
+                "changelog": "https://docs.swissuplabs.com/m2/extensions/order-attachments/changelog/"
+            }
+        }
+    }
+}

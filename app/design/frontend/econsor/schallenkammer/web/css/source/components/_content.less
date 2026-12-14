@@ -1,0 +1,110 @@
+& when (@media-common = true) {
+	body.cms-kvp-dokumentation-mit-hilfe-von-magneten {
+		&#html-body [data-content-type="row"][data-appearance="contained"] {
+			border-bottom: 1px solid @gray-300;
+			padding: 40px 2rem;
+	        &:last-of-type,
+	        &:nth-of-type(2),
+	        &:nth-of-type(5) {
+	            border-bottom: none;
+	            padding: 0 2rem;
+	        }
+	        &:nth-of-type(3) {
+	        	padding: 0 2rem;
+	        }
+		}
+	}
+	body.cms-magnete-fuer-lean-management,
+	body.cms-magnetschilder-als-flexible-informationstraeger,
+	body.cms-scrum-ein-werkzeug-fur-grosse-projekte {
+		&#html-body [data-content-type="row"][data-appearance="contained"] {
+			border-bottom: 1px solid @gray-300;
+			padding: 40px 2rem;
+			&:last-of-type,
+	        &:nth-of-type(2) {
+	            border-bottom: none;
+	        }
+	        &:nth-of-type(2) {
+	        	padding: 0 2rem;
+	        }
+	        &:nth-of-type(3) {
+	        	padding: 0 2rem 40px;
+	        }
+		}
+	}
+
+	.ec-bb {
+	    border-width: thin;
+	}
+
+	.certificate-container {
+		.flex-display();
+		gap: 30px;
+		border: 1px solid #030714;
+		padding: 30px;
+		margin-right: 20px;
+        .lib-vendor-prefix-flex-direction(column);
+
+		.certificate-text,
+		.certificate-img-wrapper{
+			flex: 1;
+			margin: auto;
+		}
+	}
+
+    //COMPANY PAGE
+    .cms-unternehmen {
+        &#html-body {
+            .company-accordion-section {
+                flex-direction: row;
+                gap: 10px;
+                .pagebuilder-column-group {
+                    flex-direction: column;
+                    flex-basis: 20%;
+                    gap: 15px;
+                    justify-content: space-between;
+                    .pagebuilder-column {
+                        width: 100%;
+                    }
+                }
+                ul.company-accordion {
+                    flex-basis: 60%;
+                    margin-top: 0;
+                    margin-bottom: 0;
+                }
+            }
+            .ideengeber-image {
+                img.pagebuilder-mobile-hidden {
+                    margin: auto;
+                    max-height: 490px;
+                }
+            }
+        }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
+    .certificate-container {
+        .lib-vendor-prefix-flex-direction(row);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .cms-unternehmen{
+        &#html-body {
+            .company-accordion-section {
+                flex-direction: column;
+                .pagebuilder-column-group {
+                    flex-direction: row;
+                }
+                ul.company-accordion {
+                    width: 100%;
+                }
+            }
+            .pagebuilder-mobile-hidden {
+                display: none;
+            }
+        }
+    }
+}
+

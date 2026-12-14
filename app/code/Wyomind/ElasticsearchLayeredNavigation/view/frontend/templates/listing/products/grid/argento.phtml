@@ -1,0 +1,639 @@
+<?php
+/**
+ * Copyright © 2019 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+/** @var \Wyomind\ElasticsearchCore\Helper\Cart $cartHelper */
+$cartHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Cart');
+/** @var \Wyomind\ElasticsearchCore\Helper\Data $dataHelper */
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Toolbar $toolbarHelper */
+$toolbarHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Toolbar');
+/** @var \Magento\Wishlist\Helper\Data $wishlistHelper */
+$wishlistHelper = $this->helper('Magento\Wishlist\Helper\Data');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Config $configHelper */
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+
+$coreConfigHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Config');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend $frontendHelper */
+$frontendHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend');
+/** @var \Magento\Framework\Pricing\Helper\Data $priceHelper */
+$priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data');
+/** @var \Wyomind\Framework\Helper\Module $framework */
+$framework = $this->helper('Wyomind\Framework\Helper\Module');
+
+/** @var int $storeId */
+$storeId = $dataHelper->getCurrentStoreId();
+
+/** @var boolean $edd */
+$edd = $framework->moduleIsEnabled("Wyomind_EstimatedDeliveryDate") && $framework->getStoreConfig("estimateddeliverydate/common/enabled", $storeId);
+
+/** @var string $uenc */
+$uenc = $cartHelper->getUenc();
+
+/** @var string $currentMode */
+$currentMode = $toolbarHelper->getCurrentMode();
+
+/** @var boolean $wishlistAllow */
+$wishlistAllow = $wishlistHelper->isAllow();
+
+/** @var array $labels */
+$labels = $configHelper->getLabels($storeId);
+
+?>
+<?php
+/**
+ * Product list template
+ *
+ * @var $block \Magento\Catalog\Block\Product\ListProduct
+ */
+?>
+<?php $count = $block->getData('count'); ?>
+<?php $noMoreProduct = $block->getData('noMoreProduct'); ?>
+<?php $products = $block->getData('products'); ?>
+<?php $customerGroupId = $block->getData('customerGroupId'); ?>
+<?php $ajaxCartEnabled = $block->getData('ajaxCartEnabled'); ?>
+<?php $addToCompareEnabled = $block->getData('addToCompareEnabled'); ?>
+
+<?php
+$_helper = $this->helper('Magento\Catalog\Helper\Output');
+?>
+
+<style>
+    ol.product-items li.product-item p.old-price span.price {
+        color: unset !important;
+    }
+    .price-wrapper p.old-price, .price-wrapper p.special-price {
+        display:inline-block
+    }
+    .product-item-info img {
+        max-height:170px;
+    }
+    .eln-ajax-add-to-compare {
+        width: 34px !important;
+        height: 34px !important;
+        content: '' !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        background-position: 50% 50% !important;
+        display: inline-block !important;
+        text-rendering: auto !important;
+    }
+    .eln-ajax-add-to-compare span{
+        display:none !important;
+    }
+    .eln-ajax-add-to-wishlist {
+        width: 34px !important;
+        height: 34px !important;
+        content: '' !important;
+        background-repeat: no-repeat !important;
+        background-position: 50% 50% !important;
+        text-rendering: auto !important;
+        display: inline-block !important;
+    }
+    .eln-product-paging {
+        width:100%;
+    }
+    .field.limiter {
+        display:none !important;
+    }
+    .mobile-filter-open {
+        height: 56px;
+    }
+    .uid-mobile-toolbar {
+        height: 56px;
+    }
+    div.block.filter[uid=mobile] {
+        top: -1px;
+    }
+</style>
+
+<span id="eln-product-products" class="products wrapper">
+<?php if (!$count) : ?>
+    <div class="message info empty">
+        <div><?php /* @escapeNotVerified */
+            echo __('We can\'t find products matching the selection.') ?></div>
+    </div>
+<?php else : ?>
+    <?php
+    if ($currentMode == 'grid') {
+        $image = 'category_page_grid';
+        $showDescription = false;
+        $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::SHORT_VIEW;
+    } else {
+        $image = 'category_page_list';
+        $showDescription = true;
+        $templateType = \Magento\Catalog\Block\Product\ReviewRendererInterface::FULL_VIEW;
+    }
+    /**
+     * Position for actions regarding image size changing in vde if needed
+     */
+    //$pos = $block->getPositioned();
+
+    $actionsBlockPosition = $block->getVar("argento/listing/{$currentMode}/actions/position", 'Magento_Catalog');
+    $actionsBlock = $block->getLayout()
+        ->createBlock('Magento\Framework\View\Element\Template')
+        ->setTemplate('Magento_Catalog::product/list/actions.phtml');
+    $block->setChild('actions', $actionsBlock);
+    ?>
+
+    <div class="products wrapper <?php /* @escapeNotVerified */
+    echo $currentMode; ?> products-<?php /* @escapeNotVerified */
+    echo $currentMode; ?>">
+        <?php $iterator = 1; ?>
+        <ol class="products list items product-items">
+            <?php /** @var $_product \Magento\Catalog\Model\Product */ ?>
+            <?php foreach ($products as $product) : ?>
+                <?php /* @escapeNotVerified */ echo ($iterator++ == 1) ? '<li class="item product product-item">' : '</li><li class="item product product-item">' ?>
+                <div class="product-item-info" data-container="product-grid">
+                    <?php $productImage = $product['image']??($product['base_image']??""); ?>
+                    <div class="prolabels-wrapper">
+                        <a href="<?php /* @escapeNotVerified */ echo $product['url'] ?>" class="product photo product-item-photo" tabindex="-1">
+                            <span class="product-image-container" style="width:170px;">
+                                <span class="product-image-wrapper" style="padding-bottom: 100%;">
+                                    <img src="<?php echo $productImage; ?>"/>
+                                </span>
+                            </span>
+
+                            <?php if (isset($product['additional_image']) && $_helper->isModuleOutputEnabled('Swissup_HoverGallery')) : ?>
+                                <div></div>
+                                <img class="hover-image" src="<?php echo $product['additional_image'] ?>" alt="<?php echo $product['name'] ?>">
+                            <?php endif ?>
+                        </a>
+
+                        <!-- Prolabels -->
+                        <div>
+                            <div class="top-left absolute">
+                            <?php if ($framework->getStoreConfig("prolabels/on_sale/category/active") && isset($product['prices_' . $customerGroupId]['percent_off'])) : ?>
+                                <a>
+                                    <span style="color: #fff; width: 40px; height: 20px;background:#FF6601; border-radius:2px;font-size: 12px;font-weight: bold;text-transform: uppercase;" class="prolabel">
+                                        <span class="prolabel__inner">
+                                            <span class="prolabel__wrapper">
+                                                <span class="prolabel__content">- <?= $product['prices_' . $customerGroupId]['percent_off'] ?>%</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </a>
+                            <?php endif; ?>
+                            </div>
+                            <div class="top-right absolute">
+
+                            <?php if ($framework->getStoreConfig("prolabels/is_new/category/active")) : ?>
+                                <?php if (((isset($product['new_from_date']) && $product['new_from_date'] <= time()) && (isset($product['new_to_date']) && time() <= $product['new_to_date']))
+                                    || (isset($product['new_from_date']) && !isset($product['new_to_date']) && $product['new_from_date'] <= time())
+                                    || (isset($product['new_to_date']) && !isset($product['new_from_date']) && time() <= $product['new_to_date'])) : ?>
+                                    <a>
+                                        <span style="color: #fff; width: 40px; height: 20px;background:#F54336; border-radius:2px;font-size: 12px;font-weight: bold;text-transform: uppercase;" class="prolabel">
+                                            <span class="prolabel__inner">
+                                                <span class="prolabel__wrapper">
+                                                    <span class="prolabel__content"><?= __('New') ?></span>
+                                                </span>
+                                            </span>
+                                        </span>
+                                </a>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="product details product-item-details">
+                        <?php
+                        $_productNameStripped = $product['name'];
+                        ?>
+                        <strong class="product name product-item-name">
+                            <a class="product-item-link"
+                               href="<?php /* @escapeNotVerified */
+                                echo $product['url'] ?>">
+                                <?php /* @escapeNotVerified */
+                                echo $product['name']; ?>
+                            </a>
+                        </strong>
+
+                        <?php if (isset($product['prices_' . $customerGroupId])) : ?>
+                            <?php if (!isset($product['tax_class_id'])) :
+                                $product['tax_class_id'] = 0;
+endif; ?>
+                            <div class="price-box price-final_price">
+                                <?php $product['prices'] = $product['prices_' . $customerGroupId]; ?>
+                                <span class="price-container price-final_price tax weee">
+                                    <span class="price-wrapper">
+                                    <?php if ($product['type_id'] == "configurable") : ?>
+                                        <span class="from"><?php echo __('From: '); ?></span>
+                                        <span class="price parent"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['final_price']), $storeId, true, false) ?>
+                                        </span>
+                                        <span class="price child"></span>
+                                    <?php else : ?>
+                                        <?php if ($product['type_id'] == "grouped") : ?>
+                                            <span><?php echo __('From: '); ?></span><span
+                                                    class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['min_price']), $storeId, true, false) ?></span>
+                                        <?php else : ?>
+                                            <?php if ($product['type_id'] == "bundle") : ?>
+                                                <span><?php echo __('From: '); ?></span><span
+                                                        class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['min_price']), $storeId, true, false) ?></span>
+                                                <br/>
+                                                <span><?php echo __('To: '); ?></span><span
+                                                        class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['max_price']), $storeId, true, false) ?></span>
+                                            <?php else : ?>
+                                                <?php if ($product['prices']['final_price'] < $product['prices']['price']) : ?>
+                                                    <?php
+                                                    if (isset($product['special_from_date'])) :
+                                                        $tmp = strtotime($product['special_from_date']);
+                                                        $product['special_from_date'] = $tmp;
+                                                    endif;
+                                                    if (isset($product['special_to_date'])) :
+                                                        $tmp = strtotime($product['special_to_date']);
+                                                        $product['special_to_date'] = $tmp;
+                                                    endif;
+                                                    ?>
+                                                    <?php if (((isset($product['special_from_date']) && $product['special_from_date'] <= time()) && (isset($product['special_to_date']) && time() <= $product['special_to_date']))
+                                                        || (isset($product['special_from_date']) && !isset($product['special_to_date']) && $product['special_from_date'] <= time())
+                                                        || (isset($product['special_to_date']) && !isset($product['special_from_date']) && time() <= $product['special_to_date'])
+                                                        || (!isset($product['special_to_date']) && !isset($product['special_from_date']))) : ?>
+                                                        <p class="special-price">
+                                                            <span class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['final_price'], $product['tax_class_id']), $storeId, true, false) ?></span>
+                                                        </p>
+                                                        <p class="old-price">
+                                                            <span class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['price'], $product['tax_class_id']), $storeId, true, false) ?></span>
+                                                        </p>
+                                                    <?php else : ?>
+                                                        <span class="regular-price">
+                                                            <span class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['price'], $product['tax_class_id']), $storeId, true, false) ?></span>
+                                                        </span>
+                                                    <?php endif; ?>
+                                                <?php else : ?>
+                                                    <span class="regular-price">
+                                                      <span class="price"><?= $priceHelper->currencyByStore($frontendHelper->getPrice($product['prices']['price'], $product['tax_class_id']), $storeId, true, false) ?></span>
+                                                    </span>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+                                     </span>
+                                </span>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($product['review_count'] > 0) : ?>
+                            <div class="product-reviews-summary short">
+                                <div class="rating-summary">
+                                    <span class="label"><span><?= __("Rating:") ?></span></span>
+                                    <div class="rating-result" title="<?= $product['rating'] ?>%">
+                                        <span style="width:<?= $product['rating'] ?>%"><span><?= $product['rating'] ?>
+                                                %</span></span>
+                                    </div>
+                                </div>
+                                <div class="reviews-actions">
+                                    <a class="action view"
+                                       href="<?= $product['url'] ?>#reviews"><?= $product['review_count'] ?>
+                                        &nbsp;<span><?= __("Reviews") ?></span></a>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php //echo $block->getProductDetailsHtml($_product); ?>
+
+                        <div class="product-item-inner">
+
+                            <div class="product actions product-item-actions">
+                                <div class="actions-primary">
+                                <?php if ($ajaxCartEnabled) : ?>
+                                        <div <?php else : ?>
+                                    <form <?php endif; ?>data-role="tocart-form"
+                                          action="<?= str_replace("productId", $product['id'], $cartHelper->getAddUrlPlaceHolder()); ?>"
+                                          method="post">
+                                    <input type="hidden" name="product" value="<?= $product['id'] ?>">
+                                    <input type="hidden" name="uenc" value="<?php echo $uenc; ?>">
+                                    <input type="hidden" name="qty" value="1">
+                                        <?php if ($ajaxCartEnabled) :
+?><input type="hidden" name="isAjax"
+                                                                               value="1"><?php endif; ?>
+                                        <?php if (isset($product['configurable_options'])) : ?>
+                                            <?php foreach ($product['configurable_options'] as $attributeCode => $option) : ?>
+                                                <input class="swatch-input super-attribute-select"
+                                                       id="cart-super-attribute-<?= $product['id'] ?>-<?= $option['id'] ?>"
+                                                       name="super_attribute[<?= $option['id'] ?>]" type="text"
+                                                       value=""/>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
+                                        <?php echo $block->getBlockHtml('formkey') ?>
+                                        <button type="submit"
+                                                title="<?php if (isset($product['quantity_and_stock_status_ids']) && $product['quantity_and_stock_status_ids'] == 0) :
+?>><?php echo __("The product is not available"); ?><?php
+else :
+?><?php echo __("Add to Cart"); ?><?php
+endif; ?>"
+                                                class="eln-ajax-add-to-cart action tocart primary <?php if (isset($product['quantity_and_stock_status_ids']) && $product['quantity_and_stock_status_ids'] == 0) :
+?>disabled<?php
+endif; ?>">
+                                        <span>Add to Cart</span>
+                                    </button>
+                                        <?php if ($ajaxCartEnabled) : ?>
+                                </div>
+                                <?php else : ?>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
+                            <div data-role="add-to-links" class="actions-secondary">
+                                <?php if ($wishlistAllow) : ?>
+                                    <form data-role="towishlist-form"
+                                      action="<?= $block->getUrl("wishlist/index/add") ?>"
+                                      method="post" class="towishlist-form">
+                                        <input type="hidden" name="product" value="<?= $product['id'] ?>">
+                                        <?php echo $block->getBlockHtml('formkey') ?>
+                                        <a type="submit" title="<?php echo __("Add to Wish List"); ?>"
+                                            class="eln-ajax-add-to-wishlist action towishlist">
+                                        </a>
+                                    </form>
+                                <?php endif; ?>
+                                <?php if ($addToCompareEnabled) : ?>
+                                    <a title="<?php echo __("Add to Compare"); ?>"
+                                       href="<?php echo $block->getUrl("catalog/product_compare/add", ["form_key" => $dataHelper->getFormKey(), "uenc" => $uenc, "product" => $product['id']]); ?>"
+                                       class="eln-ajax-add-to-compare action tocompare">
+                                <span><?php echo __("Add to Compare"); ?></span>
+                                </a>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <div class="product description product-item-description">
+                            <?php /* @escapeNotVerified */
+                            echo $product['short_description']??($product['short_description']??'') ?>
+                            <a href="<?php /* @escapeNotVerified */
+                            echo $product['url'] ?>" title="<?php /* @escapeNotVerified */
+                            echo $_productNameStripped ?>"
+                               class="action more"><?php /* @escapeNotVerified */
+                                echo __('Learn More') ?></a>
+                        </div>
+                    </div>
+                        <?php
+//                        if ($_helper->isModuleOutputEnabled('Swissup_FeaturedAttributes')) {
+//                            echo $block->getLayout()
+//                                ->createBlock('Swissup\FeaturedAttributes\Block\Attributes')
+//                                ->setProduct($_product)
+//                                ->toHtml();
+//                        }
+                        ?>
+                    </div>
+                </div>
+                <?php echo ($iterator == $count + 1) ? '</li>' : '' ?>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+</span>
+    <?php //echo $block->getToolbarHtml() ?>
+    <?php if (!$ajaxCartEnabled) : ?>
+        <script type="text/x-magento-init">
+        {
+            "[data-role=tocart-form], .form.map.checkout": {
+                "catalogAddToCart": {}
+            }
+        }
+        </script>
+    <?php endif; ?>
+<?php endif; ?>
+
+
+<script id="eln-product-items-template" type="text/x-magento-template">
+    <div class="products wrapper <?php echo $currentMode; ?> products-<?php echo $currentMode; ?>">
+        <% if (count > 0) { %>
+        <ol class="products list items product-items">
+        </ol>
+        <% } else { %>
+        <div class="message notice">
+            <div><?= __('Your search returned no results.') ?></div>
+        </div>
+        <% } %>
+    </div>
+    <div class="eln-infinite-scroll-loader" id="eln-infinite-scroll-loader"></div>
+    <div class="eln-infinite-scroll-end" id="eln-infinite-scroll-end">
+        <div class="message-warning message">
+            <div>
+                <?= $labels['no_more_product'] ?>
+            </div>
+        </div>
+    </div>
+</script>
+<script id="eln-product-item-template" type="text/x-magento-template">
+        <li class="item product product-item">
+            <div class="product-item-info" data-container="product-grid">
+                <div class="prolabels-wrapper">
+                    <a href="<%= product.url %>" class="product photo product-item-photo" tabindex="-1">
+                        <span class="product-image-container" style="width:170px;">
+                            <span class="product-image-wrapper" style="padding-bottom: 100%;">
+                                <img src="<% if (typeof product.image != "undefined") { %><%= product.image %><% } else { %><%= product.base_image %><% } %>"/>
+                            </span>
+                        </span>
+                        <?php if ($_helper->isModuleOutputEnabled('Swissup_HoverGallery')) : ?>
+                        <% if (typeof product.additional_image != "undefined") { %>
+                            <div></div>
+                            <img class="hover-image" src="<%= product.additional_image %>" alt="<%= product.name %>">
+                        <% } %>
+                        <?php endif; ?>
+                    </a>
+                    <!-- Prolabels -->
+                        <div>
+                            <div class="top-left absolute">
+                            <?php if ($framework->getStoreConfig("prolabels/on_sale/category/active")) : ?>
+                               <% if (typeof product['prices_'+customerGroupId] !== "undefined" && typeof product['prices_'+customerGroupId]['percent_off'] !== "undefined") { %>
+                                <a>
+                                    <span style="color: #fff; width: 40px; height: 20px;background:#FF6601; border-radius:2px;font-size: 12px;font-weight: bold;text-transform: uppercase;" class="prolabel">
+                                        <span class="prolabel__inner">
+                                            <span class="prolabel__wrapper">
+                                                <span class="prolabel__content">- <%= product['prices_'+customerGroupId]['percent_off'] %>%</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </a>
+                                <% } %>
+                            <?php endif; ?>
+                            </div>
+                            <div class="top-right absolute">
+
+                            <?php if ($framework->getStoreConfig("prolabels/is_new/category/active")) : ?>
+                                <% if (typeof product.new_from_date != "undefined") {
+                                    tmp =  product.new_from_date.split(/[- :]/);
+                                    product.new_from_date = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                } %>
+                                <% if (typeof product.new_to_date != "undefined") {
+                                    tmp =  product.new_to_date.split(/[- :]/);
+                                    product.new_to_date = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                } %>
+
+                                <% if (((typeof product.new_from_date != "undefined" && product.new_from_date <= Date.now()) && (typeof product.new_to_date != "undefined" && Date.now() <= product.new_to_date))
+                                    || (typeof product.new_from_date != "undefined" && typeof product.new_to_date == "undefined" && product.new_from_date <= Date.now())
+                                    || (typeof product.new_to_date != "undefined" && typeof product.new_from_date == "undefined" && Date.now() <= product.new_to_date)) { %>
+                                    <a>
+                                        <span style="color: #fff; width: 40px; height: 20px;background:#F54336; border-radius:2px;font-size: 12px;font-weight: bold;text-transform: uppercase;" class="prolabel">
+                                            <span class="prolabel__inner">
+                                                <span class="prolabel__wrapper">
+                                                    <span class="prolabel__content"><?= __('New') ?></span>
+                                                </span>
+                                            </span>
+                                        </span>
+                                </a>
+                                <% } %>
+                            <?php endif; ?>
+                            </div>
+                        </div>
+                </div>
+                    <div class="product details product-item-details">
+                        <strong class="product name product-item-name">
+                            <a class="product-item-link"
+                               href="<%= product.url %>">
+                                <%= product.name %>
+                            </a>
+                        </strong>
+
+                        <% if (typeof product['prices_'+customerGroupId] !== "undefined") { %>
+                        <div class="price-box price-final_price">
+                            <% product.prices = product['prices_'+customerGroupId]; %>
+                            <span class="price-container price-final_price tax weee">
+                                <span class="price-wrapper">
+                                    <% if (product.type_id == "configurable") { %>
+                                        <% if (product.prices.min_price != product.prices.max_price) { %>
+                                            <span class="from"><?php echo __('From: '); ?></span><span class="price parent"><%= _.getFormattedPrice(product.prices.final_price) %></span>
+                                        <% } else { %>
+                                            <span class="price parent"><%= _.getFormattedPrice(product.prices.final_price) %></span>
+                                        <% } %>
+                                        <span class="price child"></span>
+                                    <% } else { %>
+                                        <% if (product.type_id == "grouped") { %>
+                                            <span><?php echo __('From: '); ?></span><span class="price"><%= _.getFormattedPrice(product.prices.min_price) %></span>
+                                        <% } else { %>
+                                            <% if (product.type_id == "bundle") { %>
+                                                <span><?php echo __('From: '); ?></span><span class="price"><%= _.getFormattedPrice(product.prices.min_price) %></span><br/>
+                                                <span><?php echo __('To: '); ?></span><span class="price"><%= _.getFormattedPrice(product.prices.max_price) %></span>
+                                            <% } else { %>
+                                                <% if (product.prices.final_price < product.prices.price) { %>
+                                                    <% if (typeof product.special_from_date != "undefined") {
+                                                        tmp =  product.special_from_date.split(/[- :]/);
+                                                        product.special_from_date_tmp = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                                    } %>
+                                                    <% if (typeof product.special_to_date != "undefined") {
+                                                        tmp =  product.special_to_date.split(/[- :]/);
+                                                        product.special_to_date_tmp = new Date(tmp[0], tmp[1]-1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                                                    } %>
+
+                                                    <% if (((typeof product.special_from_date_tmp != "undefined" && product.special_from_date_tmp <= Date.now()) && (typeof product.special_to_date_tmp != "undefined" && Date.now() <= product.special_to_date_tmp))
+                                                        || (typeof product.special_from_date_tmp != "undefined" && typeof product.special_to_date_tmp == "undefined" && product.special_from_date_tmp <= Date.now())
+                                                        || (typeof product.special_to_date_tmp != "undefined" && typeof product.special_from_date_tmp == "undefined" && Date.now() <= product.special_to_date_tmp)
+                                                        || (typeof product.special_to_date_tmp == "undefined" && typeof product.special_from_date_tmp == "undefined")) { %>
+                                                        <p class="old-price">
+                                                            <span class="price"><%= _.getFormattedPrice(product.prices.price, product.tax_class_id) %></span>
+                                                        </p>
+                                                        <p class="special-price">
+                                                            <span class="price"><%= _.getFormattedPrice(product.prices.final_price, product.tax_class_id) %></span>
+                                                        </p>
+                                                    <% } else { %>
+                                                        <span class="regular-price">
+                                                            <span class="price"><%= _.getFormattedPrice(product.prices.price, product.tax_class_id) %></span>
+                                                        </span>
+                                                    <% } %>
+                                                  <% } else { %>
+                                                    <span class="regular-price">
+                                                      <span class="price"><%= _.getFormattedPrice(product.prices.price, product.tax_class_id) %></span>
+                                                    </span>
+                                                  <% } %>
+                                            <% } %>
+                                        <% } %>
+                                    <% } %>
+                                </span>
+                            </span>
+                        </div>
+                        <% } %>
+
+                        <?php //echo $this->helper('Swissup\Fblike\Helper\Like')->getProductLike($_product); ?>
+
+                        <% if (product.review_count > 0) { %>
+                            <div class="product-reviews-summary short">
+                                <div class="rating-summary">
+                                    <span class="label"><span>Rating:</span></span>
+                                    <div class="rating-result" title="<%= product.rating %>%">
+                                        <span style="width:<%= product.rating %>%"><span><%= product.rating %>%</span></span>
+                                    </div>
+                                </div>
+                                <div class="reviews-actions">
+                                    <a class="action view" href="<%= product.url %>#reviews"><%= product.review_count %>&nbsp;<span>Reviews</span></a>
+                                </div>
+                            </div>
+                        <% } %>
+
+                        <?php //echo $block->getProductDetailsHtml($_product); ?>
+
+                        <div class="product-item-inner">
+
+                            <div class="product actions product-item-actions">
+                                <div class="actions-primary">
+                                    <% if (ajaxCartEnabled) { %>
+                                    <div
+                                    <% } else { %>
+                                    <form
+                                    <% } %>data-role="tocart-form" action="<%=
+                                    ("<?php echo $cartHelper->getAddUrlPlaceHolder(); ?>").replace("productId",product.id) %>"
+                                    method="post">
+                                    <input type="hidden" name="product" value="<%= product.id %>">
+                                    <input type="hidden" name="uenc" value="<?php echo $uenc; ?>">
+                                    <input type="hidden" name="qty" value="1">
+                                    <% if (ajaxCartEnabled) { %><input type="hidden" name="isAjax" value="1"><% } %>
+                                    <% _.each(product.configurable_options, function(option, attributeCode) { %>
+                                    <input class="swatch-input super-attribute-select"
+                                           id="cart-super-attribute-<%= product.id %>-<%= option.id %>"
+                                           name="super_attribute[<%= option.id %>]" type="text" value=""
+                                           style="/*visibility: hidden; position:absolute; left:-1000px*/">
+                                    <% }) %>
+                                    <?php echo $block->getBlockHtml('formkey') ?>
+                                    <button type="submit"
+                                            title="<% if (typeof product.quantity_and_stock_status_ids  != "undefined" && product.quantity_and_stock_status_ids == 0) { %><?php echo __("The product is not available"); ?><% } else { %><?php echo __("Add to Cart"); ?><% } %>"
+                                            class="eln-ajax-add-to-cart action tocart primary <% if (typeof product.quantity_and_stock_status_ids  != "undefined" && product.quantity_and_stock_status_ids == 0) { %>disabled<% } %>">
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <% if (ajaxCartEnabled) { %>
+                                </div>
+                                <% } else { %></form><% } %>
+                            </div>
+                            <div data-role="add-to-links" class="actions-secondary">
+                                <?php if ($wishlistAllow) : ?>
+                                    <form data-role="towishlist-form"
+                                          action="<?= $block->getUrl("wishlist/index/add") ?>"
+                                          method="post" class="towishlist-form">
+                                        <input type="hidden" name="product" value="<%= product.id %>">
+                                        <?php echo $block->getBlockHtml('formkey') ?>
+                                        <a type="submit" title="<?php echo __("Add to Wish List"); ?>"
+                                           class="eln-ajax-add-to-wishlist action towishlist">
+                                        </a>
+                                    </form>
+                                <?php endif; ?>
+                                <% if (addToCompareEnabled) { %>
+                                <a title="<?php echo __("Add to Compare"); ?>"
+                                   href="<%= ("<?php echo $block->getUrl("catalog/product_compare/add", ["form_key" => $dataHelper->getFormKey(), "uenc" => $uenc, "product" => "productId"]); ?>
+                                ").replace("productId",product.id) %>" class="eln-ajax-add-to-compare action tocompare">
+                                <span><?php echo __("Add to Compare"); ?></span>
+                                </a>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <div class="product description product-item-description">
+                            <% if (typeof product.description != "undefined") { %><%= jQuery.truncate(product.description,{words:true,length:150}) %><% } %>
+                            <a href="<%= product.url %>" title="<% product.name %>"
+                               class="action more"><?php /* @escapeNotVerified */
+                                echo __('Learn More') ?></a>
+                        </div>
+
+
+
+                    </div>
+                        <?php
+//                        if ($_helper->isModuleOutputEnabled('Swissup_FeaturedAttributes')) {
+//                            echo $block->getLayout()
+//                                ->createBlock('Swissup\FeaturedAttributes\Block\Attributes')
+//                                ->setProduct($_product)
+//                                ->toHtml();
+//                        }
+                        ?>
+                    </div>
+        </div>
+    </li>
+</script>

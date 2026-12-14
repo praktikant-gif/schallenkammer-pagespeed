@@ -1,0 +1,99 @@
+<script>
+
+    require(['jquery', 'uiRegistry', 'Magento_Ui/js/modal/confirm'], function ($, registry, confirm) {
+
+        /**
+         *  update state of the layers blocks
+         *  - !is_anchor => disabled
+         *  - display_mode == PAGE => disabled
+         */
+
+        let updateState = function () {
+            let isAnchor = registry.get('index=is_anchor').checked();
+            let displayMode = registry.get('index=display_mode').value();
+            if (!isAnchor || displayMode === "PAGE") {
+                $('div[data-index=elsln]').addClass('disabled');
+                $('div[data-index=elsln] input').addClass('disabled').attr('disabled', true);
+                $('div[data-index=elsln] select').addClass('disabled').attr('disabled', true);
+            } else {
+                $('div[data-index=elsln]').removeClass('disabled');
+                $('div[data-index=elsln] input').removeClass('disabled').attr('disabled', false);
+                $('div[data-index=elsln] select').removeClass('disabled').attr('disabled', false);
+            }
+        };
+
+        $(document).on('change', 'input[type=checkbox][name=is_anchor], select[name=display_mode]', function (evt) {
+            updateState();
+        });
+        $(document).on('click', 'div[data-index=elsln]', function (evt) {
+            setTimeout(updateState, 200);
+        });
+
+        var interval = setInterval(function () {
+            if (typeof registry.get('index=is_anchor') !== "undefined" && $('div[data-index=elsln]').length) {
+                updateState();
+                clearInterval(interval);
+            }
+        }, 300);
+
+
+        /**
+         * Duplicate methods
+         */
+        $(document).on('change', 'select#duplicate_layers_field', function (evt) {
+            let select = $('select#duplicate_layers_field');
+            if (select.val() !== '') {
+                confirm({
+                    title: "<?= __("Duplicate layers configuration?") ?>",
+                    content: "<?= __("The layers configuration of the ") ?><b>"
+                        + select.attr('category-name')
+                        + "</b>"
+                        + "<?= __(" category will be replaced by the layers configuration of the category ") ?>"
+                        + "<b>"
+                        + select.find(':selected').attr('category-name')
+                        + "</b>.",
+                    actions: {
+                        cancel: function () {
+                            select.val('');
+                        },
+                        confirm: function () {
+                            let form = $('<form>').attr('action', '<?= $block->getUrl('elasticsearch/category/duplicate') ?>').attr('method', 'get');
+                            let from = $('<input>').attr('name', 'from').val(select.attr('category-id'));
+                            let to_duplicate = $('<input>').attr('name', 'to_duplicate').val(select.val());
+                            form.append(from);
+                            form.append(to_duplicate);
+                            $('body').append(form);
+                            form.submit();
+
+                        }
+                    }
+                });
+            }
+        });
+
+        /**
+         * Copy methods
+         */
+        $(document).on('click', 'button#copy_layers_field', function (evt) {
+            let button = $('button#copy_layers_field');
+            confirm({
+                title: "<?= __("Copy layers configuration?") ?>",
+                content: "<?= __("The layers configuration of the subcategories will be replaced by the layers configuration of the category ") ?>"
+                    + "<b>"
+                    + button.attr('category-name')
+                    + "</b>.<br/><br/>"
+                    + "<i>Note that this operation can take a long time.</i>",
+                actions: {
+                    confirm: function () {
+                        let form = $('<form>').attr('action', '<?= $block->getUrl('elasticsearch/category/copy') ?>').attr('method', 'get');
+                        let from = $('<input>').attr('name', 'from').val(button.attr('category-id'));
+                        form.append(from);
+                        $('body').append(form);
+                        form.submit();
+                    }
+                }
+            });
+        });
+    });
+
+</script>

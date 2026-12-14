@@ -1,0 +1,30 @@
+<script>
+    require(['jquery'], function ($) {
+
+        var customIndexSettings = CodeMirror.fromTextArea($('#wyomind_elasticsearchcore_index_settings_index_settings')[0], {
+            matchBrackets: true,
+            mode: "application/json",
+            indentUnit: 2,
+            indentWithTabs: false,
+            lineWrapping: true,
+            lineNumbers: true,
+            styleActiveLine: true,
+            autoRefresh: true,
+            readOnly: <?= /* noEscape */ $block->getData('inherit') ? "'nocursor'" : 'false' ?>
+        });
+
+        <?php if ($block->getData('inherit')) : ?>
+        $('#row_wyomind_elasticsearchcore_index_settings_index_settings .CodeMirror-scroll').addClass('readonly');
+        <?php endif; ?>
+
+        $(document).on('change', '#wyomind_elasticsearchcore_index_settings_index_settings_inherit', function () {
+            if ($('#wyomind_elasticsearchcore_index_settings_index_settings_inherit').prop('checked')) {
+                customIndexSettings.setOption('readOnly', 'nocursor');
+                $('#row_wyomind_elasticsearchcore_index_settings_index_settings .CodeMirror-scroll').addClass('readonly');
+            } else {
+                customIndexSettings.setOption('readOnly', false);
+                $('#row_wyomind_elasticsearchcore_index_settings_index_settings .CodeMirror-scroll').removeClass('readonly');
+            }
+        });
+    });
+</script>

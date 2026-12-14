@@ -1,0 +1,517 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="mm_webforms_form" resource="default" engine="innodb" comment="WebForms Forms">
+
+        <!-- Information -->
+        <column xsi:type="int" name="form_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Form Name"/>
+        <column xsi:type="varchar" name="code" nullable="true" length="255" comment="Form Code"/>
+        <column xsi:type="tinyint" name="is_menu_link_enabled" unsigned="true" nullable="false" default="0" comment="Add Form Link To Menu"/>
+        <column xsi:type="tinyint" name="is_active" unsigned="true" nullable="false" default="0" comment="Active Flag"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Update Time"/>
+
+        <!-- Form Texts -->
+        <column xsi:type="text" name="title" nullable="true" comment="Title"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Description"/>
+        <column xsi:type="text" name="success_text" nullable="true" comment="Success Text"/>
+        <column xsi:type="text" name="below_text" nullable="true" comment="Text Below The Form"/>
+        <column xsi:type="varchar" name="submit_button_text" nullable="true" length="255" comment="Submit Button Text"/>
+
+        <!-- General Settings -->
+        <column xsi:type="tinyint" name="is_url_parameters_accepted" unsigned="true" nullable="false" default="0" comment="Accept URL Parameters"/>
+        <column xsi:type="tinyint" name="is_survey" unsigned="true" nullable="false" default="0" comment="Survey mode"/>
+        <column xsi:type="text" name="redirect_url" nullable="true" comment="Redirect URL"/>
+        <column xsi:type="tinyint" name="is_success_session_displayed" unsigned="true" nullable="false" default="0" comment="Add Success Session Message On Redirection"/>
+        <column xsi:type="tinyint" name="is_approval_controls_enabled" unsigned="true" nullable="false" default="0" comment="Enable Result Approval Controls"/>
+        <column xsi:type="tinyint" name="is_approval_notification_enabled" unsigned="true" nullable="false" default="0" comment="Enable Result Approval Notifications"/>
+        <column xsi:type="varchar" name="approval_notification_bcc" nullable="true" length="255" comment="BCC Approval Email"/>
+        <column xsi:type="int" name="approval_notification_notapproved_template_id" unsigned="true" nullable="false" default="0" comment="Not Approved Result Notification Template"/>
+        <column xsi:type="int" name="approval_notification_approved_template_id" unsigned="true" nullable="false" default="0" comment="Approved Result Notification Template"/>
+        <column xsi:type="int" name="approval_notification_completed_template_id" unsigned="true" nullable="false" default="0" comment="Completed Result Notification Template"/>
+        <column xsi:type="varchar" name="captcha_mode" nullable="false" length="40" default="default" comment="Captcha Mode"/>
+        <column xsi:type="int" name="files_upload_limit" unsigned="true" nullable="false" default="0" comment="Files Upload Limit"/>
+        <column xsi:type="int" name="images_upload_limit" unsigned="true" nullable="false" default="0" comment="Images Upload Limit"/>
+        <column xsi:type="tinyint" name="is_enable_auto_save" unsigned="true" nullable="false" default="0" comment="Save Form Data On Reload"/>
+
+        <!-- Design Settings -->
+        <column xsi:type="varchar" name="template" nullable="false" length="100" default="form/default.phtml" comment="From Template"/>
+        <column xsi:type="text" name="css_class" nullable="true" comment="CSS Class"/>
+        <column xsi:type="text" name="css_style" nullable="true" comment="CSS Style"/>
+        <column xsi:type="tinyint" name="is_displayed_after_submission" unsigned="true" nullable="false" default="0" comment="Display Form After Successful Submission"/>
+        <column xsi:type="tinyint" name="is_scrolled_after_submission" unsigned="true" nullable="false" default="0" comment="Scroll To The Top Of Success Message After Form Submission"/>
+        <column xsi:type="tinyint" name="is_async_loaded" unsigned="true" nullable="false" default="0" comment="Load Form Asynchronously With Ajax Request To Fix Full Page Caching Issues"/>
+        <column xsi:type="varchar" name="submit_button_position" nullable="true" length="255" comment="Submit Button Position"/>
+        <column xsi:type="varchar" name="submit_button_size" nullable="true" length="255" comment="Submit Button Size"/>
+        <column xsi:type="tinyint" name="is_enable_pre_submit_review" unsigned="true" nullable="false" default="0" comment="Review Before Submit"/>
+
+        <!-- E-mail Settings -->
+        <column xsi:type="tinyint" name="is_email_header_enabled" unsigned="true" nullable="false" default="0" comment="Add Header To The E-mail"/>
+        <column xsi:type="int" name="email_reply_template_id" unsigned="true" nullable="false" default="0" comment="Reply Template"/>
+        <column xsi:type="int" name="admin_email_reply_template_id" unsigned="true" nullable="false" default="0" comment="Admin Reply Template"/>
+        <column xsi:type="tinyint" name="is_admin_notification_enabled" unsigned="true" nullable="false" default="0" comment="Send Admin Notification"/>
+        <column xsi:type="int" name="admin_notification_template_id" unsigned="true" nullable="false" default="0" comment="Admin Notification Template"/>
+        <column xsi:type="varchar" name="admin_notification_sender_name" nullable="true" length="255" comment="Admin Notification Sender Name"/>
+        <column xsi:type="text" name="admin_notification_sender_email" nullable="true" comment="Admin Notification Sender Email"/>
+        <column xsi:type="varchar" name="admin_notification_email" nullable="true" length="255" comment="Admin Notification E-mail Address"/>
+        <column xsi:type="varchar" name="admin_notification_bcc" nullable="true" length="255" comment="Blind Carbon Copy Of Customer Notification"/>
+        <column xsi:type="tinyint" name="is_admin_notification_attachment_enabled" unsigned="true" nullable="false" default="0" comment="Attach Files To Admin Notifications"/>
+        <column xsi:type="tinyint" name="is_customer_notification_enabled" unsigned="true" nullable="false" default="0" comment="Send Customer Notification"/>
+        <column xsi:type="int" name="customer_notification_template_id" unsigned="true" nullable="false" default="0" comment="Customer Notification Template"/>
+        <column xsi:type="varchar" name="customer_notification_sender_name" nullable="true" length="255" comment="Sender Name For Customer E-mail"/>
+        <column xsi:type="text" name="customer_notification_reply_to" nullable="true" comment="Reply-to E-mail Address For Customer"/>
+        <column xsi:type="varchar" name="customer_notification_bcc" nullable="true" length="255" comment="Blind Carbon Copy Of Customer Notification"/>
+        <column xsi:type="tinyint" name="is_customer_notification_attachment_enabled" unsigned="true" nullable="false" default="0" comment="Attach Files To Customer Notifications"/>
+        <column xsi:type="text" name="customer_notification_attachments_serialized" nullable="true" comment="Attached Files For Customer In JSON"/>
+
+        <!-- Access Settings -->
+        <column xsi:type="tinyint" name="is_customer_access_limited" unsigned="true" nullable="false" default="0" comment="Enable Access Controls"/>
+        <column xsi:type="text" name="access_groups_serialized" nullable="true" comment="Access Groups In JSON"/>
+        <column xsi:type="tinyint" name="is_customer_dashboard_enabled" unsigned="true" nullable="false" default="0" comment="Enable Customer Dashboard Controls"/>
+        <column xsi:type="text" name="dashboard_groups_serialized" nullable="true" comment="Dashboard Groups In JSON"/>
+        <column xsi:type="text" name="customer_result_permissions_serialized" nullable="true" comment="Customer Result Permissions In JSON"/>
+        <column xsi:type="tinyint" name="is_frontend_download_allowed" unsigned="true" nullable="false" default="0" comment="Frontend Download Allowed Flag"/>
+
+        <!-- SEO Settings -->
+        <column xsi:type="text" name="url_key" nullable="true" comment="Key For URL Rewrite"/>
+        <column xsi:type="varchar" name="meta_title" nullable="true" length="255" comment="View Page Meta Title"/>
+        <column xsi:type="text" name="meta_keywords" nullable="true" comment="View Page Meta Keywords"/>
+        <column xsi:type="text" name="meta_description" nullable="true" comment="View Page Meta Description"/>
+
+        <!-- Data Cleanup Settings -->
+        <column xsi:type="tinyint" name="is_submissions_not_stored" unsigned="true" nullable="false" default="0" comment="Do Not Store Submissions"/>
+        <column xsi:type="tinyint" name="is_cleanup_enabled" unsigned="true" nullable="false" default="0" comment="Enable Automatic Cleanup"/>
+        <column xsi:type="int" name="cleanup_period" unsigned="true" nullable="true" comment="Cleanup Period"/>
+        <column xsi:type="tinyint" name="is_files_cleanup_enabled" unsigned="true" nullable="false" default="0" comment="Enable Automatic Files Cleanup"/>
+        <column xsi:type="int" name="files_cleanup_period" unsigned="true" nullable="true" comment="Files Cleanup Period"/>
+
+        <!-- Form Scripts -->
+        <column xsi:type="text" name="on_load_script" nullable="true" comment="On Load Script"/>
+        <column xsi:type="text" name="after_submission_script" nullable="true" comment="After Submission Script"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="form_id"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_fieldset" resource="default" engine="innodb" comment="WebForms Fieldsets">
+
+        <!-- Information -->
+        <column xsi:type="int" name="fieldset_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="form_id" unsigned="true" nullable="false" comment="Form ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Fieldset Name"/>
+        <column xsi:type="int" name="position" unsigned="true" nullable="false" default="0" comment="Position"/>
+        <column xsi:type="tinyint" name="is_active" unsigned="true" nullable="false" default="0" comment="Active Flag"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Update Time"/>
+
+        <!-- Design -->
+        <column xsi:type="tinyint" name="is_label_hidden" unsigned="true" nullable="false" default="0" comment="Hide Label"/>
+        <column xsi:type="text" name="width_proportion_lg" nullable="true" comment="Large Screen Width"/>
+        <column xsi:type="text" name="width_proportion_md" nullable="true" comment="Medium Screen Width"/>
+        <column xsi:type="text" name="width_proportion_sm" nullable="true" comment="Small Screen Width"/>
+        <column xsi:type="tinyint" name="is_displayed_in_new_row_lg" unsigned="true" nullable="false" default="0" comment="Large Screen Start New Row"/>
+        <column xsi:type="tinyint" name="is_displayed_in_new_row_md" unsigned="true" nullable="false" default="0" comment="Medium Screen Start New Row"/>
+        <column xsi:type="tinyint" name="is_displayed_in_new_row_sm" unsigned="true" nullable="false" default="0" comment="Small Screen Start New Row"/>
+
+        <!-- CSS -->
+        <column xsi:type="text" name="css_class" nullable="true" comment="CSS Class"/>
+        <column xsi:type="text" name="css_style" nullable="true" comment="CSS Style"/>
+
+        <!-- Results / Notifications Settings -->
+        <column xsi:type="tinyint" name="is_name_displayed_in_result" unsigned="true" nullable="false" default="1" comment="Display Fieldset Name In Results Overview And Notifications"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="fieldset_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FIELDSET_FORM_ID_MM_WEBFORMS_FORM_FORM_ID"
+                    table="mm_webforms_fieldset" column="form_id"
+                    referenceTable="mm_webforms_form" referenceColumn="form_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+
+    <table name="mm_webforms_field" resource="default" engine="innodb" comment="WebForms Fields">
+
+        <!-- Information -->
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="form_id" unsigned="true" nullable="false" comment="Form ID"/>
+        <column xsi:type="int" name="fieldset_id" unsigned="true" nullable="true" comment="Fieldset ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Field Name"/>
+        <column xsi:type="varchar" name="type" nullable="false" length="100" comment="Field Type"/>
+        <column xsi:type="varchar" name="code" nullable="true" length="255" comment="Field Code"/>
+        <column xsi:type="text" name="result_label" nullable="true" comment="Result Label"/>
+        <column xsi:type="text" name="comment" nullable="true" comment="Comment"/>
+        <column xsi:type="text" name="type_attributes_serialized" nullable="true" comment="Type Attributes In JSON"/>
+        <column xsi:type="tinyint" name="is_email_subject" unsigned="true" nullable="false" default="0" comment="Use Field As Email Subject"/>
+        <column xsi:type="tinyint" name="is_required" unsigned="true" nullable="false" default="0" comment="Required"/>
+        <column xsi:type="text" name="validation_required_message" nullable="true" comment="Required Message"/>
+        <column xsi:type="int" name="position" unsigned="true" nullable="false" default="0" comment="Position"/>
+        <column xsi:type="tinyint" name="is_active" unsigned="true" nullable="false" default="0" comment="Active Flag"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Update Time"/>
+
+        <!-- Design -->
+        <column xsi:type="tinyint" name="is_label_hidden" unsigned="true" nullable="false" default="0" comment="Hide Label"/>
+        <column xsi:type="text" name="custom_attributes" nullable="true" comment="Custom Attributes"/>
+        <column xsi:type="text" name="width_proportion_lg" nullable="true" comment="Large Screen Width"/>
+        <column xsi:type="text" name="width_proportion_md" nullable="true" comment="Medium Screen Width"/>
+        <column xsi:type="text" name="width_proportion_sm" nullable="true" comment="Small Screen Width"/>
+        <column xsi:type="tinyint" name="is_displayed_in_new_row_lg" unsigned="true" nullable="false" default="0" comment="Large Screen Start New Row"/>
+        <column xsi:type="tinyint" name="is_displayed_in_new_row_md" unsigned="true" nullable="false" default="0" comment="Medium Screen Start New Row"/>
+        <column xsi:type="tinyint" name="is_displayed_in_new_row_sm" unsigned="true" nullable="false" default="0" comment="Small Screen Start New Row"/>
+        <column xsi:type="text" name="css_container_class" nullable="true" comment="CSS Class For Container"/>
+        <column xsi:type="text" name="css_input_class" nullable="true" comment="CSS Class For Input"/>
+        <column xsi:type="text" name="css_input_style" nullable="true" comment="CSS Style For Input"/>
+        <column xsi:type="varchar" name="display_in_result" nullable="true" length="10" default="on" comment="Display Field In Results Overview And Notifications"/>
+        <column xsi:type="text" name="browser_autocomplete" nullable="true" comment="Browser Autocomplete"/>
+
+        <!-- Validation -->
+        <column xsi:type="tinyint" name="is_unique" unsigned="true" nullable="false" default="0" comment="Validate Unique"/>
+        <column xsi:type="text" name="unique_validation_message" nullable="true" comment="Validate Unique Message"/>
+        <column xsi:type="int" name="min_length" unsigned="true" nullable="false" default="0" comment="Minimum Length"/>
+        <column xsi:type="text" name="min_length_validation_message" nullable="true" comment="Minimum Length Error Message"/>
+        <column xsi:type="int" name="max_length" unsigned="true" nullable="false" default="0" comment="Maximum Length"/>
+        <column xsi:type="text" name="max_length_validation_message" nullable="true" comment="Maximum Length Error Message"/>
+        <column xsi:type="text" name="regex_validation_pattern" nullable="true" comment="Validation RegExp"/>
+        <column xsi:type="text" name="regex_validation_message" nullable="true" comment="Validation RegExp Error Message"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="field_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FIELD_FORM_ID_MM_WEBFORMS_FORM_FORM_ID"
+                    table="mm_webforms_field" column="form_id"
+                    referenceTable="mm_webforms_form" referenceColumn="form_id"
+                    onDelete="CASCADE"
+        />
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FIELD_FIELDSET_ID_MM_WEBFORMS_FIELDSET_FIELDSET_ID"
+                    table="mm_webforms_field" column="fieldset_id"
+                    referenceTable="mm_webforms_fieldset" referenceColumn="fieldset_id"
+                    onDelete="SET NULL"
+        />
+    </table>
+
+    <table name="mm_webforms_logic" resource="default" engine="innodb" comment="WebForms Logic">
+        <column xsi:type="int" name="logic_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" comment="Field ID"/>
+        <column xsi:type="varchar" name="logic_condition" nullable="false" length="20" default="equal" comment="Condition"/>
+        <column xsi:type="varchar" name="action" nullable="false" length="20" default="show" comment="Action"/>
+        <column xsi:type="varchar" name="aggregation" nullable="false" length="20" default="any" comment="Aggregation"/>
+        <column xsi:type="tinyint" name="is_active" unsigned="true" nullable="false" default="0" comment="Active Flag"/>
+        <column xsi:type="text" name="value_serialized" nullable="true" comment="Values In JSON"/>
+        <column xsi:type="text" name="target_serialized" nullable="true" comment="Targets In JSON"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Update Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="logic_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_LOGIC_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID"
+                    table="mm_webforms_logic" column="field_id"
+                    referenceTable="mm_webforms_field" referenceColumn="field_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+
+    <table name="mm_webforms_result" resource="default" engine="innodb" comment="WebForms Results">
+        <column xsi:type="int" name="result_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="form_id" unsigned="true" nullable="false" comment="Form ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" comment="Store ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" comment="Customer ID"/>
+        <column xsi:type="varchar" name="customer_ip" nullable="true" length="255" comment="Customer IP"/>
+        <column xsi:type="text" name="submitted_from_serialized" nullable="true" comment="Submitted From Info In JSON"/>
+        <column xsi:type="text" name="referrer_page" nullable="true" comment="Referrer Page URL"/>
+        <column xsi:type="smallint" name="approved" nullable="false" default="0" comment="Approved Status"/>
+        <column xsi:type="tinyint" name="is_replied" nullable="false" default="0" comment="Is Replied"/>
+        <column xsi:type="tinyint" name="is_read" nullable="false" default="0" comment="Is Read"/>
+        <column xsi:type="tinyint" name="is_need_notification" nullable="false" default="0" comment="Is Need Notification"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Update Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="result_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_RESULT_FORM_ID_MM_WEBFORMS_FORM_FORM_ID"
+                    table="mm_webforms_result" column="form_id"
+                    referenceTable="mm_webforms_form" referenceColumn="form_id"
+                    onDelete="CASCADE"
+        />
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_RESULT_STORE_ID_STORE_STORE_ID"
+                    table="mm_webforms_result" column="store_id"
+                    referenceTable="store" referenceColumn="store_id"
+                    onDelete="SET NULL"
+        />
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_RESULT_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID"
+                    table="mm_webforms_result" column="customer_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id"
+                    onDelete="NO ACTION"
+        />
+    </table>
+
+    <table name="mm_webforms_result_value" resource="default" engine="innodb" comment="WebForms Results">
+        <column xsi:type="int" name="result_value_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="result_id" unsigned="true" nullable="false" comment="Result ID"/>
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" comment="Field ID"/>
+        <column xsi:type="text" name="value" nullable="true" comment="Value"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="result_value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_RESULT_VALUE_RESULT_ID_MM_WEBFORMS_RESULT_RESULT_ID"
+                    table="mm_webforms_result_value" column="result_id"
+                    referenceTable="mm_webforms_result" referenceColumn="result_id"
+                    onDelete="CASCADE"
+        />
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_RESULT_VALUE_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID"
+                    table="mm_webforms_result_value" column="field_id"
+                    referenceTable="mm_webforms_field" referenceColumn="field_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+
+    <table name="mm_webforms_message" resource="default" engine="innodb" comment="WebForms Message">
+        <column xsi:type="int" name="message_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="result_id" unsigned="true" nullable="false" comment="Result ID"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="true" comment="User ID"/>
+        <column xsi:type="text" name="message" nullable="true" comment="Message"/>
+        <column xsi:type="varchar" name="author" nullable="true" length="100" comment="Author"/>
+        <column xsi:type="tinyint" name="is_customer_emailed" unsigned="true" nullable="false" default="0" comment="Customer E-mailed"/>
+        <column xsi:type="tinyint" name="is_from_customer" unsigned="true" nullable="false" default="0" comment="Customer E-mailed"/>
+        <column xsi:type="tinyint" name="is_read" unsigned="true" nullable="false" default="0" comment="Is Read"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="message_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_MESSAGE_RESULT_ID_MM_WEBFORMS_RESULT_RESULT_ID"
+                    table="mm_webforms_message" column="result_id"
+                    referenceTable="mm_webforms_result" referenceColumn="result_id"
+                    onDelete="CASCADE"
+        />
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_MESSAGE_USER_ID_ADMIN_USER_USER_ID"
+                    table="mm_webforms_message" column="user_id"
+                    referenceTable="admin_user" referenceColumn="user_id"
+                    onDelete="SET NULL"
+        />
+    </table>
+
+    <table name="mm_webforms_store" resource="default" engine="innodb" comment="WebForms Store Data">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="varchar" name="entity_type" nullable="true" length="10" comment="Entity Type"/>
+        <column xsi:type="text" name="store_data_serialized" nullable="true" comment="Data In JSON"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_STORE_STORE_ID_STORE_STORE_ID"
+                    table="mm_webforms_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id"
+                    onDelete="CASCADE"
+        />
+        <constraint xsi:type="unique" referenceId="MM_WEBFORMS_STORE_STORE_ID_ENTITY_ID_ENTITY_TYPE">
+            <column name="store_id"/>
+            <column name="entity_id"/>
+            <column name="entity_type"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_quickresponse_category" resource="default" engine="innodb" comment="WebForms Quickresponse categories">
+        <column xsi:type="int" name="quickresponse_category_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Quickresponse Category Name"/>
+        <column xsi:type="int" name="position" unsigned="true" nullable="false" default="0" comment="Position"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="quickresponse_category_id"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_quickresponse" resource="default" engine="innodb" comment="WebForms Quickresponses">
+        <column xsi:type="int" name="quickresponse_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="quickresponse_category_id" unsigned="true" nullable="true" comment="Quickresponse Category ID"/>
+        <column xsi:type="text" name="title" nullable="true" comment="Title"/>
+        <column xsi:type="text" name="message" nullable="true" comment="Message"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Update Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="quickresponse_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_QUICKRESPONSE_CATEGORY_ID_MM_WEBFORMS_QUICKRESPONSE_CATEGORY_CATEGORY_ID"
+                    table="mm_webforms_quickresponse" column="quickresponse_category_id"
+                    referenceTable="mm_webforms_quickresponse_category" referenceColumn="quickresponse_category_id"
+                    onDelete="SET NULL"
+        />
+    </table>
+
+    <table name="mm_webforms_statistics" resource="default" engine="innodb" comment="WebForms Statistics">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="varchar" name="entity_type" nullable="false" length="10" comment="Entity Type"/>
+        <column xsi:type="varchar" name="code" nullable="false" length="255" comment="Code"/>
+        <column xsi:type="text" name="value" nullable="true" comment="Value"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MM_WEBFORMS_STATISTICS_ENTITY_ID_ENTITY_TYPE_CODE">
+            <column name="entity_id"/>
+            <column name="entity_type"/>
+            <column name="code"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_tmp_file_dropzone" resource="default" engine="innodb" comment="WebForms Message Dropzone Files">
+        <column xsi:type="int" name="tmp_file_dropzone_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" comment="Field ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="hash" nullable="false" length="255" comment="Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tmp_file_dropzone_id"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_tmp_file_message" resource="default" engine="innodb" comment="WebForms Message Temp Files">
+        <column xsi:type="int" name="tmp_file_message_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="hash" nullable="false" length="255" comment="Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tmp_file_message_id"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_tmp_file_gallery" resource="default" engine="innodb" comment="WebForms Gallery Temp Files">
+        <column xsi:type="int" name="tmp_file_gallery_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="true" comment="Field ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="hash" nullable="false" length="255" comment="Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tmp_file_gallery_id"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_tmp_file_customer_notification" resource="default" engine="innodb" comment="WebForms Customer Notification Temp Files">
+        <column xsi:type="int" name="tmp_file_customer_notification_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="form_id" unsigned="true" nullable="true" comment="Form ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="hash" nullable="false" length="255" comment="Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tmp_file_customer_notification_id"/>
+        </constraint>
+    </table>
+
+    <table name="mm_webforms_file_dropzone" resource="default" engine="innodb" comment="WebForms Dropzone Files">
+        <column xsi:type="int" name="file_dropzone_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="result_id" unsigned="true" nullable="false" comment="Result ID"/>
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" comment="Field ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="link_hash" nullable="false" length="255" comment="Link Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="file_dropzone_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FILE_DROPZONE_RESULT_ID_MM_WEBFORMS_RESULT_RESULT_ID"
+                    table="mm_webforms_file_dropzone" column="result_id"
+                    referenceTable="mm_webforms_result" referenceColumn="result_id"
+                    onDelete="CASCADE"
+        />
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FILE_DROPZONE_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID"
+                    table="mm_webforms_file_dropzone" column="field_id"
+                    referenceTable="mm_webforms_field" referenceColumn="field_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+
+    <table name="mm_webforms_file_message" resource="default" engine="innodb" comment="WebForms Message Files">
+        <column xsi:type="int" name="file_message_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="message_id" unsigned="true" nullable="false" comment="Message ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="link_hash" nullable="false" length="255" comment="Link Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="file_message_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FILE_MESSAGE_MESSAGE_ID_MM_WEBFORMS_MESSAGE_MESSAGE_ID"
+                    table="mm_webforms_file_message" column="message_id"
+                    referenceTable="mm_webforms_message" referenceColumn="message_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+
+    <table name="mm_webforms_file_gallery" resource="default" engine="innodb" comment="WebForms Gallery Files">
+        <column xsi:type="int" name="file_gallery_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="field_id" unsigned="true" nullable="false" comment="Field ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="link_hash" nullable="false" length="255" comment="Link Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="file_gallery_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FILE_GALLERY_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID"
+                    table="mm_webforms_file_gallery" column="field_id"
+                    referenceTable="mm_webforms_field" referenceColumn="field_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+
+    <table name="mm_webforms_file_customer_notification" resource="default" engine="innodb" comment="WebForms Customer Notification Files">
+        <column xsi:type="int" name="file_customer_notification_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="form_id" unsigned="true" nullable="true" comment="Form ID"/>
+        <column xsi:type="text" name="name" nullable="false" comment="File Name"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="true" comment="File Size"/>
+        <column xsi:type="varchar" name="mime_type" nullable="false" length="255" comment="Mime Type"/>
+        <column xsi:type="text" name="path" nullable="false" comment="File Path"/>
+        <column xsi:type="varchar" name="link_hash" nullable="false" length="255" comment="Link Hash"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="file_customer_notification_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MM_WEBFORMS_FILE_CUSTOMER_NOTIFICATION_FORM_ID_MM_WEBFORMS_FORM_FORM_ID"
+                    table="mm_webforms_file_customer_notification" column="form_id"
+                    referenceTable="mm_webforms_form" referenceColumn="form_id"
+                    onDelete="CASCADE"
+        />
+    </table>
+</schema>

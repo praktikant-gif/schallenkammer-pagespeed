@@ -1,0 +1,16 @@
+<div class="mst-seo-content__component-template-syntax-wrapper" style="display: none">
+    <h4>Template variables <small><a href="https://mirasvit.com/docs/module-seo/current/seo/variables"
+                                     aria-label="Learn more about template variables"
+                                     style="font-weight: 400" target="_blank">learn more</a></small></h4>
+    <small translate="'Double click on a variable to insert it into the field'"></small>
+    <div class="close">&times;</div>
+    <ol data-bind="foreach: scopeData">
+        <li class="_entity">
+	    <strong text="label"></strong>
+
+            <ul data-bind="foreach: vars">
+		<li class="_variable">[<span text="$data"></span>]</li>
+            </ul>
+        </li>
+    </ol>
+</div>

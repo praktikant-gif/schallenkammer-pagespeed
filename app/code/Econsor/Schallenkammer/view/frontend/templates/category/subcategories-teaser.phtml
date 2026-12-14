@@ -1,0 +1,33 @@
+<?php
+$subcategories = $this->getCurrentSubcategories();
+?>
+<div class="sub-cats">
+    <?php
+    foreach ($subcategories as $currentCategory) {
+        $name = $currentCategory->getName();
+        $categoryUrl = $currentCategory->getUrl();
+        $description = $currentCategory->getDescription();
+        $imageUrl = $currentCategory->getImageUrl();
+        $_imgHtml = '';
+        ?>
+    <div class="sub-cat">
+        <div class="text">
+            <h3>
+                <?php echo $name; ?>
+            </h3>
+            <?php echo $description; ?>
+            <a class='action primary' href='<?php echo $categoryUrl; ?>'>
+                <?php echo $name; ?>
+            </a>
+        </div>
+        <?php
+        if ($_imgUrl = $currentCategory->getImageUrl()) {
+            $_imgHtml = '<img src="' . $_imgUrl . '" />';
+            /* @escapeNotVerified */
+            echo '<a href="' . $categoryUrl . '" title="' . $name . '" class="subcategory-image">' . $_imgHtml . '</a>';
+        }
+        ?>
+    </div>
+    <?php
+    } ?>
+</div>

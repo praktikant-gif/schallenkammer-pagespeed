@@ -1,0 +1,397 @@
+{
+    "mm_webforms_form": {
+        "column": {
+            "form_id": true,
+            "name": true,
+            "code": true,
+            "is_menu_link_enabled": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true,
+            "title": true,
+            "description": true,
+            "success_text": true,
+            "below_text": true,
+            "submit_button_text": true,
+            "is_url_parameters_accepted": true,
+            "is_survey": true,
+            "redirect_url": true,
+            "is_success_session_displayed": true,
+            "is_approval_controls_enabled": true,
+            "is_approval_notification_enabled": true,
+            "approval_notification_bcc": true,
+            "approval_notification_notapproved_template_id": true,
+            "approval_notification_approved_template_id": true,
+            "approval_notification_completed_template_id": true,
+            "captcha_mode": true,
+            "files_upload_limit": true,
+            "images_upload_limit": true,
+            "is_enable_auto_save": true,
+            "template": true,
+            "css_class": true,
+            "css_style": true,
+            "is_displayed_after_submission": true,
+            "is_scrolled_after_submission": true,
+            "is_async_loaded": true,
+            "submit_button_position": true,
+            "submit_button_size": true,
+            "is_enable_pre_submit_review": true,
+            "is_email_header_enabled": true,
+            "email_reply_template_id": true,
+            "admin_email_reply_template_id": true,
+            "is_admin_notification_enabled": true,
+            "admin_notification_template_id": true,
+            "admin_notification_sender_name": true,
+            "admin_notification_sender_email": true,
+            "admin_notification_email": true,
+            "admin_notification_bcc": true,
+            "is_admin_notification_attachment_enabled": true,
+            "is_customer_notification_enabled": true,
+            "customer_notification_template_id": true,
+            "customer_notification_sender_name": true,
+            "customer_notification_reply_to": true,
+            "customer_notification_bcc": true,
+            "is_customer_notification_attachment_enabled": true,
+            "customer_notification_attachments_serialized": true,
+            "is_customer_access_limited": true,
+            "access_groups_serialized": true,
+            "is_customer_dashboard_enabled": true,
+            "dashboard_groups_serialized": true,
+            "customer_result_permissions_serialized": true,
+            "is_frontend_download_allowed": true,
+            "url_key": true,
+            "meta_title": true,
+            "meta_keywords": true,
+            "meta_description": true,
+            "is_submissions_not_stored": true,
+            "is_cleanup_enabled": true,
+            "cleanup_period": true,
+            "is_files_cleanup_enabled": true,
+            "files_cleanup_period": true,
+            "on_load_script": true,
+            "after_submission_script": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mm_webforms_fieldset": {
+        "column": {
+            "fieldset_id": true,
+            "form_id": true,
+            "name": true,
+            "position": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true,
+            "is_label_hidden": true,
+            "width_proportion_lg": true,
+            "width_proportion_md": true,
+            "width_proportion_sm": true,
+            "is_displayed_in_new_row_lg": true,
+            "is_displayed_in_new_row_md": true,
+            "is_displayed_in_new_row_sm": true,
+            "css_class": true,
+            "css_style": true,
+            "is_name_displayed_in_result": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_FIELDSET_FORM_ID_MM_WEBFORMS_FORM_FORM_ID": true
+        }
+    },
+    "mm_webforms_field": {
+        "column": {
+            "field_id": true,
+            "form_id": true,
+            "fieldset_id": true,
+            "name": true,
+            "type": true,
+            "code": true,
+            "result_label": true,
+            "comment": true,
+            "type_attributes_serialized": true,
+            "is_email_subject": true,
+            "is_required": true,
+            "validation_required_message": true,
+            "position": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true,
+            "is_label_hidden": true,
+            "custom_attributes": true,
+            "width_proportion_lg": true,
+            "width_proportion_md": true,
+            "width_proportion_sm": true,
+            "is_displayed_in_new_row_lg": true,
+            "is_displayed_in_new_row_md": true,
+            "is_displayed_in_new_row_sm": true,
+            "css_container_class": true,
+            "css_input_class": true,
+            "css_input_style": true,
+            "display_in_result": true,
+            "browser_autocomplete": true,
+            "is_unique": true,
+            "unique_validation_message": true,
+            "min_length": true,
+            "min_length_validation_message": true,
+            "max_length": true,
+            "max_length_validation_message": true,
+            "regex_validation_pattern": true,
+            "regex_validation_message": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_FIELD_FORM_ID_MM_WEBFORMS_FORM_FORM_ID": true,
+            "MM_WEBFORMS_FIELD_FIELDSET_ID_MM_WEBFORMS_FIELDSET_FIELDSET_ID": true
+        }
+    },
+    "mm_webforms_logic": {
+        "column": {
+            "logic_id": true,
+            "field_id": true,
+            "logic_condition": true,
+            "action": true,
+            "aggregation": true,
+            "is_active": true,
+            "value_serialized": true,
+            "target_serialized": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_LOGIC_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID": true
+        }
+    },
+    "mm_webforms_result": {
+        "column": {
+            "result_id": true,
+            "form_id": true,
+            "store_id": true,
+            "customer_id": true,
+            "customer_ip": true,
+            "submitted_from_serialized": true,
+            "referrer_page": true,
+            "approved": true,
+            "is_replied": true,
+            "is_read": true,
+            "is_need_notification": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_RESULT_FORM_ID_MM_WEBFORMS_FORM_FORM_ID": true,
+            "MM_WEBFORMS_RESULT_STORE_ID_STORE_STORE_ID": true,
+            "MM_WEBFORMS_RESULT_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID": true
+        }
+    },
+    "mm_webforms_result_value": {
+        "column": {
+            "result_value_id": true,
+            "result_id": true,
+            "field_id": true,
+            "value": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_RESULT_VALUE_RESULT_ID_MM_WEBFORMS_RESULT_RESULT_ID": true,
+            "MM_WEBFORMS_RESULT_VALUE_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID": true
+        }
+    },
+    "mm_webforms_message": {
+        "column": {
+            "message_id": true,
+            "result_id": true,
+            "user_id": true,
+            "message": true,
+            "author": true,
+            "is_customer_emailed": true,
+            "is_from_customer": true,
+            "is_read": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_MESSAGE_RESULT_ID_MM_WEBFORMS_RESULT_RESULT_ID": true,
+            "MM_WEBFORMS_MESSAGE_USER_ID_ADMIN_USER_USER_ID": true
+        }
+    },
+    "mm_webforms_store": {
+        "column": {
+            "id": true,
+            "store_id": true,
+            "entity_id": true,
+            "entity_type": true,
+            "store_data_serialized": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_STORE_STORE_ID_STORE_STORE_ID": true,
+            "MM_WEBFORMS_STORE_STORE_ID_ENTITY_ID_ENTITY_TYPE": true
+        }
+    },
+    "mm_webforms_quickresponse_category": {
+        "column": {
+            "quickresponse_category_id": true,
+            "name": true,
+            "position": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mm_webforms_quickresponse": {
+        "column": {
+            "quickresponse_id": true,
+            "quickresponse_category_id": true,
+            "title": true,
+            "message": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_8A9B2F24212838FFB0A739A4C796428B": true
+        }
+    },
+    "mm_webforms_statistics": {
+        "column": {
+            "id": true,
+            "entity_id": true,
+            "entity_type": true,
+            "code": true,
+            "value": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_STATISTICS_ENTITY_ID_ENTITY_TYPE_CODE": true
+        }
+    },
+    "mm_webforms_tmp_file_dropzone": {
+        "column": {
+            "tmp_file_dropzone_id": true,
+            "field_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mm_webforms_tmp_file_message": {
+        "column": {
+            "tmp_file_message_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mm_webforms_tmp_file_gallery": {
+        "column": {
+            "tmp_file_gallery_id": true,
+            "field_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mm_webforms_tmp_file_customer_notification": {
+        "column": {
+            "tmp_file_customer_notification_id": true,
+            "form_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "mm_webforms_file_dropzone": {
+        "column": {
+            "file_dropzone_id": true,
+            "result_id": true,
+            "field_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "link_hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_FILE_DROPZONE_RESULT_ID_MM_WEBFORMS_RESULT_RESULT_ID": true,
+            "MM_WEBFORMS_FILE_DROPZONE_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID": true
+        }
+    },
+    "mm_webforms_file_message": {
+        "column": {
+            "file_message_id": true,
+            "message_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "link_hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_6B45BE7101CB29B7142702BB2207CC8E": true
+        }
+    },
+    "mm_webforms_file_gallery": {
+        "column": {
+            "file_gallery_id": true,
+            "field_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "link_hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_FILE_GALLERY_FIELD_ID_MM_WEBFORMS_FIELD_FIELD_ID": true
+        }
+    },
+    "mm_webforms_file_customer_notification": {
+        "column": {
+            "file_customer_notification_id": true,
+            "form_id": true,
+            "name": true,
+            "size": true,
+            "mime_type": true,
+            "path": true,
+            "link_hash": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MM_WEBFORMS_FILE_CSTR_NTFC_FORM_ID_MM_WEBFORMS_FORM_FORM_ID": true
+        }
+    }
+}

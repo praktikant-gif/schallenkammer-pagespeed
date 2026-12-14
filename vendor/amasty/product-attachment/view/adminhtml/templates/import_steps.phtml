@@ -1,0 +1,54 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Product Attachments Base for Magento 2
+ */
+/** @var \Amasty\ProductAttachment\Block\Adminhtml\Steps $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="steps-wizard amfile-steps-wizard">
+    <div data-role="steps-wizard-controls" class="steps-wizard-navigation">
+        <ul class="nav-bar">
+            <?php foreach ($block->getSteps() as $step => $caption): ?>
+                <li data-role="collapsible"
+                    data-bind="css: { 'active': <?= ($step === $block->getCurrentStep() ? 'true' : 'false') ?>}">
+                    <a href="#">
+                        <?= $escaper->escapeHtml($caption) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="nav-bar-outer-actions">
+                <div class="action-wrap" data-role="closeBtn">
+                    <button type="button"
+                            class="action-cancel action-tertiary"
+                            onclick="location.href = '<?= $escaper->escapeUrl($block->getImportListingUrl()) ?>'">
+                        <span><?= $escaper->escapeHtml(__('Cancel')) ?></span>
+                    </button>
+                </div>
+            <div class="action-wrap action-wrap-prev" data-role="step-wizard-prev">
+                <button type="button"
+                        class="action-default action-back-step"
+                        <?= ($block->getBackLink() ? '' : 'disabled="true"') ?>
+                        <?php if ($block->getBackLink()): ?>
+                            onclick="location.href='<?= $escaper->escapeUrl($block->getBackLink()) ?>'"
+                        <?php endif; ?>>
+                    <span><?= $escaper->escapeHtml(__('Back')) ?></span>
+                </button>
+            </div>
+            <div class="action-wrap action-wrap-next" data-role="step-wizard-next">
+                <button type="button"
+                        class="action-default action-primary action-next-step save"
+                        id="save"
+                        data-ui-id="save-button"
+                        <?= ($block->getNextLink() ? '' : 'disabled="true"') ?>
+                        <?php if ($block->getNextLink()): ?>
+                            onclick="location.href='<?= $escaper->escapeUrl($block->getNextLink()) ?>'"
+                        <?php endif; ?>>
+                    <span><?= $escaper->escapeHtml(__('Next')) ?></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

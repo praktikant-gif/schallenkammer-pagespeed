@@ -1,0 +1,103 @@
+<div class="custom-tier-price-container" data-role="tier-price-block">
+	<?php
+        $tierPrices = $this->getLayout()->createBlock('Magento\Catalog\Pricing\Render',
+            "product.price.tier",
+            [
+                'data' => [
+                    'price_render' => 'product.price.render.default',
+                    'price_type_code' => 'tier_price',
+                    'zone' => 'item_view'
+                ]
+            ]
+        )
+            ->toHtml();
+    $product = $block->getProduct();
+
+    $mengeneinheit = $product->getAttributeText('mengeneinheit');
+
+        if($tierPrices!='')
+        {
+            if($mengeneinheit!=null&&$mengeneinheit!='')
+            $tierPrices = str_replace('Stück', $mengeneinheit, $tierPrices);
+        }
+
+
+
+        $showTierPrices = $product->getPrice()>0;
+
+        if(!$showTierPrices)
+        {
+            $typeId = $product->getTypeId();
+            $typeInstance = $product->getTypeInstance();
+            if($typeId=='configurable')
+            {
+
+                $children = $typeInstance->getUsedProducts($product);
+                foreach($children as $child)
+                {
+
+                    if($child->getPrice()>0)$showTierPrices=true;
+                    break;
+                }
+            }
+            else if($typeId=='grouped')
+            {
+                $children = $typeInstance->getAssociatedProducts($product);
+                foreach($children as $child)
+                {
+                    if($child->getPrice()>0)$showTierPrices=true;
+                    break;
+                }
+
+            }
+
+        }
+
+        if($showTierPrices)
+        {
+            if($tierPrices == '')
+            {
+                ?>
+
+
+
+                <script type="text/x-magento-template" id="tier-prices-template">
+                    <table class="prices-tier items">
+                        <tr>
+                            <th><?= $block->escapeHtml(__($mengeneinheit??'Pieces')) ?></th>
+                            <th><?= $block->escapeHtml(__('Excl. Tax')) ?></th>
+                            <th><?= $block->escapeHtml(__('Incl. Tax')) ?></th>
+                        </tr>
+                        <% var exclPrice = ' <span class="price-wrapper price-excluding-tax"'
+                        + 'data-label="<?= $block->escapeHtml(__('Excl. Tax')) ?>">'
+                        + '<span class="price">&nbsp;%1</span>'
+                        + '</span>'
+                        %>
+                        <% _.each(tierPrices, function(item, key) { %>
+                        <tr class="item" data-key="<%= key %>">
+                            <td>
+                                <span class="item-qty"><% if (key > 0) { %><?= $block->escapeHtml(__('From ')) ?><% } %><%= item.qty %></span>
+                            </td>
+                            <td>
+                                <span class="price"><%= priceUtils.formatPrice(item['excl_tax_price'], currencyFormat) %> €</span>
+                            </td>
+                            <td>
+                                <span class="price"><%= priceUtils.formatPrice(item.price, currencyFormat) %> €</span>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </table>
+                </script>
+
+
+
+                <?php
+            }
+            else echo $tierPrices;
+        }
+
+
+		?>
+
+</div>
+

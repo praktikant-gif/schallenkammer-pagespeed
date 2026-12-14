@@ -1,0 +1,66 @@
+<?php
+
+$ecFieldValue = htmlspecialchars($this->getFieldValue());
+
+$om = \Magento\Framework\App\ObjectManager::getInstance();
+$customerSession = $om->create('Magento\Customer\Model\Session');
+$customer = $om->create('Magento\Customer\Model\CustomerFactory');
+$customerAddress = $om->create('Magento\Customer\Model\AddressFactory');
+
+if($customerSession->isLoggedIn()) {
+	$loadedCustomer = $customer->create()->load($customerSession->getCustomer()->getId());
+    $customerFromSession = $customerSession->getCustomer();
+
+    //customer data
+    $customerPrefix = $loadedCustomer->getPrefix();
+    $customerFirstname = $loadedCustomer->getFirstname(); 
+    $customerLastname = $loadedCustomer->getLastname();
+    $customerEmail = $loadedCustomer->getEmail();
+
+
+    //customer address data
+    $billingAddressId = $loadedCustomer->getDefaultBilling();
+    $billingAddress = $customerAddress->create()->load($billingAddressId);
+    $customerCompany = $billingAddress->getCompany();
+    $customerCountry = $billingAddress->getCountryId();
+    $customerStreet = $billingAddress->getStreet()[0];
+    $customerPostcode = $billingAddress->getPostcode();
+    $customerCity = $billingAddress->getCity();
+    $customerTelephone = $billingAddress->getTelephone();
+
+	if ($this->getFieldName() == "field[19]") { 
+		$ecFieldValue = $customerFirstname; 
+	} elseif($this->getFieldName() == "field[20]") { 
+		$ecFieldValue = $customerLastname;
+	} elseif($this->getFieldName() == "field[21]") { 
+		$ecFieldValue = $customerCompany;
+	} elseif($this->getFieldName() == "field[22]") {
+	 	$ecFieldValue = $customerStreet;
+	} elseif($this->getFieldName() == "field[23]") {
+		$ecFieldValue = $customerPostcode;
+	} elseif($this->getFieldName() == "field[24]") {
+		$ecFieldValue = $customerCity;
+	} elseif($this->getFieldName() == "field[26]") {
+		$ecFieldValue = $customerTelephone;
+	} elseif($this->getFieldName() == "field[25]") {
+		$ecFieldValue = $customerEmail;
+	} elseif($this->getFieldName() == "field[18]") {
+		$ecFieldValue = $customerPrefix;
+	}
+}
+
+
+?>
+
+<?php $placeholder = htmlspecialchars(trim($this->getPlaceholder())); ?>
+<input type='text' name='<?php echo $this->getFieldName() ?>' id='<?php echo $this->getFieldId() ?>'
+       class='<?php echo $this->getFieldClass() ?>' style='<?php echo $this->getFieldStyle() ?>'
+       value="<?php echo htmlspecialchars($ecFieldValue); ?>"
+       <?php if ($this->getField()->getHideLabel()) { ?>aria-label="<?php echo $this->getField()->getName() ?>"
+    <?php } else { ?> aria-labelledby="label_<?php echo $this->getFieldId() ?>" <?php } ?>
+       <?php if ($this->getField()->getRequired()) { ?>aria-required="true"<?php } ?>
+       <?php if ($this->getField()->getBrowserAutocomplete()) { ?>autocomplete="<?php echo $this->getField()->getBrowserAutocomplete() ?>" <?php } ?>
+       <?php if ($this->getField()->getType() == 'email'){ ?>onkeyup="if(this.value.search(' ')>=0){this.value = this.value.replace(' ','');}"<?php } ?>
+    <?php if ($this->getField()->getDisabled()) { ?> disabled <?php } ?>
+       placeholder="<?php echo $placeholder ?>" <?php echo htmlspecialchars($this->getField()->getCustomAttributes()) ?>
+/>

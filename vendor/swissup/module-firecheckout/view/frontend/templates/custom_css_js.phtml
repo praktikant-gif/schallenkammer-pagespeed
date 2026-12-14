@@ -1,0 +1,13 @@
+<?php $css = $block->getCss(); ?>
+<?php if ($css): ?>
+    <style type="text/css">
+        <?= /* @noEscape */ $css ?>
+    </style>
+<?php endif; ?>
+
+<?php $js = $block->getJs(); ?>
+<?php if ($js): ?>
+    <script>
+        <?= /* @noEscape */ $js ?>
+    </script>
+<?php endif; ?>

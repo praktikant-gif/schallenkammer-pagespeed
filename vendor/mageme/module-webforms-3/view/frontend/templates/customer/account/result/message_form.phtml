@@ -1,0 +1,120 @@
+<?php
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Block\Customer\Account\Result\MessageForm;
+use MageMe\WebForms\Config\CssOrder;
+use Magento\Framework\View\Element\Template;
+
+/** @var MessageForm $block */
+
+/** @var Template $editor */
+$editor = $this->getLayout()->createBlock('Magento\Framework\View\Element\Template',
+    null, [
+        'data' => [
+            'field_uid'       => 'mm-message'
+        ]
+    ])
+    ->setTemplate('MageMe_WebForms::form/element/field/type/wysiwyg/editor.phtml');
+?>
+
+<?= $block->getLayout()->createBlock(Init::class)->toHtml() ?>
+
+<div class="webforms-message-form">
+    <div class="block">
+        <div class="block-title">
+            <strong><?= __('Reply') ?></strong>
+        </div>
+        <div class="block-content">
+            <form id="<?= $block->getFormId() ?>" method="post" enctype="multipart/form-data"
+                  action="<?= $block->escapeUrl($block->getSubmitUrl()); ?>">
+                <input name="form_key" type="hidden" value=""/>
+                <fieldset class="fieldset" data-hasrequired="<?= __('* Required Fields') ?>">
+                    <div class="field required">
+                        <label class="label" for="mm-message"><span><?= __('Message') ?></span></label>
+                        <textarea id='mm-message'
+                                  name='message'
+                                  class='mm-message mceEditor validate-hidden'
+                                  data-validate="{'required-entry':true}" aria-required="true"
+                        ></textarea>
+                    </div>
+                    <div class="field">
+                        <input id="<?= $block->getDropzoneId() ?>"
+                               class="mm-message-attachment"
+                               type="file"
+                               name="<?= $block->getDropzoneName() ?>"
+                               data-uid="<?= $block->getDropzoneUid() ?>"/>
+                    </div>
+                </fieldset>
+                <div class="actions-toolbar">
+                    <div class="primary">
+                        <button type="submit" class="action submit primary"
+                                title="<?= __('Submit'); ?>">
+                            <span><?= __('Submit'); ?></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<?= $editor->toHtml(); ?>
+
+<script>
+    require(['MageMe_WebForms/js/dropzone', 'MageMe_WebForms/js/form-key'], function (Dropzone, getFormKey) {
+        new Dropzone({
+            uid: '<?= $block->getDropzoneUid() ?>',
+            url: '<?= $block->getDropzoneUrl()?>',
+            fieldId: '<?= $block->getDropzoneId()?>',
+            fieldName: '<?= $block->getDropzoneName()?>',
+            dropZoneText: '<?= $block->getDropzoneText()?>',
+            maxFiles: <?php var_export($block->getDropzoneMaxFiles())?>,
+            allowedSize: <?php var_export($block->getDropzoneAllowedSize())?>,
+            restrictedExtensions: <?= json_encode($block->getDropzoneRestrictedExtensions(), true); ?>,
+            containerId: "<?= $block->getFormId() ?>",
+            getFormKey: getFormKey
+        });
+
+    });
+</script>
+
+<script>
+    require([], function () {
+        <?php /* Preload validation */ ?>
+        document.body.addEventListener('touchstart', MageMe.WebForms.loadValidation, {once: true});
+        document.body.addEventListener('mouseover', MageMe.WebForms.loadValidation, {once: true});
+        const messageForm = document.getElementById('<?= $block->getFormId() ?>');
+        messageForm.onsubmit = (e) => {
+            e.preventDefault();
+            MageMe.WebForms.loadValidation().then(() => {
+                return MageMe.WebForms.formValidation(messageForm, {
+                    fieldWrapperClassName: 'control',
+                    messagesWrapperClassName: 'mm-error'
+                });
+            }).then(validator => {
+                return validator.validate();
+            }).then(() => {
+                messageForm.querySelector('button[type="submit"]').disabled = true;
+                messageForm.submit();
+            }).catch((er) => {
+                return false;
+            });
+        };
+    });
+</script>
+
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/file.css'); ?>',
+            '<?= CssOrder::FIELDS; ?>'
+        );
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/dropzone.css'); ?>',
+            '<?= CssOrder::FIELDS; ?>'
+        );
+    })();
+</script>

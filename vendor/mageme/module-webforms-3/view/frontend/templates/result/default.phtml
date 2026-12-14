@@ -1,0 +1,50 @@
+<?php
+/** @var \MageMe\WebForms\Block\Widget\Result $block */
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Config\CssOrder;
+use MageMe\WebForms\Model\Result;
+
+?>
+<?= $block->getLayout()->createBlock(Init::class)->toHtml() ?>
+
+<?php
+$_results = $block->getResultsCollection();
+if (count($_results)) {
+    ?>
+    <script>
+        (() => {
+            if (!window.MageMe || !MageMe.loader) {
+                return;
+            }
+            MageMe.loader.addCssOrdered(
+                '<?= $block->getViewFileUrl('MageMe_WebForms::css/result.css'); ?>',
+                '<?= CssOrder::OTHER; ?>'
+            );
+        })();
+    </script>
+    <div class="webforms-results">
+        <?= $block->getChildHtml('rating'); ?>
+
+        <?php
+        /** @var Result $result */
+        foreach ($_results as $result) {
+            ?>
+            <div class="webforms-results-block">
+                <h2><?= $block->formatDate($result->getCreatedAt()) ?></h2>
+                <?= $result->toHtml(['template' => 'result/view.phtml', 'header' => false ,
+                    'data' => [
+                            'image_width' => $block->getImageWidth(),
+                            'image_height' => $block->getImageHeight(),
+                            'image_link' => $block->getImageLink(),
+                    ]
+                ]); ?>
+            </div>
+            <?php
+        } // foreach results
+        ?>
+        <div class="toolbar bottom">
+            <?= $block->getChildHtml('toolbar') ?>
+        </div>
+    </div>
+<?php } ?>

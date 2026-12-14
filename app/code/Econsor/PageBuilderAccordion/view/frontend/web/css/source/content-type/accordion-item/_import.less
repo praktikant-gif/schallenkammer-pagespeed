@@ -1,0 +1,44 @@
+//
+//  Accordion item styles
+//  _____________________________________________
+@icons-pagebuilder__font-name: 'luma-icons';
+@border-color: #ddd!important;
+@border-width: 2px;
+
+#html-body [data-content-type="accordion-item"] {
+    padding: 0 !important;
+    margin-bottom: 1rem !important;
+    border: @border-width solid @border-color;
+    overflow: hidden;
+    &:last-child {
+        border-bottom: @border-width solid @border-color;
+    }
+
+    [data-role="collapsible"] {
+        position: relative;
+        font-weight: bold;
+        line-height: 1.1;
+        font-size: 1.4rem;
+        padding: 2rem 4rem;
+        background-color: #eee;
+
+        &::before {
+            position: absolute;
+            left: 1.2rem;
+            font-family: @icons-pagebuilder__font-name;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        &[aria-expanded="true"]::before {
+            content: '\e60f';
+        }
+
+        &[aria-expanded="false"]::before {
+            content: '\e61c';
+        }
+    }
+    [data-role="content"] [data-element="answer"] {
+        padding: 4rem;
+    }
+}

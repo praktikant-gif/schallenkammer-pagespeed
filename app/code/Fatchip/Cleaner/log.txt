@@ -1,0 +1,2 @@
+2026-04-09 15:45:12 - Orig file vendor/magento/module-theme/view/frontend/templates/page/js/require_js.phtml has been changed!
+2026-04-09 15:45:12 - Orig file vendor/magento/module-theme/view/frontend/templates/page/js/require_js.phtml has been replaced!

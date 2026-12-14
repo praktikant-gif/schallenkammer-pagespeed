@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+    </head>
+    <body>
+         <referenceBlock name="product.info.form.options">
+         	<block class="Magento\Catalog\Block\Product\View" name="product.custom.tierprice" template="Magento_Catalog::product/view/customTierPriceOutput.phtml" after="product.info.options.wrapper"/>
+         </referenceBlock>
+        <referenceBlock name="product.info.main">
+            <block class="Magento\Catalog\Block\Product\View" name="product.prominent.phone" template="Magento_Catalog::product/view/prominentPhoneNumber.phtml" after="product.add.form"/>
+        </referenceBlock>
+
+
+        <referenceBlock name="product.info.delivery" remove="true" />
+        <move element="product.info.sku" destination="page.main.title" after="-" />
+        <move element="product.info.overview" destination="page.main.title" after="product.info.sku" />
+
+        <referenceBlock name="product.info.details">
+            </referenceBlock>
+    </body>
+</page>

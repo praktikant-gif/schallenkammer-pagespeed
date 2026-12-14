@@ -1,0 +1,32 @@
+<?php
+/**
+ * @var Magento\Framework\View\Element\Template $block
+ */
+/** @var \Econsor\UpdateChildAttributes\ViewModel\JsonSerializer $jsonSerializer */
+$jsonSerializer = $block->getData('json_serializer');
+/** @var \Econsor\UpdateChildAttributes\ViewModel\ConfigProvider $configProvider */
+$configProvider = $block->getData('config_provider');
+/** @var \Econsor\UpdateChildAttributes\ViewModel\Product\View\AttributeValuesProvider $attributeValuesProvider */
+$attributeValuesProvider = $block->getData('attribute_values_provider');
+/** @var \Econsor\UpdateChildAttributes\ViewModel\Product\View\MainProductIdProvider $mainProductIdProvider */
+$mainProductIdProvider = $block->getData('main_product_id_provider')
+?>
+<?php if(
+    $configProvider->getIsEnabled() &&
+    (($attributeValues = $attributeValuesProvider->getAttributeValues()) && !empty($attributeValues)) &&
+    ($mainProductId = $mainProductIdProvider->getMainProductId())
+): 
+    ?>
+
+    <script type="text/x-magento-init">
+        {
+            ".child-update-frame": {
+                "<?= $block->getData('widget') ?>": {
+                    "mainProductId": <?= $mainProductId ?>,
+                    "attributes": <?= $jsonSerializer->serialize($configProvider->getAttributes()) ?>,
+                    "attributeValues": <?= $jsonSerializer->serialize($attributeValues) ?>
+                }
+            }
+        }
+    </script>
+<?php endif; ?>

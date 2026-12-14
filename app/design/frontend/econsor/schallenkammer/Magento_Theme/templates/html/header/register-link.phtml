@@ -1,0 +1,7 @@
+<?php if (!$block->getLoggedIn()): ?>
+    <div class="link cad controls-link register-new">
+      <a href="<?= $block->escapeUrl($block->getUrl('customer/account')) ?>" class="register-link text">
+        <span class="cad-label"><?= $block->escapeHtml(__('Anmelden')) ?></span>
+      </a>
+    </div>
+<?php endif; ?>

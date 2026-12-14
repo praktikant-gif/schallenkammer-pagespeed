@@ -1,0 +1,17 @@
+{
+    "name": "econsor/schallenkammer-debug",
+    "description": "Debug plugin for order placement",
+    "require": {
+        "php": "^7.4 || ^8.1"
+    },
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Econsor\\Schallenkammer\\Debug\\": ""
+        }
+    }
+}

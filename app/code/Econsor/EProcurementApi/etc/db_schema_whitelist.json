@@ -1,0 +1,14 @@
+{
+    "e_procurement_entries": {
+        "column": {
+            "entity_id": true,
+            "supplier_aid": true,
+            "e_class_nr": true,
+            "designation": true,
+            "version": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

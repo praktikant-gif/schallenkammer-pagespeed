@@ -1,0 +1,165 @@
+<?php
+/**
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+use Wyomind\ElasticsearchCore\Model\Indexer\AbstractIndexer;
+
+$userDefinedAnalyzers = str_replace("    ", " ", json_encode($block->getUserDefinedAnalyzers(), JSON_PRETTY_PRINT));
+$builtInAnalyzers = ["standard", "simple", "whitespace", "stop", "keyword", "pattern", "fingerprint"];
+
+$samplePhrase = <<<PHRASE
+Joust Duffle Bag
+
+24-MB01
+
+<p>The sporty Joust Duffle Bag can't be beat - not in the gym, not on the luggage carousel, not anywhere. Big enough to haul a basketball or soccer ball and some sneakers with plenty of room to spare, it's ideal for athletes with places to go.</p>
+<ul>
+<li>Dual top handles.</li>
+<li>Adjustable shoulder strap.</li>
+<li>Full-length zipper.</li>
+<li>L 29" x W 13" x H 11".</li>
+</ul>
+PHRASE;
+
+
+?>
+
+<div class="test-search-toolbar admin__data-grid-filters-wrap _show">
+    <fieldset class="admin__fieldset admin__data-grid-filters">
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Custom Analyzers</span>
+            </label>
+            <div class="admin__form-field-control">
+                <textarea style="width:100%;height:300px" id="ta-analyzer"
+                          class="admin__control-text"><?= /* noEscape */ $userDefinedAnalyzers ?></textarea>
+            </div>
+        </div>
+
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Built-in Analyzers</span>
+            </label>
+            <div class="admin__form-field-control ta-built-in-analyzers">
+                <?php foreach (AbstractIndexer::LANGUAGES as $lang) : ?>
+                    <span class="ta-built-in-analyzer">
+                        <input id="ta-analyzer-<?= /* noEscape */ $lang ?>" type="checkbox"/>
+                        <label for="ta-analyzer-<?= /* noEscape */ $lang ?>"><?= /* noEscape */ $lang ?></label>
+                    </span>
+                <?php endforeach; ?>
+                <?php foreach ($builtInAnalyzers as $analyzer) : ?>
+                    <span class="ta-built-in-analyzer">
+                        <input id="ta-analyzer-<?= /* noEscape */ $analyzer ?>" type="checkbox"/>
+                        <label for="ta-analyzer-<?= /* noEscape */ $analyzer ?>"><?= /* noEscape */ $analyzer ?></label>
+                    </span>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Custom Analyzers</span>
+            </label>
+            <div class="admin__form-field-control">
+                <textarea style="width:100%;height:300px" id="ta-phrase"
+                          class="admin__control-text"><?= /* noEscape */ $samplePhrase ?></textarea>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <div class="admin__data-grid-filters-footer">
+        <div class="admin__footer-main-actions">
+            <button class="action-primary" id="ta-submit" type="button"><span><?= /* noEscape */ __("Run Tests") ?></span></button>
+        </div>
+    </div>
+
+</div>
+<div id="ta-result" class="admin__data-grid-wrap"></div>
+
+
+<script id="test-analyzers-results-template" type="text/x-magento-template">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th" width="10%">Analyzer</th>
+            <th class="data-grid-th">Result</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% _.each(results,function(result,code) { %>
+        <tr>
+            <td><%= code + (result[0].builtin === true ? ' (built-in analyzer)' : '') %></td>
+            <td>
+                <% _.each(result,function(tokens,id) { %>
+                <% if (typeof tokens.error !== "undefined") { %>
+                <% if (typeof tokens.error.root_cause[0].reason !== "undefined") { %>
+                <%= tokens.error.root_cause[0].reason %>
+                <% } else { %>
+                <%= tokens.error %>
+                <% } %>
+                <% } else { %>
+                <span><%= tokens.tokens.join('</span><span>') %></span><br/>
+                <% } %>
+                <% }); %>
+            </td>
+        </tr>
+        <% }); %>
+        </tbody>
+    </table>
+    <div id="test-search-results-json"></div>
+</script>
+
+<script>
+    require(['jquery', 'underscore', 'mage/template'], function ($, _, mageTemplate) {
+
+        var customAnalyzers = CodeMirror.fromTextArea($('#ta-analyzer')[0], {
+            matchBrackets: true,
+            mode: "application/json",
+            indentUnit: 2,
+            indentWithTabs: false,
+            lineWrapping: true,
+            lineNumbers: true,
+            styleActiveLine: true,
+            autoRefresh: true
+        });
+
+        $(document).on('click', '#ta-submit', function () {
+            $('#ta-result').addClass('loading');
+            $('#ta-result').html("");
+            let builtInAnalyzers = [];
+            $('.ta-built-in-analyzer input').each(function () {
+                if ($(this).prop('checked')) {
+                    builtInAnalyzers.push($(this).attr('id').replace('ta-analyzer-', ''));
+                }
+            });
+            $.ajax({
+                url: '<?= /* noEscape */ $block->getUrl("elasticsearchcore/tools/testAnalyzer"); ?>',
+                method: 'POST',
+                global: true,
+                dataType: 'json',
+                data: {
+                    'analyzer': customAnalyzers.getValue(),
+                    'phrase': $('#ta-phrase').val(),
+                    'servers': $('#wyomind_elasticsearchcore_configuration_servers').val(),
+                    'built-in-analyzer': builtInAnalyzers
+                },
+                success: function (results) {
+                    if (typeof results.error !== "undefined") {
+                        $('#ta-result').html(results.error);
+                        return;
+                    }
+                    let html = mageTemplate("#test-analyzers-results-template", {
+                        results: results
+                    });
+                    $('#ta-result').html(html);
+                }
+            });
+        });
+    });
+</script>
+

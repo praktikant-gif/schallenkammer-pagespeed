@@ -1,0 +1,10 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block template="Amasty_ProductAttachment::import/form/before-script.phtml" name="import.form.am-attach-before-script"
+                   after="form_before"/>
+            <block template="Amasty_ProductAttachment::import/form/message.phtml" name="import.am-attach-message"
+                   class="Amasty\ProductAttachment\Block\Adminhtml\Import" after="import.form.container"/>
+        </referenceContainer>
+    </body>
+</page>

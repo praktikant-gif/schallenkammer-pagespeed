@@ -1,0 +1,113 @@
+{
+    "fooman_totals_quote_address": {
+        "column": {
+            "entity_id": true,
+            "quote_id": true,
+            "quote_address_id": true,
+            "amount": true,
+            "base_amount": true,
+            "base_price": true,
+            "tax_amount": true,
+            "base_tax_amount": true,
+            "type_id": true,
+            "code": true,
+            "label": true,
+            "sort_order": true,
+            "tax_percent": true,
+            "creation_time": true,
+            "update_time": true
+        },
+        "index": {
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_QUOTE_ID": true,
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_QUOTE_ADD_ID": true,
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_CODE_QUOTE_ID": true,
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_CODE_ADDRESS_ID": true,
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_TYPE_ADDRESS_ID": true,
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_TYPE_ID": true,
+            "FOOMAN_TOTALS_QUOTE_ADDRESS_TYPE_QUOTE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "fooman_totals_order": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "amount": true,
+            "base_amount": true,
+            "tax_amount": true,
+            "base_tax_amount": true,
+            "amount_invoiced": true,
+            "base_amount_invoiced": true,
+            "amount_refunded": true,
+            "base_amount_refunded": true,
+            "type_id": true,
+            "code": true,
+            "label": true,
+            "creation_time": true,
+            "update_time": true,
+            "tax_percent": true
+        },
+        "index": {
+            "FOOMAN_TOTALS_ORDER_ORDER_ID": true,
+            "FOOMAN_TOTALS_ORDER_TYPE_ID": true,
+            "FOOMAN_TOTALS_ORDER_CODE": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "fooman_totals_invoice": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "invoice_id": true,
+            "amount": true,
+            "base_amount": true,
+            "tax_amount": true,
+            "base_tax_amount": true,
+            "type_id": true,
+            "code": true,
+            "label": true,
+            "creation_time": true,
+            "update_time": true,
+            "tax_percent": true
+        },
+        "index": {
+            "FOOMAN_TOTALS_INVOICE_ORDER_ID": true,
+            "FOOMAN_TOTALS_INVOICE_INVOICE_ID": true,
+            "FOOMAN_TOTALS_INVOICE_CODE": true,
+            "FOOMAN_TOTALS_INVOICE_TYPE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "fooman_totals_creditmemo": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "creditmemo_id": true,
+            "amount": true,
+            "base_amount": true,
+            "tax_amount": true,
+            "base_tax_amount": true,
+            "type_id": true,
+            "code": true,
+            "label": true,
+            "creation_time": true,
+            "update_time": true,
+            "tax_percent": true
+        },
+        "index": {
+            "FOOMAN_TOTALS_CREDITMEMO_ORDER_ID": true,
+            "FOOMAN_TOTALS_CREDITMEMO_CREDITMEMO_ID": true,
+            "FOOMAN_TOTALS_CREDITMEMO_CODE": true,
+            "FOOMAN_TOTALS_CREDITMEMO_TYPE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

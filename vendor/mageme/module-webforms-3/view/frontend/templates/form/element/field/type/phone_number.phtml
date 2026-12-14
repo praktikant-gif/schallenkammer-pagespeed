@@ -1,0 +1,161 @@
+<?php
+/**
+ * @var PhoneNumber $block
+ */
+
+use MageMe\WebForms\Block\Form\Element\Field\Type\PhoneNumber;
+use MageMe\WebForms\Config\CssOrder;
+
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+$autoPlaceholder = $block->getAutoPlaceholder();
+?>
+<input id='phone<?= $block->getFieldId() ?>'
+       name='phone<?= $block->getFieldName() ?>'
+       type='text'
+       class='<?= $block->getFieldClass() ?>'
+       style='<?= $block->getFieldStyle() ?>'
+       placeholder="<?= $block->getPlaceholder() ?>"
+    <?php if ($validationRules) { ?>
+        data-validate="{<?= implode(", ", $validationRules); ?>}"
+    <?php } ?>
+    <?php foreach ($validationDescriptions as $key => $data) {
+        echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+    }
+    ?>
+       <?php if ($block->getIsLabelHidden()) { ?>aria-label="<?= $block->getFieldLabel() ?>"
+<?php } else { ?> aria-labelledby="label_<?= $block->getFieldId() ?>" <?php } ?>
+       <?php if ($block->getIsRequired()) { ?>aria-required="true"<?php } ?>
+       <?php if ($block->getAutocomplete()) { ?>autocomplete="<?= $block->getAutocomplete() ?>" <?php } ?>
+    <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+       data-mage-init='{
+            "MageMe_WebForms/js/prefill": {
+                "attribute": "<?= $block->getCustomerData() ?>"
+            }
+       }'
+/>
+<input id='<?= $block->getFieldId() ?>'
+       name='<?= $block->getFieldName() ?>'
+       type="hidden"
+    <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+/>
+<script type='text/javascript'>
+    require([
+        'phoneInput',
+        'phoneUtils'
+    ], function () {
+        const input = document.getElementById("phone<?= $block->getFieldId(); ?>");
+        const preferredCountries = <?= $block->getPreferredCountries(); ?>;
+        const onlyCountries = <?= $block->getOnlyCountries(); ?>;
+        const initialCountry = '<?= $block->getInitialCountry(); ?>';
+        const initialValue = "<?= htmlspecialchars((string)$block->getFieldValue()); ?>";
+        let config = {
+            separateDialCode: true,
+            autoPlaceholder: '<?= $autoPlaceholder ? 'polite' : 'off'?>'
+        };
+        if (!!initialCountry) {
+            config['initialCountry'] = initialCountry;
+        } else {
+            config['initialCountry'] = 'auto';
+            config['geoIpLookup'] = function (success, failure) {
+                fetch("https://ipinfo.io/json").then(
+                    function (response) {
+                        return response.json();
+                    }
+                ).then(
+                    function (jsonResponse) {
+                        const countryCode = (jsonResponse && jsonResponse.country) ? jsonResponse.country : "us";
+                        const iti = window.intlTelInputGlobals.getInstance(input);
+                        try {
+                            iti.setCountry(countryCode);
+                            success(countryCode);
+                        } catch {}
+                        return jsonResponse;
+                    }
+                ).catch(
+                    function (err) {
+                        const iti = window.intlTelInputGlobals.getInstance(input);
+                        const countryCode = 'us';
+                        try {
+                            iti.setCountry(countryCode);
+                            failure(countryCode);
+                        } catch {}
+                    }
+                );
+            };
+        }
+
+        if (preferredCountries.length > 0) {
+            config['preferredCountries'] = preferredCountries;
+        }
+        if (onlyCountries.length > 0) {
+            config['onlyCountries'] = onlyCountries;
+        }
+        const phone = window.intlTelInput(input, config);
+        input.oninput = function() {
+            document.getElementById("<?= $block->getFieldId(); ?>").value = phone.getNumber();
+        };
+        if (!!initialValue) {
+            phone.setNumber(initialValue);
+            document.getElementById("<?= $block->getFieldId(); ?>").value = phone.getNumber();
+        }
+    });
+</script>
+<?php if ($block->getMask()) { ?>
+    <script>
+        require(['MageMe_WebForms/js/inputmask'], function () {
+            const element = document.getElementById("phone<?= $block->getFieldId(); ?>");
+            if (element) {
+                const im = new Inputmask("<?= $block->getMask(); ?>");
+                im.mask(element);
+            }
+        });
+    </script>
+<?php } ?>
+<script>
+    require([
+        'phoneInput',
+        'phoneUtils'
+    ], function () {
+        const input = document.getElementById("phone<?= $block->getFieldId(); ?>");
+        if (input) {
+            const phone = window.intlTelInputGlobals.getInstance(input);
+            input.loadData = function (val, uid) {
+                phone.setNumber(val);
+            }
+            input.saveData = function (formData) {
+                formData[input.id] = phone.getNumber();
+            }
+        }
+    });
+</script>
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/lib/phone.css'); ?>',
+            '<?= CssOrder::LIBS; ?>'
+        );
+    })();
+</script>
+<script>
+    'use strict';
+    (() => {
+        const input = document.getElementById('phone<?= $block->getFieldId() ?>');
+        if (input) {
+            input.initValidation = function (form) {
+                input.parentElement.addEventListener('focusout', (e) => {
+                    if (
+                        e.relatedTarget !== e.currentTarget &&
+                        !e.currentTarget.contains(e.relatedTarget)
+                    ) {
+                        form.validateField(input);
+                    }
+                });
+                input.parentElement.tabIndex = -1;
+            }
+        }
+    })();
+</script>

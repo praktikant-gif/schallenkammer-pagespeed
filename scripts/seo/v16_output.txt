@@ -1,0 +1,6758 @@
+============================================================
+ SCHALLENKAMMER SEO PREVIEW V16 - FAMILY TEST - READ ONLY
+============================================================
+Pfad: /home/p-mj5p78/html/staging2/shop-staging
+DB:   mysql_uta6zy
+
+SICHERHEIT: Staging2 erkannt.
+MODUS: READ ONLY - KEINE SCHREIBVORGAENGE.
+
+============================================================
+SKU:  11400
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 600 mm, H: 1.000 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  11450
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Beschreibbare Magnetfolie, B: 600 mm, H: 1.000 mm, mit Raster 50 x 50 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Beschreibbare Magnetfolie, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Beschreibbare Magnetfolie: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  11470
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Beschreibbare Magnetfolie, B: 600 mm, H: 1.000 mm, ohne Raster, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Beschreibbare Magnetfolie, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Beschreibbare Magnetfolie: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  11600
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 570 mm, H: 570 mm, mit Ösen
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad® | B2B Schallenkammer
+TITLE LAENGE: 30
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche. Jetzt online bestellen.
+DESCRIPTION LAENGE: 51
+
+============================================================
+SKU:  11601
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 570 mm, H: 570 mm, mit Schaumkleber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1160101
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 570 mm, H: 190 mm, mit Schaumkleber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  11602
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 570 mm, H: 570 mm, magnetisch
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad® | B2B Schallenkammer
+TITLE LAENGE: 30
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche. Jetzt online bestellen.
+DESCRIPTION LAENGE: 51
+
+============================================================
+SKU:  1160201
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 570 mm, H: 190 mm, magnetisch
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad® | B2B Schallenkammer
+TITLE LAENGE: 30
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche. Jetzt online bestellen.
+DESCRIPTION LAENGE: 51
+
+============================================================
+SKU:  11603
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  11604
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  11613
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  11614
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  11623
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 420 mm, H: 297 mm, magnetisch
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad® | B2B Schallenkammer
+TITLE LAENGE: 30
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche. Jetzt online bestellen.
+DESCRIPTION LAENGE: 51
+
+============================================================
+SKU:  11624
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Whiteboard, Haftfläche für Magnete, B: 210 mm, H: 297 mm, magnetisch
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad® | B2B Schallenkammer
+TITLE LAENGE: 30
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche. Jetzt online bestellen.
+DESCRIPTION LAENGE: 51
+
+============================================================
+SKU:  1165301
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165302
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165303
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165304
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165305
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165306
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165307
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165310
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165311
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165312
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165313
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165314
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165315
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165316
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, haselnussbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165317
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165318
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165319
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, selbstklebend, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165401
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165402
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165403
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165404
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165405
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165406
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165407
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165410
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165411
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165412
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165413
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165414
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165415
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165416
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, haselnussbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165417
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165418
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1165419
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, selbstklebend, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 66
+
+============================================================
+SKU:  1166301
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166302
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166303
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166304
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166305
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166306
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166307
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166310
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166311
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166312
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166313
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166314
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166315
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166316
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, haselnussbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166317
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166318
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166319
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166401
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166402
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166403
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166404
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166405
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166406
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166407
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166410
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166411
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166412
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166413
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166414
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166415
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166416
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, haselnussbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166417
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166418
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1166419
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+FerroPad®, mit Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Magnethaftfläche, mit Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 69
+
+============================================================
+SKU:  1210901
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1210902
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1210903
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1210904
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1210905
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1210906
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1210907
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1210910
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1210914
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1210915
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1210916
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 5 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211001
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211002
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211003
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211004
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211005
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211006
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211007
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211010
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211011
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211012
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211013
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211014
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211015
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211016
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211017
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211018
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211019
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211101
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211102
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211103
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211104
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211105
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211106
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211107
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211110
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211111
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211112
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211113
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211114
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211115
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211116
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211117
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211118
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211119
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211201
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211202
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211203
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211204
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211205
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211206
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211207
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211210
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211211
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211212
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211213
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211214
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211215
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211216
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211217
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211218
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211219
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211301
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211302
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211303
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211304
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211305
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211306
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211307
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211310
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211311
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211312
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211313
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211314
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211315
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211316
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211317
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211318
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211319
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211401
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211402
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211403
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211404
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211405
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211406
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211407
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211410
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211411
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211412
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211413
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211414
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211415
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211416
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211417
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211418
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211419
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211501
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211502
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211503
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211504
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211505
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211506
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211507
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211510
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211511
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211512
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211513
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211514
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211515
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211516
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211517
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211518
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211519
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211601
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211602
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211603
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1211604
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211605
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211606
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211607
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211610
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211611
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1211612
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1211613
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211614
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1211615
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1211616
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1211617
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1211618
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1211619
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  12120
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 10 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12121
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 15 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12122
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 20 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12123
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 25 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12124
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 30 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12125
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 40 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12126
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Rolle L: 10 m, B: 50 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12320
+TYPE: simple
+FAMILIE: magnetband
+NAME: Magnetband 170, Rolle L: 30,5 m, B: 12,5 mm, Stärke: 1,5 mm, selbstklebend
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Magnetband 170, 30,5 m × 12,5 mm, 1,5 mm stark, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 82
+
+VORSCHLAG DESCRIPTION:
+Magnetband 170 auf 30,5 m-Rolle, 12,5 mm breit, 1,5 mm stark, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 100
+
+============================================================
+SKU:  12505
+TYPE: simple
+FAMILIE: magnetband
+NAME: Magnetband 160, Rolle L: 30 m, B: 12,5 mm, Stärke: 1,5 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetband 160, 30 m × 12,5 mm, 1,5 mm stark, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 80
+
+VORSCHLAG DESCRIPTION:
+Magnetband 160 auf 30 m-Rolle, 12,5 mm breit, 1,5 mm stark, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 98
+
+============================================================
+SKU:  12505/B
+TYPE: simple
+FAMILIE: magnetband
+NAME: Magnetband 160, Rolle 30 m, B: 12,5 mm, Stärke: 1,5 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetband 160, 30 m × 12,5 mm, 1,5 mm stark, selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 80
+
+VORSCHLAG DESCRIPTION:
+Magnetband 160 auf 30 m-Rolle, 12,5 mm breit, 1,5 mm stark, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 98
+
+============================================================
+SKU:  1281101
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128110101
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281102
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128110201
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281103
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  128110301
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281104
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128110401
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281105
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128110501
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281106
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  128110601
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281107
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  128110701
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281110
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  128111001
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281111
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  128111101
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281112
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  128111201
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281113
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128111301
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281114
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  128111401
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281115
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  128111501
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281116
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, haselnussbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  128111601
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281117
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128111701
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281118
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  128111801
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281119
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  128111901
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 5 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281201
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281202
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281203
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281204
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281205
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281206
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281207
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281210
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281211
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281212
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281213
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281214
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281215
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281216
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281217
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281218
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281219
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281301
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281302
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281303
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281304
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281305
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281306
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281307
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281310
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281311
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281312
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281313
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281314
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281315
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281316
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281317
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281318
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281319
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281401
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281402
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281403
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281404
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281405
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281406
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281407
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281410
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281411
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281412
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281413
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281414
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281415
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281416
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281417
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281418
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281419
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281501
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281502
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281503
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281504
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281505
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281506
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281507
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281510
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281511
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281512
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281513
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281514
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281515
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281516
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281517
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281518
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281519
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281601
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281602
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281603
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281604
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281605
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281606
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281607
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281610
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281611
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281612
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281613
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281614
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281615
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281616
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281617
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281618
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281619
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281701
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, weiß | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, weiß, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281702
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, gelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gelb | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281703
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, rot
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, rot | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, rot, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  1281704
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, grün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, grün | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, grün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281705
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, blau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, blau | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, blau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281706
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, schwarz | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, schwarz, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281707
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, orange
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, orange | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, orange, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281710
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, hellgrau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, hellgrau | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, hellgrau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281711
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, flieder
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, flieder | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, flieder, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 84
+
+============================================================
+SKU:  1281712
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, goldgelb
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, goldgelb | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, goldgelb, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  1281713
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, pink
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, pink | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, pink, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281714
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, dunkelgrün
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, dunkelgrün | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, dunkelgrün, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  1281715
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, lichtblau
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, lichtblau | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, lichtblau, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  1281716
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, haselnußbraun
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, haselnussbraun | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, haselnussbraun, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  1281717
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, mint
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, mint | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, mint, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  1281718
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, silber
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, silber | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, silber, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  1281719
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen, L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, gold
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm, gold | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, gold, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 81
+
+============================================================
+SKU:  12821
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 10 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12822
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 15 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12823
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 20 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12824
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 25 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12825
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 30 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12826
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 40 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  12827
+TYPE: simple
+FAMILIE: magnetfolie
+NAME: Magnetfolie 165, Streifen L: 1.000 mm, B: 50 mm, Stärke: 0,9 mm, selbstklebend
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetfolie 165, 0,9 mm | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Magnetfolie 165: 0,9 mm stark, einseitig mehrpolig. Jetzt online bestellen.
+DESCRIPTION LAENGE: 75
+
+============================================================
+SKU:  13575
+TYPE: simple
+FAMILIE: beschriftungsbogen
+NAME: Beschriftungsbogen für Magnettaschen für Palettenregale, H: 67 mm, Format: A4h, weiß
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Beschriftungsbogen für Magnettaschen für Palettenregale, A4 hoch | B2B Schallenkammer
+TITLE LAENGE: 85
+
+VORSCHLAG DESCRIPTION:
+Beschriftungsbogen für Magnettaschen für Palettenregale, Format A4 hoch, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 102
+
+============================================================
+SKU:  13615
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 15 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 15 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 15 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13620
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 20 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 20 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 20 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13625
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 25 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 25 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 25 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13630
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 30 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 30 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 30 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13640
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 40 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 40 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 40 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13650
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 50 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 50 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 50 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13660
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 60 mm
+
+WARNUNGEN:
+ - TITLE > 80 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 60 mm | B2B Schallenkammer
+TITLE LAENGE: 81
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 60 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+
+============================================================
+ ZUSAMMENFASSUNG V16
+============================================================
+Aktive Produkte geprüft: 500
+Produkte mit Warnungen: 373
+Produkte ohne Warnungen: 127
+
+WARNUNGEN NACH TYP:
+TITLE > 80 Zeichen                                  : 9
+DESCRIPTION > 160 Zeichen                           : 0
+DESCRIPTION sehr kurz                               : 0
+Doppelte Wörter im TITLE                           : 0
+Doppelte Wörter in DESCRIPTION                     : 0
+Werkstoff erkannt, aber im TITLE nicht enthalten    : 0
+FALLBACK-REGEL verwendet                            : 0
+HTML-Entity im Ergebnis                             : 0
+Doppelter TITLE-Vorschlag                           : 364
+Doppelter DESCRIPTION-Vorschlag                     : 364
+
+FAMILIEN IM TEST:
+ampel                         : 4
+beschriftungsbogen            : 9
+c_profil                      : 8
+ferro_smiley                  : 2
+ferropad                      : 84
+haftnotiz                     : 8
+kvp_erfolg                    : 1
+kvp_streifen                  : 1
+magnetband                    : 27
+magnetfolie                   : 318
+magnetpapier                  : 2
+magnetplaettchen              : 4
+magnetpunkte                  : 5
+magnetsymbol                  : 12
+metallband                    : 1
+schutzstreifen                : 7
+todo_board                    : 1
+wendemagnet                   : 5
+wohlfuehlbarometer            : 1
+
+============================================================
+FERTIG.
+READ ONLY: Keine Magento-Daten verändert.

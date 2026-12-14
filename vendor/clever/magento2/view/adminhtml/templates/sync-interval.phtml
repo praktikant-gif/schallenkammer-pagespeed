@@ -1,0 +1,60 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Settings;
+
+/**  @var Settings $block */
+
+?>
+
+<form class="cr-form">
+    <div class="section">
+        <div class="cr-interval-content">
+            <div class="cr-interval-group">
+                <h3 class="cr-interval-title-label">
+                    <span class="cr-interval-title"><b><?= $block->escapeHtml(__('Synchronization interval')) ?></b></span>
+                </h3>
+                <div class="cr-interval-text">
+                    <?= $block->escapeHtml(__('You can choose the synchronization interval between immediate and a maximum of 24 hours.')) ?>
+                </div>
+                <div class="cr-interval-text">
+                    <?= $block->escapeHtml(__('The default setting is always immediate to ensure the live synchronization between your system and CleverReach. Changing the value means that the live sync will be done in the selected time frame. Note: Automation emails with triggers are also delayed in that case.')); ?>
+                </div class="cr-interval-text">
+                <div class="cr-interval-text">
+                    <a href=" <?= $block->escapeHtmlAttr(__('https://support.cleverreach.de/hc/en-us/articles/17498752175378')) ?>"
+                       target="_blank">
+                        <?= $block->escapeHtml(__('Learn more about the sync interval settings')) ?>
+                        <sup class="cr-icon cr-icofont-external-link"></sup>
+                    </a>
+                </div>
+            </div>
+            <div class="cr-settings-note">
+                <?= $block->escapeHtmlAttr(__('Your opinion matters: Please take part in our short')) ?>
+                <a href=" <?= $block->escapeHtmlAttr(__('https://de.surveymonkey.com/r/5S2TSB3?lang=en')) ?>"
+                   target="_blank">
+                    <?= $block->escapeHtml(__(' customer survey')) ?>
+                    <sup class="cr-icon cr-icofont-external-link"></sup>
+                </a>
+            </div>
+            <div class="cr-interval-selection">
+                <select id="cr-interval-type"
+                        class="cr-forms-options select admin__control-select emails-filter-configuration">
+                    <option value="immediate"><?= $block->escapeHtml(__('Immediate')) ?></option>
+                    <option value="one_minute"><?= $block->escapeHtml(__('1 minute')) ?></option>
+                    <option value="five_minutes"><?= $block->escapeHtml(__('5 minutes')) ?></option>
+                    <option value="fifteen_minutes"><?= $block->escapeHtml(__('15 minutes')) ?></option>
+                    <option value="one_hour"><?= $block->escapeHtml(__('1 hour')) ?></option>
+                    <option value="four_hours"><?= $block->escapeHtml(__('4 hours')) ?></option>
+                    <option value="twelve_hours"><?= $block->escapeHtml(__('12 hours')) ?></option>
+                    <option value="daily"><?= $block->escapeHtml(__('Daily')) ?></option>
+                    <option value="custom"><?= $block->escapeHtml(__('Custom')) ?></option>
+                </select>
+                <input id="cr-interval-time" type="time" class="input-text" value="12:00"/>
+                <input id="cr-custom-interval" type="number" min="0" max="1440" step="1" class="cr-interval-time"
+                       value="0"/>
+                <label for="cr-interval-time"></label>
+                <label for="cr-interval-type"></label>
+                <label for="cr-custom-interval"></label>
+            </div>
+        </div>
+    </div>
+</form>

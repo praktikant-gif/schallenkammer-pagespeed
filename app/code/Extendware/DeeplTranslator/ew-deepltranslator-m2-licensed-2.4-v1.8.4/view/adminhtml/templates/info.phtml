@@ -1,0 +1,7 @@
+<?php if(!empty($usage = $block->getUsage())) { ?>
+    <h2 style="margin-top: 30px"> <?= __('Deepl Translation Usage Information') ?>:</h2>
+    <div class="slider">
+        <div class="filled" style="width: <?= $usage['filled_percent'] ?>%"> <span> <?= $usage['character_count'] ?> <?= __('Characters') ?> (<?= $usage['filled_percent'] ?>%) <?= __('Used') ?></span></div>
+        <div class="pointer"><span><?= $usage['pending_character'] ?> <?= __('Characters') ?> (<?= $usage['pending_percent'] ?>%) <?= __('Pending') ?></span></div>
+    </div>
+<?php } ?>

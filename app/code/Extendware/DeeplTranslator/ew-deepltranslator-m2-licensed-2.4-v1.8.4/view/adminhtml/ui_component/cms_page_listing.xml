@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <listingToolbar name="listing_top">
+        <massaction name="listing_massaction" component="Magento_Ui/js/grid/tree-massactions">
+            <action name="extendware_deepltranslation_translation_page">
+                <settings>
+                    <type>extendware_deepltranslation_translation_page</type>
+                    <label translate="true">DeepL Translate</label>
+                    <actions class="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection\PageVirtualType" />
+                </settings>
+            </action>
+            <action name="update_translation_identifier">
+                <settings>
+                    <url path="extendware_deepltranslator/page/massTranslationIdentifier"/>
+                    <type>update_translation_identifier</type>
+                    <label translate="true">Set Translation Identifier same as URL Key</label>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+    <columns name="cms_page_columns">
+        <column name="unique_identifier">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="filter" xsi:type="string">text</item>
+                    <item name="editor" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Translation Identifier</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                </item>
+            </argument>
+        </column>
+    </columns>
+</listing>

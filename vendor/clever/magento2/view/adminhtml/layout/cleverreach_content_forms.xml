@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-forms.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-ui-components.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-font-awesome.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-icofont.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.forms.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Forms"
+                   name="cleverreach_block_adminhtml_forms"
+                   template="CleverReach_CleverReachIntegration::forms.phtml">
+                <arguments>
+                    <argument name="storesData" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Forms\StoresData
+                    </argument>
+                    <argument name="formsData" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\Forms\FormsData
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

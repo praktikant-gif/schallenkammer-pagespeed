@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="webforms_form_v2" class="VladimirPopov\WebForms\Block\Widget\Form">
+        <label>WebForms: Form</label>
+        <description><![CDATA[Compatibility Patch.]]></description>
+    </widget>
+    <widget id="webforms_result_v2" class="VladimirPopov\WebForms\Block\Widget\Result">
+        <label>WebForms: Results</label>
+        <description><![CDATA[Compatibility Patch.]]></description>
+    </widget>
+    <widget id="webforms_button_v2" class="VladimirPopov\WebForms\Block\Widget\Button">
+        <label>WebForms: Button With Popup</label>
+        <description><![CDATA[Compatibility Patch.]]></description>
+    </widget>
+
+    <widget id="webforms_form" class="MageMe\WebForms\Block\Widget\Form">
+        <label>WebForms: Form</label>
+        <description>
+            <![CDATA[Add Form To A Page.]]></description>
+        <parameters>
+            <parameter name="form_id" xsi:type="select" visible="true"
+                       source_model="MageMe\WebForms\Config\Options\Form">
+                <label>Form</label>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="webforms_result" class="MageMe\WebForms\Block\Widget\Result">
+        <label>WebForms: Results</label>
+        <description>Adds Form Collected Results To A Page</description>
+        <parameters>
+            <parameter name="form_id" xsi:type="select" visible="true"
+                       source_model="MageMe\WebForms\Config\Options\Form">
+                <label>Form</label>
+            </parameter>
+            <parameter name="page_size" xsi:type="text" visible="true" required="true">
+                <label>Results Per Page</label>
+                <value>10</value>
+            </parameter>
+            <parameter name="image_width" xsi:type="text" visible="true">
+                <label>Image Width (Maximum)</label>
+                <value>200</value>
+            </parameter>
+            <parameter name="image_height" xsi:type="text" visible="true">
+                <label>Image Height (Maximum)</label>
+                <value>200</value>
+            </parameter>
+            <parameter name="image_link" xsi:type="select" visible="true">
+                <label>Image Link</label>
+                <description>You Need To Enable "Allow Frontend File Downloads" In Access Settings Of The Form
+                </description>
+                <options>
+                    <option name="yes" value="1">
+                        <label>Yes</label>
+                    </option>
+                    <option name="no" value="0" selected="true">
+                        <label>No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="allow_url_filter" xsi:type="select" visible="true">
+                <label>Allow URL Filter</label>
+                <description><![CDATA[Enables dynamic filtering of results through URL parameters. When enabled, visitors can filter displayed results by appending field codes as URL parameters (e.g., ?field_code=value). This creates interactive, filterable result displays while maintaining proper security validation. Use cautiously on public-facing pages to avoid exposing sensitive data.]]></description>
+                <options>
+                    <option name="yes" value="1">
+                        <label>Yes</label>
+                    </option>
+                    <option name="no" value="0" selected="true">
+                        <label>No</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="store_id" xsi:type="multiselect" visible="true"
+                       source_model="Magento\Config\Model\Config\Source\Store">
+                <label>Store View</label>
+            </parameter>
+            <parameter name="template" xsi:type="select" visible="true">
+                <label>Template</label>
+                <options>
+                    <option name="default" value="result/default.phtml" selected="true">
+                        <label translate="true">Default</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="webforms_button" class="MageMe\WebForms\Block\Widget\Button">
+        <label>WebForms: Button With Popup</label>
+        <description>
+            <![CDATA[Adds Button Which Opens Popup With The Form.]]></description>
+        <parameters>
+            <parameter name="form_id" xsi:type="select" visible="true"
+                       source_model="MageMe\WebForms\Config\Options\Form">
+                <label>Form</label>
+            </parameter>
+            <parameter name="template" xsi:type="select" visible="true">
+                <label>Button Template</label>
+                <options>
+                    <option name="default" value="button/default.phtml" selected="true">
+                        <label translate="true">Default</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="button_text" xsi:type="text" visible="true" required="true">
+                <label>Button Text</label>
+            </parameter>
+            <parameter name="popup_title" xsi:type="text" visible="true">
+                <label>Popup Title</label>
+            </parameter>
+            <parameter name="button_css_class" xsi:type="text" visible="true">
+                <label>Custom Button CSS Classes</label>
+                <description>Custom CSS Classes For Button</description>
+            </parameter>
+            <parameter name="popup_css_class" xsi:type="text" visible="true">
+                <label>Custom Popup CSS Classes</label>
+                <description>Custom CSS Classes For Popup</description>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="webforms_slide_out_form" class="MageMe\WebForms\Block\Widget\SlideOutForm">
+        <label>WebForms: Slide-Out Form</label>
+        <description>
+            <![CDATA[Add Slide-Out Form To A Page.]]>
+        </description>
+        <parameters>
+            <parameter name="form_id" xsi:type="select" visible="true"
+                       source_model="MageMe\WebForms\Config\Options\Form">
+                <label>Form</label>
+                <description><![CDATA[Select Web-Form For Slide-Out]]></description>
+            </parameter>
+
+            <parameter name="slider_position" xsi:type="select" visible="true"
+                       source_model="MageMe\WebForms\Config\Options\SlideOut\Position">
+                <label>Position</label>
+            </parameter>
+
+            <parameter name="button_text" xsi:type="text" visible="true">
+                <label>Button Text</label>
+                <value>Contact Us</value>
+            </parameter>
+
+            <parameter name="button_icon" xsi:type="select" visible="true"
+                       source_model="MageMe\WebForms\Config\Options\SlideOut\Icon">
+                <label>Button Icon</label>
+            </parameter>
+
+            <parameter name="button_color" xsi:type="block" visible="true">
+                <label>Button Color</label>
+                <block class="MageMe\WebForms\Block\Adminhtml\Widget\Color">
+                    <data>
+                        <item name="value" xsi:type="string">#1979c3</item>
+                    </data>
+                </block>
+            </parameter>
+
+            <parameter name="button_text_color" xsi:type="block" visible="true">
+                <label>Button Text Color</label>
+                <block class="MageMe\WebForms\Block\Adminhtml\Widget\Color">
+                    <data>
+                        <item name="value" xsi:type="string">#ffffff</item>
+                    </data>
+                </block>
+            </parameter>
+
+            <parameter name="button_width" xsi:type="text" visible="true">
+                <label>Button Width (px)</label>
+                <value>35</value>
+            </parameter>
+
+            <parameter name="button_height" xsi:type="text" visible="true">
+                <label>Button Height (px)</label>
+                <value>160</value>
+            </parameter>
+
+            <parameter name="background_color" xsi:type="block" visible="true">
+                <label>Form Background Color</label>
+                <block class="MageMe\WebForms\Block\Adminhtml\Widget\Color">
+                    <data>
+                        <item name="value" xsi:type="string">#ffffff</item>
+                    </data>
+                </block>
+            </parameter>
+
+            <parameter name="form_width" xsi:type="text" visible="true">
+                <label>Form Width (px)</label>
+                <value>440</value>
+            </parameter>
+
+            <parameter name="overlay" xsi:type="select" visible="true"
+                       source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label>Overlay</label>
+                <description><![CDATA[Enable To Show A Semi-Transparent Background Overlay When The Slide-Out Form Is Open. This Helps Focus Attention On The Form And Prevents Interaction With The Main Page Content While The Form Is Active.]]></description>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

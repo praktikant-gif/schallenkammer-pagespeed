@@ -1,0 +1,126 @@
+<!-- ko if: isDisplayedBoth() -->
+    <!-- ko foreach: getSurcharges() -->
+        <!-- ko if: $parent.isDisplayed($data.amount) -->
+            <tr class="totals fooman-surcharge excl">
+                <th class="mark" scope="row" style="position: relative;">
+                    <span class="label" data-bind="text: label + ' ' + $parents[0].excludingTaxMessage"></span>
+                    <!-- ko if: $parent.getExplanation($data.type_id) -->
+                        <!-- ko if: $parent.isDisplayedAsTooltip() -->
+                        <span class="field-tooltip">
+                                <span class="field-tooltip-action"
+                                      tabindex="0"
+                                      data-toggle="dropdown"
+                                      data-bind="mageInit: {'dropdown':{'activeClass': '_active'}}">
+                                    <!-- ko i18n: 'Details' --><!-- /ko -->
+                                </span>
+                                <span class="field-tooltip-content"
+                                      data-target="dropdown">
+                                    <span data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                                </span>
+                            </span>
+                        <!-- /ko -->
+                        <!-- ko ifnot: $parent.isDisplayedAsTooltip() -->
+                        <br><span class="value" data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                        <!-- /ko -->
+                    <!-- /ko -->
+                </th>
+                <td class="amount">
+                    <span class="price" data-bind="text: $parent.getAsCurrency(Number($data.amount)), attr:{'data-label': label + ' ' + $parents[0].excludingTaxMessage}"></span>
+                </td>
+            </tr>
+            <tr class="totals fooman-surcharge incl">
+                <th class="mark" scope="row" style="position: relative;">
+                    <span class="label" data-bind="text: label + ' ' + $parents[0].includingTaxMessage"></span>
+                    <!-- ko if: $parent.getExplanation($data.type_id) -->
+                        <!-- ko if: $parent.isDisplayedAsTooltip() -->
+                        <span class="field-tooltip">
+                                <span class="field-tooltip-action"
+                                      tabindex="0"
+                                      data-toggle="dropdown"
+                                      data-bind="mageInit: {'dropdown':{'activeClass': '_active'}}">
+                                    <!-- ko i18n: 'Details' --><!-- /ko -->
+                                </span>
+                                <span class="field-tooltip-content"
+                                      data-target="dropdown">
+                                    <span data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                                </span>
+                            </span>
+                        <!-- /ko -->
+                        <!-- ko ifnot: $parent.isDisplayedAsTooltip() -->
+                        <br><span class="value" data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                        <!-- /ko -->
+                    <!-- /ko -->
+                </th>
+                <td class="amount">
+                    <span class="price" data-bind="text: $parent.getAsCurrency(Number($data.amount)+Number($data.tax_amount)), attr:{'data-label': label + ' ' + $parents[0].includingTaxMessage}"></span>
+                </td>
+            </tr>
+        <!-- /ko -->
+    <!-- /ko -->
+<!-- /ko -->
+<!-- ko if: isDisplayedTaxInclusive() -->
+    <!-- ko foreach: getSurcharges() -->
+        <!-- ko if: $parent.isDisplayed($data.amount) -->
+            <tr class="totals fooman-surcharge incl">
+                <th class="mark" scope="row" style="position: relative;">
+                    <span class="label" data-bind="text: label"></span>
+                    <!-- ko if: $parent.getExplanation($data.type_id) -->
+                        <!-- ko if: $parent.isDisplayedAsTooltip() -->
+                        <span class="field-tooltip">
+                                <span class="field-tooltip-action"
+                                      tabindex="0"
+                                      data-toggle="dropdown"
+                                      data-bind="mageInit: {'dropdown':{'activeClass': '_active'}}">
+                                    <!-- ko i18n: 'Details' --><!-- /ko -->
+                                </span>
+                                <span class="field-tooltip-content"
+                                      data-target="dropdown">
+                                    <span data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                                </span>
+                            </span>
+                        <!-- /ko -->
+                        <!-- ko ifnot: $parent.isDisplayedAsTooltip() -->
+                        <br><span class="value" data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                        <!-- /ko -->
+                    <!-- /ko -->
+                </th>
+                <td class="amount">
+                    <span class="price" data-bind="text: $parent.getAsCurrency(Number($data.amount)+Number($data.tax_amount)), attr:{'data-label': label}"></span>
+                </td>
+            </tr>
+        <!-- /ko -->
+    <!-- /ko -->
+<!-- /ko -->
+<!-- ko if: isDisplayedTaxExclusive() -->
+    <!-- ko foreach: getSurcharges() -->
+        <!-- ko if: $parent.isDisplayed($data.amount) -->
+            <tr class="totals fooman-surcharge excl">
+                <th class="mark" scope="row" style="position: relative;">
+                    <span class="label" data-bind="text: label"></span>
+                    <!-- ko if: $parent.getExplanation($data.type_id) -->
+                        <!-- ko if: $parent.isDisplayedAsTooltip() -->
+                        <span class="field-tooltip">
+                            <span class="field-tooltip-action"
+                                  tabindex="0"
+                                  data-toggle="dropdown"
+                                  data-bind="mageInit: {'dropdown':{'activeClass': '_active'}}">
+                                <!-- ko i18n: 'Details' --><!-- /ko -->
+                            </span>
+                            <span class="field-tooltip-content"
+                                 data-target="dropdown">
+                                <span data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                            </span>
+                        </span>
+                        <!-- /ko -->
+                        <!-- ko ifnot: $parent.isDisplayedAsTooltip() -->
+                        <br><span class="value" data-bind="text: $parent.getExplanation($data.type_id)"></span>
+                        <!-- /ko -->
+                    <!-- /ko -->
+                </th>
+                <td class="amount">
+                    <span class="price" data-bind="text: $parent.getAsCurrency(Number($data.amount)), attr:{'data-label': label}"></span>
+                </td>
+            </tr>
+        <!-- /ko -->
+    <!-- /ko -->
+<!-- /ko -->

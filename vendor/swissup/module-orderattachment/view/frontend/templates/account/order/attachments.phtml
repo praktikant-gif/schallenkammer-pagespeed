@@ -1,0 +1,27 @@
+<?php /** @var \Magento\Framework\Escaper $escaper */ ?>
+<?php if ($this->isOrderAttachmentEnabled()) : ?>
+<?php
+    $style = '';
+    if (!$this->isAllowedFileUpload()) {
+        $style = 'display:none;';
+    }
+?>
+<div class="block block-order-details-view">
+    <div class="block-title">
+        <strong><?= $escaper->escapeHtml(__('Order Attachments')) ?></strong>
+    </div>
+    <div class="block-content">
+        <form id="attachment-form" class="form form-attachments" enctype="multipart/form-data">
+            <input class="input"
+                   type="file"
+                   style="display: none;"
+                   id="order-attachment"
+                   name="order-attachment[]" multiple />
+            <div class="swissup-attachment-drag-area" style="cursor:pointer;<?= $escaper->escapeHtmlAttr($style) ?>" data-role="order-attachment" data-mage-init='{"Swissup_Orderattachment/js/order-attachment": <?= $escaper->escapeHtmlAttr($this->getAttachmentConfig()) ?>}'>
+                <h4><?= $escaper->escapeHtml(__('Drag or Select your files here')) ?></h4>
+            </div>
+            <div class="attachment-container"></div>
+        </form>
+    </div>
+</div>
+<?php endif; ?>

@@ -1,0 +1,26 @@
+{
+    "name": "amasty/product-attachment",
+    "description": "Product Attachments by Amasty",
+    "require": {
+        "php": ">=8.1",
+        "amasty/base": ">=1.21.3"
+    },
+    "suggest": {
+        "amasty/product-attachment-api": "Install product-attachment-api module to activate Product Attachment Api.",
+        "amasty/module-product-attachments-graphql": "We recommend to install Product Attachments GraphQL module if you use Magento 2.3.7+.",
+        "amasty/module-product-attachment-mftf-3": "Install module-product-attachment-mftf-3 module to be able to run Product Attachments MFTF tests for Magento 2.4.1+ version."
+    },
+    "type": "magento2-module",
+    "version": "3.6.0",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Amasty\\ProductAttachment\\": ""
+        }
+    }
+}

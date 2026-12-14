@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright © 2019 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+<!-- configuration file used for the Wyomind's demo store: https://demo2.wyomind.com -->
+<config>
+    <login>ElasticsearchAutocomplete</login>
+    <password>ElasticsearchAutocomplete123</password>
+    <acl>
+        {{system/config}}
+        Magento_Backend::admin
+        Magento_Backend::content
+        Magento_Backend::content_elements
+        Magento_Backend::store
+        Magento_Backend::stores
+        Magento_Backend::stores_settings
+        Magento_Backend::system
+        Magento_Catalog::catalog
+        Magento_Catalog::catalog_inventory
+        Magento_Catalog::categories
+        Magento_Catalog::products
+        Magento_Cms::page
+        Magento_Config::config
+        Wyomind_ElasticsearchAutocomplete::configuration
+        Wyomind_ElasticsearchAutocomplete::main
+        Wyomind_ElasticsearchMultifacetedAutocomplete::configuration
+        Wyomind_ElasticsearchMultifacetedAutocomplete::main
+        Wyomind_ElasticsearchLayeredNavigation::configuration
+        Wyomind_ElasticsearchLayeredNavigation::main
+        Wyomind_ElasticsearchCore::browse
+        Wyomind_ElasticsearchCore::global
+        Wyomind_ElasticsearchCore::indexer
+        Wyomind_ElasticsearchCore::main
+    </acl>
+    <scenarii>
+
+        <scenario type="frontend" id="autocomplete" default="1">
+            <label>Enhanced Autocomplete</label>
+            <comment><![CDATA[See the simple autocomplete in action]]></comment>
+            <actions>
+                <action type="landing_page">
+                    <param name="url">/</param>
+                    <param name="storeview">luma_2</param>
+                </action>
+                <action type="script">
+                    <param name="content"><![CDATA[
+                        require(['jquery'], function ($) {
+                            if (!$('input[id^=search_]').hasClass('loaded')) {
+                                $(document).on('els-autocomplete-loaded', function() {
+                                $('.scenarii').removeClass('open').addClass('closed');
+                                $("[data-role=minisearch-label]").addClass('active');
+                                $('input[id^=search_]').val('green');
+                                $('input[id^=search_]').trigger('propertychange');
+                                });
+                            } else {
+                                $('.scenarii').removeClass('open').addClass('closed');
+                                $("[data-role=minisearch-label]").addClass('active');
+                                $('input[id^=search_]').val('green');
+                                $('input[id^=search_]').trigger('propertychange');
+                            }
+                        });
+                    ]]></param>
+                </action>
+            </actions>
+        </scenario>
+        <scenario type="frontend" id="autocomplete_ultimo">
+            <label>Enhanced Autocomplete with the Ultimo theme</label>
+            <comment><![CDATA[See the simple autocomplete in action (ultimo theme)]]></comment>
+            <actions>
+                <action type="landing_page">
+                    <param name="url">/</param>
+                    <param name="storeview">ultimo_2</param>
+                </action>
+                <action type="script">
+                    <param name="content"><![CDATA[
+                        require(['jquery'], function ($) {
+                            if (!$('input[id^=search_]').hasClass('loaded')) {
+                                $(document).on('els-autocomplete-loaded', function() {
+                                $('.scenarii').removeClass('open').addClass('closed');
+                                $("[data-role=minisearch-label]").addClass('active');
+                                $('input[id^=search_]').val('green');
+                                $('input[id^=search_]').trigger('propertychange');
+                                });
+                            } else {
+                                $('.scenarii').removeClass('open').addClass('closed');
+                                $("[data-role=minisearch-label]").addClass('active');
+                                $('input[id^=search_]').val('green');
+                                $('input[id^=search_]').trigger('propertychange');
+                            }
+                        });
+                    ]]></param>
+                </action>
+            </actions>
+        </scenario>
+    </scenarii>
+</config>

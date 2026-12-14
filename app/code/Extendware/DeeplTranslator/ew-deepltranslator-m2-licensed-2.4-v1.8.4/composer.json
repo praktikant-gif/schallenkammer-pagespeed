@@ -1,0 +1,26 @@
+{
+    "name": "extendware/module-deepltranslator",
+    "description": "Extendware DeeplTranslator",
+    "type": "magento2-module",
+    "version": "1.8.4",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Extendware",
+            "email": "support@extendware.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^5.5.22 || ^7.0.0 || ^8.0.0",
+        "extendware/module-core": "^1.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Extendware\\DeeplTranslator\\": ""
+        }
+    }
+}

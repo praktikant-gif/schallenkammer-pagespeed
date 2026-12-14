@@ -1,0 +1,22 @@
+<?php
+
+// RESULTS
+$frontendHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend');
+$result = $frontendHelper->getResult($block->getType());
+// LABELS
+
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+$storeId = $dataHelper->getCurrentStoreId();
+$labels = $configHelper->getLabels($storeId);
+
+// CUSTOM THEME
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+$themeClass = "";
+$theme = ['model' => $themeHelper->getThemeModel()];
+if (stripos($theme['model'], "infortis") !== false) {
+    $themeClass = "ultimo";
+}
+
+
+?>

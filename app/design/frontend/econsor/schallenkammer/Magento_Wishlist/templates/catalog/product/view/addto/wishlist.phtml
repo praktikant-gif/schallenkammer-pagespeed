@@ -1,0 +1,54 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Wishlist\Block\Catalog\Product\View\AddTo\Wishlist $block */
+?>
+<?php
+$wishlistAllowed = $block->isWishListAllowed();
+$product = $block->getProduct();
+$childProducts = $product;
+
+$buttonText = "Add to Wish List";
+
+if($product->getTypeId()=='grouped') {
+    $childProducts = $product->getTypeInstance()->getAssociatedProducts($product);
+}
+elseif($product->getTypeId()=='configurable') {
+    $childProducts = $product->getTypeInstance()->getUsedProducts($product);
+}
+elseif($product->getTypeId()=='simple') {
+    $childProducts = [$product];
+}
+
+foreach($childProducts as $childProduct)
+{
+
+    if($childProduct->getPrice()!=0)
+    {
+
+        $buttonText = 'Staffelpreis anfragen';
+        //$wishlistAllowed= false;
+        break;
+    }
+
+}
+
+
+?>
+<?php if ($wishlistAllowed) : ?>
+    <a href="#"
+       class="action towishlist"
+       data-post='<?= /* @noEscape */ $block->getWishlistParams() ?>'
+       data-action="add-to-wishlist"
+       style="<?= ($product->getTypeId()=='simple') ? '': 'display: none;'?>"><span><?= $block->escapeHtml(__($buttonText)) ?></span></a>
+<?php endif; ?>
+<script type="text/x-magento-init">
+    {
+        "body": {
+            "addToWishlist": <?= /* @noEscape */ $block->getWishlistOptionsJson() ?>
+        }
+    }
+</script>

@@ -1,0 +1,170 @@
+<?php
+$helper = $block->getViewModel();
+?>
+<input type="hidden" id="altnative_text_value" value="<?php /*@noEscape */ echo $helper->getAltText(); ?>">
+<input type="hidden" id="cms_page_value" value="<?php /*@noEscape */ echo $block->getCmsPage(); ?>">
+<input type="hidden" id="cms_page_title_value" value="<?php /*@noEscape */ echo $block->getCmsPageTitle(); ?>">
+<input type="hidden" id="cms_content_heading" value="<?php /*@noEscape */ echo $block->getCmsContentHeading(); ?>">
+<input type="hidden" id="product_page" value="<?php /*@noEscape */ echo $block->getProductPage(); ?>">
+
+<?php
+$name=$sku=$manufacturer=$color=array();
+$category_name=$parent_category_name=$product_config_value=$cms_config_value="";
+    $cms_config_value=$helper->cmsTextValue();
+    $category=$block->getCurrentCategory();
+    if($helper->productCategoryName()){
+        $parent_category_name=$category->getParentCategory()->getName();   
+    }
+    if($helper->productSubCategoryName()){
+        $category_name=$category->getName();
+    }
+    $product_config_value=$helper->productTextValue();
+    $productName=$helper->productName();
+    $productSku=$helper->productSku();
+    $productColor=$helper->productColor();
+    $productManufacturer=$helper->productManufacturer();
+   
+    /* PAGESPEED ALTIMAGE HOME OPTIMIZATION */
+
+    $pagespeedSkipCollection = false;
+
+    if (
+        BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
+        && strtolower((string) $block->getRequest()
+            ->getServer('HTTP_HOST'))
+            === 'pagespeed.schallenkammer.de'
+        && $block->getRequest()->getFullActionName()
+            === 'cms_index_index'
+        && in_array(
+            $block->getRequest()->getPathInfo(),
+            ['', '/'],
+            true
+        )
+    ) {
+        $pagespeedStoreManager =
+            \Magento\Framework\App\ObjectManager::getInstance()
+            ->get(\Magento\Store\Model\StoreManagerInterface::class);
+
+        $pagespeedSkipCollection =
+            (int) $pagespeedStoreManager->getStore()->getId() === 1;
+    }
+
+    $productCollection = $pagespeedSkipCollection
+        ? []
+        : $block->getProductCollection();
+
+    /* END PAGESPEED ALTIMAGE HOME OPTIMIZATION */
+	foreach ($productCollection as $product) {
+        $id=$product->getEntityId();
+
+        if($productName)
+            $name[$id]=$product->getName();
+        else if(!$productName)
+            $name[$id]="";
+
+        if($productSku)
+            $sku[$id]=$product->getSku();
+        else if(!$productSku)
+            $sku[$id]="";
+        
+
+    	if($productColor)
+        {   
+             
+            $productColorValue=$product->getResource()->getAttribute('color')->getFrontend()->getValue($product);
+            if(!$productColorValue)
+               $productColorValue="";
+            $color[$id]=$productColorValue;
+        }
+        else if(!$productColor)
+            $color[$id]="";
+        
+        if($productManufacturer)
+        { 
+            $productManufacturerValue=$product->getResource()->getAttribute('manufacturer')->getFrontend()->getValue($product);
+            if(!$productManufacturerValue){
+                $productManufacturerValue="";
+            }
+            $manufacturer[$id]=$productManufacturerValue;
+
+        }
+        else if(!$productManufacturer)
+            $manufacturer[$id]="";
+	}
+
+
+?>
+<script type="text/javascript">
+
+
+require([
+        "jquery"
+    ],
+    function($) {
+        "use strict";
+        $(document).ready(function(){
+            var product_config_value= "<?php /*@noEscape */ echo $product_config_value;?>";
+            var cms_config_value= "<?php /*@noEscape */ echo $cms_config_value;?>";
+            var category_name= "<?php /*@noEscape */ echo $category_name;?>";
+            var parent_category_name= "<?php /*@noEscape */ echo $parent_category_name;?>";
+            var name = <?php /*@noEscape */ echo json_encode($name); ?>;
+            var sku = <?php /*@noEscape */ echo json_encode($sku); ?>;
+            var color = <?php /*@noEscape */ echo json_encode($color); ?>;
+            var manufacturer = <?php /*@noEscape */ echo json_encode($manufacturer); ?>;
+
+            $('img').each(function() {
+                if($(this,'img')){
+                    if($("#cms_page_value").val()){
+                        var cms_altText=cms_config_value;
+                        var codes = ['{page_title}','{content_heading}'];
+                            var cms_detail=[$("#cms_page_title_value").val(),$("#cms_content_heading").val()];
+                            for(var i=0;i<codes.length;i++){
+                                cms_altText=cms_altText.replace(codes[i],cms_detail[i]);
+                            }
+							
+							
+							var src = $(this).attr('src'); 
+							var split = src.split('/');      
+							var file = split[split.length-1];  
+
+							var fileWithoutExtension = file.split('.')[0];
+							
+							//console.log(fileWithoutExtension.toUpperCase());
+							
+							if(!/adobe/i.test(fileWithoutExtension)) {
+							   cms_altText += ' ' + fileWithoutExtension.toUpperCase();
+							}
+							
+                        $(this).attr('alt', cms_altText); 
+                    }
+                }
+            });    
+
+            $('.product-items li').each(function() {
+                var id=$('input[name="product"]',this).val();
+                var i=1;
+                if($('img',this).attr('alt')){
+                    for (var key in name) {
+                        if(key==id){
+                            var altText=product_config_value;
+                            var codes = ['{product_name}','{product_sku}','{color}','{manufacturer}','{category_name}','{parent_category_name}'];
+                            var product_detail=[name[key],sku[key],color[key],manufacturer[key],category_name,parent_category_name];
+                            for(var i=0;i<codes.length;i++){
+                                altText=altText.replace(codes[i],product_detail[i]);
+                            }
+                            $('img',this).attr('alt',altText);
+                        }
+                    }
+                }
+            });
+
+            $('img').each(function() {
+                if ((!$(this).attr('alt')) || $(this).attr('alt')==undefined){ 
+                var altnative_text_value=$("#altnative_text_value").val();
+                  $(this).attr('alt', altnative_text_value); 
+                }
+            });    
+               
+        });
+    });
+</script>

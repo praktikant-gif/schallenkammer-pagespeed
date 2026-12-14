@@ -1,0 +1,104 @@
+<?php
+
+use Mirasvit\Core\Service\SerializeService;
+
+/** @var \Mirasvit\OptimizeInsight\Block\Adminhtml\System\Config\InsightGroup $block */
+$desktopCode   = \Mirasvit\OptimizeInsight\Api\Data\ScoreInterface::PAGESPEED_PERFORMANCE_DESKTOP;
+$desktopMobile = \Mirasvit\OptimizeInsight\Api\Data\ScoreInterface::PAGESPEED_PERFORMANCE_MOBILE;
+
+
+$sections = [
+    $desktopCode   => 'Google PageSpeed Desktop Score',
+    $desktopMobile => 'Google PageSpeed Mobile Score',
+];
+
+?>
+<div class="section-config active">
+    <div class="entry-edit-head admin__collapsible-block">
+        <a href="#" class="open">
+            <?= $block->escapeHtml(__('Insight')) ?>
+        </a>
+    </div>
+    <fieldset class="admin__collapsible-block">
+        <div class="insight">
+            <?php foreach ($sections as $code => $label): ?>
+                <div class="insight-col">
+                    <h3><?= $block->escapeHtml($label) ?></h3>
+
+                    <?php $lastCheck = $block->getLastCheck($code); ?>
+
+                    <?php if ($lastCheck): ?>
+                        <?php
+                        $sparkLine = $block->getSparklineConfiguration($block->getScoreValues($code));
+                        $radial    = $block->getRadialConfiguration($block->getAverageScore($code));
+                        ?>
+                        <img src='https://quickchart.io/chart?width=300&height=300&c=<?=  /* @noEscape */ SerializeService::encode($radial) ?>' width="100px" height="100px">
+
+                        <img src='https://quickchart.io/chart?width=900&height=300&c=<?= /* @noEscape */ SerializeService::encode($sparkLine) ?>' width="450px" height="150px">
+                        <small><?= $block->escapeHtml(__('last check: %1', date('M d, h:i A', strtotime($lastCheck)))) ?></small>
+                    <?php else: ?>
+                        <p class="message"><?= $block->escapeHtml(__('There is no data available yet. Don\'t worry, the extension will collect the page speed score automatically by cron.')) ?></p>
+                    <?php endif ?>
+                </div>
+            <?php endforeach ?>
+        </div>
+        <div class="insight-run">
+            <a href="https://developers.google.com/speed/pagespeed/insights/?url=<?= $block->escapeUrl($block->getData('url')) ?>" target="_blank" class="action-basic">Run Google PageSpeed Test</a>
+        </div>
+
+        <script type="text/x-magento-init">
+            <?= /* @noEscape */ SerializeService::encode([
+                '*' => [
+                    'Magento_Ui/js/core/app' => [
+                        'components' => [
+                            'pagespeed' => [
+                                'component' => 'Mirasvit_OptimizeInsight/js/pagespeed',
+                                'config'    => [
+                                    'url'  => 'http://optimize.m2.mirasvit.com/',
+                                    'url_' => $block->getData('url'),
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ]) ?>
+
+
+
+        </script>
+
+        <table width="100%">
+            <tr>
+                <td>
+                    <?= /* @noEscape */ $block->getData('elements') ?>
+                </td>
+            </tr>
+        </table>
+
+    </fieldset>
+</div>
+<style>
+    .insight {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .insight-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-grow: 1;
+        padding: 0 1rem;
+    }
+
+    .insight-col img {
+        margin: 1rem;
+    }
+
+    .insight-run {
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

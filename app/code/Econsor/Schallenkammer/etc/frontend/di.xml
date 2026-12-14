@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\CustomerData\DefaultItem">
+        <plugin name="econsor_simpleSku" type="Econsor\Schallenkammer\Plugin\Checkout\SimpleSku"/>
+    </type>
+
+    <type name="Magento\Quote\Api\CartTotalRepositoryInterface">
+        <plugin name="econsor_total_cart_repository_plugin" type="Econsor\Schallenkammer\Plugin\TotalRepositoryPlugin"/>
+    </type>
+
+    <type name="Wyomind\ElasticsearchLayeredNavigation\Helper\Toolbar">
+        <plugin name="econsor_wyomind_toolbarhelper_plugin" type="Econsor\Schallenkammer\Plugin\Wyomind\Helper\ToolbarHelperPlugin"/>
+    </type>
+
+   <preference for="Magento\Wishlist\Controller\Index\Update" type="Econsor\Schallenkammer\Preference\Wishlist\Update"/>
+
+    <type name="Magento\Framework\View\Result\Layout">
+        <plugin name="pagespeed_critical_home" type="Econsor\Schallenkammer\Plugin\PagespeedCriticalHome" sortOrder="-30"/>
+    <plugin name="pagespeed_critical_whiteboards" type="Econsor\Schallenkammer\Plugin\PagespeedCriticalWhiteboards" sortOrder="-31"/></type>
+</config>

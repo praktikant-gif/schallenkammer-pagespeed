@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Extendware by web-vision GmbH
+ *
+ * NOTICE OF LICENSE
+ *
+ * LICENSETEXT
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade Magento to newer
+ * versions in the future. If you wish to customize Magento for youre
+ * needs please refer to https://www.extendware.com/magento-custom-development.html for more information.
+ *
+ * @category ExtendWare_EWBotBlocker
+ * @copyright (c) 2001-2021 Extendware by web-vision GmbH (https://extendware.com/)
+ * @license https://support.extendware.com/
+ * @affilate https://www.extendware.com/affiliate
+ * @author Vaibhav Ahalpara <vaibhav@web-vision.de>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Magento/Backend/etc/menu.xsd">
+    <menu>
+        <add id="Extendware_DeeplTranslator::parent" title="Deepl Translator" module="Extendware_DeeplTranslator" sortOrder="40" resource="Extendware_DeeplTranslator::parent" parent="Extendware_Core::extendware"/>
+
+		<add id="Extendware_DeeplTranslator::configuration" title="Configuration" module="Extendware_DeeplTranslator" sortOrder="30" parent="Extendware_DeeplTranslator::parent" action="adminhtml/system_config/edit/section/deepltranslator" resource="Extendware_DeeplTranslator::configuration"/>
+
+    </menu>
+</config>

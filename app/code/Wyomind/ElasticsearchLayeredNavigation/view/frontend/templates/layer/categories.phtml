@@ -1,0 +1,85 @@
+<style>
+    .elsln-categories-block {
+        background: #f1f1f2;
+        padding: 10px;
+        margin-right: 10px;
+    }
+    .elsln-categories-block span.parent {
+        align-items: center;
+        border-bottom: 1px solid #9f9f9e;
+        display: flex;
+        font-size: 1.4rem;
+        margin-bottom: 1.6rem;
+        padding-bottom: 1.3rem;
+        color: #9f9f9e;
+    }
+    .elsln-categories-block span.parent a {
+        color: #9f9f9e;
+        text-decoration:none;
+    }
+    .elsln-categories-block span.parent a:before {
+        content: '\e617';
+        font-family: 'EE-Icons';
+        margin-right: 5px;
+    }
+    .elsln-categories-block span.current {
+        color: #3f3f3e;
+        margin-bottom: 15px;
+        display: block;
+    }
+    .elsln-categories-block ul {
+        list-style: none;
+        padding:0;
+        margin:0;
+    }
+    .elsln-categories-block ul li {
+        padding-top: 5px;
+        font-size: 0.9em;
+        margin: 0;
+    }
+    .elsln-categories-block ul.children {
+        margin-left:15px;
+    }
+    .elsln-categories-block ul a {
+        text-decoration: none;
+        color: #3f3f3e;
+    }
+    .elsln-categories-block ul li.current {
+        font-weight: 600;
+    }
+</style>
+
+
+<div class="elsln-categories-block">
+    <?php /** @var $currentCategory \Magento\Catalog\Model\Category */ ?>
+    <?php $currentCategory = $block->getCurrentCategory(); ?>
+
+    <?php /** @var $parent \Magento\Catalog\Model\Category */ ?>
+    <?php if ($parent = $block->getCurrentCategoryParent()) : ?>
+        <span class="parent"><a href="<?= $parent->getUrl();
+?>"><?= $parent->getName(); ?></a></span>
+    <?php endif; ?>
+
+
+    <?php $children = $block->getCurrentCategoryChildren(); ?>
+    <?php if (count($children) > 0) : ?>
+        <span class="current"><?= $currentCategory->getName(); ?></span>
+        <ul class="children">
+            <?php /** @var $sibling \Magento\Catalog\Model\Category */ ?>
+            <?php foreach ($children as $child) : ?>
+                <li><a href="<?= $child->getUrl();
+?>"><?= $child->getName(); ?></a></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php elseif ($siblings = $block->getCurrentCategorySiblings()) : ?>
+        <ul>
+            <?php /** @var $sibling \Magento\Catalog\Model\Category */ ?>
+            <?php foreach ($siblings as $sibling) : ?>
+                <li class="<?= $sibling->getId() == $currentCategory->getId() ? "current" : "" ?>"><a
+                            href="<?= $sibling->getUrl();
+?>"><?= $sibling->getName(); ?></a></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+</div>

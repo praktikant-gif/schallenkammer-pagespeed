@@ -1,0 +1,61 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Newsletter\Block\Subscribe $block */
+?>
+<div class="block newsletter">
+    <div class="newsletter-wrapper">
+        <div class="section-heading">
+            <span><?php echo __('Bleiben Sie auf dem neuesten Stand') ?></span>
+        </div>
+        <div class="section-desc">
+            <p><?php echo __('Erhalten Sie regelmäßig Informationen zu Produkten, Neuigkeiten und mehr.') ?></p>
+        </div>
+        <div class="content">
+            <form class="form subscribe"
+                novalidate
+                action="<?= $block->escapeUrl($block->getFormActionUrl()) ?>"
+                method="post"
+                data-mage-init='{"validation": {"errorClass": "mage-error"}}'
+                id="newsletter-validate-detail">
+                <div class="field newsletter">
+                    <div class="control">
+                        <label for="newsletter">
+                            <span class="label"></span>
+                            <input name="email" type="email" id="newsletter"
+                                   placeholder="<?= $block->escapeHtml(__('Ihre E-Mail*')) ?>"
+                                   data-mage-init='{"mage/trim-input":{}}'
+                                   data-validate="{required:true, 'validate-email':true}"
+                            />
+                        </label>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="action subscribe primary"
+                            title="<?= $block->escapeHtmlAttr(__('Subscribe')) ?>"
+                            type="submit"
+                            aria-label="Subscribe">
+                        <span><?= $block->escapeHtml(__('Jetzt Newsletter abonnieren')) ?></span>
+                    </button>
+                </div>
+            </form>
+            <p class="subscribe-note">
+                <?php echo __('Durch eine Anmeldung zum Newsletter stimmen Sie unseren  ') ?>
+                    <a href="<?php echo $block->getBaseUrl() ?>datenschutz" target="_blank"><?php echo __('Datenschutzbestimmungen')?></a>
+                <?php echo __(' zu.') ?>
+            </p>
+        </div>
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Magento_Customer/js/block-submit-on-send": {
+                "formId": "newsletter-validate-detail"
+            }
+        }
+    }
+</script>

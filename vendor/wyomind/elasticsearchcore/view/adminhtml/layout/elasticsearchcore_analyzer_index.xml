@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright © 2021 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Wyomind_ElasticsearchCore::css/jquery.jsonview.min.css"/>
+        <css src="Wyomind_ElasticsearchCore::css/test-analyzer.css"/>
+
+        <css src="Wyomind_Framework::js/codemirror/codemirror.css"/>
+        <css src="Wyomind_Framework::js/codemirror/mdn-like.css"/>
+        <link src="Wyomind_Framework::js/codemirror/codemirror.js"/>
+        <link src="Wyomind_Framework::js/codemirror/formatting.js"/>
+        <link src="Wyomind_Framework::js/codemirror/active-line.js"/>
+        <link src="Wyomind_Framework::js/codemirror/matchbrackets.js"/>
+        <link src="Wyomind_Framework::js/codemirror/htmlmixed/htmlmixed.js"/>
+        <link src="Wyomind_Framework::js/codemirror/xml/xml.js"/>
+        <link src="Wyomind_Framework::js/codemirror/javascript/javascript.js"/>
+        <link src="Wyomind_Framework::js/codemirror/css/css.js"/>
+        <link src="Wyomind_Framework::js/codemirror/clike/clike.js"/>
+        <link src="Wyomind_Framework::js/codemirror/php/php.js"/>
+        <link src="Wyomind_Framework::js/codemirror/multiplex/multiplex.js"/>
+        <link src="Wyomind_Framework::js/codemirror/embedded.js"/>
+        <link src="Wyomind_Framework::js/codemirror/fullscreen.js"/>
+        <link src="Wyomind_Framework::js/codemirror/autorefresh.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Tools\TestAnalyzers"
+                   name="test-analyzers"
+                   as="test-analyzers"
+                   template="Wyomind_ElasticsearchCore::config/tools/test-analyzers.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

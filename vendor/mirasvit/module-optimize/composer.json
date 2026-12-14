@@ -1,0 +1,34 @@
+{
+    "name": "mirasvit/module-optimize",
+    "description": "Google PageSpeed Optimize for Magento 2",
+    "group": "PageSpeed Optimizer",
+    "require": {
+        "mirasvit/module-core": ">=1.2.112|dev-master",
+        "magento/framework": "100.0.*|100.1.*|100.2.*|101.0.*|102.0.*|103.0.*"
+    },
+    "type": "magento2-module",
+    "version": "2.1.21",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "src/Optimize/registration.php",
+            "src/OptimizeJs/registration.php",
+            "src/OptimizeCss/registration.php",
+            "src/OptimizeHtml/registration.php",
+            "src/OptimizeInsight/registration.php",
+            "src/OptimizeImage/registration.php",
+            "src/ImageLazyLoad/registration.php"
+        ],
+        "psr-4": {
+            "Mirasvit\\Optimize\\": "src/Optimize",
+            "Mirasvit\\OptimizeJs\\": "src/OptimizeJs",
+            "Mirasvit\\OptimizeCss\\": "src/OptimizeCss",
+            "Mirasvit\\OptimizeHtml\\": "src/OptimizeHtml",
+            "Mirasvit\\OptimizeInsight\\": "src/OptimizeInsight",
+            "Mirasvit\\OptimizeImage\\": "src/OptimizeImage",
+            "Mirasvit\\ImageLazyLoad\\": "src/ImageLazyLoad"
+        }
+    }
+}

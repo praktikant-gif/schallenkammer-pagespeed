@@ -1,0 +1,166 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * Grouped product data template
+ *
+ * @var $block \Magento\Catalog\Block\Product\View\BaseImage
+ * @var $block \Magento\GroupedProduct\Block\Product\View\Type\Grouped
+ */
+?>
+<?php $block->setPreconfiguredValue(); ?>
+<?php $_product = $block->getProduct(); ?>
+<?php $_associatedProducts = $block->getAssociatedProducts(); ?>
+<?php $_hasAssociatedProducts = count($_associatedProducts) > 0; ?>
+<?php $imageHelper = $this->helper('\Magento\Catalog\Helper\Image');?>
+<?php
+function resizeImage_grouped($helper, $product, $imageId, $width, $height = null)
+{
+    $resizedImage = $helper
+        ->init($product, $imageId)
+        ->constrainOnly(TRUE)
+        ->keepAspectRatio(TRUE)
+        ->keepTransparency(TRUE)
+        ->keepFrame(FALSE)
+        ->resize($width, $height);
+
+
+    return $resizedImage;
+}
+?>
+<div class="table-wrapper grouped">
+    <table class="table data grouped"
+           id="super-product-table-<?= /* @noEscape */ $_product->getId() ?>"
+           data-mage-init='{ "Magento_GroupedProduct/js/product-ids-resolver": {} }'>
+        <caption class="table-caption"><?= $block->escapeHtml(__('Grouped product items')) ?></caption>
+        <thead>
+        <tr>
+            <th class="col item" scope="col"><?= $block->escapeHtml(__('Artikel')) ?></th>
+            <?php /*if ($_product->isSaleable()) : ?>
+                <th class="col qty" scope="col"><?= $block->escapeHtml(__('Qty')) ?></th>
+            <?php endif;*/ ?>
+        </tr>
+        </thead>
+
+        <?php if ($_hasAssociatedProducts) : ?>
+            <tbody>
+                <?php $frontendAttributes = array('ausfuehrung','material','hoehe','laenge_l','Magnetisiert_ueber_Ma','Haftkraft_in_N','breite_b_in_mm','breite_b_klein_in_mm','hoehe_h_in_mm','hoehe_h_klein_in_mm', 'ean') ?>
+            <?php foreach ($_associatedProducts as $_item) : ?>
+                <tr>
+                    <td data-th="<?= $block->escapeHtml(__('Product Name')) ?>" class="col item">
+                        <div class="grouped-product-image">
+                            <img src="<?= resizeImage_grouped($imageHelper, $_item, 'product_base_image', 300, 300)->getUrl();?>"/>
+                        </div>
+                        <div class="grouped-item-details">
+                            <?php
+                            $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+                            $associatedProduct = $objectManager->create('Magento\Catalog\Model\Product')->load($_item->getId());
+                            ?>
+                            <span class="product-item-name"><?= $block->escapeHtml($_item->getName()) ?></span>
+                            <span class="product-item-sku"><?php echo __('Artikelnummer') ?> <?= $block->escapeHtml($_item->getSku()) ?></span>
+                            <?php
+                                /*Get attribute details*/
+                                foreach($frontendAttributes as $attribute){
+                                    if($associatedProduct->getData($attribute)){
+                                        echo '<span class="attribute-detail"><span>'. $associatedProduct->getResource()->getAttribute($attribute)->getStoreLabel() . ' </span>' .$associatedProduct->getResource()->getAttribute($attribute)->getFrontend()->getValue($associatedProduct).'</span>';
+                                    }
+                                }
+
+                            ?>
+                            <?php if (in_array($_product->getSku(), array('41209GP', '12505GP', '11551GP', '39330GP', '1170005GP', '39162F1GP', '39162N1GP'))): ?>
+                                <span class="product-item-sku" style="margin-top:25px;"><?php echo $associatedProduct->getDescription() ?></span>
+                            <?php endif; ?>
+                        </div>
+                    </td>
+
+
+                <?php if ($block->getCanShowProductPrice($_product)
+                    && $block->getCanShowProductPrice($_item)
+                    && trim($block->getProductPriceHtml(
+                        $_item,
+                        \Magento\Catalog\Pricing\Price\TierPrice::PRICE_CODE
+                    ))) : ?>
+                        <td colspan="2">
+                            <?= str_replace('<th></th>', '<th>'.$_product->getAttributeText('mengeneinheit').'</th>',$block->getProductPriceHtml(
+                                $_item,
+                                \Magento\Catalog\Pricing\Price\TierPrice::PRICE_CODE
+                            )); ?>
+                        </td>
+                <?php elseIf ($block->getCanShowProductPrice($_product)
+                    && $block->getCanShowProductPrice($_item)
+                    && trim($block->getProductPriceHtml(
+                        $_item,
+                        \Magento\Catalog\Pricing\Price\FinalPrice::PRICE_CODE
+                    ))) :?>
+                    <td colspan="2">
+                    <?php
+                    echo $block->getProductPriceHtml(
+                        $_item,
+                        \Magento\Catalog\Pricing\Price\FinalPrice::PRICE_CODE
+                    );
+                    ?>
+                    </td>
+                 <?php endif; ?>
+                <?php if ($_product->isSaleable() && strpos($_product->getName(), 'Lasthebemagnet') === false) : ?>
+                    <td data-th="<?= $block->escapeHtml(__('Qty')) ?>" class="col qty">
+                        <?php if ($_item->isSaleable()) : ?>
+                            <div class="field qty">
+                                <span id="lowerQty" class="changeAmntDiv lower">-</span>
+                                <div class="control qty">
+                                    <input type="number"
+                                           name="super_group[<?= $block->escapeHtmlAttr($_item->getId()) ?>]"
+                                           data-selector="super_group[<?= $block->escapeHtmlAttr($_item->getId()) ?>]"
+                                           value="<?= $block->escapeHtmlAttr($_item->getQty() * 1) ?>"
+                                           title="<?= $block->escapeHtmlAttr(__('Qty')) ?>"
+                                           class="input-text qty"
+                                           data-validate="{'validate-grouped-qty':'#super-product-table-<?= /* @noEscape */ $_product->getId() ?>'}"
+                                           data-errors-message-box="#validation-message-box"/>
+                                </div>
+                                <span id="raiseQty" class="changeAmntDiv higher">+</span>
+                            </div>
+                            <button type="submit" title="Add to Cart" class="addtocart"><?php echo __('In den Warenkorb') ?></button>
+                        <?php else : ?>
+                            <div class="stock unavailable" title="<?= $block->escapeHtmlAttr(__('Availability')) ?>">
+                                <span><?= $block->escapeHtml(__('Out of stock')) ?></span>
+                            </div>
+                        <?php endif; ?>
+                    </td>
+                <?php endif; ?>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        <?php else : ?>
+            <tbody>
+            <tr>
+                <td class="unavailable"
+                    colspan="<?php if ($_product->isSaleable()) : ?>4<?php else : ?>3<?php endif; ?>">
+                    <?= $block->escapeHtml(__('No options of this product are available.')) ?>
+                </td>
+            </tr>
+            </tbody>
+        <?php endif; ?>
+        <script>
+            require(['jquery'], function($)
+            {
+                let raiseQty = $('.changeAmntDiv.higher');
+                let lowerQty = $('.changeAmntDiv.lower');
+
+                raiseQty.on('click', function(){
+                    var currVal = $(this).parent().find('input').val();
+                    $(this).parent().find('input').val(parseInt(currVal)+1);
+                });
+
+                lowerQty.on('click', function(){
+                    var currValLow = $(this).parent().find('input').val();
+                    if(currValLow != 0){
+                        $(this).parent().find('input').val(parseInt(currValLow)-1);
+                    }
+                });
+            });
+        </script>
+    </table>
+</div>
+<div id="validation-message-box"></div>

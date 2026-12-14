@@ -1,0 +1,31 @@
+{
+    "name": "wyomind/elasticsearchautocomplete",
+    "version": "11.0.6",
+    "version_normalized": "11.0.6.0",
+    "dist": {
+        "type": "zip",
+        "url": "https://repo.wyomind.com/wyomind-elasticsearchautocomplete-11.0.6.zip",
+        "reference": ""
+    },
+    "require": {
+        "magento/framework": ">=100.0.0",
+        "php": "~5.5.0|~5.6.0|>=7.0.0",
+        "wyomind/framework": ">=5.0.0",
+        "magento/module-catalog-search": ">=100.0.0",
+        "wyomind/elasticsearchcore": ">=2.1.0,<=10.3.1"
+    },
+    "type": "magento2-module",
+    "extra": [],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Wyomind\\ElasticsearchAutocomplete\\": ""
+        }
+    },
+    "license": [
+        "Commercial License - Copyright 2026  - WYOMIND  - Purchasing any product (Software) from the  wyomind.com web-site means buyer agree to the following statements (see LICENSE.TXT)"
+    ],
+    "description": false
+}

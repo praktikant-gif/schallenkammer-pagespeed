@@ -1,0 +1,58 @@
+.cr-container .cr-main {
+    display: flex;
+}
+
+.cr-container .cr-main-left {
+    width: calc((100%) * 0.3 - 30px);
+    background: #f1f1f1;
+    border: 1px solid #e3e3e3;
+    margin-right: 30px;
+    height: 100%;
+}
+
+.message.message-warning.warning {
+    margin-bottom: 25px;
+}
+
+.message.message-warning.warning:before {
+    top: 30%;
+}
+
+.cr-main-content {
+    flex-grow: 1;
+}
+
+.cr-main-content hr {
+    border: 1px solid lightgrey;
+    margin: 20px 0;
+}
+
+
+.cr-main-content .admin__actions-switch {
+    display: block !important;
+}
+
+.cr-initial-sync-settings-items-wrapper {
+    opacity: 0.8;
+    pointer-events: none;
+    user-select: none;
+}
+
+.cr-main-content .cr-main-content-item > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.cr-main-content .cr-edit-email {
+    display: flex;
+    align-items: center;
+}
+
+.cr-main-content .cr-main-content-item .page-actions-buttons {
+    margin-right: 40px
+}
+
+.cr-abandoned-cart-records-link {
+    padding-top: 15px;
+}

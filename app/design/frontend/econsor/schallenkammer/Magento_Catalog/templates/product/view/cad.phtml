@@ -1,0 +1,130 @@
+<?php
+/** @var \Magento\Catalog\Block\Product\View\Description $block */
+/** @var \Econsor\Schallenkammer\ViewModel\CustomerData $customerData */
+/** @var \Econsor\Schallenkammer\ViewModel\RemoteLogin $remoteLogin */
+
+$customerData = $block->getData('view_model');
+$remoteLogin = $block->getData('remote_login');
+$initialProductSku = $block->getProduct()->getSku();
+$iframeBaseURL = "https://schallenkammer-embedded.partcommunity.com/3d-cad-models?catalog=schallenkammer";
+$customerEmail = $customerData->isLoggedIn() ? $customerData->getCustomerEmail() : '';
+$isLoggedIn = $customerData->isLoggedIn();
+$currentVisibility = $isLoggedIn ? "showPortlets=generation" : "hidePortlets=generation";
+$acceptedConditions = (bool)$customerData->getAcceptedConditions();
+?>
+<div id="embedded-portal-container">
+    <div>
+       <div id="login-prompt" class="message info">
+            <div>
+                <?= __('Bitte ') ?><strong><a href="<?= $customerData->getLoginUrl(); ?>"><?= __('loggen') ?></a></strong><?= __(' Sie sich ein oder') ?>
+                <strong><a href="<?= $customerData->getRegisterUrl(); ?>"><?= __('registrieren') ?></a></strong>
+                <?= __('Sie sich um ein CAD-Modell und/oder Datenblatt herunterladen zu können') ?>.
+            </div>
+        </div>
+    </div>
+
+    <iframe id="partcommunity-iframe"
+            src="<?= $iframeBaseURL ?>&part=<?= $initialProductSku ?>&hidePortlets=navigation&<?= $currentVisibility ?>&showPortlets=preview"
+            frameborder="0" height="800px" width="100%"></iframe>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let skuElement = document.querySelector('.value[itemprop="sku"]');
+        const acceptanceForm = document.getElementById('acceptance-form');
+        const iframe = document.getElementById('partcommunity-iframe');
+        const isLoggedIn = <?= json_encode($isLoggedIn) ?>;
+        const acceptedConditions = <?= json_encode($acceptedConditions) ?>;
+        const iframeBaseURL = "<?= $iframeBaseURL ?>";
+        const iframeBaseCreateURL = "https://schallenkammer-embedded.partcommunity.com/PARTcommunityAPI/UserRemoteServlet?topic=create&portal=schallenkammer-embedded&";
+        const iframeBaseLoginURL = "https://schallenkammer-embedded.partcommunity.com/3d-cad-models";
+        const currentVisibility = isLoggedIn ? "showPortlets=generation" : "hidePortlets=generation";
+        const loginPrompt = document.getElementById('login-prompt');
+        loginPrompt.style.display = isLoggedIn ? 'none' : 'block';
+
+        const initiateLogin = () => {
+            let encryptedData = "<?= $remoteLogin->generateEncryptedData('create', $customerEmail); ?>";
+            let createUserURL = `${iframeBaseCreateURL}data=${encryptedData}`;
+            let rlogintoken = "<?= $remoteLogin->generateRlogintoken($customerEmail) ?>"
+            let loginUserURL = `${iframeBaseLoginURL}?rlogintoken=${rlogintoken}`;
+            window.open(createUserURL, '_blank', 'width=600,height=400');
+            setTimeout(() => {
+                iframe.src = loginUserURL;
+                setTimeout(() => {
+                    iframe.src = `${iframeBaseURL}&part=${newSKU()}&hidePortlets=navigation&showPortlets=generation&showPortlets=preview&initiateLogin=yes`;
+                }, 1000);
+            }, 1000);
+        }
+
+        const newSKU = () => {
+            let SKU;
+            const skuElement = document.querySelector('.value[itemprop="sku"]');
+            if (skuElement && skuElement.textContent.trim() !== '') {
+                SKU = skuElement.textContent.match(/\d+/);
+                if (SKU) {
+                    SKU = SKU[0];
+                }
+            } else {
+                const firstProductDetails = document.querySelector('.product-details');
+                if (firstProductDetails) {
+                    const firstSkuElement = firstProductDetails.querySelector('.sku');
+                    if (firstSkuElement && firstSkuElement.textContent.trim() !== '') {
+                        const match = firstSkuElement.textContent.match(/Artikelnummer:\s*(.+)/);
+                        if (match) {
+                            SKU = match[1].trim();
+                        }
+                    }
+                }
+            }
+            return SKU;
+        }
+
+        const loginRemoteUser = () => {
+            let rlogintoken = "<?= $remoteLogin->generateRlogintoken($customerEmail) ?>"
+            let loginUserURL = `${iframeBaseLoginURL}?rlogintoken=${rlogintoken}`;
+            iframe.src = loginUserURL;
+
+            setTimeout(() => {
+                iframe.src = `${iframeBaseURL}&part=${newSKU()}&hidePortlets=navigation&showPortlets=generation&showPortlets=preview&loginRemoteUser=yes`;
+            }, 3000);
+        }
+
+        if (isLoggedIn && acceptedConditions) {
+            loginRemoteUser();
+        } else {
+            iframe.src = "https://schallenkammer-embedded.partcommunity.com/3d-cad-models/logout";
+            setTimeout(() => {
+                iframe.src = `${iframeBaseURL}&part=${newSKU()}&hidePortlets=navigation&hidePortlets=generation&showPortlets=preview`;
+            }, 3000);
+        }
+
+        // Select the new SKU (Configuration)
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === "characterData" || mutation.type === "childList") {
+                    const newSku = mutation.target.textContent.trim();
+                    updateIframeSource(newSku, currentVisibility);
+                }
+            });
+        });
+
+        const config = { characterData: true, childList: true, subtree: true };
+        observer.observe(skuElement, config);
+
+        // Select the Product Nr. if SKU is not available
+        if (!skuElement || !skuElement.textContent.trim()) {
+            const productNr = document.querySelector('.product-item-sku');
+            if (productNr) {
+                const matches = productNr.textContent.match(/\d+/);
+                if (matches) {
+                    skuElement = {textContent: matches[0]};
+                }
+            }
+        }
+
+        function updateIframeSource(newSku, showGeneration) {
+            iframe.src = `${iframeBaseURL}&part=${newSku}&hidePortlets=navigation&${showGeneration}&showPortlets=preview`;
+        }
+
+    });
+</script>

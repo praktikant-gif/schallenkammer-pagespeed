@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Wyomind_ElasticsearchLayeredNavigation::css/listing.css"/>
+        <script src="Wyomind_ElasticsearchCore::js/jquery.touch.min.js"/>
+    </head>
+
+    <!-- Category Listing Page -->
+
+    <body>
+
+
+        <!-- Remove the Magento native products grid -->
+        <referenceBlock name="category.products.list">
+            <arguments>
+                <argument name="type" xsi:type="string">category</argument>
+                <argument name="ifconfig" xsi:type="string">wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation</argument>
+            </arguments>
+
+            <referenceBlock name="product_list_toolbar">
+                <action ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" method="setTemplate">
+                    <argument name="template" xsi:type="string">Wyomind_ElasticsearchLayeredNavigation::empty.phtml</argument>
+                </action>
+            </referenceBlock>
+
+            <!-- MODE SWITCHER -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.mode.switcher.magento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/mode-switcher.phtml"/>
+            <!-- SORTER -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.sorter.magento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/sorter.phtml"/>
+            <!-- LIMITER -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.limiter.magento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/limiter.phtml"/>
+            <!-- AMOUNT -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.amount.magento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/amount.phtml"/>
+            <!-- PAGING -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.paging.magento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/paging.phtml"/>
+            <!-- INFINITE SCROLL -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.infinite.scroll.magento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/infiniteScroll.phtml"/>
+            <!-- SPECIFIC JS IN MAGENTO RENDERING MODE -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.js" template="Wyomind_ElasticsearchLayeredNavigation::listing/js.phtml"/>
+
+        </referenceBlock>
+
+        <!-- remove Magento rendering if "module reidering" is selected -->
+        <referenceBlock name="category.products.list" remove="true" ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation,wyomind_elasticsearchlayerednavigation/settings/display/use_module_rendering"/>
+
+        <referenceContainer name="root">
+
+            <block class="Magento\Framework\View\Element\Template" name="wyo.eln.mage_version" template="Wyomind_ElasticsearchCore::mage-version.phtml"/>
+
+            <!-- DEBUG BLOCK -->
+            <block ifconfig="wyomind_elasticsearchlayerednavigation/settings/enable_debug_mode" class="Magento\Framework\View\Element\Template" name="wyo.eln.debug" template="Wyomind_ElasticsearchLayeredNavigation::debug.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">category</argument>
+                </arguments>
+            </block>
+
+            <!-- MAIN LOADER -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" template="Wyomind_ElasticsearchLayeredNavigation::loader.phtml"/>
+
+        </referenceContainer>
+
+        <!-- PRODUCTS GRID -->
+        <referenceContainer name="content">
+
+            <!-- PRODUCT LISTING : MODULE RENDERING MODE -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Wyomind\ElasticsearchLayeredNavigation\Block\ListProduct\Module" name="wyo.eln.category.products" template="Wyomind_ElasticsearchLayeredNavigation::listing/products.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">category</argument>
+                    <argument name="ifconfig" xsi:type="string">wyomind_elasticsearchlayerednavigation/settings/display/use_module_rendering</argument>
+                </arguments>
+                <!-- PRODUCT LISTING -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.grid.default" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/grid/default.phtml"/>
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.grid.ultimo" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/grid/ultimo.phtml"/>
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.grid.codazon" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/grid/codazon.phtml"/>
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.grid.argento" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/grid/argento.phtml"/>
+                <!-- MODE SWITCHER -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.mode.switcher" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/mode-switcher.phtml"/>
+                <!-- SORTER -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.sorter" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/sorter.phtml"/>
+                <!-- LIMITER -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.limiter" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/limiter.phtml"/>
+                <!-- AMOUNT -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.amount" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/amount.phtml"/>
+                <!-- PAGING -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.paging" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/paging.phtml"/>
+                <!-- INFINITE SCROLL -->
+                <block class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.infinite.scroll" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/infiniteScroll.phtml"/>
+            </block>
+
+        </referenceContainer>
+
+        <referenceContainer name="before.body.end">
+
+            <!-- CUSTOM CSS BLOCK -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.core.css" template="Wyomind_ElasticsearchCore::css.phtml"/>
+
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.css" template="Wyomind_ElasticsearchLayeredNavigation::css.phtml">
+                <arguments>
+                    <argument name="type" xsi:type="string">category</argument>
+                </arguments>
+            </block>
+
+
+            <block ifconfig="wyomind_elasticsearchcore/configuration/cant_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.css_fallback" template="Wyomind_ElasticsearchLayeredNavigation::css_fallback.phtml"/>
+
+            <!-- UNDERSCORE JS TEMPLATES -->
+            <!-- amount -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.amount.tmpl" as="wyo_eln_listing_product_amount.tmpl" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/amount.tmpl.phtml"/>
+            <!-- products count -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.count.tmpl" as="wyo_eln_listing_product_count.tmpl" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/count.tmpl.phtml"/>
+            <!-- paging -->
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation" class="Magento\Framework\View\Element\Template" name="wyo.eln.listing.products.paging.tmpl" as="wyo_eln_listing_product_paging.tmpl" template="Wyomind_ElasticsearchLayeredNavigation::listing/products/paging.tmpl.phtml"/>
+
+        </referenceContainer>
+    </body>
+</page>

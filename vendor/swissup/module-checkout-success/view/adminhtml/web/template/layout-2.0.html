@@ -1,0 +1,46 @@
+<div id="<%= widgetFullName %>-<%= uuid %>" class="success-page-layout<% if (isInherit) {%> disabled<% } %>">
+
+    <div class="builder-toolbar">
+        <div class="actions-view">
+            <div class="order-wrapper">
+                <label for="<%= widgetFullName %>-<%= uuid %>-order"><%= $t('Order to preview') %></label>
+                <input id="<%= widgetFullName %>-<%= uuid %>-order" type="text" value="<%= options.orderId %>"/>
+            </div>
+            <button class="button-view"><%= $t('Preview page') %></button>
+        <% if (!isInherit) {%>
+            <div class="actions-split">
+                <button class="primary button-builder"><%= $t('Builder') %></button>
+                <button class="primary button-toggle" onclick="this.classList.toggle('opened'); return false;"><%= $t('Select') %></button>
+                <ul>
+                    <li>
+                        <button class="button-builder" onclick="this.closest('.actions-split').querySelector('.button-toggle').classList.toggle('opened');">
+                            <%= $t('Real-time builder') %>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="button-old-builder" onclick="this.closest('.actions-split').querySelector('.button-toggle').classList.toggle('opened');">
+                            <%= $t('Layout builder') %>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="actions-builder" style="display: none">
+            <button class="primary button-save"><%= $t('Save') %></button>
+            <button class="button-blocks"><%= $t('Insert block') %></button>
+        <% } %>
+        </div>
+        <button class="button-full-scr" title="<%= $t('Full screen') %>"><%= $t('Full screen') %></button>
+    </div>
+
+    <div class="iframe-wrapper">
+        <iframe onload="jQuery(this).trigger((this.contentDocument && this.contentDocument.location) ? 'readyiframe' : 'crossdomainiframe');">
+        </iframe>
+        <p class="notice">
+            <%= $t('Check how checkout success page looks. Or build your own checkout success page.') %>
+        </p>
+        <div class="checkout-success-mockup" style="display: none;"></div>
+    </div>
+
+</div>
+<div data-role="popup" data-mage-init='{"Magento_Ui/js/modal/modal":{"title":"Settings"}}' class="success-page-settings"></div>

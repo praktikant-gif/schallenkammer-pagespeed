@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+  Copyright © 2018 Wyomind. All rights reserved.
+  See LICENSE.txt for license details.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Wyomind_ElasticsearchLayeredNavigation::configuration"
+             parent="Wyomind_ElasticsearchCore::configs"
+             module="Wyomind_ElasticsearchLayeredNavigation"
+             title="Elasticsearch Layered Navigation"
+             sortOrder="200"
+             resource="Wyomind_ElasticsearchLayeredNavigation::configuration"
+             action="adminhtml/system_config/edit/section/wyomind_elasticsearchlayerednavigation"
+        />
+
+    </menu>
+</config>

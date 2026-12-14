@@ -1,0 +1,674 @@
+<?php
+/** @var \Wyomind\ElasticsearchCore\Helper\Theme $themeHelper */
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+/** @var \Wyomind\ElasticsearchCore\Helper\Data $dataHelper */
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+/** @var \Wyomind\ElasticsearchCore\Helper\Config $coreConfigHelper */
+$coreConfigHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Config');
+/** @var \Wyomind\ElasticsearchMultifacetedAutocomplete\Helper\Config $configHelper */
+$configHelper = $this->helper('Wyomind\ElasticsearchMultifacetedAutocomplete\Helper\Config');
+/** @var \Wyomind\ElasticsearchCore\Helper\Tax $taxHelper */
+$taxHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Tax');
+/** @var \Wyomind\ElasticsearchCore\Helper\Currency $currencyHelper */
+$currencyHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Currency');
+/** @var \Magento\Search\Helper\Data' $helper */
+$helper = $this->helper('Magento\Search\Helper\Data');
+
+$storeCode = $dataHelper->getCurrentStoreCode();
+$storeId = $dataHelper->getCurrentStoreId();
+
+
+$minQueryLength = $coreConfigHelper->getMinQueryLength($storeCode);
+
+$eaConfig = json_encode($configHelper->getEaConfig($storeId));
+$emalabels = json_encode($configHelper->getLabels($storeId));
+
+$filterableAttributes = $configHelper->getFilterableAttributesJson($storeId);
+
+$displayReviews = $configHelper->getDisplayReviews($storeId);
+$displayAddToCart = $configHelper->getDisplayAddToCart($storeId);
+$displayAddToCompare = $configHelper->getDisplayAddToCompare($storeId);
+$displayAddToWishlist = $configHelper->getDisplayAddToWishlist($storeId);
+$displayEmailToAFriend = $configHelper->getDisplayEmailToAFriend($storeId);
+$displayConfigurableOptions = $configHelper->getDisplayConfigurableOptions($storeId);
+$displayInputBoxesForPriceFilter = $configHelper->getDisplayInputBoxesForPriceFilter($storeId);
+
+$redirectProduct = $configHelper->getRedirectProduct($storeId);
+
+$updateSearchTerm = $configHelper->getUpdateSearchTerm($storeId);
+
+$isLayerUpdateEnabled = $configHelper->isLayerUpdateEnabled($storeId);
+if ($isLayerUpdateEnabled) {
+    $layerUpdateMethod = $configHelper->getLayerUpdateMethod($storeId);
+} else {
+    $layerUpdateMethod = -1;
+}
+
+$highlightEnabled = $configHelper->isHighlightEnabled($storeId);
+
+
+$autocompleteUrl = $dataHelper->getElasticsearchUrl($storeCode);
+$jsComponent = "wyoema";
+
+$searchId = "search_" . rand(0, 999999);
+$searchMiniFormId = "search_mini_form" . rand(0, 999999);
+
+/* @noEscape */
+echo $block->getChildBlock('multifacetedautocomplete.autocomplete.mage_version')->toHtml();
+
+?>
+
+
+<?php if (stripos($themeHelper->getThemeModel(), "alothemes") !== false) : ?>
+
+    <div class="block-search">
+        <div class="block-content">
+            <form class="form minisearch form-search" id="<?= $searchMiniFormId ?>" action="<?php /* @escapeNotVerified */
+            echo $helper->getResultUrl() ?>" method="get">
+                <div class="block-title"><strong><?php /* @escapeNotVerified */
+                        echo __('Search'); ?></strong></div>
+                <div class="field search">
+                    <?php
+                    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+                    $config = $objectManager->get('Magento\Framework\App\Config\ScopeConfigInterface')->getValue('alothemes/categorysearch', \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+                    $catalogsearch = isset($config['enabled']) ? $config['enabled'] : 0;
+                    $depth = isset($config['depth']) ? $config['depth'] : 0;
+
+                    ?>
+                    <div class="control <?php echo $catalogsearch ? 'catalogsearch' : '' ?>">
+                        <input id="<?= $searchId ?>"
+                               data-mage-init='{"<?php echo $jsComponent; ?>":{
+                                   "formSelector":"#<?= $searchMiniFormId ?>",
+                                   "url":"<?php /* @escapeNotVerified */
+                                    echo $autocompleteUrl; ?>",
+                                    "minSearchLength": <?= /* @noEscape */
+                                    $minQueryLength ?>,
+                                   "storeCode":"<?php echo $storeCode; ?>",
+                                   "searchUrl":"<?php echo $helper->getResultUrl(); ?>",
+                                   "filterableAttributes": <?= $filterableAttributes ?>,
+                                   "displayReviews": <?= $displayReviews ? 'true' : 'false' ?>,
+                                   "displayAddToCart": <?= $displayAddToCart ? 'true' : 'false' ?>,
+                                   "displayAddToCompare": <?= $displayAddToCompare ? 'true' : 'false' ?>,
+                                   "displayAddToWishlist": <?= $displayAddToWishlist ? 'true' : 'false' ?>,
+                                   "displayEmailToAFriend": <?= $displayEmailToAFriend ? 'true' : 'false' ?>,
+                                   "displayConfigurableOptions": <?= $displayConfigurableOptions ? 'true' : 'false' ?>,
+                                   "displayInputBoxesForPriceFilter" : <?= $displayInputBoxesForPriceFilter ? 'true' : 'false' ?>,
+                                    "layerUpdateMethod": "<?= $layerUpdateMethod ?>",
+                                    "eaConfig": <?= $eaConfig ?>,
+                                    "labels": <?= $emalabels ?>,
+                                    "highlightEnabled": <?= $highlightEnabled ? 'true' : 'false' ?>,
+                                    "noProductMessage":"<?= __('No product found'); ?>",
+                                    "destinationSelector": "#search_autocomplete",
+                                    "updateSearchTerm": <?= $updateSearchTerm ? 1 : 0; ?>,
+                                    "debug" : <?= $configHelper->isDebugEnabled($storeId) ? 'true' : 'false' ?>,
+                                    "redirect" : <?= $redirectProduct ? 'true' : 'false' ?>,
+                                    "updateSearchTermUrl": "<?= $block->getUrl('elasticsearchcore/searchTerm/add'); ?>"}}'
+                               type="text"
+                               name="<?php /* @escapeNotVerified */
+                                echo $helper->getQueryParamName() ?>"
+                               value="<?php /* @escapeNotVerified */
+                                echo $helper->getEscapedQueryText() ?>"
+                               placeholder="<?php /* @escapeNotVerified */
+                                echo __('Search here...'); ?>"
+                               class="input-text"
+                               maxlength="<?php /* @escapeNotVerified */
+                                echo $helper->getMaxQueryLength(); ?>"
+                               role="combobox"
+                               aria-haspopup="false"
+                               aria-autocomplete="both"
+                               autocomplete="off"/>
+                        <?php echo $block->getChildHtml() ?>
+                        <?php if ($catalogsearch) : ?>
+                            <div class="catalogsearch-box">
+                                <span id="select-box-category"><?php echo __('All Categories') ?></span>
+                                <div id="categories-box" style="display:none;">
+                                    <input style="display:none;" type="text" value="" id="qsearch">
+                                    <ul class="cat-list dd-container" id="cat">
+                                        <?php
+                                        if ($depth) {
+                                            $depth++;
+                                        }
+                                        $categoryFactory = $objectManager->create('Magiccart\Alothemes\Model\System\Config\CatalogSearch');
+                                        $categories = $categoryFactory->toOptionArray($depth);
+                                        echo '<li data-q="0">' . __('All Categories') . '</li>';
+                                        foreach ($categories as $category) {
+                                            echo '<li data-q="' . $category['value'] . '" class="' . $category['class'] . '">' . $category['label'] . '</li>';
+                                        }
+                                        ?>
+                                    </ul>
+                                </div>
+                            </div>
+                            <script type="text/javascript">
+                                document.addEventListener("DOMContentLoaded", function () {
+                                    var qsearch, select, ul, li, a, i;
+                                    qsearch = document.getElementById("qsearch");
+                                    select = document.getElementById("select-box-category");
+                                    ul = document.getElementById("categories-box");
+                                    document.querySelector('body').addEventListener("click", function () {
+                                        ul.style.display = 'none';
+                                    });
+                                    select.addEventListener('click', function (e) {
+                                        e.stopPropagation();
+                                        if (ul.style.display === 'none') {
+                                            ul.style.display = 'block';
+                                        } else {
+                                            ul.style.display = 'none';
+                                        }
+                                    });
+                                    li = ul.getElementsByTagName("li");
+                                    for (i = 0; i < li.length; i++) {
+                                        a = li[i];
+                                        a.addEventListener("click", function () {
+                                            qsearch.value = this.getAttribute("data-q");
+                                            select.innerHTML = this.innerHTML;
+                                        });
+                                    }
+                                });
+
+                                window.onload = function () {
+                                    var form = document.getElementById("search_mini_form");
+                                    form.onsubmit = function () {
+                                        var search = document.getElementById("search");
+                                        var qsearch = document.getElementById("qsearch");
+                                        var csearch = qsearch.value ? '&cat=' + qsearch.value : '';
+                                        window.location = form.action + '/?q=' + search.value + csearch;
+                                        return false;
+                                    };
+                                };
+                            </script>
+                        <?php endif ?>
+                    </div>
+                </div>
+                <button type="submit"
+                        title="<?php echo $block->escapeHtml(__('Search')) ?>"
+                        class="action search button">
+                    <span><span><i class="fa fa-search"></i></span></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+<?php elseif (stripos($themeHelper->getThemeModel(), "codazon") !== false) : ?>
+    <?php
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // CODAZON
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ?>
+    <?php
+    /** @var $block \Magento\Framework\View\Element\Template */
+    /** @var $helper \Magento\Search\Helper\Data */
+    $helper = $this->helper('Magento\Search\Helper\Data');
+    $themeHelper = $this->helper('Codazon\ThemeLayoutPro\Helper\Data');
+    $displayAdvancedSearch = (bool)$themeHelper->getConfig('themelayoutpro/header/display_advanced_search');
+    $enableFullBox = (bool)$themeHelper->getConfig('themelayoutpro/header/enable_full_search_box');
+    $widget = ['themewidgets' => [
+        'codazon.searchtoggle' => ['onlyMobi' => true],
+        'codazon.fullsearchbox' => ['enable' => $enableFullBox]
+    ]];
+    ?>
+
+    <div class="header-search<?= $displayAdvancedSearch ? '' : ' hide-advanced-search';
+?><?= $enableFullBox ? '' : ' no-full-box'; ?>"
+         data-role="search_container" data-mage-init='<?php echo json_encode($widget); ?>'>
+        <div class="header-search-inner">
+            <a href="javascript:void(0)"
+               class="search-toggle<?= $enableFullBox ? '' : ' full-box-trigger'; ?> visible-xs"
+               data-role="search_toggle"><?= __('Search') ?></a>
+            <div class="hidden-xs search-form" data-role="search_form">
+                <form name="searchForm" class="form minisearch" id="<?= $searchMiniFormId ?>"
+                      action="<?php /* @escapeNotVerified */
+                        echo $helper->getResultUrl() ?>" method="get">
+                    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label relative_pos md-input-container">
+                        <!--<label class="mdl-textfield__label" for="search"
+                               data-role="minisearch-label"><?php echo __('Search entire store here...'); ?></label>-->
+                        <input id="<?= $searchId ?>"
+                               placeholder="<?php echo __('Search entire store here...'); ?>"
+                               data-mage-init='{"<?php echo $jsComponent; ?>":{
+                                   "formSelector":"#<?= $searchMiniFormId ?>",
+                                   "url":"<?php /* @escapeNotVerified */
+                                    echo $autocompleteUrl; ?>",
+                                    "minSearchLength": <?= /* @noEscape */
+                                    $minQueryLength ?>,
+                                   "storeCode":"<?php echo $storeCode; ?>",
+                                   "searchUrl":"<?php echo $helper->getResultUrl(); ?>",
+                                   "filterableAttributes": <?= $filterableAttributes ?>,
+                                   "displayReviews": <?= $displayReviews ? 'true' : 'false' ?>,
+                                   "displayAddToCart": <?= $displayAddToCart ? 'true' : 'false' ?>,
+                                   "displayAddToCompare": <?= $displayAddToCompare ? 'true' : 'false' ?>,
+                                   "displayAddToWishlist": <?= $displayAddToWishlist ? 'true' : 'false' ?>,
+                                   "displayEmailToAFriend": <?= $displayEmailToAFriend ? 'true' : 'false' ?>,
+                                   "displayConfigurableOptions": <?= $displayConfigurableOptions ? 'true' : 'false' ?>,
+                                   "displayInputBoxesForPriceFilter" : <?= $displayInputBoxesForPriceFilter ? 'true' : 'false' ?>,
+                                    "layerUpdateMethod": "<?= $layerUpdateMethod ?>",
+                                    "eaConfig": <?= $eaConfig ?>,
+                                    "labels": <?= $emalabels ?>,
+                                    "highlightEnabled": <?= $highlightEnabled ? 'true' : 'false' ?>,
+                                    "noProductMessage":"<?= __('No product found'); ?>",
+                                    "destinationSelector": "#search_autocomplete",
+                                    "updateSearchTerm": <?= $updateSearchTerm ? 1 : 0; ?>,
+                                    "debug" : <?= $configHelper->isDebugEnabled($storeId) ? 'true' : 'false' ?>,
+                                    "redirect" : <?= $redirectProduct ? 'true' : 'false' ?>,
+                                    "updateSearchTermUrl": "<?= $block->getUrl('elasticsearchcore/searchTerm/add'); ?>"}}'
+                               ,
+                               type="text"
+                               name="<?php /* @escapeNotVerified */
+                                echo $helper->getQueryParamName() ?>"
+                               value="<?php /* @escapeNotVerified */
+                                echo $helper->getEscapedQueryText() ?>"
+                               placeholder="<?php /* @escapeNotVerified */
+                                echo __('Search entire store here...'); ?>"
+                               class="input-text"
+                               maxlength="<?php /* @escapeNotVerified */
+                                echo $helper->getMaxQueryLength(); ?>"
+                               role="combobox"
+                               aria-haspopup="false"
+                               aria-autocomplete="both"
+                               autocomplete="off"/>
+                        <?php echo $block->getChildHtml() ?>
+                    </div>
+                    <div class="actions">
+                        <button type="submit"
+                                title="<?php echo $block->escapeHtml(__('Search')) ?>"
+                                class="action search mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect">
+                            <?php /* @escapeNotVerified */
+                            echo __('Search'); ?>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="visible-xs search-toggle-wrap">
+                <button class="search-toggle mdl-js-button mdl-button--fab mdl-js-ripple-effect"
+                        data-role="search_toggle"><span class="icon"><?php echo __('Search') ?></span></button>
+            </div>
+        </div>
+    </div>
+
+
+<?php elseif (stripos($themeHelper->getThemeModel(), "infortis") !== false) : ?>
+    <?php
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // INFORTIS/ULTIMO
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ?>
+    <?php
+    $theme = $this->helper('Infortis\Base\Helper\Data');
+
+    $searchClasses = '';
+    $mode = $theme->getCfgDesign('search/mode');
+    if ($mode === 'e') {
+        $searchClasses .= ' expanding';
+    }
+
+    $searchSize = $theme->getCfgDesign('search/size');
+    if (!empty($searchSize)) {
+        $searchClasses .= ' size-' . $searchSize;
+    }
+    ?>
+    <div id="header-search" class="ultimo skip-content skip-content--style">
+        <div id="block-search"
+             class="block block-search search-wrapper<?php echo $searchClasses; ?>"> <?php /* @deprecated class "search-wrapper" */ ?>
+            <div class="block block-title"><strong><?php /* @escapeNotVerified */
+                    echo __('Search'); ?></strong></div>
+            <div class="block block-content">
+                <form class="form minisearch" id="<?= $searchMiniFormId ?>" action="<?php echo /* @escapeNotVerified */
+                $helper->getResultUrl() ?>" method="get">
+                    <div class="field search">
+                        <?php /* <label class="label" for="search" data-role="minisearch-label">
+                          <span><?php echo __('Search'); ?></span>
+                          </label> */ ?>
+                        <div class="control">
+                            <input id="<?= $searchId ?>"
+                                   data-mage-init='{"<?php echo $jsComponent; ?>":{
+                                   "formSelector":"#<?= $searchMiniFormId ?>",
+                                   "url":"<?php /* @escapeNotVerified */
+                                    echo $autocompleteUrl; ?>",
+                                   "storeCode":"<?php echo $storeCode; ?>",
+                                   "searchUrl":"<?php echo $helper->getResultUrl(); ?>",
+                                    "minSearchLength": <?= /* @noEscape */
+                                    $minQueryLength ?>,
+                                   "filterableAttributes": <?= $filterableAttributes ?>,
+                                   "displayReviews": <?= $displayReviews ? 'true' : 'false' ?>,
+                                   "displayAddToCart": <?= $displayAddToCart ? 'true' : 'false' ?>,
+                                   "displayAddToCompare": <?= $displayAddToCompare ? 'true' : 'false' ?>,
+                                   "displayAddToWishlist": <?= $displayAddToWishlist ? 'true' : 'false' ?>,
+                                   "displayEmailToAFriend": <?= $displayEmailToAFriend ? 'true' : 'false' ?>,
+                                   "displayConfigurableOptions": <?= $displayConfigurableOptions ? 'true' : 'false' ?>,
+                                   "displayInputBoxesForPriceFilter" : <?= $displayInputBoxesForPriceFilter ? 'true' : 'false' ?>,
+                                    "layerUpdateMethod": "<?= $layerUpdateMethod ?>",
+                                    "eaConfig": <?= $eaConfig ?>,
+                                    "labels": <?= $emalabels ?>,
+                                    "highlightEnabled": <?= $highlightEnabled ? 'true' : 'false' ?>,
+                                    "noProductMessage":"<?= __('No product found'); ?>",
+                                    "destinationSelector": "#search_autocomplete",
+                                    "updateSearchTerm": <?= $updateSearchTerm ? 1 : 0; ?>,
+                                    "debug" : <?= $configHelper->isDebugEnabled($storeId) ? 'true' : 'false' ?>,
+                                    "redirect" : <?= $redirectProduct ? 'true' : 'false' ?>,
+                                    "updateSearchTermUrl": "<?= $block->getUrl('elasticsearchcore/searchTerm/add'); ?>"}}'
+                                   type="text"
+                                   name="<?php /* @escapeNotVerified */
+                                    echo $helper->getQueryParamName() ?>"
+                                   value="<?php /* @escapeNotVerified */
+                                    echo $helper->getEscapedQueryText() ?>"
+                                   placeholder="<?php /* @escapeNotVerified */
+                                    echo __('Search entire store here...'); ?>"
+                                   class="input-text"
+                                   maxlength="<?php /* @escapeNotVerified */
+                                    echo $helper->getMaxQueryLength(); ?>"
+                                   role="combobox"
+                                   aria-haspopup="false"
+                                   aria-autocomplete="both"
+                                   autocomplete="off"/>
+                            <?php echo $block->getChildHtml() ?>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="action-search" type="submit"
+                                title="<?php echo $block->escapeHtml(__('Search')) ?>"
+                                class="action search">
+                            <span class="icon ic ic-search ib ib-square ib-hover"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div> <!-- end: block-search -->
+        <?php if ($mode === 'e') : ?>
+            <script type="text/javascript">
+                //<![CDATA[
+                requirejs(['jquery', 'expandingsearch'], function (jQuery, expandingsearch) {
+                    jQuery(function ($) {
+                        $('#block-search').expandingsearch();
+                    });
+                }); //end: requirejs
+                //]]>
+            </script>
+        <?php endif; ?>
+    </div>
+
+<?php elseif (stripos($themeHelper->getThemeModel(), "sm/") !== false) : ?>
+    <div id="sm_searchbox" class="sm-searchbox  block-search">
+        <div class="sm-searchbox-content">
+            <form class="form minisearch active" id="<?= $searchMiniFormId ?>" action="<?php /* @escapeNotVerified */
+            echo $helper->getResultUrl() ?>" method="get">
+                <div class="field searchbox">
+                    <div class="control">
+                        <input id="<?= $searchId ?>"
+                               data-mage-init='{"<?php echo $jsComponent; ?>": {
+                               "formSelector": "#<?= $searchMiniFormId ?>",
+                               "url":"<?php /* @escapeNotVerified */
+                                echo $autocompleteUrl ?>",
+                               "searchUrl":"<?php echo $helper->getResultUrl(); ?>",
+                               "storeCode":"<?php echo $storeCode; ?>",
+                               "filterableAttributes": <?= $filterableAttributes ?>,
+                                "minSearchLength": <?= /* @noEscape */
+                                $minQueryLength ?>,
+                               "displayReviews": <?= $displayReviews ? 'true' : 'false' ?>,
+                               "displayAddToCart": <?= $displayAddToCart ? 'true' : 'false' ?>,
+                               "displayAddToCompare": <?= $displayAddToCompare ? 'true' : 'false' ?>,
+                               "displayAddToWishlist": <?= $displayAddToWishlist ? 'true' : 'false' ?>,
+                               "displayEmailToAFriend": <?= $displayEmailToAFriend ? 'true' : 'false' ?>,
+                               "displayConfigurableOptions": <?= $displayConfigurableOptions ? 'true' : 'false' ?>,
+                               "displayInputBoxesForPriceFilter" : <?= $displayInputBoxesForPriceFilter ? 'true' : 'false'; ?>,
+                               "layerUpdateMethod": "<?= $layerUpdateMethod ?>",
+                               "eaConfig": <?= $eaConfig ?>,
+                               "labels": <?= $emalabels ?>,
+                               "highlightEnabled": <?= $highlightEnabled ? 'true' : 'false' ?>,
+                               "noProductMessage":"<?= __('No product found'); ?>",
+                               "destinationSelector": "#search_autocomplete",
+                                "updateSearchTerm": <?= $updateSearchTerm ? 1 : 0; ?>,
+                                "debug" : <?= $configHelper->isDebugEnabled($storeId) ? 'true' : 'false' ?>,
+                                "redirect" : <?= $redirectProduct ? 'true' : 'false' ?>,
+                                "updateSearchTermUrl": "<?= $block->getUrl('elasticsearchcore/searchTerm/add'); ?>"
+                                }}'
+                               type="text"
+                               name="<?php /* @escapeNotVerified */
+                                echo $helper->getQueryParamName() ?>"
+                               value="<?php /* @escapeNotVerified */
+                                echo $helper->getEscapedQueryText() ?>"
+                               placeholder="<?php /* @escapeNotVerified */
+                                echo __('Search entire store here...'); ?>"
+                               class="input-text"
+                               maxlength="<?php /* @escapeNotVerified */
+                                echo $helper->getMaxQueryLength(); ?>"
+                               role="combobox"
+                               aria-haspopup="false"
+                               aria-autocomplete="both"
+                               autocomplete="off"/>
+                        <?php echo $block->getChildHtml() ?>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit" title="Search" class="btn-searchbox" disabled="">
+                        <span>Search</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php else : ?>
+    <?php
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    // DEFAULT (LUMA)
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ?>
+    <div class="block-search">
+        <div class="block-title"><strong><?php /* @escapeNotVerified */
+                echo __('Search'); ?></strong></div>
+        <div class="block block-content">
+            <form class="form minisearch " id="<?= $searchMiniFormId; ?>"
+                  action="<?php /* @escapeNotVerified */
+                    echo $helper->getResultUrl() ?>" method="get">
+                <div class="field search">
+                    <label class="label" for="<?= /* @noEscape */
+                    $searchId; ?>" data-role="minisearch-label">
+                    </label>
+                    <div class="control">
+                        <input id="<?= $searchId; ?>"
+                               data-mage-init='{"<?php echo $jsComponent; ?>":{
+                              "formSelector":"#<?= $searchMiniFormId; ?>",
+                              "url":"<?= /* @escapeNotVerified */
+                                $autocompleteUrl ?>",
+                              "searchUrl":"<?php echo $helper->getResultUrl(); ?>",
+                                "minSearchLength": <?= /* @noEscape */
+                                $minQueryLength ?>,
+                              "storeCode":"<?php echo $storeCode; ?>",
+                              "filterableAttributes": <?= $filterableAttributes ?>,
+                               "displayReviews": <?= $displayReviews ? 'true' : 'false' ?>,
+                               "displayAddToCart": <?= $displayAddToCart ? 'true' : 'false' ?>,
+                               "displayAddToCompare": <?= $displayAddToCompare ? 'true' : 'false' ?>,
+                               "displayAddToWishlist": <?= $displayAddToWishlist ? 'true' : 'false' ?>,
+                               "displayEmailToAFriend": <?= $displayEmailToAFriend ? 'true' : 'false' ?>,
+                               "displayConfigurableOptions": <?= $displayConfigurableOptions ? 'true' : 'false' ?>,
+                               "displayInputBoxesForPriceFilter" : <?= $displayInputBoxesForPriceFilter ? 'true' : 'false'; ?>,
+                               "layerUpdateMethod": "<?= $layerUpdateMethod ?>",
+                               "eaConfig": <?= $eaConfig ?>,
+                               "labels": <?= $emalabels ?>,
+                               "highlightEnabled": <?= $highlightEnabled ? 'true' : 'false' ?>,
+                               "noProductMessage":"<?= __('No product found'); ?>",
+                              "destinationSelector":"#search_autocomplete",
+                                "debug" : <?= $configHelper->isDebugEnabled($storeId) ? 'true' : 'false' ?>,
+                                "redirect" : <?= $redirectProduct ? 'true' : 'false' ?>,
+                                "updateSearchTerm": <?= $updateSearchTerm ? 1 : 0; ?>,
+                                "updateSearchTermUrl": "<?= $block->getUrl('elasticsearchcore/searchTerm/add'); ?>"
+                              }
+                         }'
+                               type="text"
+                               name="<?php /* @escapeNotVerified */
+                                echo $helper->getQueryParamName() ?>"
+                               value="<?php /* @escapeNotVerified */
+                                echo $helper->getEscapedQueryText() ?>"
+                               placeholder="<?php /* @escapeNotVerified */
+                                echo __('Search entire store here...'); ?>"
+                               class="input-text"
+                               maxlength="<?php /* @escapeNotVerified */
+                                echo $helper->getMaxQueryLength(); ?>"
+                               role="combobox"
+                               aria-haspopup="false"
+                               aria-autocomplete="both"
+                               autocomplete="off"/>
+                        <?= /* @noEscape */
+                        $block->getChildHtml() ?>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit"
+                            title="<?= /* @noEscape */
+                            $block->escapeHtml(__('Search')) ?>"
+                            class="action search">
+                    <span><?php /* @escapeNotVerified */
+                        echo __('Search'); ?></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php endif; ?>
+
+
+<?php
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// COMMON
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+?>
+
+<script>
+    require(['underscore', 'Magento_Catalog/js/price-utils'], function (_, utils) {
+        _.mixin({
+            getBaseUrl: function () {
+                return '<?php echo $block->getBaseUrl() ?>';
+            },
+            getSearchUrl: function () {
+                return '<?php echo $helper->getResultUrl(); ?>';
+            },
+            getFormattedPrice: function (price, productTaxClassId) {
+                return _.formatPrice(_.calculateTax(_.convertPrice(price), productTaxClassId));
+            },
+            formatPrice: function (price) {
+                var priceFormat = <?php /* @escapeNotVerified */ echo $this->helper('Magento\Tax\Helper\Data')->getPriceFormat($block->getStore()); ?>;
+
+                return utils.formatPrice(price, priceFormat);
+            },
+            calculateTax: function (price, productTaxClassId) {
+                var needPriceConversion = <?php echo $taxHelper->needPriceConversion() ? 'true' : 'false' ?>;
+                var taxRates = <?php /* @escapeNotVerified */ echo json_encode($taxHelper->getRates()) ?>;
+
+                if (!needPriceConversion || !taxRates[productTaxClassId]) {
+                    return price;
+                }
+
+                var rate = taxRates[productTaxClassId] / 100;
+                var priceIncludesTax = <?php echo $taxHelper->priceIncludesTax() ? 'true' : 'false' ?>;
+
+                if (priceIncludesTax) {
+                    return price / (1 + rate);
+                }
+
+                return price + price * rate;
+            },
+            convertPrice: function (price) {
+                var rate = <?php echo $currencyHelper->getCurrentCurrencyRate() ?>;
+
+                return price * rate;
+            },
+            checkReducedPrice: function (data) {
+
+                data.price = data.prices.price;
+                data.rule_price = data.prices.rule_price;
+                data.final_price = data.prices.final_price;
+                data.latest_start_date = data.prices.latest_start_date;
+                data.earliest_end_date = data.prices.earliest_end_date;
+
+                let normalPrice = data.price;
+                let reducedPrice = null;
+                let special_from_date = null;
+                let special_to_date = null;
+                if (typeof data.special_price !== "undefined" && data.special_price !== null && parseFloat(data.special_price) < parseFloat(data.price)) {
+                    if (typeof data.special_from_date !== "undefined") {
+                        let tmp = data.special_from_date.split(/[- :]/);
+                        if (tmp.length === 6) {
+                            special_from_date = new Date(tmp[0], tmp[1] - 1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                        } else {
+                            special_from_date = new Date(tmp[0], tmp[1] - 1, tmp[2]).getTime();
+                        }
+                    }
+                    if (typeof data.special_to_date !== "undefined") {
+                        let tmp = data.special_to_date.split(/[- :]/);
+                        if (tmp.length === 6) {
+                            special_to_date = new Date(tmp[0], tmp[1] - 1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                        } else {
+                            special_to_date = new Date(tmp[0], tmp[1] - 1, tmp[2]).getTime();
+                        }
+
+                    }
+
+                    if (((special_from_date !== null && special_from_date <= Date.now()) && (special_to_date !== null && Date.now() <= special_to_date))
+                        || (special_from_date !== null && special_to_date === null && special_from_date <= Date.now())
+                        || (special_to_date !== null && special_from_date === null && Date.now() <= special_to_date)
+                        || (special_to_date === null && special_from_date === null)) {
+                        reducedPrice = data.final_price;
+                    }
+                }
+                if (typeof data.rule_price !== "undefined" && data.rule_price !== null && parseFloat(data.rule_price) < parseFloat(data.price)
+                    && (reducedPrice === null || parseFloat(reducedPrice) > parseFloat(data.rule_price))) {
+
+                    let latest_start_date = null;
+                    let earliest_end_date = null;
+                    if (typeof data.latest_start_date !== "undefined" && data.latest_start_date != null) {
+                        let tmp = data.latest_start_date.split(/[- :]/);
+                        if (tmp.length === 6) {
+                            latest_start_date = new Date(tmp[0], tmp[1] - 1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                        } else {
+                            latest_start_date = new Date(tmp[0], tmp[1] - 1, tmp[2]).getTime();
+                        }
+                    }
+                    if (typeof data.earliest_end_date !== "undefined" && data.earliest_end_date != null) {
+                        let tmp = data.earliest_end_date.split(/[- :]/);
+                        if (tmp.length === 6) {
+                            earliest_end_date = new Date(tmp[0], tmp[1] - 1, tmp[2], tmp[3], tmp[4], tmp[5]).getTime();
+                        } else {
+                            earliest_end_date = new Date(tmp[0], tmp[1] - 1, tmp[2]).getTime();
+                        }
+                    }
+
+                    if (((latest_start_date !== null && latest_start_date <= Date.now()) && (earliest_end_date !== null && Date.now() <= earliest_end_date))
+                        || (latest_start_date !== null && earliest_end_date === null && latest_start_date <= Date.now())
+                        || (earliest_end_date !== null && latest_start_date === null && Date.now() <= earliest_end_date)
+                        || (earliest_end_date === null && latest_start_date === null)) {
+                        reducedPrice = data.rule_price;
+                    }
+                }
+                if (reducedPrice !== null && reducedPrice !== 0) {
+                    if (parseFloat(reducedPrice) < parseFloat(normalPrice)) {
+                        return {"normalPrice": normalPrice, "finalPrice": parseFloat(reducedPrice)};
+                    }
+                }
+                return {"normalPrice": normalPrice, "finalPrice": normalPrice};
+            },
+            checkMinMaxPrices: function (optionsPrices) {
+                let maxReducedPrice = 0;
+                let minReducedPrice = Infinity;
+                let maxNormalPrice = 0;
+                let minNormalPrice = Infinity;
+                _.each(optionsPrices, function (data, productId) {
+                    /*let prices = this.checkReducedPrice(data);*/
+                    minReducedPrice = Math.min(minReducedPrice, data.finalPrice);
+                    maxReducedPrice = Math.max(maxReducedPrice, data.finalPrice);
+                    minNormalPrice = Math.min(minNormalPrice, data.normalPrice);
+                    maxNormalPrice = Math.max(maxNormalPrice, data.normalPrice);
+                });
+                return {
+                    "minFinalPrice": minReducedPrice,
+                    "maxFinalPrice": maxReducedPrice,
+                    "minNormalPrice": minNormalPrice,
+                    "maxNormalPrice": maxNormalPrice
+                };
+            }
+        });
+    });
+</script>
+
+
+
+
+
+

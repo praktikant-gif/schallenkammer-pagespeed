@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="3columns" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="default_head_blocks"/>
+    <body>
+        <referenceContainer name="header-wrapper">
+            <container name="controls.holder" htmlTag="div" htmlClass="controls holder">
+                <block class="Magento\Framework\View\Element\Template" name="newsletter-link-header" template="Magento_Newsletter::link-header.phtml" after="-"/>
+                <container name="controls.items" htmlTag="div" htmlClass="controls items">
+                    <block class="Magento\Framework\View\Element\Template" name="newsletter-link-header" template="Magento_Newsletter::link-header.phtml" after="-"/>
+                    <block class="Magento\Framework\View\Element\Template" name="register.link" after="minicart" template="Magento_Theme::html/header/register-link.phtml"/>
+                </container>
+            </container>
+        </referenceContainer>
+        <referenceContainer name="footer-container">
+            <container name="fixed-buttons-container" as="fixed-buttons-container" htmlTag="div" htmlClass="fixed-buttons-container">
+                <block before="-" class="Magento\Framework\View\Element\Template" name="static-fixed-buttons" template="Magento_Theme::html/static-fixed-buttons.phtml"/>
+                <block before="-" class="Magento\Framework\View\Element\Template" name="scroll-to-top" template="Magento_Theme::html/scroll-to-top.phtml"/>
+            </container>
+            <container name="footer" as="footer" label="Page Footer" htmlTag="div" htmlClass="footer content">
+                <block before="-" class="Magento\Framework\View\Element\Template" name="custom.footer" template="Magento_Theme::html/footer.phtml"/>
+                <block class="Magento\Theme\Block\Html\Footer" name="copyright" template="Magento_Theme::html/copyright.phtml"/>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="custom_header_links" remove="false"/>
+
+        <referenceContainer name="header.panel.wrapper">
+            <block before="-" class="Econsor\StoreSwitcher\Block\StoreSwitcher" name="custom_header_links" template="Magento_Theme::html/header/custom_header_links.phtml">
+                <arguments>
+                    <argument name="get_store_information_viewModel" xsi:type="object">Econsor\FrontendComponents\ViewModel\GetStoreInformation</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <referenceBlock name="top.links">
+            <block class="Magento\Framework\View\Element\Html\Link" name="wishlist-link" before="-" ifconfig="guestwishlist/general/addlink">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">My Wishlist</argument>
+                    <argument name="path" xsi:type="string" translate="false">wishlist</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <referenceContainer name="page.top">
+            <block class="Magento\Framework\View\Element\Template" name="red-hint-bar" after="-" template="Magento_Theme::html/red-hint-bar.phtml"/>
+        </referenceContainer>
+
+        <referenceContainer name="main.content">
+            <block class="Magento\Framework\View\Element\Template" name="contact.modal" after="-" template="Magento_Theme::html/contactModal.phtml"/>
+        </referenceContainer>
+
+
+        <move element="minicart" destination="controls.items" after="compare-link-wrapper"/>
+        <move element="wish-list-link" destination="controls.items" before="minicart"/>
+        <move element="compare-link-wrapper" destination="controls.items" before="wish-list-link"/>
+        <move element="top.search" destination="controls.holder" before="controls.items"/>
+        <move element="register.link" destination="controls.items" after="minicart"/>
+
+        <referenceContainer name="header.panel" remove="true"/>
+        <referenceBlock name="footer_links" remove="true"/>
+        <referenceBlock name="store_switcher" remove="false"/>
+        <referenceBlock name="customer-account-navigation-downloadable-products-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-billing-agreements-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-my-credit-cards-link" remove="true"/>
+        <referenceBlock name="sale.reorder.sidebar" remove="true"/>
+        <referenceContainer name="compare-link-wrapper" remove="true"/>
+        <referenceBlock name="store_language" remove="true"/>
+
+    <referenceBlock name="main_css_preloader" remove="true"/></body>
+</page>

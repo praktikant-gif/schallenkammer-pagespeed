@@ -1,0 +1,128 @@
+.builder-toolbar {
+    align-items: center;
+    display: flex;
+    background: @spl-color-light;
+    box-sizing: border-box;
+    height: 5.5rem;
+    padding: 1rem;
+    width: 100%;
+
+    .actions-view,
+    .actions-builder {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .order-wrapper {
+        align-items: center;
+        display: flex;
+        gap: .5rem;
+
+        input[type="text"] {
+            width: auto;
+        }
+    }
+
+    button {
+        align-items: center;
+        display: flex;
+        gap: .5rem;
+
+        &::before {
+            font-family: 'Admin Icons';
+            font-style: normal;
+            font-weight: normal;
+            line-height: 1;
+            speak: none;
+        }
+    }
+
+    .button-builder::before {
+        content: '\e612';
+        transform: scale(1.25);
+    }
+
+    .button-save::before {
+        content: '\e636';
+    }
+
+    .button-blocks::before {
+        content: '\e602';
+        transform: scale(1.25);
+    }
+
+    .button-full-scr {
+        margin-left: auto;
+        &::before {
+            content: '\e644';
+        }
+    }
+
+    .actions-split {
+        display: flex;
+
+        .button-toggle {
+            border-left-color: rgba(0, 0, 0, 0.2);
+            font-size: 0;
+            padding: .6rem .75rem;
+
+            &::after {
+                content: '';
+                display: block;
+                border-color: #ffffff transparent transparent transparent;
+                border-width: 0.675rem 0.45rem 0 0.45rem;
+                border-style: solid;
+                margin-left: -0.5rem;
+                transform: rotate(0);
+                transition: transform .2s;
+            }
+
+            + ul {
+                display: none;
+                background: #fff;
+                list-style: none;
+                margin: 0;
+                min-width: 100%;
+                position: absolute;
+                right: 0;
+                top: ~'calc(100% + .25rem)';
+
+                li {
+                    button {
+                        font-weight: normal;
+                        border-top-width: 0;
+                        border-bottom-width: 0;
+                        width: 100%;
+                        white-space: nowrap;
+
+                        &::before {
+                            display: none;
+                        }
+                    }
+
+                    &:first-child {
+                        button {
+                            border-top-width: 1px;
+                        }
+                    }
+
+                    &:last-child {
+                        button {
+                            border-bottom-width: 1px;
+                        }
+                    }
+                }
+            }
+
+            &.opened {
+                &::after {
+                    transform: rotate(180deg);
+                }
+
+                + ul {
+                    display: block;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+<?= __('Duplicate layers configuration from '); ?>
+<?= $block->getCategorySelectHtml(); ?>
+
+<?php if ($block->categoryHasChildren()) : ?>
+    <br/><br/><br/>
+    <button category-name='<?= str_replace("'", " ", $block->getCurrentCategoryName()) ?>'
+            category-id='<?= $block->getCurrentCategoryId() ?>'
+            id='copy_layers_field'
+            class='action- scalable save primary ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only'>
+        <span><span><?= __('Apply layers configuration to sub-categories'); ?></span></span>
+    </button>
+<?php endif; ?>

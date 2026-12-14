@@ -1,0 +1,95 @@
+<?php
+/**
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+/** @var \Magento\Framework\View\Element\Template $block */
+$section = $block->getRequest()->getParam('section');
+if ($section != "wyomind_elasticsearchcore") {
+    return;
+}
+?>
+
+<div class="blackbox draggable">
+    <div class="resizable">
+        <div class="header">
+            <span class="button test-analyzers"><?php echo $block->escapeHtml(__('Test Analyzers')); ?></span>
+            <span class="button test-search active"><?php echo $block->escapeHtml(__('Test Search')); ?></span>
+            <!--            <span class="button test-display">-->
+            <?php //echo $block->escapeHtml(__('Test Display')); ?><!--</span>-->
+            <span class="button fullscreen" title="<?php echo $block->escapeHtml(__('Maximize')); ?>"></span>
+            <span class="button collapse" title="<?php echo $block->escapeHtml(__('Collapse')); ?>"></span>
+        </div>
+        <div class="content">
+            <div class="area loader"
+                 style="overflow: hidden;position: absolute;bottom: 0;top: 0;left: 0;right: 0;overflow: auto;">
+            </div>
+            <div class="area test-search"
+                 style="display: block;overflow: hidden;position: absolute;bottom: 0;top: 0;left: 0;right: 0;overflow: auto;">
+                <?= /* noEscape */ $block->getChildBlock('test-search')->toHtml(); ?>
+            </div>
+            <div class="area test-analyzers"
+                 style="display: none;overflow: hidden;position: absolute;bottom: 0;top: 0;left: 0;right: 0;overflow: auto;">
+                <?= /* noEscape */ $block->getChildBlock('test-analyzers')->toHtml(); ?>
+            </div>
+            <!--            <div class="area test-display"-->
+            <!--                 style="display: none;overflow: hidden;position: absolute;bottom: 0;top: 0;left: 0;right: 0;overflow: auto;">-->
+            <!--                <?= /* noEscape */ $block->getChildBlock('test-display')->toHtml(); ?>-->
+            <!--            </div>-->
+        </div>
+    </div>
+</div>
+<script>
+    require(["jquery", "jquery/ui", "elasticsearchcore_blackbox"], function ($, ui, blackbox) {
+        "use strict";
+        $(".blackbox.draggable").draggable({
+            handle: ".header",
+            stop: function (et, ui) {
+                blackbox.savePosition(ui.position);
+            }
+        });
+        $(".blackbox .resizable").resizable({
+            stop: function (evt, ui) {
+                blackbox.saveSize(ui.size);
+            }
+        });
+
+        blackbox.setPositionAndSize();
+
+        $(".blackbox .button.test-analyzers").on("click", function () {
+            blackbox.displayTestAnalyzers();
+        });
+        $(".blackbox .button.test-search").on("click", function () {
+            blackbox.displayTestSearch();
+        });
+        $(".blackbox .button.test-display").on("click", function () {
+            blackbox.displayTestDisplay();
+        });
+
+        $(document).on("click", ".blackbox .button.fullscreen", function () {
+            blackbox.maximize();
+        });
+        $(document).on("click", ".blackbox .button.window", function () {
+            blackbox.minimize();
+        });
+
+        $(document).on("click", ".blackbox .button.collapse", function () {
+            blackbox.collapse();
+        });
+        $(document).on("click", ".blackbox .button.expand", function () {
+            blackbox.expand();
+        });
+
+        $(document).on('blackbox-show-loader', function () {
+            blackbox.showLoader();
+        });
+        $(document).on('blackbox-hide-loader', function () {
+            blackbox.hideLoader();
+        });
+        $(document).on('click', '#test-my-analyzers', function () {
+            blackbox.displayTestAnalyzers();
+            blackbox.expand();
+        })
+
+    });
+</script>

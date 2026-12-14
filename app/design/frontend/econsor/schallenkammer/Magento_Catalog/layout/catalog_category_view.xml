@@ -1,0 +1,15 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="page.bottom.container">
+            <block class="Magento\Catalog\Block\Category\View" name="econsor.individual.request" template="Magento_Catalog::category/individual-request.phtml" after="-" />
+            <block class="Magento\Catalog\Block\Category\View" name="econsor.more.information" template="Magento_Catalog::product/category-more-information.phtml" after="-" />
+        </referenceBlock>
+
+
+
+        <referenceBlock name="category.image" remove="true"/>
+        <referenceBlock name="breadcrumbs" remove="true" />
+        <referenceBlock name="category.product.addto.compare" remove="true" />
+        <referenceBlock name="category.description" remove="true"/>
+    </body>
+</page>

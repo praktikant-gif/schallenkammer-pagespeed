@@ -1,0 +1,483 @@
+<?xml version="1.0"?>
+<data>
+
+<!-- Stores -> Configuration -> General -> General -->
+
+	<structure_object>
+		<general>
+			<country>
+				<default>DE</default>
+			</country>
+		</general>
+	</structure_object>
+	<structure_object>
+		<general>
+			<locale>
+				<timezone>Europe/Berlin</timezone>
+			</locale>
+		</general>
+	</structure_object>
+	<structure_object>
+		<general>
+			<locale>
+				<locale>1</locale>
+			</locale>
+		</general>
+	</structure_object>
+	<structure_object>
+		<general>
+			<region>
+				<display_all>0</display_all>
+			</region>
+		</general>
+	</structure_object>
+	<structure_object>
+		<general>
+			<locale>
+				<code>de_DE</code>
+			</locale>
+		</general>
+	</structure_object>
+
+<!-- Stores -> Configuration -> General -> Web -->
+
+	<structure_object>
+		<web>
+			<seo>
+				<use_rewrites>1</use_rewrites>
+			</seo>
+		</web>
+	</structure_object>
+
+<!-- Stores -> Configuration -> General -> Store-E-Mail-Addresses -->
+
+	<structure_object>
+		<trans_email>
+			<ident_general>
+				<email>technik@econsor.de</email>
+			</ident_general>
+		</trans_email>
+	</structure_object>
+	<structure_object>
+		<trans_email>
+			<ident_sales>
+				<email>technik@econsor.de</email>
+			</ident_sales>
+		</trans_email>
+	</structure_object>
+	<structure_object>
+		<trans_email>
+			<ident_support>
+				<email>technik@econsor.de</email>
+			</ident_support>
+		</trans_email>
+	</structure_object>
+	<structure_object>
+		<trans_email>
+			<ident_custom1>
+				<email>technik@econsor.de</email>
+			</ident_custom1>
+		</trans_email>
+	</structure_object>
+	<structure_object>
+		<trans_email>
+			<ident_custom2>
+				<email>technik@econsor.de</email>
+			</ident_custom2>
+		</trans_email>
+	</structure_object>
+
+<!-- Stores -> Configuration -> General -> Contact -->
+
+	<structure_object>
+		<contact>
+			<email>
+				<recipient_email>technik@econsor.de</recipient_email>
+			</email>
+		</contact>
+	</structure_object>
+
+<!-- Stores -> Configuration -> General -> Advanced Reporting -->
+
+	<structure_object>
+		<analytics>
+			<general>
+				<enabled>0</enabled>
+			</general>
+		</analytics>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Catalog -> Catalog -->
+
+	<structure_object>
+		<catalog>
+			<frontend>
+				<flat_catalog_category>0</flat_catalog_category>
+			</frontend>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<frontend>
+				<flat_catalog_product>0</flat_catalog_product>
+			</frontend>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<frontend>
+				<display_delivery_time>1</display_delivery_time>
+			</frontend>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<review>
+				<active>0</active>
+			</review>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<seo>
+				<category_url_suffix>/</category_url_suffix>
+			</seo>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<seo>
+				<product_use_categories>0</product_use_categories>
+			</seo>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<seo>
+				<category_canonical_tag>1</category_canonical_tag>
+			</seo>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<seo>
+				<product_canonical_tag>1</product_canonical_tag>
+			</seo>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<custom_options>
+				<use_calendar>1</use_calendar>
+			</custom_options>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<custom_options>
+				<date_fields_order>d,m,y</date_fields_order>
+			</custom_options>
+		</catalog>
+	</structure_object>
+	<structure_object>
+		<catalog>
+			<custom_options>
+				<time_format>24h</time_format>
+			</custom_options>
+		</catalog>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Catalog -> XML Sitemap -->
+
+	<structure_object>				
+		<sitemap>
+			<generate>
+				<enabled>1</enabled>
+			</generate>
+		</sitemap>
+	</structure_object>
+	<structure_object>
+		<sitemap>
+			<generate>
+				<time>01,11,00</time>
+			</generate>
+		</sitemap>
+	</structure_object>
+	<structure_object>
+		<sitemap>
+			<generate>
+				<error_mail>technik@econsor.de</error_mail>
+			</generate>
+		</sitemap>
+	</structure_object>
+	<structure_object>
+		<sitemap>
+			<search_engines>
+				<submission_robots>1</submission_robots>
+			</search_engines>
+		</sitemap>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Security -> Google reCaptcha -->
+
+	<structure_object>
+		<recaptcha_frontend>
+			<general>
+				<public_key>6LcXPMEZAAAAAMDyW4UMFHWquQNJ3YRkhh0tYPok</public_key>
+			</general>
+		</recaptcha_frontend>
+	</structure_object>
+	<structure_object>
+		<recaptcha_frontend>
+			<general>
+				<private_key>6LcXPMEZAAAAAIodozKJbmwui2eLcafLVD3JD1hb</private_key>
+			</general>
+		</recaptcha_frontend>
+	</structure_object>
+	<structure_object>
+		<recaptcha_frontend>
+			<type_for>
+				<customer_login>recaptcha</customer_login>
+			</type_for>
+		</recaptcha_frontend>
+	</structure_object>
+	<structure_object>
+		<recaptcha_frontend>
+			<type_for>
+				<contact>recaptcha</contact>
+			</type_for>
+		</recaptcha_frontend>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Customers -> Login as customer -->
+
+	<structure_object>
+		<login_as_customer>
+			<general>
+				<enabled>0</enabled>
+			</general>
+		</login_as_customer>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Customers -> Customer Configuration -->
+
+	<structure_object>
+		<customer>
+			<account_share>
+				<scope>0</scope>
+			</account_share>
+		</customer>
+	</structure_object>
+	<structure_object>
+		<customer>
+			<address>
+				<street_lines>1</street_lines>
+			</address>
+		</customer>
+	</structure_object>
+	<structure_object>
+		<customer>
+			<address>
+				<prefix_show>opt</prefix_show>
+			</address>
+		</customer>
+	</structure_object>
+	<structure_object>
+		<customer>
+			<address>
+				<prefix_options>Frau;Herr;Divers</prefix_options>
+			</address>
+		</customer>
+	</structure_object>
+	<structure_object>
+		<customer>
+			<address>
+				<gender_show>opt</gender_show>
+			</address>
+		</customer>
+	</structure_object>
+	<structure_object>
+		<customer>
+			<address>
+				<telephone_show>opt</telephone_show>
+			</address>
+		</customer>
+	</structure_object>
+	<structure_object>
+		<customer>
+			<captcha>
+				<enable>0</enable>
+			</captcha>
+		</customer>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Customers -> Wish List -->
+
+	<structure_object>
+		<wishlist>
+			<general>
+				<active>0</active>
+			</general>
+		</wishlist>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Customers -> Persistent Shopping Cart -->
+
+	<structure_object>
+		<persistent>
+			<options>
+				<enabled>0</enabled>
+			</options>
+		</persistent>
+	</structure_object>
+	<structure_object>
+		<persistent>
+			<options>
+				<logout_clear>0</logout_clear>
+			</options>
+		</persistent>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Sales -> Checkout -->
+
+	<structure_object>
+		<checkout>
+			<options>
+				<display_billing_address_on>0</display_billing_address_on>
+			</options>
+		</checkout>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Sales -> Mulitshipping Settings -->
+
+	<structure_object>
+		<checkout>
+			<options>
+				<display_billing_address_on>0</display_billing_address_on>
+			</options>
+		</checkout>
+	</structure_object>
+
+	<structure_object>
+		<multishipping>
+			<options>
+				<checkout_multiple>0</checkout_multiple>
+			</options>
+		</multishipping>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Advanced -> Admin -->
+
+	<structure_object>
+		<admin>
+			<security>
+				<admin_account_sharing>1</admin_account_sharing>
+			</security>
+		</admin>
+	</structure_object>
+	<structure_object>
+		<admin>
+			<security>
+				<use_case_sensitive_login>1</use_case_sensitive_login>
+			</security>
+		</admin>
+	</structure_object>
+	<structure_object>
+		<admin>
+			<security>
+				<session_lifetime>43200</session_lifetime>
+			</security>
+		</admin>
+	</structure_object>
+	<structure_object>
+		<admin>
+			<dashboard>
+				<enable_charts>1</enable_charts>
+			</dashboard>
+		</admin>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Advanced -> System -->
+
+	<structure_object>
+		<system>
+			<cron>
+				<index>
+					<schedule_generate_every>5</schedule_generate_every>
+				</index>
+			</cron>
+		</system>
+	</structure_object>
+	<structure_object>
+		<system>
+			<adobe_stock>
+				<integration>
+					<enabled>0</enabled>
+				</integration>
+			</adobe_stock>
+		</system>
+	</structure_object>
+
+<!-- Stores -> Configuration -> Advanced -> Developer -->
+
+	<structure_object>
+		<dev>
+			<restrict>
+				<allow_ips>217.86.140.30,5.158.158.123,89.246.121.82</allow_ips>
+			</restrict>
+		</dev>
+	</structure_object>
+	<structure_object>
+		<dev>
+			<debug>
+				<template_hints_storefront>1</template_hints_storefront>
+			</debug>
+		</dev>
+	</structure_object>
+	<structure_object>
+		<dev>
+			<debug>
+				<template_hints_storefront_show_with_parameter>1</template_hints_storefront_show_with_parameter>
+			</debug>
+		</dev>
+	</structure_object>
+	<structure_object>
+		<dev>
+			<debug>
+				<template_hints_parameter_value>econsor</template_hints_parameter_value>
+			</debug>
+		</dev>
+	</structure_object>
+	<structure_object>
+		<dev>
+			<debug>
+				<template_hints_blocks>1</template_hints_blocks>
+			</debug>
+		</dev>
+	</structure_object>
+	<structure_object>
+		<dev>
+			<js>
+				<move_script_to_bottom>1</move_script_to_bottom>
+			</js>
+		</dev>
+	</structure_object>
+
+<!-- Content -> Design -> Configuration -->
+
+	<structure_object>
+		<design>
+			<footer>
+				<copyright>DYNAMIC_VALUE</copyright>
+			</footer>
+		</design>
+	</structure_object>
+	<structure_object>
+		<design>
+			<search_engine_robots>
+				<default_robots>NOINDEX,NOFOLLOW</default_robots>
+			</search_engine_robots>
+		</design>
+	</structure_object>
+
+</data>

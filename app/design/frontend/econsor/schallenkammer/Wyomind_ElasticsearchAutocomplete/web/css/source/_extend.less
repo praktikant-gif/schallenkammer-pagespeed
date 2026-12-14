@@ -1,0 +1,66 @@
+& when (@media-common = true) {
+    .catalogsearch-result-index{
+        .action.tocompare{
+            .flex-display(none) !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            overflow: hidden;
+            height: 0;
+        }
+    }
+    //AUTOCOMPLETE PREVIEW
+    div.ea-search-autocomplete {
+        div.content {
+            div.right {
+                div#ea-products {
+                    div.ea-products-grid {
+                        div.ea-product {
+                            a {
+                                display: flex;
+                                align-items: flex-start;
+                            }
+                            div.ea-image {
+                                margin-right: 10px;
+                                max-width: 90px;
+                                width: 100%;
+                            }
+                            .info {
+                                display: flex;
+                                flex-direction: column;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 768px){ //768px
+    body{
+        div.ea-search-autocomplete {
+            width: auto;
+            left: 15px !important;
+            right: 15px !important;
+            transform: none;
+            top: 96px;
+
+            &.no-product {
+                width: auto;
+                left: 15px;
+                top: 100px;
+                right: 15px;
+            }
+        }
+        #ea-search-autocomplete-no-result.ea-search-autocomplete-no-result {
+            left: 50%;
+            transform: translateX(-50%);
+            top: 90px;
+        }
+        .search.results{
+            .toolbar-sorter.sorter{
+                position: static;
+            }
+        }
+    }
+}

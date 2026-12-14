@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="root">
+            <block ifconfig="wyomind_elasticsearchcore/configuration/can_use_elasticsearchlayerednavigation"
+                   class="Wyomind\ElasticsearchLayeredNavigation\Block\ListProduct\Magento"
+                   name="wyo.eln.result.index"/>
+        </referenceContainer>
+    </body>
+</page>

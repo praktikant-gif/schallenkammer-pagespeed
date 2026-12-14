@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright © 2019 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="elsln" sortOrder="999">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Advanced Layered Navigation</label>
+        </settings>
+        <container name="duplicate_from" sortOrder="90">
+            <htmlContent name="html_content">
+                <block name="duplicate_from" class="Wyomind\ElasticsearchLayeredNavigation\Block\Adminhtml\Category\Duplicate"/>
+            </htmlContent>
+        </container>
+        <fieldset name="elsln_top" sortOrder="100">
+            <settings>
+                <collapsible>true</collapsible>
+                <label translate="true">Top Layer</label>
+            </settings>
+            <field name="top_layer_use_store_config" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Use Store Config</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="top_layer_enable" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Enable</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="top_layer">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Top layer json</item>
+                        <item name="formElement" xsi:type="string">hidden</item>
+                        <item name="source" xsi:type="string">top_layer</item>
+                        <item name="dataScope" xsi:type="string">top_layer</item>
+                    </item>
+                </argument>
+            </field>
+            <container name="top_layer_attributes" sortOrder="160">
+                <htmlContent name="html_content">
+                    <block name="layer_top_attributes" class="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributes">
+                        <arguments>
+                            <argument name="layerId" xsi:type="string">top</argument>
+                            <argument name="elementId" xsi:type="string">top_layer</argument>
+                            <argument name="closed" xsi:type="boolean">false</argument>
+                            <argument name="inCategory" xsi:type="boolean">true</argument>
+                        </arguments>
+                    </block>
+                </htmlContent>
+            </container>
+        </fieldset>
+        <fieldset name="elsln_left" sortOrder="200">
+            <settings>
+                <collapsible>true</collapsible>
+                <label translate="true">Left Layer</label>
+            </settings>
+            <field name="left_layer_use_store_config" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Use Store Config</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="left_layer_enable" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Enable</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="left_layer">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Left layer json</item>
+                        <item name="formElement" xsi:type="string">hidden</item>
+                        <item name="source" xsi:type="string">left_layer</item>
+                        <item name="dataScope" xsi:type="string">left_layer</item>
+                    </item>
+                </argument>
+            </field>
+            <container name="left_layer_attributes" sortOrder="160">
+                <htmlContent name="html_content">
+                    <block name="layer_left_attributes" class="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributes">
+                        <arguments>
+                            <argument name="layerId" xsi:type="string">left</argument>
+                            <argument name="elementId" xsi:type="string">left_layer</argument>
+                            <argument name="closed" xsi:type="boolean">true</argument>
+                            <argument name="inCategory" xsi:type="boolean">true</argument>
+                        </arguments>
+                    </block>
+                </htmlContent>
+            </container>
+        </fieldset>
+        <fieldset name="elsln_right" sortOrder="300">
+            <settings>
+                <collapsible>true</collapsible>
+                <label translate="true">Right Layer</label>
+            </settings>
+            <field name="right_layer_use_store_config" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Use Store Config</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="right_layer_enable" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Enable</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="right_layer">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Right layer json</item>
+                        <item name="formElement" xsi:type="string">hidden</item>
+                        <item name="source" xsi:type="string">right_layer</item>
+                        <item name="dataScope" xsi:type="string">right_layer</item>
+                    </item>
+                </argument>
+            </field>
+            <container name="layer_right_attributes" sortOrder="180">
+                <htmlContent name="html_content">
+                    <block name="layer_right_attributes" class="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributes">
+                        <arguments>
+                            <argument name="layerId" xsi:type="string">right</argument>
+                            <argument name="elementId" xsi:type="string">right_layer</argument>
+                            <argument name="closed" xsi:type="boolean">true</argument>
+                            <argument name="inCategory" xsi:type="boolean">true</argument>
+                        </arguments>
+                    </block>
+                </htmlContent>
+            </container>
+        </fieldset>
+        <fieldset name="elsln_mobile" sortOrder="400">
+            <settings>
+                <collapsible>true</collapsible>
+                <label translate="true">Mobile Layer</label>
+            </settings>
+            <field name="mobile_layer_use_store_config" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Use Store Config</label>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="string">0</map>
+                                <map name="true" xsi:type="string">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <!--<field name="mobile_layer_enable" formElement="checkbox">-->
+                <!--<argument name="data" xsi:type="array">-->
+                    <!--<item name="config" xsi:type="array">-->
+                        <!--<item name="default" xsi:type="number">1</item>-->
+                    <!--</item>-->
+                <!--</argument>-->
+                <!--<settings>-->
+                    <!--<dataType>boolean</dataType>-->
+                    <!--<label translate="true">Enable</label>-->
+                <!--</settings>-->
+                <!--<formElements>-->
+                    <!--<checkbox>-->
+                        <!--<settings>-->
+                            <!--<valueMap>-->
+                                <!--<map name="false" xsi:type="string">0</map>-->
+                                <!--<map name="true" xsi:type="string">1</map>-->
+                            <!--</valueMap>-->
+                            <!--<prefer>toggle</prefer>-->
+                        <!--</settings>-->
+                    <!--</checkbox>-->
+                <!--</formElements>-->
+            <!--</field>-->
+            <field name="mobile_layer">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="label" xsi:type="string" translate="true">Mobile layer json</item>
+                        <item name="formElement" xsi:type="string">hidden</item>
+                        <item name="source" xsi:type="string">mobile_layer</item>
+                        <item name="dataScope" xsi:type="string">mobile_layer</item>
+                    </item>
+                </argument>
+            </field>
+            <container name="layer_mobile_attributes" sortOrder="190">
+                <htmlContent name="html_content">
+                    <block name="layer_mobile_attributes" class="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributes">
+                        <arguments>
+                            <argument name="layerId" xsi:type="string">mobile</argument>
+                            <argument name="elementId" xsi:type="string">mobile_layer</argument>
+                            <argument name="closed" xsi:type="boolean">false</argument>
+                            <argument name="inCategory" xsi:type="boolean">true</argument>
+                        </arguments>
+                    </block>
+                </htmlContent>
+            </container>
+        </fieldset>
+    </fieldset>
+</form>

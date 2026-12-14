@@ -1,0 +1,83 @@
+<?php
+/** @var Escaper $escaper */
+use Magento\Framework\Escaper;
+?>
+<template x-if="segment.code === 'fooman_surcharge'">
+    <template x-if="segment.extension_attributes.fooman_surcharge_details.items">
+        <template x-for="(surcharge, index) in segment.extension_attributes.fooman_surcharge_details.items"
+                  :key="index">
+            <template x-if="surcharge.amount != 0 || checkoutConfig.foomanSurchargeConfig.isZeroDisplayed">
+                <div>
+                    <template x-if="checkoutConfig.foomanSurchargeConfig.isDisplayedBoth">
+                        <div>
+                            <div class="flex pb-2 my-2 border-b text-md lg:text-sm md:grid md:grid-cols-2
+                            md:w-full border-container">
+                                <div class="w-7/12 text-left md:w-auto"
+                                     x-html="surcharge.label+' <?= $escaper->escapeHtmlAttr(__('Excl. Tax')) ?>'"
+                                ></div>
+                                <div class="w-5/12 text-right md:w-auto"
+                                     x-text="hyva.formatPrice(surcharge.amount)"
+                                ></div>
+                                <template x-if="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation">
+                                    <div class="text-left text-sm font-medium text-gray-700"
+                                         x-html="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation"
+                                    ></div>
+                                </template>
+                            </div>
+                            <div class="flex pb-2 my-2 border-b text-md lg:text-sm md:grid md:grid-cols-2
+                            md:w-full border-container">
+                                <div class="w-7/12 text-left md:w-auto"
+                                     x-html="surcharge.label+' <?= $escaper->escapeHtmlAttr(__('Incl. Tax')) ?>'"
+                                ></div>
+                                <div class="w-5/12 text-right md:w-auto"
+                                     x-text="hyva.formatPrice(Number(surcharge.amount)+Number(surcharge.tax_amount))"
+                                ></div>
+                                <template x-if="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation">
+                                    <div class="text-left text-sm font-medium text-gray-700"
+                                         x-html="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation"
+                                    ></div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                    <template x-if="checkoutConfig.foomanSurchargeConfig.isDisplayedTaxInclusive">
+                        <div>
+                            <div class="flex pb-2 my-2 border-b text-md lg:text-sm md:grid md:grid-cols-2
+                            md:w-full border-container">
+                                <div class="w-7/12 text-left md:w-auto"
+                                     x-html="surcharge.label"
+                                ></div>
+                                <div class="w-5/12 text-right md:w-auto"
+                                     x-text="hyva.formatPrice(Number(surcharge.amount)+Number(surcharge.tax_amount))"
+                                ></div>
+                                <template x-if="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation">
+                                    <div class="text-left text-sm font-medium text-gray-700"
+                                         x-html="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation"
+                                    ></div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                    <template x-if="checkoutConfig.foomanSurchargeConfig.isDisplayedTaxExclusive">
+                        <div>
+                            <div class="flex pb-2 my-2 border-b text-md lg:text-sm md:grid md:grid-cols-2
+                            md:w-full border-container">
+                                <div class="w-7/12 text-left md:w-auto"
+                                     x-html="surcharge.label"
+                                ></div>
+                                <div class="w-5/12 text-right md:w-auto"
+                                     x-text="hyva.formatPrice(surcharge.amount)"
+                                ></div>
+                                <template x-if="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation">
+                                    <div class="text-left text-sm font-medium text-gray-700"
+                                         x-html="checkoutConfig.foomanSurchargeConfig[surcharge.type_id].explanation"
+                                    ></div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </template>
+    </template>
+</template>

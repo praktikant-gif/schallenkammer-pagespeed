@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="form-action">
+            <values>
+                <value id="form_cleverreach_com" type="host">*.cleverreach.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="frame_google_com" type="host">*.google.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="img_cloudfront_net" type="host">*.cloudfront.net</value>
+            </values>
+        </policy>
+        <policy id="script-src">
+            <values>
+                <value id="script_google_com" type="host">*.google.com</value>
+            </values>
+        </policy>
+        <policy id="script-src">
+            <values>
+                <value id="script_googleapis_com" type="host">*.googleapis.com</value>
+            </values>
+        </policy>
+        <policy id="script-src">
+            <values>
+                <value id="script_gstatic_com" type="host">*.gstatic.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

@@ -1,0 +1,40 @@
+"SEO audit disabled in configurations","SEO audit disabled in configurations"
+"This job no longer exists.","This job no longer exists."
+"'Job #' . . ' - ' .","'Job #' . . ' - ' ."
+"SEO audit","SEO audit"
+"See details","See details"
+"Back to all jobs","Back to all jobs"
+"Back to all issues","Back to all issues"
+"See URL details","See URL details"
+URL,URL
+Score,Score
+Message,Message
+Checks,Checks
+"Issue Type","Issue Type"
+Count,Count
+Distribution,Distribution
+Status,Status
+Description,Description
+"General settings","General settings"
+"Core configuration settings that control the SEO audit functionality.","Core configuration settings that control the SEO audit functionality."
+"Enable SEO audit","Enable SEO audit"
+"When enabled, the module will perform scheduled SEO audits based on the configuration. Disabling will pause all automated audit functionality.","When enabled, the module will perform scheduled SEO audits based on the configuration. Disabling will pause all automated audit functionality."
+" "," "
+Issue,Issue
+Crawled,Crawled
+Errors,Errors
+Warnings,Warnings
+Notices,Notices
+ID,ID
+Date,Date
+Duration,Duration
+"Health score","Health score"
+"Total URLs crawled","Total URLs crawled"
+Pages,Pages
+"Pages with errors","Pages with errors"
+Resources,Resources
+"Resources with errors","Resources with errors"
+Url,Url
+"Url score","Url score"
+"Linked pages","Linked pages"
+"Linked resources","Linked resources"

@@ -1,0 +1,34 @@
+& when (@media-common=true) {
+    .category-grid {
+        align-items: start;
+        column-gap: 3rem;
+        display: grid !important;
+        grid-auto-rows: 1fr;
+        grid-template-columns: ~"repeat(auto-fit, minmax(15rem,1fr))";
+        grid-template-rows: min-content auto;
+        row-gap: 2rem;
+
+        [data-content-type="text"] {
+            color: @red;
+            grid-column: ~"1 / -1";
+        }
+
+        figure[data-content-type="image"] {
+            display: grid;
+            font-size: 1.8rem;
+            gap: 1rem;
+            place-items: center;
+            text-align: center;
+        }
+
+        figure[data-content-type="image"] > img {
+            box-shadow: 0 0 1rem #ccc;
+        }
+    }
+}
+
+& when (@media-common=true) {
+    .hero-slider-text-only p:not(:first-child) {
+        color: @red;
+    }
+}

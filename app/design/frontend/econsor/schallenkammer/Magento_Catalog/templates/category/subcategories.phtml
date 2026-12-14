@@ -1,0 +1,25 @@
+<?php
+$categoryData = $block->getCurrentSubcategories();
+if($categoryData){
+    $currentCategoryId = $block->ecGetCurrentCategoryId();
+?>
+
+<div class="categorylist">
+	<div class="categorylist-title"><?php echo __('Kategorien') ?></div>
+	<ul>
+<?php
+
+
+	foreach ($categoryData as $category) {
+	    $catUrl = (substr( $category['url'], 0, 4 ) === "http")?$category['url']:'/'.$category['url'].'/';
+?>
+	<li class="categorylist-item <?php if($category['id'] == $currentCategoryId){ echo 'active'; } ?>">
+		<a class="categorylist-link" href="<?php echo $catUrl ?>"><?php echo $category['name'] ?></a>
+	</li>
+<?php
+	}
+
+?>
+	</ul>
+</div>
+<?php } ?>

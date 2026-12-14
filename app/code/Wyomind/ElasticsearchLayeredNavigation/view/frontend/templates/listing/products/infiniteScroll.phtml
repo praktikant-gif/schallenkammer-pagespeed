@@ -1,0 +1,20 @@
+<?php $labels = $block->getData('labels'); ?>
+<?php $isInfiniteScrollAutomatic = $block->getData('isInfiniteScrollAutomatic'); ?>
+
+<?php if (!$isInfiniteScrollAutomatic) : ?>
+    <div style="text-align: center;">
+        <button id='eln-manual-infinite-scroll'
+                class="action primary <?= (!$block->getData('next')) ? 'hidden' : '' ?>">
+            <span><?= /* @noEscape */
+                __('Load more products') ?></span>
+        </button>
+    </div>
+<?php endif; ?>
+<div class="eln-infinite-scroll-loader" id="eln-infinite-scroll-loader"></div>
+<div class="eln-infinite-scroll-end" id="eln-infinite-scroll-end">
+    <div class="message-warning message">
+        <div>
+            <?= $labels['no_more_product'] ?>
+        </div>
+    </div>
+</div>

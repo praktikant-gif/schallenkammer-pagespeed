@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="econsor" translate="label" sortOrder="1000">
+            <label>econsor</label>
+        </tab>
+        <section id="econsor" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Body Class</label>
+            <tab>econsor</tab>
+            <resource>Econsor_AttributeSorter::attribute_sorter</resource>
+            <group id="bodyclass" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Body Class</label>
+                <field id="product" translate="label" type="select" showInDefault="1">
+                    <label>Product</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="category" translate="label" type="select" showInDefault="1">
+                    <label>Category</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="customergroup" translate="label" type="select" showInDefault="1">
+                    <label>Customergroup</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

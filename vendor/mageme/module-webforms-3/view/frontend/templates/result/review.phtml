@@ -1,0 +1,108 @@
+<?php
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Api\Data\FieldInterface;
+use MageMe\WebForms\Api\Data\FieldsetInterface;
+use MageMe\WebForms\Block\Result\Review;
+use MageMe\WebForms\Config\CssOrder;
+use MageMe\WebForms\Config\Options\Field\DisplayOption;
+use MageMe\WebForms\Model\Field\AbstractField;
+
+/**
+ * @var Review $block
+ */
+
+$_result  = $block->getResult();
+$_form    = $_result->getForm();
+$_options = $block->getOptions();
+$_uid = $block->getUid();
+
+$_logicRules        = $_form->getLogic(false);
+$_fieldsToFieldsets = $_form->getFieldsToFieldsets(true);
+?>
+<?= $block->getLayout()->createBlock(Init::class)->toHtml() ?>
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/review.css'); ?>',
+            '<?= CssOrder::OTHER; ?>'
+        );
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/popup.css'); ?>',
+            '<?= CssOrder::FORMS; ?>'
+        );
+    })();
+</script>
+<div id="webform_<?= $_uid ?>_review" class="webforms-review webforms-popup">
+    <h2 class="webforms-popup-title"><?= $block->applyTranslation($_form->getTitle()); ?></h2>
+    <div class="webforms-results-block">
+<?php
+foreach ($_fieldsToFieldsets as $fieldsetId => $fieldset) {
+    $k         = false;
+    $fieldHtml = '';
+
+    $targetFieldset     = [
+        'id' => 'fieldset_' . $fieldsetId,
+        'logic_visibility' => $fieldset['logic_visibility']
+    ];
+    $fieldsetVisibility = $_form->getTargetVisibility($targetFieldset, $_logicRules,
+        $_result->getData('field'));
+
+    if ($fieldsetVisibility) {
+
+        /** @var FieldInterface|AbstractField $field */
+        foreach ($fieldset['fields'] as $field) {
+            $targetField = [
+                'id' => 'field_' . $field->getId(),
+                'logic_visibility' => $field->getData('logic_visibility')
+            ];
+            if ($field->hasData('visible')) {
+                $fieldVisibility = $field->getData('visible');
+            } else {
+                $fieldVisibility = $_form->getTargetVisibility($targetField, $_logicRules,
+                    $_result->getData('field'));
+            }
+            $value = $field->getValueForResultReview($_result->getData('field_' . $field->getId()));
+            if (!empty($value) &&
+                $fieldVisibility &&
+                !in_array($field->getType(), $_options['skip_fields']) &&
+                $field->getDisplayInResult() != DisplayOption::OPTION_OFF
+            ) {
+                $k             = true;
+                $fieldName     = $field->getName();
+                $fieldNameHtml = '';
+                if (strlen(trim((string)$field->getResultLabel())) > 0) {
+                    $fieldName = $field->getResultLabel();
+                }
+                if ($field->getDisplayInResult() != DisplayOption::OPTION_VALUE) {
+                    $fieldNameHtml = sprintf('<div class="label">%s</div>', $fieldName);
+                }
+                $fieldHtml .= sprintf('<div class="field">%s<div class="control">%s</div></div>', $fieldNameHtml, $value);
+            }
+        }
+    }
+    if (!empty($fieldset[FieldsetInterface::NAME]) && $k && $fieldset[FieldsetInterface::IS_NAME_DISPLAYED_IN_RESULT]) {
+        $fieldHtml = sprintf('<fieldset class="fieldset"><h3 class="legend">%s</h3>%s</fieldset>', $fieldset[FieldsetInterface::NAME], $fieldHtml);
+    } else
+    {
+        $fieldHtml = sprintf('<fieldset class="fieldset">%s</fieldset>', $fieldHtml);
+    }
+    echo $fieldHtml;
+}
+?>
+    </div>
+
+    <div class="actions-toolbar">
+        <div class="secondary">
+            <button class="action" onclick="mmForms['<?= $_uid ?>'].closeModal();"><?= __('Back to Form'); ?></button>
+        </div>
+        <div class="primary">
+            <button class="action primary" onclick="mmForms['<?= $_uid ?>'].submit();"><?= __('Confirm'); ?></button>
+        </div>
+    </div>
+
+</div>
+

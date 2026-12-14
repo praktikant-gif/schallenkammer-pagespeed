@@ -1,0 +1,105 @@
+//FIXED/STATIC BUTTON
+& when (@media-common = true) {
+    .fixed-buttons {
+        bottom: 20px;
+        right: 90px;
+        position: fixed;
+        z-index: 9;
+        .flex-display;
+
+        .fixed {
+            margin: 0 5px;
+            width: 50px;
+            height: 50px;
+            -webkit-border-radius: 25px;
+            -moz-border-radius: 25px;
+            border-radius: 25px;
+            -moz-background-clip: padding;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            -webkit-box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.25);
+            -moz-box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.25);
+            box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.25);
+            background: @color-white;
+            transition: ease-out 0.25s;
+            .flex-display;
+            .align-items(center);
+            .justify-content(center);
+
+            &:hover {
+                transition: ease-in 0.25s;
+                -webkit-box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+                -moz-box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+                box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+            }
+
+            &:before {
+                font-size: 24px;
+                color: @color-black;
+            }
+        }
+
+        .fixed {
+            &.action-request {
+                width: auto;
+                padding: 0 25px;
+                .icon-contact-mail;
+
+                &::before {
+                    .icon;
+                }
+
+                span {
+                    margin: 0 0 0 10px;
+                    color: @secondary;
+                }
+            }
+        }
+    }
+
+    //SCROLL TOP START
+
+    a#back2Top {
+        width: 50px;
+        height: 50px;
+        display: block;
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        border-radius: 50%;
+        background: @color-white;
+        z-index: 9;
+        box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+        -webkit-box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+        -moz-box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.5);
+        .icon-arrow-top;
+
+        &:before {
+            .icon;
+            position: absolute;
+            top: 18px;
+            left: 18px;
+        }
+    }
+
+    //SCROLL TOP END
+}
+
+
+@media only screen and (max-width: 768px) { //768px
+    .fixed-buttons {
+        bottom: 140px;
+        right: 20px;
+        .fixed.action-request {
+            padding: 0;
+            width: 50px;
+            margin: 0;
+            span {
+                display: none;
+            }
+        }
+    }
+    a#back2Top {
+        bottom: 80px;
+    }
+}

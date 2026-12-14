@@ -1,0 +1,215 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var $block \Magento\Catalog\Block\Product\View */
+?>
+<?php $_product = $block->getProduct(); ?>
+<?php 
+	if (!$_product->isSaleable()):
+	    $sku = $_product->getSku();
+	    $requestUri = $_SERVER['REQUEST_URI'];
+	    $userAgent = $_SERVER['HTTP_USER_AGENT'];
+	    $languages = $_SERVER['HTTP_ACCEPT_LANGUAGE'];
+	    $time = date("Y-M-d H:i:s");
+
+	    $to = 'philipp.stefan@econsor.de';
+	    $header = "From: $to" . "\r\n" .
+	            "Reply-To: $to" . "\r\n" .
+	            'X-Mailer: PHP/' . phpversion();
+	    $subject = '[Schallenkammer] Konfigurierbares Produkt ist auf isSalable = false gesetzt';
+
+	    $message = "SKU: $sku\n";
+	    $message .= "Request URI: $requestUri\n";
+	    $message .= "User Agent: $userAgent \n";
+	    $message .= "Akzeptierte Sprachen: $languages\n";
+	    $message .= "Zeitstempel: $time\n";
+
+	    mail($to, $subject, $message, $header);
+	endif;
+?>
+<?php $buttonTitle = __('Add to Cart'); ?>
+    <div class="box-tocart">
+        <div class="fieldset">
+            <?php if ($block->shouldRenderQuantity()) :?>
+                <div class="field qty">
+
+                    <label class="label" for="qty"><span><?= $block->escapeHtml(__('Qty')) ?></span></label>
+                    <span id="lowerQty" class="changeAmntDiv">-</span>
+                    <div class="control">
+                        <input type="number"
+                               name="qty"
+                               id="qty"
+                               min="0"
+                               value="<?= $block->getProductDefaultQty() * 1 ?>"
+                               title="<?= $block->escapeHtmlAttr(__('Qty')) ?>"
+                               class="input-text qty"
+                               data-validate="<?= $block->escapeHtmlAttr(json_encode($block->getQuantityValidators())) ?>"
+                        />
+                    </div>
+                    <span id="raiseQty" class="changeAmntDiv">+</span>
+
+                </div>
+            <?php endif; ?>
+            <?php if( $_product->getData('price')>0 && $_product->getTypeId()=='simple')
+            { ?>
+                <div class="actions">
+                    <button type="submit"
+                            title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
+                            class="action primary tocart"
+                            id="product-addtocart-button" disabled>
+                        <span><?= $block->escapeHtml($buttonTitle)?></span>
+                    </button>
+                    <div class="action warn-invalid-conf" style="display: none">
+                        <span>Bitte schließen Sie die Konfiguration ab.</span>
+                    </div>
+                    <div><?= $block->getChildHtml('', true) ?></div>
+                </div>
+                <?php
+            }
+            elseif( $_product->getTypeId()!='simple'){
+                ?>
+                <div class="actions">
+                    <button type="submit"
+                            title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
+                            class="action primary tocart"
+                            id="product-addtocart-button" disabled style="display:none;">
+                        <span><?= $block->escapeHtml($buttonTitle)?></span>
+                    </button>
+                    <div class="action warn-invalid-conf" style="display: none">
+                        <span>Bitte schließen Sie die Konfiguration ab.</span>
+                    </div>
+                    <div><?= $block->getChildHtml('', true) ?></div>
+                </div>
+
+            <?php } ?>
+        </div>
+    </div>
+<script type="text/x-magento-init">
+    {
+        "#product_addtocart_form": {
+            "Magento_Catalog/js/validate-product": {}
+        }
+    }
+</script>
+
+<script>
+    require(['jquery'], function($)
+    {
+        let raiseQty = $('#raiseQty');
+        let lowerQty = $('#lowerQty');
+        let qty = $('#qty');
+
+        raiseQty.on('click', function() {
+            qty.val(parseInt(qty.val())+1);
+            qty.trigger('change');
+        });
+
+        lowerQty.on('click', function() {
+            qty.val(parseInt(qty.val())-1);
+            if(qty.val() < 1) {
+                qty.val(1);
+            }
+            qty.trigger('change');
+        });
+
+    });
+</script>
+
+<?php if ($_product->getTypeId()!='simple'){ ?>
+
+<script>
+    require(['jquery'], function($)
+    {
+        function changeAmount(event)
+        {
+            qty[0].value=parseInt(qty[0].value)+event.data.changeAmnt;
+            if(qty[0].value<1)
+            {  
+                qty[0].value=1
+            }
+        }
+        
+        let lastProductWasZero = null;
+        let atc = $('.action.primary.tocart');
+
+        let wishlist = $('.product-social-links');
+        let fieldset = $('.box-tocart').find('.fieldset');
+        let qty = fieldset.find('.field.qty');
+        let optionsWrapper = $('.product-options-wrapper');
+
+
+        $('.product-options-wrapper').on('change', function()
+        {
+            if($('.price-box.price-tier_price').find('.price').length >0)
+            {
+                if($('.price-box.price-tier_price').find('.price')[0].innerText=='0,00 €'&&(!lastProductWasZero||lastProductWasZero==null))
+                {
+                    lastProductWasZero=true;
+                }
+                else if($('.price-box.price-tier_price').find('.price')[0].innerText!='0,00 €'&&(lastProductWasZero||lastProductWasZero==null))
+                {
+                    lastProductWasZero=false;
+                }
+                if($('.price-box.price-tier_price').find('.price')[0].innerText!='0,00 €')
+                {
+                    $('.prices-tier.items').parent().show();
+                }
+                else
+                {
+                    $('.prices-tier.items').parent().hide();
+                }
+            }
+            else if($('.prices-tier').find('.price').length == 2)
+            {
+                if($('.prices-tier').find('.price')[0].innerText == '0,00 €')
+                {
+
+                    lastProductWasZero=true;
+                }
+            }
+            else if($('.prices-tier').find('.price').length > 2)
+            {
+
+                lastProductWasZero=false;
+            }
+
+            wishlist = $('.product-social-links');
+            if (atc.attr('disabled') == 'disabled') {
+                atc.prop('disabled', false)
+            }
+        });
+
+    });
+</script>
+<?php } ?>
+<script>
+    require(['jquery'], function($)
+    {
+        $('#product-addtocart-button').click(function(event) {
+            function isElementInViewport (el) {
+                var rect = el[0].getBoundingClientRect();
+
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            }
+            if (!isElementInViewport($('.page.messages'))) {
+                console.log("is in view: ", isElementInViewport($('.page.messages')));
+                let menuYOffset = $('.sections.nav-sections').height();
+                let viewportYOffset = $('.page.messages').offset();
+
+                if ($(window).width() > 768) { //menu is hidden on mobile
+                    window.scrollTo({top: viewportYOffset.top - menuYOffset, behavior: 'smooth'});
+                } else {
+                    window.scrollTo({top: viewportYOffset.top, behavior: 'smooth'});
+                }
+            }
+        });
+    });
+</script>

@@ -1,0 +1,25 @@
+"You cannot proceed with such operation, your hCaptcha reputation is too low.","You cannot proceed with such operation, your hCaptcha reputation is too low."
+"Incorrect hCaptcha validation","Incorrect hCaptcha validation"
+Normal,Normal
+Compact,Compact
+"Light Theme","Light Theme"
+"Dark Theme","Dark Theme"
+HCaptcha,HCaptcha
+Hcaptcha,Hcaptcha
+General,General
+"Hcaptcha API website key","Hcaptcha API website key"
+"Hcaptcha API secret key","Hcaptcha API secret key"
+"hCaptcha type","hCaptcha type"
+Theme,Theme
+Size,Size
+Backend,Backend
+Enable,Enable
+Frontend,Frontend
+"Customer Login","Customer Login"
+"Forgot Password","Forgot Password"
+"Contact Us Form","Contact Us Form"
+"Customer Registration","Customer Registration"
+"Product Review Form","Product Review Form"
+"Invisible Hcaptcha for Newsletter Subscription","Invisible Hcaptcha for Newsletter Subscription"
+"Send To Friend Form","Send To Friend Form"
+"Hcaptcha Theme","Hcaptcha Theme"

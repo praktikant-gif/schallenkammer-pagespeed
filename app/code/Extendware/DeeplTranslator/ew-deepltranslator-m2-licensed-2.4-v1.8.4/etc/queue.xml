@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/queue.xsd">
+    <broker topic="product_action_attribute.translate" exchange="magento-db" type="db">
+        <queue
+                name="product_action_attribute.translate"
+                consumer="product_action_attribute.translate"
+                consumerInstance="Magento\Framework\MessageQueue\Consumer"
+                handler="Extendware\DeeplTranslator\Model\Translator\Consumer::process"
+        />
+    </broker>
+    <broker topic="category_action_attribute.translate" exchange="magento-db" type="db">
+        <queue
+                name="category_action_attribute.translate"
+                consumer="category_action_attribute.translate"
+                consumerInstance="Magento\Framework\MessageQueue\Consumer"
+                handler="Extendware\DeeplTranslator\Model\Translator\ConsumerCategory::process"
+        />
+    </broker>
+    <broker topic="attribute_action_attribute.translate" exchange="magento-db" type="db">
+        <queue
+                name="attribute_action_attribute.translate"
+                consumer="attribute_action_attribute.translate"
+                consumerInstance="Magento\Framework\MessageQueue\Consumer"
+                handler="Extendware\DeeplTranslator\Model\Translator\ConsumerAttribute::process"
+        />
+    </broker>
+    <broker topic="page_action_attribute.translate" exchange="magento-db" type="db">
+        <queue
+                name="page_action_attribute.translate"
+                consumer="page_action_attribute.translate"
+                consumerInstance="Magento\Framework\MessageQueue\Consumer"
+                handler="Extendware\DeeplTranslator\Model\Translator\ConsumerPage::process"
+        />
+    </broker>
+    <broker topic="block_action_attribute.translate" exchange="magento-db" type="db">
+        <queue
+                name="block_action_attribute.translate"
+                consumer="block_action_attribute.translate"
+                consumerInstance="Magento\Framework\MessageQueue\Consumer"
+                handler="Extendware\DeeplTranslator\Model\Translator\ConsumerBlock::process"
+        />
+    </broker>
+</config>

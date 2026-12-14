@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Sales\Model\AdminOrder\Create">
+        <plugin name="unzer_adminorder_create" type="Unzer\PAPI\Model\Plugin\AdminOrder\CreatePlugin" />
+    </type>
+    <type name="Magento\Sales\Model\AdminOrder\EmailSender">
+        <plugin name="unzer_adminorder_emailsender" type="Unzer\PAPI\Model\Plugin\AdminOrder\EmailSenderPlugin" />
+    </type>
+
+    <preference for="Magento\Framework\Filesystem\DriverInterface" type="Magento\Framework\Filesystem\Driver\File"/>
+
+    <preference for="Magento\Framework\Serialize\SerializerInterface" type="Magento\Framework\Serialize\Serializer\Json"/>
+
+</config>

@@ -1,0 +1,40 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Autoconfigure;
+
+/** @var $block Autoconfigure */
+
+$autoConfigureConfig = $block->getAutoConfigureConfig();
+?>
+
+<div class="cr-container">
+
+    <input type="hidden" id="loaderText" value="<?= __('Auto configuration...') ?>">
+
+    <input type="hidden" id="cr-test-server-configuration-url"
+           value="<?= $autoConfigureConfig['testServerConfigurationUrl'] ?>">
+    <input type="hidden" id="cr-check-status-url"
+           value="<?= $autoConfigureConfig['checkStatusUrl'] ?>">
+    <input type="hidden" id="cr-autoconfigure-failed"
+           value="<?= $autoConfigureConfig['autoconfigureFailed'] ?>">
+
+    <div id="autoconfigureErrorPanel"
+         class="cr-np-container <?= !$autoConfigureConfig['autoconfigureFailed'] ? 'hidden' : '' ?>">
+        <div class="cr-np error">
+            <div class="cr-np-main">
+                <h3 class="cr-icofont-close"><?= $block->escapeHtml(__('Auto configuration failed.')) ?></h3>
+                <p>
+                    <?= $block->escapeHtml(__('Please have a look at the ')) ?>
+                    <a href=" <?= $block->escapeHtmlAttr(__('https://support.cleverreach.de/hc/en-us/articles/4408432814866')) ?>"
+                       target="_blank">
+                        <?= $block->escapeHtml(__('help center article ')) ?>
+                    </a>
+                    <?= $block->escapeHtml(__('to check out what causes the issue.')) ?>
+                </p>
+            </div>
+            <button id="cr-retryTest" class="action-primary">
+                <?= $block->escapeHtml(__('Retry auto configuration now')) ?>
+            </button>
+        </div>
+    </div>
+</div>

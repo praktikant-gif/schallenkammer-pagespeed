@@ -1,0 +1,19 @@
+<?php
+$script = <<<SCRIPT
+require([
+    'jquery',
+    'jquery-ui-modules/draggable',
+    'jquery-ui-modules/sortable'
+], ($) => {
+    $('body').trigger('readytoinitbuilder');
+});
+SCRIPT;
+?>
+
+<?php if (isset($secureRenderer)): ?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $script, false) ?>
+<?php else: ?>
+<script type="text/javascript">
+<?= /* @noEscape */ $script ?>
+</script>
+<?php endif ?>

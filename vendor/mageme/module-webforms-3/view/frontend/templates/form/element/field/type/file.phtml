@@ -1,0 +1,187 @@
+<?php
+/**
+ * @var File $block
+ */
+
+use MageMe\WebForms\Api\Data\FileDropzoneInterface;
+use MageMe\WebForms\Block\Form\Element\Field\Type\File;
+use MageMe\WebForms\Config\CssOrder;
+
+$files = $block->getFieldValue();
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+$validateMessage = $block->applyTranslation($block->getField()->getValidationRequiredMessage()
+    ? $block->getField()->getValidationRequiredMessage()
+    : 'This is a required field.');
+?>
+
+<?php
+/* Files */
+if (count($files)) { ?>
+<div id="<?= $block->getFieldUid() . 'filepool' ?>" class="webforms-file-pool">
+    <?php
+    /* Select all */
+    if (count($files) > 1) { ?>
+    <script>
+        function checkAll(elem) {
+            elem.up().up().select("input[type=checkbox]").invoke("writeAttribute", "checked", elem.checked);
+        }
+    </script>
+    <div class="webforms-file-pool-selectall">
+        <input id="<?= $block->getSelectAllId()?>" type="checkbox" class="webforms-file-delete-checkbox" onchange="checkAll(this)"/>
+        <label for="<?= $block->getSelectAllId()?>"><?= $block->getSelectAllLabel()?></label>
+    </div>
+    <?php } ?>
+    <?php
+    /* Checkboxes */
+    /** @var FileDropzoneInterface $file */
+    foreach ($files as $file) { ?>
+    <div class="webforms-file-cell">
+        <?php if (file_exists($file->getFullPath())) {
+            echo $block->getFilePreviewHtml($file);
+        } ?>
+        <p>
+            <input type="checkbox"
+                   class="webforms-file-delete-checkbox"
+                   id="<?= $block->getCheckboxId($file->getId())?>"
+                   name="<?= $block->getCheckboxName()?>"
+                   value="<?= $file->getLinkHash()?>">
+            <label for="<?= $block->getCheckboxId($file->getId())?>"><?= $block->getCheckboxLabel()?></label>
+        </p>
+    </div>
+    <?php } ?>
+</div>
+<?php } ?>
+<input id='<?= $block->getFieldId() ?>'
+       name='<?= $block->getFieldName() ?>'
+       type='file'
+       class='<?= $block->getFieldClass() ?>'
+       style='<?= $block->getFieldStyle() ?>'
+    <?php if ($validationRules) { ?>
+        data-validate="{<?= implode(", ", $validationRules); ?>}"
+    <?php } ?>
+    <?php foreach ($validationDescriptions as $key => $data) {
+        echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+    }
+    ?>
+       data-uid="<?= $block->getFieldUid() ?>"
+    <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+/>
+
+<script>
+    if (typeof DROPZONE === 'undefined') {
+        var DROPZONE = {};
+    }
+    if (typeof DROPZONE._<?= $block->getFieldUid()?> === "undefined") {
+        DROPZONE._<?= $block->getFieldUid()?> = [];
+    }
+    require(['MageMe_WebForms/js/dropzone', 'MageMe_WebForms/js/form-key'], function (JsWebFormsDropzone, getFormKey) {
+        DROPZONE._<?= $block->getFieldUid()?>.push(new JsWebFormsDropzone({
+            uid: '<?= $block->getFieldUid() ?>',
+            url: '<?= $block->getUrl('webforms/file/dropzoneUpload', ["_secure" => true]) ?>',
+            fieldId: '<?= $block->getFieldId()?>',
+            fieldName: '<?= $block->getDropzoneName()?>',
+            dropZone: <?php var_export($block->getIsDropzone())?>,
+            dropZoneText: '<?= $block->getDropzoneText()?>',
+            maxFiles: <?php var_export($block->getDropzoneMaxFiles())?>,
+            allowedSize: <?php var_export($block->getUploadLimit())?>,
+            allowedExtensions: <?= json_encode($block->getAllowedExtensions(), true)?>,
+            restrictedExtensions: <?= json_encode($block->getRestrictedExtensions(), true)?>,
+            validationCssClass: '<?= $block->getIsRequired() ? 'required-entry' : ''?>',
+            required: <?php var_export($block->getIsRequired())?>,
+            errorMsgDropzone: <?= json_encode(__('This field has incorrect files'))?>,
+            errorMsgRequired: <?= json_encode($validateMessage) ?>,
+            errorMsgMaxFiles: <?= json_encode(__('Maximum %1 files in dropzone. Please remove upload or select some files to delete', $block->getDropzoneMaxFiles())) ?>,
+            errorMsgAllowedExtensions: <?= json_encode(__('Selected file has none of allowed extensions: %s'))?>,
+            errorMsgRestrictedExtensions: <?= json_encode(__('Uploading of potentially dangerous files is not allowed.'))?>,
+            errorMsgAllowedSize: <?= json_encode(__('Selected file exceeds allowed size: %s kB'))?>,
+            errorMsgUploading: <?= json_encode(__('Error uploading file'))?>,
+            errorMsgNotReady: <?= json_encode(__('Please wait... the upload is in progress.'))?>,
+            containerId: "webform_<?= $block->getFieldUid() ?>_form",
+            getFormKey: getFormKey
+        }));
+    });
+</script>
+<script>
+    (() => {
+        const input = document.getElementById('<?= $block->getFieldId()?>');
+
+        if (input) {
+            input.loadData = function (val, uid) {
+                if (typeof val != 'object' ) {
+                    return;
+                }
+                const dz = DROPZONE._<?= $block->getFieldUid()?>;
+                if (dz) {
+                    Object.entries(val).forEach(function([hash, file]) {
+
+                        if (typeof file == 'object' && hash) {
+                            const formData = new FormData();
+                            if (window.FORM_KEY) {
+                                formData.append('form_key', window.FORM_KEY);
+                            } else {
+                                formData.append('form_key', document.querySelector('input[name="form_key"]').value);
+                            }
+                            formData.append('hash', hash);
+                            const xhr = new XMLHttpRequest();
+                            xhr.open('POST', '<?= $block->getUrl('webforms/file/dropzoneCheck', ["_secure" => true]) ?>', true);
+                            xhr.responseType = 'json';
+                            xhr.onloadend = () => {
+                                let data = xhr.response ?? {};
+                                if (data.success > 0) {
+                                    dz[0].loadFile(file, hash);
+                                }
+                            }
+                            xhr.send(formData);
+                        }
+                    })
+                }
+            }
+            input.saveData = function (formData) {
+                const dz = DROPZONE._<?= $block->getFieldUid()?>;
+                if (dz) {
+                    formData[input.id] = dz[0].getFiles();
+                }
+            }
+            input.initValidation = function (form) {
+                const uid = input.dataset.uid;
+                if (uid) {
+                    const parent = document.querySelector("#field_" + uid);
+                    const dropzone = document.querySelector("#field" + uid + "_dropzone");
+
+                    if (parent && dropzone) {
+                        const pool = parent.querySelector('.webforms-file-pool');
+                        if (pool) {
+                            const poolObserver = new MutationObserver(() => {
+                                form.validateField(dropzone);
+                            });
+                            poolObserver.observe(pool, {childList: true});
+                        }
+                        const preview = document.querySelector("#field" + uid + "_preview");
+                        if (preview) {
+                            const previewObserver = new MutationObserver(() => {
+                                form.validateField(dropzone);
+                            });
+                            previewObserver.observe(preview, {childList: true});
+                        }
+                    }
+                }
+            }
+        }
+    })();
+</script>
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/file.css'); ?>',
+            '<?= CssOrder::FIELDS; ?>'
+        );
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/dropzone.css'); ?>',
+            '<?= CssOrder::FIELDS; ?>'
+        );
+    })();
+</script>

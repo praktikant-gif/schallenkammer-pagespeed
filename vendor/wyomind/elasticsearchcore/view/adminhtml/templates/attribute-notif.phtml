@@ -1,0 +1,13 @@
+<?php
+/**
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+$url = \Magento\Framework\App\ObjectManager::getInstance()->get('Magento\Backend\Model\Url');
+?>
+<div class="message message-info">
+    Search configuration of the attributes can be found in the menu
+    <a href="<?= /* noEscape */ $url->getUrl('adminhtml/system_config/edit', ['section' => 'wyomind_elasticsearchcore', 'group' => 'types', 'field' => 'attributes']); ?>#wyomind_elasticsearchcore_types_product-link">
+        Wyomind > ElasticsearchCore > Configuration</a>.
+</div>

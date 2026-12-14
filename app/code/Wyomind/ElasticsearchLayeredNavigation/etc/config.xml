@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<!--
+ Copyright © 2015 Wyomind. All rights reserved.
+ See LICENSE.txt for license details.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <wyomind_elasticsearchlayerednavigation>
+            <license>
+                <extension_label>Advanced Layered Navigation</extension_label>
+                <extension_version>5.1.14</extension_version>
+                <extension_code>elsln</extension_code>
+                <activation_key></activation_key>
+                <license_code></license_code>
+            </license>
+            <settings>
+                <enable>1</enable>
+                <enable_debug_mode>0</enable_debug_mode>
+                <urls>
+                    <enable_attribute_code>1</enable_attribute_code>
+                    <attribute_identifier>CODE</attribute_identifier>
+                    <style>NATIVE</style>
+                    <mageworx_param>filters</mageworx_param>
+                </urls>
+                <display>
+                    <use_module_rendering>0</use_module_rendering>
+                    <labels>
+                        <search_by>Search By</search_by>
+                        <clear_all>Clear all</clear_all>
+                        <nb_items>{{nbItems}} products</nb_items>
+                        <items_from_to>Items {{from}}-{{to}} of {{nbItems}}</items_from_to>
+                        <sort_by>Sort by</sort_by>
+                        <no_more_product>No more product</no_more_product>
+                        <per_page_dropdown>Show{{control}}items per page</per_page_dropdown>
+                    </labels>
+                    <category>
+                        <listing>
+                            <enable_rating_sort>1</enable_rating_sort>
+                            <enable_ajaxcart>1</enable_ajaxcart>
+                            <enable_addtocompare>1</enable_addtocompare>
+                        </listing>
+                        <scrolling>
+                            <enable>0</enable>
+                            <step>10</step>
+                            <offset>600</offset>
+                            <end_of_list>1</end_of_list>
+                        </scrolling>
+                        <layer>
+                            <breadcrumb>
+                                <enable>0</enable>
+                                <merge_values>0</merge_values>
+                            </breadcrumb>
+                            <sliders>
+                                <display_input_boxes_price_filter>0</display_input_boxes_price_filter>
+                            </sliders>
+                            <update>
+                                <hide_one_value>1</hide_one_value>
+                                <enable>1</enable>
+                                <method>1</method>
+                                <sorting>1</sorting>
+                            </update>
+                            <top>
+                                <enable>1</enable>
+                                <attributes>{"_1537193013084_84":{"attribute_code":"color","show_results_count":"1","position":"2","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"0","generate_url":"1"},
+                                    "_1537193013085_85":{"attribute_code":"size","show_results_count":"1","position":"3","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"1","generate_url":"1"}}</attributes>
+                            </top>
+                            <left>
+                                <enable>1</enable>
+                                <attributes>{"_1537193013083_83":{"attribute_code":"final_price","show_results_count":"1","position":"1","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013086_86":{"attribute_code":"categories","show_results_count":"1","position":"4","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013087_87":{"attribute_code":"rating","show_results_count":"1","position":"5","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"}}</attributes>
+                            </left>
+                            <right>
+                                <enable>1</enable>
+                                <attributes>{}</attributes>
+                            </right>
+                            <mobile>
+                                <attributes>{"_1537193013083_83":{"attribute_code":"final_price","show_results_count":"1","position":"1","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013084_84":{"attribute_code":"color","show_results_count":"1","position":"2","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"0","generate_url":"1"},
+                                    "_1537193013085_85":{"attribute_code":"size","show_results_count":"1","position":"3","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"1","generate_url":"1"},
+                                    "_1537193013086_86":{"attribute_code":"categories","show_results_count":"1","position":"4","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013087_87":{"attribute_code":"rating","show_results_count":"1","position":"5","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"}}</attributes>
+                            </mobile>
+                        </layer>
+                    </category>
+                    <search>
+                        <listing>
+                            <enable_auto_refresh>1</enable_auto_refresh>
+                            <update_search_term>0</update_search_term>
+                            <enable_rating_sort>1</enable_rating_sort>
+                            <enable_ajaxcart>1</enable_ajaxcart>
+                            <enable_addtocompare>1</enable_addtocompare>
+                        </listing>
+                        <highlight>
+                            <enable>0</enable>
+                        </highlight>
+                        <scrolling>
+                            <enable>0</enable>
+                            <step>10</step>
+                            <offset>600</offset>
+                            <end_of_list>1</end_of_list>
+                        </scrolling>
+                        <layer>
+                            <breadcrumb>
+                                <enable>0</enable>
+                                <merge_values>0</merge_values>
+                            </breadcrumb>
+                            <sliders>
+                                <display_input_boxes_price_filter>0</display_input_boxes_price_filter>
+                            </sliders>
+                            <update>
+                                <hide_one_value>1</hide_one_value>
+                                <enable>1</enable>
+                                <method>1</method>
+                                <sorting>1</sorting>
+                            </update>
+                            <top>
+                                <enable>1</enable>
+                                <attributes>{}</attributes>
+                            </top>
+                            <left>
+                                <enable>1</enable>
+                                <attributes>{"_1537193013083_83":{"attribute_code":"final_price","show_results_count":"1","position":"1","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013084_84":{"attribute_code":"color","show_results_count":"1","position":"2","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"0","generate_url":"1"},
+                                    "_1537193013085_85":{"attribute_code":"size","show_results_count":"1","position":"3","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"1","generate_url":"1"},
+                                    "_1537193013086_86":{"attribute_code":"categories","show_results_count":"1","position":"4","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013087_87":{"attribute_code":"rating","show_results_count":"1","position":"5","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"}}</attributes>
+                            </left>
+                            <right>
+                                <enable>1</enable>
+                                <attributes>{}</attributes>
+                            </right>
+                            <mobile>
+                                <attributes>{"_1537193013083_83":{"attribute_code":"final_price","show_results_count":"1","position":"1","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013084_84":{"attribute_code":"color","show_results_count":"1","position":"2","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"0","generate_url":"1"},
+                                    "_1537193013085_85":{"attribute_code":"size","show_results_count":"1","position":"3","show_more_less":"1","show_more_less_nb_values":"5","show_layer_filter":"0","closed":"1","generate_url":"1"},
+                                    "_1537193013086_86":{"attribute_code":"categories","show_results_count":"1","position":"4","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"},
+                                    "_1537193013087_87":{"attribute_code":"rating","show_results_count":"1","position":"5","show_more_less":"0","show_more_less_nb_values":"0","show_layer_filter":"0","closed":"0"}}</attributes>
+                            </mobile>
+                        </layer>
+                    </search>
+                </display>
+            </settings>
+        </wyomind_elasticsearchlayerednavigation>
+    </default>
+</config>

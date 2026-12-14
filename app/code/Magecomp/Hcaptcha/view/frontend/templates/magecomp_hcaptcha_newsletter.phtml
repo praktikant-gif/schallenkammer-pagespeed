@@ -1,0 +1,26 @@
+<?php
+
+/** @var $block Magecomp\Hcaptcha\Block\Frontend\Hcaptcha */
+?>
+<div
+    class="field-hcaptcha"
+    id="<?= /* @noEscape */ $block->getHcaptchaId() ?>-container"
+    data-bind="scope:'<?= /* @noEscape */ $block->getHcaptchaId() ?>'"
+>
+    <!-- ko template: getTemplate() --><!-- /ko -->
+</div>
+
+<script type="text/javascript">
+    require(['jquery', 'domReady!'], function ($) {
+        $('#<?= /* @noEscape */ $block->getHcaptchaId() ?>-container')
+            .appendTo('#newsletter-validate-detail');
+    });
+</script>
+
+<script type="text/x-magento-init">
+{
+    "#<?= /* @noEscape */ $block->getHcaptchaId() ?>-container": {
+        "Magento_Ui/js/core/app": <?= /* @noEscape */ $block->getJsLayout() ?>
+    }
+}
+</script>

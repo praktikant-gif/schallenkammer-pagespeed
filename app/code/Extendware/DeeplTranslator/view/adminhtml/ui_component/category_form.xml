@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <settings>
+        <buttons>
+            <button name="cattranslate" class="Extendware\DeeplTranslator\Block\Adminhtml\Catalog\Category\Translation"/>
+        </buttons>
+    </settings>
+    <fieldset name="general">
+        <field name="category_translate_source">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Extendware\DeeplTranslator\Model\Config\Source\TranslateSourceStores</item>
+                <item name="config" xsi:type="array">
+                    <item name="required" xsi:type="boolean">false</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">false</item>
+                    </item>
+                    <item name="sortOrder" xsi:type="number">100</item>
+                    <item name="dataType" xsi:type="string">string</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="label" translate="true" xsi:type="string">Translate Source</item>
+                </item>
+            </argument>
+        </field>
+    </fieldset>
+</form>

@@ -1,0 +1,28 @@
+<!--@subject {{trans "Update in order attachments. Order #%increment_id" increment_id=$order.increment_id}} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello,"}}</p>
+        </td>
+    </tr>
+    <tr class="email-summary">
+        <td>
+            {{depend notify_client}}
+                <p>{{trans "There was an update in attachments for order <a href="%order_url">#%increment_id</a>" increment_id=$order.increment_id order_url=$this.getUrl($store,'sales/order/view',[_nosid:1,order_id:$order_id]) |raw}}</p>
+            {{/depend}}
+            {{depend notify_admin}}
+                <p>{{trans "There was an update in attachments for order <a href="%order_url">#%increment_id</a>" increment_id=$order.increment_id order_url=$backend_url |raw}}</p>
+            {{/depend}}
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            {{block class='Swissup\Orderattachment\Block\Email\Attachments' area='frontend' order_id=$order_id}}
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

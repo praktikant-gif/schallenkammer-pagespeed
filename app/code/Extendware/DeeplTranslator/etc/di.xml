@@ -1,0 +1,99 @@
+<?xml version="1.0" ?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+<config
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<type name="Magento\Framework\Console\CommandList">
+		<arguments>
+			<argument name="commands" xsi:type="array">
+				<item name="translate" xsi:type="object">Extendware\DeeplTranslator\Console\Command\Translate</item>
+				<item name="translatecategory" xsi:type="object">Extendware\DeeplTranslator\Console\Command\TranslateCategory</item>
+				<item name="translateattribute" xsi:type="object">Extendware\DeeplTranslator\Console\Command\TranslateAttribute</item>
+				<item name="translatepage" xsi:type="object">Extendware\DeeplTranslator\Console\Command\TranslatePage</item>
+				<item name="translateblock" xsi:type="object">Extendware\DeeplTranslator\Console\Command\TranslateBlock</item>
+			</argument>
+		</arguments>
+	</type>
+	<preference for="Extendware\DeeplTranslator\Api\TranslatorInterface" type="Extendware\DeeplTranslator\Model\Client\DeeplTranslator"/>
+	<preference for="Extendware\DeeplTranslator\App\TopicDataInterface" type="Extendware\DeeplTranslator\Model\TopicData"/>
+	<virtualType name="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection\ProductVirtualType" type="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection">
+		<arguments>
+			<argument name="key" xsi:type="string">extendware_deepltranslator/product/masstranslation</argument>
+			<argument name="data" xsi:type="array">
+				<item name="showSourcePopup" xsi:type="boolean">true</item>
+			</argument>
+		</arguments>
+	</virtualType>
+	<virtualType name="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection\PageVirtualType" type="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection">
+		<arguments>
+			<argument name="key" xsi:type="string">extendware_deepltranslator/page/masstranslation</argument>
+			<argument name="data" xsi:type="array">
+				<item name="showSourcePopup" xsi:type="boolean">false</item>
+			</argument>
+		</arguments>
+	</virtualType>
+	<virtualType name="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection\BlockVirtualType" type="Extendware\DeeplTranslator\Ui\Component\MassAction\General\Translation\Selection">
+		<arguments>
+			<argument name="key" xsi:type="string">extendware_deepltranslator/block/masstranslation</argument>
+			<argument name="data" xsi:type="array">
+				<item name="showSourcePopup" xsi:type="boolean">false</item>
+			</argument>
+		</arguments>
+	</virtualType>
+	<type name="Extendware\DeeplTranslator\Console\Command\TranslateBlock">
+		<arguments>
+			<argument name="data" xsi:type="array">
+				<item name="queueAttribute" xsi:type="string">block_action_attribute.translate</item>
+				<item name="processKey" xsi:type="string">block</item>
+				<item name="translateMethod" xsi:type="string">translateBlock</item>
+				<item name="translateModel" xsi:type="object">Extendware\DeeplTranslator\Model\Translator\Block</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Extendware\DeeplTranslator\Console\Command\Translate">
+		<arguments>
+			<argument name="data" xsi:type="array">
+				<item name="queueAttribute" xsi:type="string">product_action_attribute.translate</item>
+				<item name="processKey" xsi:type="string">product</item>
+				<item name="translateMethod" xsi:type="string">translateProduct</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Extendware\DeeplTranslator\Console\Command\TranslateAttribute">
+		<arguments>
+			<argument name="data" xsi:type="array">
+				<item name="queueAttribute" xsi:type="string">attribute_action_attribute.translate</item>
+				<item name="processKey" xsi:type="string">attribute</item>
+				<item name="translateMethod" xsi:type="string">translateAttribute</item>
+				<item name="translateModel" xsi:type="object">Extendware\DeeplTranslator\Model\Translator\Attribute</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Extendware\DeeplTranslator\Console\Command\TranslateCategory">
+		<arguments>
+			<argument name="data" xsi:type="array">
+				<item name="queueAttribute" xsi:type="string">category_action_attribute.translate</item>
+				<item name="processKey" xsi:type="string">category</item>
+				<item name="translateMethod" xsi:type="string">translateCategory</item>
+				<item name="translateModel" xsi:type="object">Extendware\DeeplTranslator\Model\Translator\Category</item>
+			</argument>
+		</arguments>
+	</type>
+	<type name="Extendware\DeeplTranslator\Console\Command\TranslatePage">
+		<arguments>
+			<argument name="data" xsi:type="array">
+				<item name="queueAttribute" xsi:type="string">page_action_attribute.translate</item>
+				<item name="processKey" xsi:type="string">page</item>
+				<item name="translateMethod" xsi:type="string">translatePage</item>
+				<item name="translateModel" xsi:type="object">Extendware\DeeplTranslator\Model\Translator\Page</item>
+			</argument>
+		</arguments>
+	</type>
+</config>

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="webapisec" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Web API Security</label>
+            <tab>advanced</tab>
+            <resource>Magento_Config::config</resource>
+            <group id="disable_rest_api" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Disable REST API</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>REST API deaktivieren</label>
+                    <comment>Blockiert alle REST-API-Requests (außer ggf. whitelisteter IPs unten) mit HTTP 503.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="allowed_ips" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Erlaubte IPs (Whitelist)</label>
+                    <comment>Kommagetrennte Liste von IPs, die trotz Deaktivierung weiterhin auf die REST API zugreifen dürfen (z. B. eigenes Backend, Zahlungsanbieter-Callback). Leer lassen, um wirklich ALLE zu blockieren.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

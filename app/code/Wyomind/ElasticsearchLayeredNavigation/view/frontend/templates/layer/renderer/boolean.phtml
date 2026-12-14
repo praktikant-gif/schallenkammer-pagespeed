@@ -1,0 +1,28 @@
+
+<script id="eln-product-boolean-filter-template" type="text/x-magento-template">
+    <div class="eln-filter-item filter-options-item" attribute-code="<%= attributeCode %>"
+         data-role="eln-product-attribute-filter-content">
+        <div class="filter-options-title" data-role="title" role="tab"><%= filter.label %></div>
+        <div class="eln-filter-content filter-options-content filter-options" role="tabpanel">
+            <div class="swatch-attribute-options clearfix">
+                <div class="swatch-attribute hide-more">
+                    <div class="options-container">
+                        <% _.each(filter.values, function(data) { %>
+                            <span class="eln-filter-option filter-option <% if (data.count == 0) { %>disabled<% } %>"
+                            style="display:block" attribute-code="<%= attributeCode %>" option-id="<%= data.id %>" option-label="<%= data.id %>">
+                                <input type="checkbox" <% if (_.has(selected, data.id)) { %>checked="checked"<% } %>/>
+                                <div data-filter="<%= data.id %>" title="<%= data.label %><% if (data.count > 0) { %> (<%= data.count %>)<% } %>"
+                                     style="float: none;max-width: 100%;width: 100%;">
+                                    <span class="title <% if (_.has(selected, data.id)) { %>selected<% } %>">
+                                        <%= data.label %>
+                                    </span>
+                                    <% if (showResultsCount == 1 && data.count > 0) { %><span class="count"><%= data.count %></span><% } %>
+                                </div>
+                            </span>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>

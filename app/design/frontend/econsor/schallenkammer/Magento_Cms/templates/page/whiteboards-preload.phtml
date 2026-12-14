@@ -1,0 +1,33 @@
+<?php
+if (
+    BP !== '/home/p-btsd26/html/staging-2-kopie/shop-staging' ||
+    strtolower((string)($_SERVER['HTTP_HOST'] ?? '')) !== 'pagespeed.schallenkammer.de' ||
+    !in_array(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), ['/whiteboards', '/whiteboards/'], true)
+):
+?>
+<link rel="preload"
+      as="image"
+      href="/media/iopt/wysiwyg/main-banner-white-cat.webp"
+      type="image/webp"
+      fetchpriority="high">
+<?php else: ?>
+<link rel="preload"
+      as="image"
+      href="/media/iopt/wysiwyg/main-banner-white-cat.webp"
+      type="image/webp"
+      media="(width >= 768px)"
+      fetchpriority="high">
+<link rel="preload"
+      as="image"
+      href="/media/pagespeed-whiteboards-mobile/main-banner-white-cat-mobile.webp"
+      type="image/webp"
+      media="(width < 768px)"
+      fetchpriority="high">
+<style id="pagespeed-whiteboards-mobile-banner">
+@media (width < 768px) {
+    .pagebuilder-banner-wrapper[data-background-images*="main-banner-white-cat.webp"] {
+        background-image: url("/media/pagespeed-whiteboards-mobile/main-banner-white-cat-mobile.webp") !important;
+    }
+}
+</style>
+<?php endif; ?>

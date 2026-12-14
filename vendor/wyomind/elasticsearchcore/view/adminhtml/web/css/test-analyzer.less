@@ -1,0 +1,95 @@
+/*
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+
+.admin__data-grid-filters-wrap .admin__form-field {
+  width: ~"calc(100% / 3 - 4px)";
+}
+
+.CodeMirror.cm-s-default.CodeMirror-wrap {
+  border: 1px solid lightgrey;
+}
+
+#ta-analyzer, #ta-phrase {
+  border: 1px solid lightgrey;
+  padding: 5px;
+  font-family: monospace;
+  width: 100%;
+  height: 300px
+}
+
+.ta-analyzer-container {
+  width: 37%;
+}
+
+.ta-phrase-container {
+  width: 62%;
+}
+
+.ta-analyzer-container,
+.ta-phrase-container {
+  display: inline-block;
+}
+
+#ta-analyzer {
+  display: inline-block;
+}
+
+.ta-submit-container {
+  text-align: center;
+  display: block;
+  padding: 10px;
+}
+
+#row_wyomind_elasticsearchcore_els_tools_test_analyzer td.value {
+  width: 98%;
+}
+
+.ta-els-reference {
+  font-weight: bold;
+  color: darkgray;
+}
+
+#ta-result {
+  padding: 5px;
+}
+
+#ta-result span {
+  display: inline-block;
+  padding: 3px;
+  margin-bottom: 3px;
+}
+
+#ta-result span {
+  border: 1px solid darkgray;
+  margin-right: 6px;
+  padding: 3px;
+}
+
+#ta-result th {
+  /*padding: 3px;*/
+}
+
+.ta-built-in-analyzers {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid lightgrey;
+  padding: 5px;
+}
+
+.ta-built-in-analyzer {
+  display: block;
+}
+
+.admin__control-checkbox + label:before {
+  margin-right: 5px;
+  margin-top: 2px;
+}
+#ta-result.loading {
+  background: url(../images/loader.gif);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  min-height: 200px;
+}

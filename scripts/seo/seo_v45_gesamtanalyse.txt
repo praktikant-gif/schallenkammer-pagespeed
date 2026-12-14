@@ -1,0 +1,1479 @@
+SCHALLENKAMMER - V45 GESAMTANALYSE
+Generator: V44
+Produkte gesamt: 2163
+Warnungsprodukte: 81
+Magento: Store-ID 0
+Status: NUR ANALYSE / KEIN IMPORT
+
+=== WARNUNGEN NACH PRODUKTFAMILIE ===
+magnetsystem: 56
+graviflex: 13
+fallback: 7
+neodym: 2
+wertstrom_magnet: 1
+ampel: 1
+wendemagnet: 1
+
+=== WARNUNGEN NACH TYP ===
+Doppelter TITLE-Vorschlag: 63
+Doppelter DESCRIPTION-Vorschlag: 17
+UNBEKANNTE PRODUKTFAMILIE / FALLBACK: 7
+REVIEW: Anführungszeichen in Quelldaten unausgeglichen: 2
+DESCRIPTION sehr kurz: 1
+
+=== ALLE 81 PRODUKTE MIT QUELLDATEN ===
+
+----------------------------------------
+SKU: 18530
+ID: 51159
+FAMILIE: wertstrom_magnet
+TYP: simple
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Wertstrom-Magnet &quot;Int.Transport (Milkrun), Format: DIN A7 quer
+WARNUNGEN: REVIEW: Anführungszeichen in Quelldaten unausgeglichen
+V44 TITLE: Wertstrom-Magnet Int.Transport (Milkrun) | B2B Schallenkammer
+V44 DESCRIPTION: Wertstrom-Magnet Int.Transport (Milkrun), DIN A7 quer. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: Wertstrom-Magnet "Interner Transport (Milkrun)"DIN A7 quermit trocken abwischbaren Stiften beschreibbar1 PG = 5 Stück
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39143
+ID: 51988
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Aussengewinde, D: 66m, L: 23,5 mm, M8 x 15, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, M8 × 15. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M8 x 15Ø 66 x 23,5 mm, schwarzMagnetkern NdFeBHaftkraft 250 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39162F3
+ID: 52035
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, L: 70 mm, B: 50 mm, H: 13 mm, 2 x D: 5,5 mm, Ferrit
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 70×50 | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Ferrit, 70 × 50 × 13 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 x Bohrung Ø 5,5 mmrechteckig, 70 x 50 x 13 mmMagnetkern FerritHaftkraft 45 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39162N1
+ID: 52036
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, M5, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 70×50 | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Innengewinde aus Neodym, 70 × 50 × 13 mm, M5. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Innengewinde M5rechteckig, 70 x 50 x 13 mmMagnetkern NdFeBHaftkraft 290 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39162N2
+ID: 52037
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, 2 x M5, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 70×50 | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Innengewinde aus Neodym, 70 × 50 × 13 mm, 2 × M5. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 x Innengewinde M5rechteckig, 70 x 50 x 13 mmMagnetkern NdFeBHaftkraft 290 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39162N3
+ID: 52038
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, L: 70 mm, B: 50 mm, H: 13 mm, 2 x D: 5,5 mm, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 70×50 | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 70 × 50 × 13 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 x Bohrung Ø 5,5 mmrechteckig, 70 x 50 x 13 mmMagnetkern NdFeBHaftkraft 290 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39172
+ID: 52039
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 43 mm, d: 7,5 mm, L: 6 mm, NdFeB, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 43 × 6 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 7,5 mmØ 43 x 6 mm, schwarzmit 90°-Senkung auf der magnetischen SeiteMagnetkern NdFeBHaftkraft 100 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39172WS
+ID: 52040
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 43 mm, d: 7,5 mm, L: 6 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 43 × 6 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 7,5 mmØ 43 x 6 mm, weißmit 90°-Senkung auf der magnetischen SeiteMagnetkern NdFeBHaftkraft 100 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39179
+ID: 52041
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 88 mm, d: 6,6 mm, L: 8,5 mm, NdFeB, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 88 × 8,5 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 6,6 mmØ 88 x 8,5 mm, schwarzmit 90°-Senkung auf der magnetischen SeiteMagnetkern NdFeBHaftkraft 550 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39179WS
+ID: 52042
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 88 mm, d: 6,6 mm, L: 8,5 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 88 × 8,5 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 6,6 mmØ 88 x 8,5 mm, weißmit 90°-Senkung auf der magnetischen SeiteMagnetkern NdFeBHaftkraft 550 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39185
+ID: 52043
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 22 mm, d: 4 mm, L: 6 mm, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 22 × 6 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 4 mmØ 22 x 6 mm, schwarzMagnetkern NdFeBHaftkraft 38 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39185WS
+ID: 52044
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 22 mm, d: 4 mm, L: 6 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 22 × 6 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 4 mmØ 22 x 6 mm, weißMagnetkern NdFeBHaftkraft 38 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39186
+ID: 52045
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 31 mm, d: 6 mm, L: 6 mm, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 31 × 6 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 6 mmØ 31 x 6 mm, schwarzMagnetkern NdFeBHaftkraft 89 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39186WS
+ID: 52046
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 31 mmm, d: 6 mm, L: 6 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 6 mmØ 31 x 6 mm, weißMagnetkern NdFeBHaftkraft 89 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39188
+ID: 52047
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 66 mm, d: 5,5 mm, L: 8,5 mm, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 66 × 8,5 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 5,5 mmØ 66 x 8,5 mm, schwarzMagnetkern NdFeBHaftkraft 250 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39188WS
+ID: 52048
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 66 mm, d: 5,5 mm, L: 8,5 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 66 × 8,5 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 5,5 mmØ 66 x 8,5 mm, weißMagnetkern NdFeBHaftkraft 250 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 1152001GP
+ID: 52234
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Wolken - Für Gedanken die haften bleiben
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Wolken - Für Gedanken die haften bleiben | B2B Schallenkammer
+V44 DESCRIPTION: Wolken - Für Gedanken die haften bleiben. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Die Wolke wird häufig als Symbol für Gedanken benutzt. Halten Sie auf den Magnetwolken mit trocken abwischbaren oder wasserlöslichen Stiften Gedanken und Ideen fest. Wolken in unterschiedlichen Farben erlauben eine Kategorisierung unterschiedlicher Informationen.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 11540GP
+ID: 52235
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Kreis, D: 95 mm
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Kreis Ø95 | B2B Schallenkammer
+V44 DESCRIPTION: Kreis, Ø 95 mm. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Kreis mit 95 mm Durchmesser, eine runde Sache. Setzen Sie Akzente oder Markierungen mit leuchtend bunten Magnetkreisen.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 21510GP
+ID: 52260
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Leiste aus weiß lackiertem Stahlblech hält Magnete
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Magnetleiste aus weißem Stahlblech | B2B Schallenkammer
+V44 DESCRIPTION: Leiste aus weiß lackiertem Stahlblech hält Magnete, weiß. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Magnethaftleiste aus Stahlblech. Das Blech hat eine Materialstärke von 0,5 mm und ist auf der Rückseite mit einem Schaumkleber versehen, der leichte Unebenheiten des Untergrundes ausgleicht.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 38920GP
+ID: 52320
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Griff mit Gewindezapfen
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Griff mit Gewindezapfen | B2B Schallenkammer
+V44 DESCRIPTION: Griff mit Gewindezapfen. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Griffe mit Gewindezapfen, weitere Ausführungen auf Anfrage.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 39172GP
+ID: 52341
+FAMILIE: graviflex
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: GraviFlex® mit Bohrung und 90°-Senkung, Neodym
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Bohrung & Senkung | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Bohrung und Senkung, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® Magnetsystem, mit Bohrung und 90°-Senkung. Magnetkern NdFeB, Magnetsystem mit Gummiummantelung, Einsatztemperatur max. 60 °C und 80 °C
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® mit Bohrung und 90°-Senkung aus Neodym | Schallenkammer
+BESTEHENDE META DESCRIPTION: Entdecken Sie das GraviFlex® Magnetsystem mit Bohrung und 90°-Senkung aus Neodym bei Schallenkammer. Erhältlich in verschiedenen Größen. Direkt online konfigurieren & bestellen!
+
+----------------------------------------
+SKU: 300GP2
+ID: 52361
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Organisationsmagnet rund
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Organisationsmagnet rund | B2B Schallenkammer
+V44 DESCRIPTION: Runder Organisationsmagnet. Verschiedene Ausführungen konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Die runde Form ist der Klassiker zum Befestigen oder Markieren. Wählen Sie Ihre Magnete nach Größe, Farbe und Haftkraft für Ihren Einsatzzweck.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 301GP2
+ID: 52362
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Organisationsmagnet
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Organisationsmagnet | B2B Schallenkammer
+V44 DESCRIPTION: Organisationsmagnet. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Organisationsmagnet eckig Eckige Formen lassen sich gut mit Hinweisen beschriften. Für unterschiedliche Einsatzzwecke gibt es eine Vielfalt an Größen und Farben.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 11078GP
+ID: 52368
+FAMILIE: ampel
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Ampeln
+WARNUNGEN: DESCRIPTION sehr kurz
+V44 TITLE: Ampeln | B2B Schallenkammer
+V44 DESCRIPTION: Ampeln. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Ampeln Rot, gelb oder grün – mit dem bewährten Ampelprinzip lassen sich Vorgänge steuern. Die drei Ampeln sind auf Magnetfolie gedruckt und können einzeln oder übereinander positioniert werden.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 11545GP
+ID: 52369
+FAMILIE: wendemagnet
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Wendemagnet &quot;Kreis
+WARNUNGEN: REVIEW: Anführungszeichen in Quelldaten unausgeglichen
+V44 TITLE: Wendemagnet Kreis | B2B Schallenkammer
+V44 DESCRIPTION: Wendemagnet Kreis. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Kreis Die Wendemagnete in Kreisform signalisieren, ob alles im „grünen Bereich“ ist oder nicht. Sie markieren Fortschritte, Qualifikationen oder Zuständigkeiten. Der Einsatzbereich dieses wichtigen Helfers ist an Tafeln, Türen, Maschinen etc.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3541501
+ID: 52433
+FAMILIE: neodym
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: Blockmagnet 10×10×1,5 selbstklebend | B2B Schallenkammer
+V44 DESCRIPTION: Blockmagnet aus Neodym, 10 × 10 × 1,5 mm, N45, vernickelt, selbstklebend. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: Blockmagnet, NdFeB-N4510±0,1 x 10±0,1 x 1,5±0,1 mmaxial magnetisiert, vernickelteine Seite mit Schaumkleber (1,0 mm) versehen
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3541502
+ID: 52434
+FAMILIE: neodym
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: Blockmagnet 10×10×1,5 N45 | B2B Schallenkammer
+V44 DESCRIPTION: Blockmagnet aus Neodym, 10 × 10 × 1,5 mm, N45, vernickelt, selbstklebend. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: Blockmagnet, NdFeB-N4510±0,1 x 10±0,1 x 1,5±0,1 mmaxial magnetisiert, vernickelteine Seite selbstklebend beschichtet
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3917212
+ID: 52450
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 12 mm, d: 3,4 mm, L: 7 mm, NdFeB, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 12 × 7 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 3,4 mmØ 12 x 7 mm, schwarzmit 90°-Senkung auf der magnetischen SeiteMagnetkern NdFeBHaftkraft 10 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3917212WS
+ID: 52451
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 12 mm, d: 3,4 mm, L: 7 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 12 × 7 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 3,4 mmØ 12 x 7 mm, weißmit 90°-Senkung auf der magnetischen SeiteMagnetkern NdFeBHaftkraft 10 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3918518
+ID: 52452
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 18 mm, d: 3 mm, L: 6 mm, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 18 × 6 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 3 mmØ 18 x 6 mm, schwarzMagnetkern NdFeBHaftkraft 25 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3918518WS
+ID: 52453
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 18 mm, d: 3 mm, L: 6 mm, NdFeB, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 18 × 6 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 3 mmØ 18 x 6 mm, weißMagnetkern NdFeBHaftkraft 25 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3918557
+ID: 52454
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 57 mm, d: 8 mm, L: 7,6 mm, NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 57 × 7,6 mm. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 8 mmØ 57 x 7,6 mm, schwarzMagnetkern NdFeBHaftkraft 200 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3918557WS
+ID: 52455
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung, D: 57 mm, d: 8 mm, L: 7,6 mm, NdFeB,weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 57 × 7,6 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 8 mmØ 57 x 7,6 mm, weißMagnetkern NdFeBHaftkraft 200 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916900
+ID: 52468
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, M5, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 14,7 mm, M5, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M5x9,rechteckig, 59 x 45 x 8,5/14,7 mm, schwarzMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916910
+ID: 52470
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, M6, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, M6, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M6x15,rechteckig, 59 x 45 x 8,5 mm, schwarzMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916913
+ID: 52471
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, 2 × M6, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Außengewinde M6x15,rechteckig, 59 x 45 x 8,5 mm, schwarzGewindeabstand 27 mmMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916901
+ID: 52472
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, M5, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 14,7 mm, M5, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M5x9,rechteckig, 74 x 45 x 8,5/14,7 mm, schwarzMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916901WS
+ID: 52473
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, M5, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 14,7 mm, M5, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M5x9,rechteckig, 74 x 45 x 8,5/14,7 mm, weißMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916900WS
+ID: 52474
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, M5, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 14,7 mm, M5, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M5x9,rechteckig, 59 x 45 x 8,5/14,7 mm, weißMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916903WS
+ID: 52476
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, 2 x M5, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 14,7 mm, 2 × M5, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 x Gewindebuchse M5x9,rechteckig, 59 x 45 x 8,5/14,7 mm, weißGewindeabstand 27 mmMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916910WS
+ID: 52477
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, M6, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, M6, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M6x15,rechteckig, 59 x 45 x 8,5 mm, weißMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916911
+ID: 52478
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, M8, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, M8, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M8x15,rechteckig, 74 x 45 x 8,5 mm, schwarzMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916911WS
+ID: 52479
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, M8, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, M8, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M8x15,rechteckig, 74 x 45 x 8,5 mm, weißMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916914
+ID: 52480
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, 2 × M6, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Außengewinde M6x15,rechteckig, 74 x 45 x 8,5 mm, schwarzGewindeabstand 36 mmMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916914WS
+ID: 52481
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, 2 × M6, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Außengewinde M6x15,rechteckig, 74 x 45 x 8,5 mm, weißGewindeabstand 36 mmMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916904WS
+ID: 52482
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, 2 x M5, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 74 × 45 × 14,7 mm, 2 × M5, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Gewindebuchse M5x9,rechteckig, 74 x 45 x 8,5/14,7 mm, weißGewindeabstand 36 mmMagnetkern NdFeBHaftkraft 360 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916913WS
+ID: 52483
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, 2 × M6, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Außengewinde M6x15,rechteckig, 59 x 45 x 8,5 mm, weißGewindeabstand 27 mmMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916902
+ID: 52487
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, M6, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 14,7 mm, M6, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M6x9,rechteckig, 110 x 45 x 8,5/14,7 mm, schwarzMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916912
+ID: 52489
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, M8, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, M8, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M8x15,rechteckig, 110 x 45 x 8,5 mm, schwarzMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916915
+ID: 52490
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, 2 × M6, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Außengewinde M6x15,rechteckig, 110 x 45 x 8,5 mm, schwarzGewindeabstand 68 mmMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916902WS
+ID: 52491
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, M6, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 14,7 mm, M6, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M6x9,rechteckig, 110 x 45 x 8,5/14,7 mm, weißMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916905WS
+ID: 52492
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, 2 x M6, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 14,7 mm, 2 × M6, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 x Gewindebuchse M6x9,rechteckig, 110 x 45 x 8,5/14,7 mm, weißGewindeabstand 68 mmMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916912WS
+ID: 52493
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, M8, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, M8, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M8x15,rechteckig, 110 x 45 x 8,5 mm, weißMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916915WS
+ID: 52494
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, 2 × M6, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2x Außengewinde M6x15,rechteckig, 110 x 45 x 8,5 mm, weißGewindeabstand 68 mmMagnetkern NdFeBHaftkraft 530 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 1287850GP
+ID: 52514
+FAMILIE: fallback
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: Smileys - lachend, neutral und ärgerlich
+WARNUNGEN: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+V44 TITLE: Smileys - lachend | B2B Schallenkammer
+V44 DESCRIPTION: Smileys - lachend. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Smileys, lachend, betrübt oder verärgert zeigen Sie das Stimmungsbild.
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916918
+ID: 52587
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 35 mm, B: 22,5 mm, H: 8,5 mm, M4, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 35×22,5 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 35 × 22,5 × 8,5 mm, M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M4x6,rechteckig, 35 x 22,5 x 6/12 mm, schwarzMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916918WS
+ID: 52588
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, M4, weiß
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® rechteckig M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M4x6,rechteckig, 35 x 22,5 x 6/12 mm, weißMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916919
+ID: 52589
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® rechteckig schwarz | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M4x6,rechteckig, 55 x 22,5 x 6/12 mm, schwarzMagnetkern NdFeBHaftkraft 140 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+
+----------------------------------------
+SKU: 3916919WS
+ID: 52590
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® rechteckig weiß | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M4x6,rechteckig, 55 x 22,5 x 6/12 mm, weißMagnetkern NdFeBHaftkraft 140 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+
+----------------------------------------
+SKU: 3916920
+ID: 52591
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12  mm, M4, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M4x6,rechteckig, 75 x 22,5 x 6/12 mm, schwarzMagnetkern NdFeBHaftkraft 205 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, schwarz
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, schwarz
+
+----------------------------------------
+SKU: 3916920WS
+ID: 52592
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm,  M4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde M4x6,rechteckig, 75 x 22,5 x 6/12 mm, weißMagnetkern NdFeBHaftkraft 205 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, weiß
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, weiß
+
+----------------------------------------
+SKU: 3916921
+ID: 52593
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12  mm, 2x M4, schwarz
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde 2x M4x6,rechteckig, 35 x 22,5 x 6/12 mm, schwarzMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2x M4, schwarz
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2x M4, schwarz
+
+----------------------------------------
+SKU: 3916921WS
+ID: 52594
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde 2x M4x6,rechteckig, 35 x 22,5 x 6/12 mm, weißMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+
+----------------------------------------
+SKU: 3916922
+ID: 52595
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde 2x M4x6,rechteckig, 55 x 22.5 x 12 mm, schwarzMagnetkern NdFeBHaftkraft 140 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+
+----------------------------------------
+SKU: 3916922WS
+ID: 52596
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde 2x M4x6,rechteckig, 55 x 22.5 x 12 mm, weißMagnetkern NdFeBHaftkraft 140 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+
+----------------------------------------
+SKU: 3916923
+ID: 52597
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde 2x M4x6,rechteckig, 75 x 22.5 x 12 mm, schwarzMagnetkern NdFeBHaftkraft 205 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+
+----------------------------------------
+SKU: 3916923WS
+ID: 52598
+FAMILIE: graviflex
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Außengewinde 2x M4x6,rechteckig, 75 x 22.5 x 12 mm, weißMagnetkern NdFeBHaftkraft 205 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+BESTEHENDE META DESCRIPTION: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+
+----------------------------------------
+SKU: 3916906WS
+ID: 52600
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 35×22,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 35 × 22,5 × 11 mm, M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M4x6,rechteckig, 35 x 22,5 x 6/11 mm, weißMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+BESTEHENDE META DESCRIPTION: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+
+----------------------------------------
+SKU: 3916907WS
+ID: 52602
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 55×22,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 55 × 22,5 mm, M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M4x6,rechteckig, 55 x 22,5 x 6/11 mm, weißMagnetkern NdFeBHaftkraft 140 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+BESTEHENDE META DESCRIPTION: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+
+----------------------------------------
+SKU: 3916908WS
+ID: 52604
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 75×22,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 75 × 22,5 × 11 mm, M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse M4x6,rechteckig, 75 x 22,5 x 6/11 mm, weißMagnetkern NdFeBHaftkraft 205 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3916909
+ID: 52605
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 35×22,5 schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 35 × 22,5 × 11 mm, 2 × M4, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 Gewindebuchsen M4x6,rechteckig, 35 x 22,5 x 6/11 mm, schwarzMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+BESTEHENDE META DESCRIPTION: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+
+----------------------------------------
+SKU: 3916909WS
+ID: 52606
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 35×22,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 35 × 22,5 mm, 2 × M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse 2xM4x6,rechteckig, 35 x 22,5 x 6/11 mm, weißMagnetkern NdFeBHaftkraft 93 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+BESTEHENDE META DESCRIPTION: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+
+----------------------------------------
+SKU: 3916916WS
+ID: 52608
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 55×22,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 55 × 22,5 mm, 2 × M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Gewindebuchse 2xM4x6,rechteckig, 55 x 22,5 x 6/11 mm, weißMagnetkern NdFeBHaftkraft 140 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+BESTEHENDE META DESCRIPTION: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+
+----------------------------------------
+SKU: 3916917WS
+ID: 52610
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert 75×22,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, 75 × 22,5 × 11 mm, 2 × M4, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 Gewindebuchsen M4x6,rechteckig, 75 x 22,5 x 6/11 mm, weißMagnetkern NdFeBHaftkraft 205 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+BESTEHENDE META DESCRIPTION: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+
+----------------------------------------
+SKU: 39171GP
+ID: 52680
+FAMILIE: graviflex
+TYP: configurable
+SICHTBARKEIT: 4
+STATUS: 1
+NAME: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+WARNUNGEN: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: GraviFlex® Bohrung & Senkung | B2B Schallenkammer
+V44 DESCRIPTION: GraviFlex® mit Bohrung und Senkung, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+ORIGINAL BESCHREIBUNG: Magnetsystem mit Gummiummantelung, Einsatztemperatur max. 80 °C
+ORIGINAL KURZBESCHREIBUNG: GraviFlex® Magnetsysteme mit Bohrung und Senkung. Diese hochwertigen Magnetsysteme bieten eine sehr hohe Haftkraft, während der robuste und schützende Gummimantel empfindliche Oberflächen vor Kratzern bewahrt und die Haftung verstärkt, um ein unerwünschtes Abrutschen zu verhindern. Die Variante mit zwei Bohrungen und Senkungen sorgt für zusätzliche Sicherheit und verhindert ein unbeabsichtigtes Verdrehen des Magnetsystems.
+BESTEHENDER META TITLE: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+BESTEHENDE META DESCRIPTION: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+
+----------------------------------------
+SKU: 3917105WS
+ID: 52739
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: Magnetsystem Senkung 59×45 Ø5,5 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, 59 × 45 × 8,5 mm, Bohrung Ø 5,5 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit Durchgangsbohrung Ø 5,5und 90°-Senkung,rechteckig, 59 x 45 x 8,5 mm, weißMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+BESTEHENDE META DESCRIPTION: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+
+----------------------------------------
+SKU: 3917106WS
+ID: 52741
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+WARNUNGEN: Doppelter DESCRIPTION-Vorschlag
+V44 TITLE: Magnetsystem Senkung 59×45 weiß | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, 59 × 45 × 8,5 mm, Bohrung Ø 5,5 mm, weiß. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® mit 2 Durchgangsbohrungen Ø 5,5und 90°-Senkung,rechteckig, 59 x 45 x 8,5 mm, weißMagnetkern NdFeBHaftkraft 240 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+BESTEHENDE META DESCRIPTION: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+
+----------------------------------------
+SKU: 3915118
+ID: 52759
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 18 mm, H: 13 mm, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 18 × 13 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® Magnet mit Ösenals Durchlass für KabelbinderØ 18 mm x H 13 mm, schwarzDurchlass h1 = 1,5 mm x b1 = 5,1 mmMagnetkern NdFeBHaftkraft 25 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3915122
+ID: 52760
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 22 mm, H: 16 mm, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 22 × 16 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® Magnet mit Ösenals Durchlass für KabelbinderØ 22 mm x H 16,8 mm, schwarzDurchlass h1 = 2,7 mm x b1 = 8,8 mmMagnetkern NdFeBHaftkraft 38 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3915131
+ID: 52761
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 31 mm, H: 16 mm, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 31 × 16 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® Magnet mit Ösenals Durchlass für KabelbinderØ 31 mm x H 16,8 mm, schwarzDurchlass h1 = 2,7 mm x b1 = 8,8 mmMagnetkern NdFeBHaftkraft 89 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+----------------------------------------
+SKU: 3915143
+ID: 52762
+FAMILIE: magnetsystem
+TYP: simple
+SICHTBARKEIT: 1
+STATUS: 1
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 43 mm, H: 16 mm, schwarz
+WARNUNGEN: Doppelter TITLE-Vorschlag
+V44 TITLE: Magnetsystem gummiert schwarz | B2B Schallenkammer
+V44 DESCRIPTION: Gummiertes Magnetsystem aus Neodym, Ø 43 × 16 mm, schwarz. Jetzt online bestellen.
+ORIGINAL BESCHREIBUNG: GraviFlex® Magnet mit Ösenals Durchlass für KabelbinderØ 43 mm x H 16,8 mm, schwarzDurchlass h1 = 2,7 mm x b1 = 8,8 mmMagnetkern NdFeBHaftkraft 100 N
+ORIGINAL KURZBESCHREIBUNG: 
+BESTEHENDER META TITLE: 
+BESTEHENDE META DESCRIPTION: 
+
+=== DOPPELTE TITLE INNERHALB DER WARNUNGSLISTE ===
+
+SKUS: 39143, 39185, 39186, 39188, 3918518, 3918557
+TEXT: Magnetsystem gummiert | B2B Schallenkammer
+
+SKUS: 39162F3, 39162N1, 39162N2, 39162N3
+TEXT: Magnetsystem gummiert 70×50 | B2B Schallenkammer
+
+SKUS: 39172, 39179, 3917212, 3915118, 3915122, 3915131, 3915143
+TEXT: Magnetsystem gummiert schwarz | B2B Schallenkammer
+
+SKUS: 39172WS, 39179WS, 39185WS, 39186WS, 39188WS, 3917212WS, 3918518WS, 3918557WS
+TEXT: Magnetsystem gummiert weiß | B2B Schallenkammer
+
+SKUS: 39172GP, 39171GP
+TEXT: GraviFlex® Bohrung & Senkung | B2B Schallenkammer
+
+SKUS: 3916900, 3916910, 3916913
+TEXT: Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+
+SKUS: 3916901, 3916911, 3916914
+TEXT: Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+
+SKUS: 3916901WS, 3916911WS, 3916914WS, 3916904WS
+TEXT: Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+
+SKUS: 3916900WS, 3916903WS, 3916910WS, 3916913WS
+TEXT: Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+
+SKUS: 3916902, 3916912, 3916915
+TEXT: Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+
+SKUS: 3916902WS, 3916905WS, 3916912WS, 3916915WS
+TEXT: Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+
+SKUS: 3916918, 3916909
+TEXT: Magnetsystem gummiert 35×22,5 schwarz | B2B Schallenkammer
+
+SKUS: 3916920, 3916920WS
+TEXT: GraviFlex® Außengewinde M4 | B2B Schallenkammer
+
+SKUS: 3916921WS, 3916922, 3916922WS, 3916923, 3916923WS
+TEXT: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+
+SKUS: 3916906WS, 3916909WS
+TEXT: Magnetsystem gummiert 35×22,5 weiß | B2B Schallenkammer
+
+SKUS: 3916907WS, 3916916WS
+TEXT: Magnetsystem gummiert 55×22,5 weiß | B2B Schallenkammer
+
+SKUS: 3916908WS, 3916917WS
+TEXT: Magnetsystem gummiert 75×22,5 weiß | B2B Schallenkammer
+
+=== DOPPELTE DESCRIPTION INNERHALB DER WARNUNGSLISTE ===
+
+SKUS: 39172GP, 39171GP
+TEXT: GraviFlex® mit Bohrung und Senkung, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+
+SKUS: 3541501, 3541502
+TEXT: Blockmagnet aus Neodym, 10 × 10 × 1,5 mm, N45, vernickelt, selbstklebend. Jetzt online bestellen.
+
+SKUS: 3916918WS, 3916919WS, 3916920WS
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+
+SKUS: 3916919, 3916920
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, schwarz. Jetzt online bestellen.
+
+SKUS: 3916921, 3916922, 3916923
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+
+SKUS: 3916921WS, 3916922WS, 3916923WS
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+
+SKUS: 3917105WS, 3917106WS
+TEXT: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, 59 × 45 × 8,5 mm, Bohrung Ø 5,5 mm, weiß. Jetzt online bestellen.
+
+=== ORIGINAL V44 GESAMTZUSAMMENFASSUNG ===
+ ZUSAMMENFASSUNG V32
+============================================================
+Aktive Produkte geprüft: 2163
+Produkte mit Warnungen: 81
+Produkte ohne Warnungen: 2082
+
+WARNUNGEN NACH TYP:
+TITLE > 65 Zeichen                                            : 0
+DESCRIPTION > 160 Zeichen                                     : 0
+DESCRIPTION sehr kurz                                         : 1
+UNBEKANNTE PRODUKTFAMILIE / FALLBACK                          : 7
+REVIEW: Anführungszeichen in Quelldaten unausgeglichen       : 2
+B2B-Suffix fehlt                                              : 0
+Doppelter TITLE-Vorschlag                                     : 63
+Doppelter DESCRIPTION-Vorschlag                               : 17
+
+FAMILIEN IM KOMPLETTTEST:
+ablagewinkel                    : 1
+alnico                          : 46
+ampel                           : 5
+aufbewahrungsbox                : 1
+beschriftungsbogen              : 11
+c_profil                        : 1
+dekorationsmagnet               : 22
+drehtafel                       : 17
+einsteckhuelle                  : 7
+fallback                        : 7
+ferrit                          : 189
+ferro_smiley                    : 3
+ferropad                        : 87
+graviflex                       : 75
+haftnotiz                       : 20
+ideenspeicher                   : 2
+klemmschiene                    : 11
+knieschutz                      : 1
+kombiboard                      : 2
+kunststoffgriff                 : 3
+kvp_erfolgsausweis              : 1
+lasthebemagnet                  : 12
+magnetband                      : 32
+magnetetiketten                 : 2
+magnetfilterstab                : 46
+magnetfolie                     : 398
+magnetgummi                     : 17
+magnetpapier                    : 3
+magnetpfeil                     : 11
+magnetplaettchen                : 5
+magnetpunkte                    : 5
+magnetschild                    : 1
+magnetsymbol                    : 41
+magnetsystem                    : 462
+magnettasche                    : 45
+magnetwrite                     : 1
+metallband                      : 3
+metallklammer                   : 7
+metallleiste                    : 2
+metallscheibe                   : 19
+neodym                          : 290
+polanzeiger                     : 2
+polpruefer                      : 1
+profilmagnet                    : 10
+prospektbox                     : 24
+register                        : 1
+reinigungszubehoer              : 3
+schutzstreifen                  : 16
+sensorfolie                     : 3
+sherpa                          : 17
+smco                            : 30
+stifte_set                      : 1
+stifthalter                     : 2
+todo_board                      : 3
+wendemagnet                     : 21
+werkzeughalter                  : 3
+wertstrom_magnet                : 30
+whiteboard                      : 77
+wohlfuehlbarometer              : 2
+work_board                      : 3
+
+============================================================
+FERTIG.
+READ ONLY: Keine Magento-Daten verändert.

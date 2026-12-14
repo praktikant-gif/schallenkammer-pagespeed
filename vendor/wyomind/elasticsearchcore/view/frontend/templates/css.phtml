@@ -1,0 +1,97 @@
+<?php
+/**
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+$designHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Design');
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+$storeId = $dataHelper->getCurrentStoreId();
+
+$primaryColor = $designHelper->getPrimaryColor($storeId);
+$secondaryColor = $designHelper->getSecondaryColor($storeId);
+$backgroundPrimaryColor = $designHelper->getBackgroundPrimaryColor($storeId);
+$backgroundSecondColor = $designHelper->getBackgroundSecondaryColor($storeId);
+
+?>
+
+<style>
+
+    /* Primary color text */
+    .wyomind-primary-color,
+    .wyomind-primary-color:after,
+    .wyomind-primary-color:before {
+        color: <?= /* noEscape */ $primaryColor ?> !important;
+    }
+
+    .wyomind-primary-color-hover:hover * {
+        color: <?= /* noEscape */ $primaryColor ?> !important;
+    }
+
+    /* Primary color background */
+    .wyomind-primary-bgcolor {
+        background-color: <?= /* noEscape */ $primaryColor ?> !important;
+        color: white !important;
+    }
+
+    /* Primary color border */
+    .wyomind-primary-border {
+        border: 1px solid <?= /* noEscape */ $primaryColor ?> !important;
+    }
+
+    /* secondary color */
+    .wyomind-secondary-bgcolor {
+        background-color: <?= /* noEscape */ $secondaryColor ?>;
+    }
+
+    /* Buttons */
+    .wyomind-btn-primary {
+        background-color: <?= /* noEscape */ $primaryColor ?> !important;
+        border-color: <?= /* noEscape */ $primaryColor ?> !important;
+        color: white !important;
+    }
+
+    .wyomind-btn-primary:hover {
+        background-color: <?= /* noEscape */ $designHelper->adjustBrightness($primaryColor, -50) ?> !important;
+        border-color: <?= /* noEscape */ $designHelper->adjustBrightness($primaryColor, -50) ?> !important;
+    }
+
+    .wyomind-btn-primary:before {
+        color: white !important;
+    }
+
+    .wyomind-btn-primary-inverted {
+        border-color: <?= /* noEscape */ $primaryColor ?> !important;
+        color: <?= /* noEscape */ $primaryColor ?> !important;
+        background-color: white !important;
+    }
+
+    .wyomind-btn-primary-inverted:before {
+        color: <?= /* noEscape */ $primaryColor ?> !important;
+    }
+
+    .wyomind-btn-primary-inverted {
+        border-color: <?= /* noEscape */ $primaryColor ?> !important;
+        color: <?= /* noEscape */ $primaryColor ?> !important;
+        background-color: white !important;
+    }
+
+    /* First background (products listing) */
+    .wyomind-bg-primary {
+        background-color: <?= /* noEscape */ $backgroundPrimaryColor ?>;
+    }
+
+    /* Second background (layer/categories/cms) */
+    .wyomind-bg-secondary {
+        background-color: <?= /* noEscape */ $backgroundSecondColor ?>;
+    }
+
+    /* autocompletes top arrow */
+    #search_autocomplete:before {
+        border-bottom-color: <?= /* noEscape */ $backgroundSecondColor ?>;
+    }
+
+    .top-arrow-primary:before {
+        border-bottom-color: <?= /* noEscape */ $primaryColor ?>;
+    }
+</style>

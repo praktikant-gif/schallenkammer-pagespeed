@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-welcome.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.authorization.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.welcome.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Welcome"
+                   name="cleverreach_block_adminhtml_welcome"
+                   template="CleverReach_CleverReachIntegration::welcome.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

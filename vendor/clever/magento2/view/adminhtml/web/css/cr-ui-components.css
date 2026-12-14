@@ -1,0 +1,50 @@
+.cr-np-container {
+    width: 100%;
+    align-self: center;
+}
+
+.cr-np-container .cr-np {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+.cr-np-container .cr-np h3 {
+    display: flex;
+    align-items: center;
+    /*margin-bottom: 0.5rem;*/
+    margin-bottom: 0;
+}
+
+.cr-np-container .cr-np p {
+    margin-left: 5rem;
+}
+
+
+.cr-np-container .cr-np.error {
+    background: #ffcccc;
+}
+
+.cr-np-container .cr-np.warning {
+    background: #fef7bb;
+}
+
+.cr-np-container .cr-np.error h3:before {
+    font-family: 'cr-icofont';
+    color: #e22626;
+    font-size: 3rem;
+    margin-right: 2rem;
+}
+
+.cr-np-container .cr-np.warning p:before {
+    font-family: 'cr-icofont';
+    color: #eb5323;
+    margin-right: 2rem;
+    font-size: 3rem;
+}
+
+.cr-np-container .cr-np.warning .cr-icofont-exclamation-tringle {
+    margin-left: 0;
+    margin-bottom: 0;
+}

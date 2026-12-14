@@ -1,0 +1,146 @@
+/*
+ * MageMe
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the MageMe.com license that is
+ * available through the world-wide-web at this URL:
+ * https://mageme.com/license
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this extension to a newer
+ * version in the future.
+ *
+ * Copyright (c) MageMe (https://mageme.com)
+ */
+
+.step-app > .step-steps {
+  margin: 0 0 30px 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.step-app > .step-steps > li {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-flex;
+  height: 44px;
+}
+
+.step-app > .step-steps > li:before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 23px solid transparent;
+  border-bottom: 23px solid transparent;
+  border-left: 10px solid #ffffff;
+  z-index: 3;
+}
+
+.step-app > .step-steps > li:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 23px solid #ffffff;
+  border-bottom: 23px solid #ffffff;
+  border-left: 10px solid transparent;
+  z-index: 3;
+}
+
+.step-app > .step-steps > li:first-child:before {
+  display: none;
+}
+
+.step-app > .step-steps > li:last-child a {
+  border: none;
+}
+
+.step-app > .step-steps > li:last-child:after {
+  display: none;
+}
+
+.step-app > .step-steps > li > a {
+  display: block;
+  padding: 0 20px;
+  color: #333;
+  background-color: #f4f4f4;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 3px;
+  line-height: 44px;
+}
+
+.step-app > .step-steps > li > a > .number {
+  background: #fff;
+  padding: 0 8px;
+  display: inline-block;
+  text-align: center;
+  margin-right: 15px;
+  border-radius: 3px;
+  color: #333;
+}
+
+.step-app > .step-steps > li > a:hover {
+  background-color: #ddd;
+}
+
+.step-app > .step-steps > li.active a {
+  background-color: #006bb4;
+  color: #fff;
+}
+
+.step-app > .step-steps > li.error a {
+  background-color: #e7505a;
+  color: #fff;
+}
+
+.step-app > .step-steps > li.done a {
+  background-color: #9dc8e2;
+  color: #fff;
+}
+
+.step-app > .step-content {
+  border-top: 0;
+}
+
+.step-app > .step-content > .step-tab-panel {
+  display: none;
+}
+
+.step-app > .step-content > .step-tab-panel.active {
+  display: block;
+}
+
+.step-app > .step-footer {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  width: 100%;
+  border-top: 1px solid #d9d9d9;
+  padding-top: 15px;
+  overflow: auto;
+}
+
+.step-app > .step-footer .primary {
+  float: right;
+}
+
+.step-app > .step-footer .secondary {
+  float: left;
+}
+
+.step-app > .step-footer .please-wait {
+  margin-right: 15px;
+  margin-left: 15px;
+  float: right;
+}

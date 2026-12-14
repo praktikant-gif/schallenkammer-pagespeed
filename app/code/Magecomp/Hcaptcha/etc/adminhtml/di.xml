@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magecomp\Hcaptcha\Api\ValidateInterface" type="Magecomp\Hcaptcha\Model\Validate"/>
+
+    <!-- Backend Login -->
+    <virtualType name="Magecomp\Hcaptcha\Model\Provider\IsCheckRequired\Adminhtml\Login"
+                 type="Magecomp\Hcaptcha\Model\IsCheckRequired">
+        <arguments>
+            <argument name="area" xsi:type="string">adminhtml</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Magecomp\Hcaptcha\Observer\Adminhtml\LoginObserver"
+                 type="Magecomp\Hcaptcha\Observer\HcaptchaObserver">
+        <arguments>
+            <argument name="isCheckRequired"
+                      xsi:type="object">Magecomp\Hcaptcha\Model\Provider\IsCheckRequired\Adminhtml\Login</argument>
+            <argument name="failureProvider"
+                      xsi:type="object">Magecomp\Hcaptcha\Model\Provider\Failure\AuthenticationExceptionFailure</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Backend Forgot password -->
+    <virtualType name="Magecomp\Hcaptcha\Model\Provider\Failure\RedirectUrl\ForgotPassword"
+                 type="Magecomp\Hcaptcha\Model\Provider\Failure\RedirectUrl\SimpleUrlProvider">
+        <arguments>
+            <argument name="urlPath" xsi:type="string">*/*/forgotpassword</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Magecomp\Hcaptcha\Model\Provider\Failure\ForgotPasswordObserver"
+                 type="Magecomp\Hcaptcha\Model\Provider\Failure\ObserverRedirectFailure">
+        <arguments>
+            <argument name="redirectUrlProvider"
+                      xsi:type="object">Magecomp\Hcaptcha\Model\Provider\Failure\RedirectUrl\ForgotPassword</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Magecomp\Hcaptcha\Model\Provider\IsCheckRequired\Adminhtml\ForgotPassword"
+                 type="Magecomp\Hcaptcha\Model\IsCheckRequired">
+        <arguments>
+            <argument name="area" xsi:type="string">adminhtml</argument>
+            <argument name="requireRequestParam" xsi:type="string">email</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Magecomp\Hcaptcha\Observer\Adminhtml\ForgotPasswordObserver"
+                 type="Magecomp\Hcaptcha\Observer\HcaptchaObserver">
+        <arguments>
+            <argument name="isCheckRequired"
+                      xsi:type="object">Magecomp\Hcaptcha\Model\Provider\IsCheckRequired\Adminhtml\ForgotPassword</argument>
+            <argument name="failureProvider"
+                      xsi:type="object">Magecomp\Hcaptcha\Model\Provider\Failure\ForgotPasswordObserver</argument>
+        </arguments>
+    </virtualType>
+</config>

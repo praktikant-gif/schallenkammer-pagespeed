@@ -1,0 +1,149 @@
+& when (@media-common = true) {
+    .page-wrapper {
+        .page-header {
+            .custom-header-links {
+                .custom-header-links-content {
+                    & .recruiting-link {
+                        color: @primary;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 768px){
+    .page-wrapper{
+        .page-header{
+            margin-bottom: 0;
+            .custom-header-links {
+                .flex-direction(column);
+                .custom-header-links-content{
+                    .align-items(center);
+                    gap: 0;
+                    .custom-link{
+                        width: 60%;
+                        font-size: 1.2rem;
+                        &.phone{
+                            width: 40%;
+                            padding-left: 21px;
+                            &:before{
+                                left: 0px;
+                            }
+                        }
+                    }
+                    & .about-us-link, .application-examples-link, .download-link, .account-link {
+                        display: none;
+                    }
+
+                    & .recruiting-link, .contact-link {
+                        .lib-vendor-prefix-display();
+                        .justify-content(center);
+                        margin-top: 20px;
+                    }
+                }
+            }
+
+            .header.content{
+                padding: 0 15px;
+                .nav-toggle{
+                    position: static;
+                }
+                .logo{
+                    margin: 15px 0 15px 30px;
+                }
+                .controls.holder{
+                    .justify-content(flex-end);
+                    .block-search{
+                        margin-top: 0;
+                        .field.search{
+                            .label{
+                                &:before{
+                                    font-size: 20px;
+                                    line-height: 20px;
+                                }
+                            }
+                            .control{
+                                border: none;
+                            }
+                        }
+                    }
+                    .controls.items {
+                        gap: 0;
+                        margin-right: -11px;
+                        .minicart-wrapper.controls-link {
+                            margin: 0;
+                            .action.showcart {
+                                background: #fff;
+                                &:before{
+                                    font-size: 20px;
+                                    padding: 8px 11px;
+                                }
+                                .text {
+                                    display: none;
+                                }
+                            }
+                        }
+                        .link.wishlist.controls-link .text {
+                            background: #fff;
+                            border: 0;
+                            &:before{
+                                font-size: 20px;
+                                padding: 8px 11px;
+                            }
+                            .wishlist-label {
+                                display: none;
+                            }
+                            .counter.qty{
+                                z-index: 1;
+                                right: -2px;
+                                top: -9px;
+                            }
+                        }
+                        
+                        .link.cad.controls-link .text {
+                            background: #fff;
+                            border: 0;
+                            &:before{
+                                height: 22px;
+                                width: 22px;
+                                padding: 8px 11px;
+                            }
+                            .cad-label {
+                                display: none;
+                            }
+                            .counter.qty{
+                                z-index: 1;
+                                right: -2px;
+                                top: -9px;
+                            }
+                        }
+                    }
+                }
+            }
+            //NEWSLETTER
+            .controls.holder {
+                .controls {
+                    .link.newsletter {
+                        background: unset;
+                        .text {
+                            border: unset;
+                            &:before {
+                                border: unset;
+                                font-size: 20px;
+                            }
+                            span.newsletter-label {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+                .block-search {
+                    .form.minisearch {
+                        flex-direction: row-reverse;
+                    }
+                }
+            }
+        }
+    }
+}

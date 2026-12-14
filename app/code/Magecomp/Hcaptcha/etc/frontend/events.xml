@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <event name="controller_action_predispatch_customer_account_loginPost">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\LoginObserver" />
+    </event>
+    <event name="controller_action_predispatch_customer_ajax_login">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\AjaxLoginObserver" />
+    </event>
+    <event name="controller_action_predispatch_customer_account_createpost">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\CreateUserObserver" />
+    </event>
+    <event name="controller_action_predispatch_customer_account_forgotpasswordpost">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\ForgotPasswordObserver"/>
+    </event>
+    <event name="controller_action_predispatch_contact_index_post">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\ContactFormObserver" />
+    </event>
+    <event name="controller_action_predispatch_review_product_post">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\ReviewFormObserver" />
+    </event>
+    <event name="controller_action_predispatch_newsletter_subscriber_new">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\NewsletterObserver" />
+    </event>
+    <event name="controller_action_predispatch_sendfriend_product_sendmail">
+        <observer name="magecomp_captcha" instance="Magecomp\Hcaptcha\Observer\Frontend\SendFriendObserver" />
+    </event>
+</config>

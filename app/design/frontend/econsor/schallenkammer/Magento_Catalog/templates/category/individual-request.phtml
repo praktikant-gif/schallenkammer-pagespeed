@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * Econsor More Information
+ *
+ * @var $block \Magento\Catalog\Block\Category\View
+ */
+
+$category = $block->getCurrentCategory();
+$image = $category->getData('image');
+$headline = $category->getData('headline');
+$subheadline = $category->getData('subheadline');
+$textSection = $category->getData('text_section');
+if($image && $headline && $subheadline && $textSection){
+?>
+
+<div class="individual-request-container">
+    <div class="individual-request-content">
+        <div class="individual-request-img">
+            <img src="<?php echo $category->getData('image') ?>" alt="<?php echo $category->getData('name') ?>"/>
+        </div>
+        <div class="individual-request-text" data-mage-init='{"categoryModal":{}}'>
+            <span class="h4"><?php echo $category->getData('subheadline');?></span>
+            <h1> <?php echo $category->getData('headline');?></h1>
+            <p><?php echo $category->getData('text_section') ?></p>
+            <a class="action primary" href="#" id='individual-Request'><?php echo __('individuelle Anfrage');?></a>
+        </div>
+    </div>
+</div>
+
+<div id="popup-modal" style="display:none;">
+    <?php echo $this->getLayout()
+             		->createBlock('Magento\Cms\Block\Block')
+             		->setBlockId(4)
+	            	->toHtml();
+    ?>
+  <div class="modal-footer" hidden="true"></div>
+</div>
+<?php } ?>

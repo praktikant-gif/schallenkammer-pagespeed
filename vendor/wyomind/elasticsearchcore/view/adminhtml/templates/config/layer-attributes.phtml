@@ -1,0 +1,237 @@
+<?php $data = $block->getJsonData(); ?>
+<?php $eltId = $block->getElementId(); ?>
+<?php $closed = $block->getClosed(); ?>
+<?php $attributes = $block->getAttributes(); ?>
+
+<?php if (!$block->isInCategory()): ?>
+</td>
+</tr>
+
+<tr style="margin-top: 20px;">
+    <td colspan="3" style="padding-top: 20px; width:98% ">
+        <?php endif; ?>
+        <table data-mage-init='{ "Wyomind_ElasticsearchCore/js/layer-attributes":{ "eltId":"<?= /* noEscape */ $eltId ?>"}}'
+               id='<?= /* noEscape */ $eltId ?>_table'
+               data-id='<?= /* noEscape */ $eltId ?>'
+               class='layer_attributes_grid data-grid <?= /* noEscape */ !$block->getDisplayCss() ? 'hidden' : '' ?>'>
+            <thead>
+            <tr>
+                <th style="width:20px"></th>
+                <th style="width:300px;"><?= /* noEscape */ __('Attribute') ?></th>
+                <?php if ($closed): ?>
+                    <th style="width:50px;"><?= /* noEscape */ __('Closed') ?></th>
+                <?php endif; ?>
+                <th style="width:50px;"><?= /* noEscape */ __("Results count") ?></th>
+                <th style="width:50px;"><?= /* noEscape */ __("Show more/less") ?></th>
+                <th style="width:75px;"><?= /* noEscape */ __("Nb values") ?></th>
+                <th style="width:50px;"><?= /* noEscape */ __("Input filter") ?></th>
+                <th style="width:50px;"><?= /* noEscape */ __("Update Browser Url") ?></th>
+                <th style="width:50px;"><?= /* noEscape */ __("No index, No Follow") ?></th>
+                <th style="width:20px;"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php $disabled = $block->getInherit() ? " disabled='disabled' " : ""; ?>
+            <?php foreach ($data as $key => $info): ?>
+                <?php $key = (string)$key; ?>
+                <?php if ($key == "module_name") continue; ?>
+
+
+                <?php $special = in_array($info['attribute_code'], ["final_price", "rating", "categories"]); ?>
+
+                <tr class="sortable">
+                    <td class="handle">
+                        <span class="handle"></span>
+                        <input type="hidden" id="position" value="<?= /* noEscape */ $info['position'] ?>"/>
+                    </td>
+                    <td>
+                        <select class="attribute" <?= /* noEscape */ $disabled ?>>
+                            <?php $oldGroup = ""; ?>
+                            <?php foreach ($attributes
+
+                            as $attribute): ?>
+                            <?php if ($oldGroup != $attribute['type_label']): ?>
+                            <?php if ($oldGroup != ""): ?>
+                                </optgroup>
+                            <?php endif; ?>
+                            <optgroup label="<?= /* noEscape */ $attribute['type_label'] ?>">
+                                <?php endif; ?>
+                                <option type="<?= /* noEscape */ $attribute['type'] ?? 'none' ?>"
+                                        value="<?= /* noEscape */ $attribute['value'] ?>" <?= /* noEscape */ $attribute['value'] == $info['attribute_code'] ? "selected" : "" ?>>
+                                    <?= /* noEscape */ $attribute['label'] ?>
+                                </option>
+                                <?php $oldGroup = $attribute['type_label']; ?>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        </select>
+                    </td>
+                    <?php if ($closed): ?>
+                        <td>
+                            <input <?= /* noEscape */ $disabled ?> <?= /* noEscape */ ($info['closed'] ?? 0) ? "checked" : "" ?>
+                                    id="closed"
+                                    attribute-code="<?= /* noEscape */ $info['attribute_code'] ?>"
+                                    class="admin__control-checkbox "
+                                    type="checkbox">
+                            <label for="closed"></label>
+                        </td>
+                    <?php endif; ?>
+                    <td class="<?= /* noEscape */ $info['attribute_code'] == 'final_price' ? 'hide' : '' ?> show_results_count">
+                        <input <?= /* noEscape */ $disabled ?> <?= /* noEscape */ ($info['show_results_count'] ?? 0) ? "checked" : "" ?>
+                                id="show_results_count"
+                                attribute-code="<?= /* noEscape */ $info['attribute_code'] ?>"
+                                class="admin__control-checkbox "
+                                type="checkbox">
+                        <label for="show_results_count"></label>
+                    </td>
+                    <td class="<?= /* noEscape */ $special ? 'hide' : '' ?>">
+                        <input <?= /* noEscape */ $disabled ?> <?= /* noEscape */ ($info['show_more_less'] ?? 0) ? "checked" : "" ?>
+                                id="show_more_less"
+                                attribute-code="<?= /* noEscape */ $info['attribute_code'] ?>"
+                                class="admin__control-checkbox "
+                                type="checkbox">
+                        <label for="show_more_less"></label>
+                    </td>
+
+                    <td class="<?= /* noEscape */ ($special || ($info['show_more_less'] ?? 0) == false) ? 'hide' : '' ?>">
+                        <input <?= /* noEscape */ $disabled ?>
+                                id="show_more_less_nb_values" type="number" min="1"
+                                style="width:60px;"
+                                value="<?= /* noEscape */ $info['show_more_less_nb_values'] ?>"/>
+                    </td>
+
+                    <td class="<?= /* noEscape */ $special ? 'hide' : '' ?>">
+                        <input <?= /* noEscape */ $disabled ?> <?= /* noEscape */ ($info['show_layer_filter'] ?? 0) ? "checked" : "" ?>
+                                id="show_layer_filter"
+                                attribute-code="<?= /* noEscape */ $info['attribute_code'] ?>"
+                                class="admin__control-checkbox "
+                                type="checkbox">
+                        <label for="show_layer_filter"></label>
+                    </td>
+                    <td class="<?= /* noEscape */ $special ? 'hide' : '' ?>">
+                        <input <?= /* noEscape */ $disabled ?> <?= /* noEscape */ ($info['generate_url'] ?? 0) ? "checked" : "" ?>
+                                id="generate_url"
+                                attribute-code="<?= /* noEscape */ $info['attribute_code'] ?>"
+                                class="admin__control-checkbox "
+                                type="checkbox">
+                        <label for="generate_url"></label>
+                    </td>
+                    <td class="<?= /* noEscape */ $special ? 'hide' : '' ?>">
+                        <input <?= /* noEscape */ $disabled ?> <?= /* noEscape */ ($info['no_follow'] ?? 0) ? "checked" : "" ?>
+                                id="no_follow"
+                                attribute-code="<?= /* noEscape */ $info['attribute_code'] ?>"
+                                class="admin__control-checkbox "
+                                type="checkbox">
+                        <label for="no_follow"></label>
+                    </td>
+                    <td>
+                        <span class="delete"></span>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            <tr class="add">
+                <td colspan="<?= /* noEscape */ $closed ? 10 : 9 ?>">
+                    <span class="add"></span>
+                </td>
+            </tr>
+
+            <tr class="sortable template hidden">
+                <td class="handle">
+                    <span class="handle"></span>
+                    <input type="hidden" id="position" value=""/>
+                </td>
+                <td>
+                    <select class="attribute">
+                        <?php $oldGroup = ""; ?>
+                        <?php foreach ($attributes
+
+                        as $attribute): ?>
+                        <?php if ($oldGroup != $attribute['type_label']): ?>
+                        <?php if ($oldGroup != ""): ?>
+                            </optgroup>
+                        <?php endif; ?>
+                        <optgroup label="<?= /* noEscape */ $attribute['type_label'] ?>">
+                            <?php endif; ?>
+                            <option value="<?= /* noEscape */ $attribute['value'] ?>">
+                                <?= /* noEscape */ $attribute['label'] ?>
+                            </option>
+                            <?php $oldGroup = $attribute['type_label']; ?>
+                            <?php endforeach; ?>
+                        </optgroup>
+                    </select>
+                </td>
+                <?php if ($closed): ?>
+                    <td>
+                        <input
+                                id="closed"
+                                class="admin__control-checkbox "
+                                type="checkbox">
+                        <label for="closed"></label>
+                    </td>
+                <?php endif; ?>
+                <td>
+                    <input
+                            id="show_results_count"
+                            class="admin__control-checkbox "
+                            type="checkbox">
+                    <label for="show_results_count"></label>
+                </td>
+                <td>
+                    <input
+                            id="show_more_less"
+                            class="admin__control-checkbox "
+                            type="checkbox">
+                    <label for="show_more_less"></label>
+                </td>
+
+                <td class="hide"><input id="show_more_less_nb_values" type="number" min="1" style="width:60px;"
+                                        value="5""/>
+                </td>
+
+                <td>
+                    <input
+                            id="show_layer_filter"
+                            class="admin__control-checkbox "
+                            type="checkbox">
+                    <label for="show_layer_filter"></label>
+                </td>
+                <td>
+                    <input
+                            id="generate_url"
+                            class="admin__control-checkbox "
+                            type="checkbox">
+                    <label for="generate_url"></label>
+                </td>
+                <td>
+                    <input
+                            id="no_follow"
+                            class="admin__control-checkbox "
+                            type="checkbox">
+                    <label for="no_follow"></label>
+                </td>
+                <td>
+                    <span class="delete"></span>
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+
+        <script>
+            require(['jquery'], function ($) {
+                jQuery('table#<?= /* noEscape */ $eltId ?>_table').trigger('contentUpdated');
+                // $(document).on('mouseover', function (evt) {
+                //
+                //     let sections = $(evt.target).parents('div.section-config');
+                //     let path = [];
+                //
+                //     _.each(sections, function (section, i) {
+                //         let a = $($(section).find('a')[0]);
+                //         path.push(a.html());
+                //     });
+                //
+                //     let span = $('<span>').addClass('path').html(path.reverse().join(' > '));
+                //     $('.page-actions._fixed .path').remove();
+                //     $('.page-actions._fixed').append(span);
+                // });
+            });
+        </script>

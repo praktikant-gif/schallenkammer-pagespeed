@@ -1,0 +1,170 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Settings;
+use CleverReach\CleverReachIntegration\ViewModel\Settings\ViewModel;
+
+/** @var $block Settings */
+
+$config = $block->getConfig();
+
+/** @var ViewModel $viewModel */
+$viewModel = $block->getData('viewModel');
+
+/**
+ * Path to CleverReach logo
+ */
+$logoUrl = 'https://cloud-files.crsend.com/images/cleverreach-logo.png';
+?>
+<div class="cr-logo-content">
+    <img class="cr-logo" src="<?= $block->escapeHtmlAttr($logoUrl) ?>" alt="cleverrreach-logo"/>
+    <h1> | <?= $block->escapeHtml(__('Settings')) ?></h1>
+</div>
+
+<input type="hidden" id="loaderText"
+       value="<?= __('Data will be imported in the background. You can proceed with your action.') ?>">
+
+<input type="hidden" id="crSaveSettingsAfterUrl" value="<?= $config['saveSettingsUrl'] ?>">
+<input type="hidden" id="crFetchSettingsUrl" value="<?= $config['fetchSettingsUrl'] ?>">
+<input type="hidden" id="crReforceSyncUrl" value="<?= $config['retrySecondarySyncUrl'] ?>"/>
+<input type="hidden" id="crCheckSecondarySyncStatusUrl" value="<?= $config['checkSecondarySyncUrl'] ?>"/>
+<input type="hidden" id="crImportOlderUrl" value="<?= $config['importOlderUrl'] ?>"/>
+<input type="hidden" id="crCheckImportOlderUrl" value="<?= $config['checkImportOlderUrl'] ?>"/>
+<input type="hidden" id="crGetIntervalSettingsUrl" value="<?= $config['getIntervalSettingsUrl'] ?>">
+
+<input type="hidden" id="crSubscribersExists" value="<?= $viewModel->getSubscribersExists() ?>">
+<input type="hidden" id="crOrderDataEnabled" value="<?= $viewModel->shouldEnableOlderData() ?>"/>
+
+<div class="cr-container">
+
+    <div class="page-main-actions">
+        <div class="page-actions-inner">
+            <div class="page-actions-buttons">
+                <button id="crInitialSyncSettingsCancelButton"
+                        class="action-secondary">
+                    <?= $block->escapeHtml(__('Reforce Sync')) ?>
+                </button>
+                <button id="crInitialSyncSettingsImportButton" class="action-primary">
+                    <?= $block->escapeHtml(__('Save')) ?>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="syncErrorPanel"
+         class="cr-np-container hidden">
+        <div class="cr-np error">
+            <div class="cr-np-main">
+                <h3 class="cr-icofont-close"><?= $block->escapeHtml(__('Secondary synchronization failed.')) ?></h3>
+                <p><?= $block->escapeHtml(__('Something went wrong. Please try again.')) ?></p>
+            </div>
+        </div>
+    </div>
+    <div id="cr-notifications"></div>
+    <div class="cr-main">
+        <h3>
+            <b><?= $block->escapeHtml(__('Synchronization settings')) ?></b>
+            <span id="crSyncSettingsChange" class="cr-icon cr-icofont-pencil" style="display: none"></span>
+        </h3>
+
+
+        <div class="cr-initial-sync-settings-text">
+            <p>
+                <?= $block->escapeHtml(__('The following recipient lists will be synced. Observe the guidelines of the General Data Protection Regulation.')) ?>
+                <br/>
+                <a href=" <?= $block->escapeHtmlAttr(__('https://support.cleverreach.de/hc/en-us/articles/360013571280')) ?>"
+                   target="_blank">
+                    <?= $block->escapeHtml(__('Learn more about the data protection.')) ?>
+                    <sup class="cr-icon cr-icofont-external-link"></sup>
+                </a>
+            </p>
+        </div>
+
+        <div class="cr-settings-note">
+            <p>
+                <?= $block->escapeHtml(__('All changes will be applied on future synchronizations. No data will be deleted in CleverReach.')) ?>
+            </p>
+        </div>
+
+        <div class="cr-initial-sync-settings-items-wrapper">
+
+            <div class="cr-initial-sync-settings-item" id="crSubscribersItemWrapper">
+                <div class="cr-checkbox-wrapper">
+                    <input type="checkbox" id="crSubscribersCheckbox" checked value="1" readonly>
+                </div>
+                <div class="cr-item-text">
+                    <p>
+                        <b>
+                            <?= $block->escapeHtml(__('Subscriber')) ?>
+                        </b>
+                    </p>
+                    <p>
+                        <?= $block->escapeHtml(__('Subscribed to your newsletter.')) ?>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="cr-initial-sync-settings-item" id="crBuyersItemWrapper">
+                <div class="cr-checkbox-wrapper">
+                    <input type="checkbox" id="crBuyersCheckbox">
+                </div>
+                <div class="cr-item-text">
+                    <p>
+                        <b>
+                            <?= $block->escapeHtml(__('Buyer')) ?>
+                        </b>
+                    </p>
+                    <p>
+                        <?= $block->escapeHtml(__('Bought something from your store.')) ?>
+                    </p>
+                </div>
+            </div>
+
+            <div class="cr-initial-sync-settings-item" id="crContactsItemWrapper">
+                <div class="cr-checkbox-wrapper">
+                    <input type="checkbox" id="crContactsCheckbox">
+                </div>
+                <div class="cr-item-text">
+                    <p>
+                        <b>
+                            <?= $block->escapeHtml(__('Contacts')) ?>
+                        </b>
+                    </p>
+                    <p>
+                        <?= $block->escapeHtml(__('Stored their email address.')) ?>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cr-order-data-wrapper <?= $viewModel->shouldEnableOlderData() ? '' : 'cr-disabled' ?>">
+        <h3>
+            <b>
+                <?= $block->escapeHtml(__('Order Data Import')) ?>
+            </b>
+        </h3>
+        <div class="cr-order-data">
+            <p>
+                <?= $block->escapeHtml(__('CleverReach imports your older data of the last 1 year. You can import older data if you want.')) ?>
+            </p>
+            <div class="page-actions-buttons">
+                <button id="crImportOlderButton" class="action-secondary">
+                    <?= $block->escapeHtml(__('Import')) ?>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <hr class="cr-hr">
+    <br>
+    <?= $block->getLayout()->createBlock(Settings::class)
+        ->setTemplate("CleverReach_CleverReachIntegration::sync-interval.phtml")->toHtml();
+    ?>
+
+    <hr class="cr-hr">
+    <br>
+    <?= $block->getLayout()->createBlock(Settings::class)
+        ->setTemplate("CleverReach_CleverReachIntegration::blacklist.phtml")->toHtml();
+    ?>
+</div>

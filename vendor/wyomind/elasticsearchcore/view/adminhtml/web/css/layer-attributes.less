@@ -1,0 +1,68 @@
+/*
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+
+.layer_attributes_grid {
+  display: table;
+  &.hidden {
+    display: none;
+  }
+  th {
+    text-align: center;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    &:nth-child(2) {
+      width: 50px;
+    }
+    &:nth-child(3) {
+      width: 50px;
+    }
+    &:nth-child(4) {
+      width: 100px;
+    }
+    .tooltip .help span:before {
+      color: white;
+    }
+  }
+  td {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+    padding-right: 0px !important;
+    padding-left: 0px !important;
+    vertical-align: middle !important;
+    text-align: center !important;
+    &:nth-child(1) {
+      text-align: left !important;
+    }
+    #show_more_less,
+    #show_results_count,
+    #show_layer_filter,
+    #generate_url,
+    #no_follow,
+    #closed {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  tr {
+    &:not(.frontend_input) td:nth-child(1) {
+      padding-left: 10px !important;
+    }
+    &.frontend_input {
+      font-weight: bold;
+      td {
+        &:before {
+          content: '\e616';
+          font-family: 'Admin Icons';
+          margin-left: 4px;
+          margin-right: 4px;
+        }
+        &.open:before {
+          content: '\e615';
+        }
+      }
+    }
+  }
+}

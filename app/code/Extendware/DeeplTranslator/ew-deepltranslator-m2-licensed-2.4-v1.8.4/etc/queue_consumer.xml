@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/consumer.xsd">
+    <consumer
+            name="product_action_attribute.translate"
+            queue="product_action_attribute.translate"
+            connection="db"
+            maxMessages="100"
+            consumerInstance="Magento\Framework\MessageQueue\Consumer"
+            handler="Extendware\DeeplTranslator\Model\Translator\Consumer::process"
+    />
+    <consumer
+            name="category_action_attribute.translate"
+            queue="category_action_attribute.translate"
+            connection="db"
+            maxMessages="100"
+            consumerInstance="Magento\Framework\MessageQueue\Consumer"
+            handler="Extendware\DeeplTranslator\Model\Translator\ConsumerCategory::process"
+    />
+    <consumer
+            name="attribute_action_attribute.translate"
+            queue="attribute_action_attribute.translate"
+            connection="db"
+            maxMessages="100"
+            consumerInstance="Magento\Framework\MessageQueue\Consumer"
+            handler="Extendware\DeeplTranslator\Model\Translator\ConsumerAttribute::process"
+    />
+    <consumer
+            name="page_action_attribute.translate"
+            queue="page_action_attribute.translate"
+            connection="db"
+            maxMessages="100"
+            consumerInstance="Magento\Framework\MessageQueue\Consumer"
+            handler="Extendware\DeeplTranslator\Model\Translator\ConsumerPage::process"
+    />
+    <consumer
+            name="block_action_attribute.translate"
+            queue="block_action_attribute.translate"
+            connection="db"
+            maxMessages="100"
+            consumerInstance="Magento\Framework\MessageQueue\Consumer"
+            handler="Extendware\DeeplTranslator\Model\Translator\ConsumerBlock::process"
+    />
+    <consumer name="async.operations.all" queue="async.operations.all" connection="db"/>
+</config>

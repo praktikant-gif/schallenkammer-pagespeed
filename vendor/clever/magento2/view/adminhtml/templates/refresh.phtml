@@ -1,0 +1,30 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Refresh;
+use CleverReach\CleverReachIntegration\ViewModel\Refresh\ViewModel;
+
+/** @var $block Refresh */
+/** @var  $viewModel ViewModel */
+$viewModel = $block->getData('viewModel');
+
+?>
+
+<div class="cr-container">
+
+    <input type="hidden" id="cr-check-status-url" value="<?= $block->getCheckStatusUrl() ?>">
+
+    <div id="autoconfigureErrorPanel" class="cr-np-container">
+        <div class="cr-np error">
+            <div class="cr-np-main">
+                <h3 class="cr-icofont-close"><?= $block->escapeHtml(__('Your CleverReach account is disconnected.')) ?></h3>
+                <p><?= $block->escapeHtml(__('Something went wrong. Please reconnect your account to use the app.')) ?></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cr-content-window-wrapper">
+        <div class="cr-content-window">
+            <iframe id="cr-iframe" scrolling="no" src="<?= $viewModel->getIframeUrl() ?>"></iframe>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+SCHALLENKAMMER - EN SEO DRAFT REPORT
+Store ID: 2
+Products: 2163
+Draft OK: 155
+Review: 2008
+Missing source name/description: 19
+Possible German source: 171
+Shortened title: 1972
+Duplicate title rows: 1249
+This is not an import file.
+DRAFT_OK is a technical heuristic, not editorial approval.
+No Magento database writes.

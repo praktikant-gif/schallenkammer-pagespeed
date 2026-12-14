@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Econsor\Schallenkammer\Preference\Scommerce\TrackingBase\Observer\CheckoutCartAddAfter">
+        <arguments>
+            <argument name="coreSession" xsi:type="object">Magento\Framework\Session\SessionManagerInterface</argument>
+            <argument name="request" xsi:type="object">Magento\Framework\App\Request\Http</argument>
+            <argument name="helper" xsi:type="object">Scommerce\TrackingBase\Helper\Data</argument>
+            <argument name="productRepository" xsi:type="object">Magento\Catalog\Api\ProductRepositoryInterface</argument>
+            <argument name="getBrand" xsi:type="object">Scommerce\TrackingBase\Model\GetBrand</argument>
+            <argument name="getProductCategory" xsi:type="object">Scommerce\TrackingBase\Model\GetProductCategory</argument>
+            <argument name="getProductPrice" xsi:type="object">Scommerce\TrackingBase\Model\GetProductPrice</argument>
+            <argument name="registry" xsi:type="object">Magento\Framework\Registry</argument>
+            <argument name="getProductId" xsi:type="object">Scommerce\TrackingBase\Model\GetProductId</argument>
+            <argument name="getProductVariant" xsi:type="object">Scommerce\TrackingBase\Model\GetProductVariant</argument>
+            <argument name="methodList" xsi:type="object">Magento\Payment\Model\MethodList</argument>
+            <argument name="logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="quoteRepository" xsi:type="object">Magento\Quote\Model\QuoteRepository</argument>
+            <argument name="quoteManagement" xsi:type="object">Magento\Quote\Model\QuoteManagement</argument>
+            <argument name="customerSession" xsi:type="object">Magento\Customer\Model\Session</argument>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session</argument>
+            <argument name="storeManager" xsi:type="object">Magento\Store\Model\StoreManagerInterface</argument>
+            <argument name="redirect" xsi:type="object">Magento\Framework\App\Response\RedirectInterface</argument>
+        </arguments>
+    </type>
+</config>

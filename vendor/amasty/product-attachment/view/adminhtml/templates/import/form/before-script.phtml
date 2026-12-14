@@ -1,0 +1,49 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Product Attachments Base for Magento 2
+ */
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<?php $scriptString = <<<script
+    require(['jquery'], function($) {
+        const selectors = {
+            importEntityTypeSelect: 'form#edit_form [data-ui-id="import-form-container-form-fieldset-element-select-entity"]',
+            amAttachMessageBlock: '[data-amattach-import-message]',
+            uploadFileFieldset: '#upload_file_fieldset',
+            sampleFile: '#sample-file-span',
+            behaviors: {
+                basic: '#basic_behavior_fieldset',
+                custom: '#custom_behavior_fieldset',
+                amimport: '#importamfilebasic_behavior_fieldset'
+            }
+        }
+
+        $(selectors.importEntityTypeSelect).on('change', (event) => {
+            const value = $(event.target).val();
+
+            if (value === 'amfile_files_import') {
+                hideMagentoSections()
+                $(selectors.amAttachMessageBlock).show();
+            } else {
+                $(selectors.amAttachMessageBlock).hide();
+            }
+        });
+
+        function hideMagentoSections() {
+            if (!!varienImport) {
+                varienImport?.showBehavior(false);
+                varienImport?.showUploadFile(false);
+                varienImport?.showSampleFile(false);
+            } else {
+                $(selectors.uploadFileFieldset).hide();
+                $(selectors.sampleFile).hide();
+                $(Object.values(selectors.behaviors).join(',')).hide();
+            }
+        }
+    });
+script;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>

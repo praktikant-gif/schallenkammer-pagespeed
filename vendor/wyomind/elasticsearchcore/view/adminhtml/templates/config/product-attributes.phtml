@@ -1,0 +1,396 @@
+<?php $attributes = $block->getAttributes(); ?>
+<?php $data = $block->getConfigData(); ?>
+<?php $requiredAttributes = $block->getRequiredAttributes(); ?>
+<?php $eltId = $block->getElementId(); ?>
+<?php $typeId = $block->getTypeId(); ?>
+<?php $userDefinedAnalyzers = $block->getUserDefinedAnalyzers(); ?>
+
+</td>
+</tr>
+<tr style="margin-top: 20px;">
+    <td colspan="3" style="padding-top: 20px; width:98% ">
+
+        <style>
+            #<?= /* noEscape */ $eltId ?>_table th {
+                text-align: center;
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table th:nth-child(2),
+            #<?= /* noEscape */ $eltId ?>_table th:nth-child(3) {
+                width: 50px;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table th:nth-child(4) {
+                width: 100px;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table td {
+                padding: 0px;
+                vertical-align: middle;
+                padding-top: 3px;
+                padding-bottom: 3px;
+                text-align: center;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table tr td:nth-child(1) {
+                text-align: left;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table tr:not(.frontend_input) td:nth-child(1) {
+                padding-left: 10px;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table tr.frontend_input {
+                font-weight: bold;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table tr.frontend_input td {
+                cursor: pointer;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                border-top: 0.1rem dashed #d6d6d6;
+                border-bottom: 0.1rem dashed #d6d6d6;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table tr.frontend_input td:before {
+                content: '\e616';
+                font-family: 'Admin Icons';
+                margin-left: 4px;
+                margin-right: 4px;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table tr.frontend_input td.open:before {
+                content: '\e615';
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table th .tooltip .help span:before {
+                color: white;
+            }
+
+            #<?= /* noEscape */ $eltId ?>_table span.notice {
+                font-size: 0.7em;
+                color: darkgrey;
+            }
+        </style>
+
+        <table id='<?= /* noEscape */ $eltId ?>_table' class='data-grid'>
+            <thead>
+            <tr>
+                <th><?= /* noEscape */ __('Attributes') ?></th>
+                <th style="width:70px;"><?= /* noEscape */ __('Indexable') ?>
+                    <div class="tooltip">
+                        <span class="help"><span></span></span>
+                        <div class="tooltip-content"><?= /* noEscape */ __('Activate this option to add the attribute to the Elasticsearch index. Relevant if you want to enable the search on the attribute value or if you need the attribute value to be displayed on the frontend.') ?></div>
+                    </div>
+                </th>
+                <th style="width:75px;"><?= /* noEscape */ __('Searchable') ?>
+                    <div class="tooltip"><span class="help"><span></span></span>
+                        <div class="tooltip-content"><?= /* noEscape */ __('Activate this option to enable the search on the attribute value.') ?></div>
+                    </div>
+                </th>
+                <th style="width:100px;"><?= /* noEscape */ __("Boost") ?>
+                    <div class="tooltip"><span class="help"><span></span></span>
+                        <div class="tooltip-content"><?= /* noEscape */ __('Individual fields can be boosted automatically - the boosted value has more impact on the overall score than on the search score.') ?></div>
+                    </div>
+                </th>
+                <th style="width:100px;"><?= /* noEscape */ __("Match from X first chars") ?>
+                    <div class="tooltip"><span class="help"><span></span></span>
+                        <div class="tooltip-content"><?= /* noEscape */ __('Start finding results from the X first chars of the value. Similar to a search-as-you-type feature.') ?></div>
+                    </div>
+                </th>
+                <th style="width:100px;"><?= /* noEscape */ __("Match from X last chars") ?>
+                    <div class="tooltip"><span class="help"><span></span></span>
+                        <div class="tooltip-content"><?= /* noEscape */ __('Find results from the last X chars of the value.') ?></div>
+                    </div>
+                </th>
+                <th style="width:220px;"><?= /* noEscape */ __("Analyzer") ?>
+                    <a target="_blank"
+                       href="https://www.elastic.co/guide/en/elasticsearch/reference/current/analyzer-anatomy.html">
+                        <div class="tooltip"><span class="help"><span></span></span>
+                            <div class="tooltip-content"><?= /* noEscape */ __('How the value should be parsed to index it. Best option: "Automatic". Click for more details.') ?></div>
+                        </div>
+                    </a>
+                </th>
+                <th style="width:125px;"><?= /* noEscape */ __("Fuzzyness") ?>
+                    <a target="_blank"
+                       href="https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html#fuzziness">
+                        <div class="tooltip"><span class="help"><span></span></span>
+                            <div class="tooltip-content"><?= /* noEscape */ __('Enable the fuzzy query mode for the attribute. Click for more details.') ?></div>
+                        </div>
+                    </a>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php $oldFrontendInput = ""; ?>
+            <?php foreach ($attributes as $attribute) : ?>
+                <?php $attributeData = $data[$attribute['code']] ?? []; ?>
+                <?php if ($attribute['label'] != "") : ?>
+                    <?php if ($oldFrontendInput !== $attribute['frontend_input']) : ?>
+                        <tr class='frontend_input'
+                            global_type='<?= /* noEscape */ $attribute['frontend_input'] ?>'>
+                            <td colspan='8'
+                                style='margin-top:10px;'><?= /* noEscape */ ucfirst($attribute['frontend_input_label']) ?></td>
+                        </tr>
+                        <?php $oldFrontendInput = $attribute['frontend_input']; ?>
+                    <?php endif; ?>
+                    <tr att_type='<?= /* noEscape */ $attribute['frontend_input'] ?>' attribute-code='<?= /* noEscape */ $attribute['code'] ?>'
+                        style='display:none' backend-type='<?= /* noEscape */ $attribute['backend_type'] ?>'
+                        frontend-type='<?= /* noEscape */ $attribute['frontend_input'] ?>'>
+                        <td>
+                            <?= /* noEscape */ $attribute['label'] ?><i>[<?= /* noEscape */ $attribute['code'] ?>]</i>
+                            <?php if (isset($attribute['comment'])) : ?>
+                                <br/>
+                                <span class='notice'><?= /* noEscape */ /* @noEscapte */
+                                    implode('<br/>', $attribute['comment']); ?></span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <input id='index_<?= /* noEscape */ $attribute['code'] ?>' attribute-code="<?= /* noEscape */ $attribute['code'] ?>"
+                                   class='<?= /* noEscape */ $typeId ?>-attributes admin__control-checkbox <?= /* noEscape */ (in_array($attribute['code'], $requiredAttributes) ? " disabled" : "") ?>'
+                                   type='checkbox'
+                                <?= /* noEscape */ (($attributeData['ci'] ?? "") == 1 || in_array($attribute['code'], $requiredAttributes)) ? " checked='checked'" : "" ?>
+
+                            />
+                            <label for='index_<?= /* noEscape */ $attribute['code'] ?>'></label>
+                        </td>
+                        <td>
+                            <input id='search_<?= /* noEscape */ $attribute['code'] ?>' attribute-code="<?= /* noEscape */ $attribute['code'] ?>"
+                                   class='<?= /* noEscape */ $typeId ?>-attributes admin__control-checkbox <?= /* noEscape */ (!in_array($attribute['code'], $requiredAttributes) && (!array_key_exists($attribute['code'], $data) || $attributeData['ci'] != 1) ? "disabled" : "") ?>'
+                                   type='checkbox'
+                                <?= /* noEscape */ ($attributeData['cs'] ?? "") == 1 ? " checked='checked'" : "" ?>
+                            />
+                            <label for='search_<?= /* noEscape */ $attribute['code'] ?>'></label>
+                        </td>
+                        <td style='text-align:center'>
+                            <?= /* noEscape */ $block->getBoostSelect(
+                                $attributeData['bo'] ?? ($attributeData['w'] ?? 1), // 'w' = old array index, 'boost' = new array index
+                                isset($attributeData['cs']) && $attributeData['cs'] == 1,
+                                $attribute['code'],
+                                $typeId . "-attributes"
+                            ) ?>
+                        </td>
+                        <td style='text-align:center'>
+                            <select id='prefix_<?= /* noEscape */ $attribute['code'] ?>' style="width:50px"
+                                    attribute-code="<?= /* noEscape */ $attribute['code'] ?>"
+                                    class='<?= /* noEscape */ $typeId ?>-attributes admin <?= /* noEscape */ (!array_key_exists($attribute['code'], $data) || $attributeData['cs'] != 1 ? "disabled" : "") ?>'
+                                    type='checkbox'>
+                                <option <?= /* noEscape */ ($attributeData['pr'] ?? "") === "0" ? 'selected ' : '' ?>value="0">No
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['pr'] ?? "") === "1" ? 'selected ' : '' ?>value="1">1
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['pr'] ?? "") === "2" ? 'selected ' : '' ?>value="2">2
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['pr'] ?? "") === "3" ? 'selected ' : '' ?>value="3">3
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['pr'] ?? "") === "4" ? 'selected ' : '' ?>value="4">4
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['pr'] ?? "") === "5" ? 'selected ' : '' ?>value="5">5
+                                </option>
+                            </select>
+                        </td>
+                        <td style='text-align:center'>
+                            <select id='suffix_<?= /* noEscape */ $attribute['code'] ?>' style="width:50px"
+                                    attribute-code="<?= /* noEscape */ $attribute['code'] ?>"
+                                    class='<?= /* noEscape */ $typeId ?>-attributes admin <?= /* noEscape */ (!array_key_exists($attribute['code'], $data) || $attributeData['cs'] != 1 ? "disabled" : "") ?>'
+                                    type='checkbox'>
+                                <option <?= /* noEscape */ ($attributeData['su'] ?? "") === "0" ? 'selected ' : '' ?>value="0">No
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['su'] ?? "") === "1" ? 'selected ' : '' ?>value="1">1
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['su'] ?? "") === "2" ? 'selected ' : '' ?>value="2">2
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['su'] ?? "") === "3" ? 'selected ' : '' ?>value="3">3
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['su'] ?? "") === "4" ? 'selected ' : '' ?>value="4">4
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['su'] ?? "") === "5" ? 'selected ' : '' ?>value="5">5
+                                </option>
+                            </select>
+                        </td>
+                        <td style='text-align:center'>
+                            <select id='analyzer_<?= /* noEscape */ $attribute['code'] ?>' style="width: 210px"
+                                    attribute-code="<?= /* noEscape */ $attribute['code'] ?>"
+                                    class='<?= /* noEscape */ $typeId ?>-attributes <?= /* noEscape */ (!array_key_exists($attribute['code'], $data) || $attributeData['cs'] != 1 ? "disabled" : "") ?>'>
+                                <option
+                                    <?= /* noEscape */ ($attributeData['an'] ?? "") === "automatic" ? 'selected ' : '' ?>value="automatic"><?= /* noEscape */ __('Automatic (let the module choose)') ?></option>
+                                <option
+                                    <?= /* noEscape */ ($attributeData['an'] ?? "") === "locale" ? 'selected ' : '' ?>value="locale"><?= /* noEscape */ __('Use the locale analyzer') ?></option>
+                                <optgroup label="Built-in Analyzers">
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "standard" ? 'selected ' : '' ?>value="standard">
+                                        standard
+                                    </option>
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "simple" ? 'selected ' : '' ?>value="simple">
+                                        simple
+                                    </option>
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "whitespace" ? 'selected ' : '' ?>value="whitespace">
+                                        whitespace
+                                    </option>
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "stop" ? 'selected ' : '' ?>value="stop">
+                                        stop
+                                    </option>
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "keyword" ? 'selected ' : '' ?>value="keyword">
+                                        keyword
+                                    </option>
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "pattern" ? 'selected ' : '' ?>value="pattern">
+                                        pattern
+                                    </option>
+                                    <option
+                                        <?= /* noEscape */ ($attributeData['an'] ?? "") === "fingerprint" ? 'selected ' : '' ?>value="fingerprint">
+                                        fingerprint
+                                    </option>
+                                </optgroup>
+                                <optgroup label="User defined Analyzers">
+                                    <?php foreach ($userDefinedAnalyzers as $analyzer) : ?>
+                                        <option <?= /* noEscape */ ($attributeData['an'] ?? "") === $analyzer ? 'selected ' : '' ?>
+                                                value="<?= /* noEscape */ $analyzer ?>"><?= /* noEscape */ $analyzer ?></option>
+                                    <?php endforeach; ?>
+                                </optgroup>
+                            </select>
+                        </td>
+                        <td style='text-align:center'>
+                            <select id='fuzzy_<?= /* noEscape */ $attribute['code'] ?>' style="width: 115px"
+                                    attribute-code="<?= /* noEscape */ $attribute['code'] ?>"
+                                    class='<?= /* noEscape */ $typeId ?>-attributes <?= /* noEscape */ (!array_key_exists($attribute['code'], $data) || $attributeData['cs'] != 1 ? "disabled" : "") ?>'>
+                                <option <?= /* noEscape */ !isset($attributeData['fu']) || $attributeData['fu'] == -1 ? 'selected ' : '' ?>
+                                        value="-1"><?= /* noEscape */ __('Disabled') ?></option>
+                                <option <?= /* noEscape */ ($attributeData['fu'] ?? "") === "AUTO" ? 'selected ' : '' ?>
+                                        value="AUTO"><?= /* noEscape */ __('AUTO') ?></option>
+                                <option <?= /* noEscape */ ($attributeData['fu'] ?? "") === "0" ? 'selected ' : '' ?>value="0">0
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['fu'] ?? "") === "1" ? 'selected ' : '' ?>value="1">1
+                                </option>
+                                <option <?= /* noEscape */ ($attributeData['fu'] ?? "") === "2" ? 'selected ' : '' ?>value="2">2
+                                </option>
+                            </select>
+                        </td>
+                    </tr>
+                <?php endif; ?>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <script>
+            require(["jquery", "underscore"], function ($, _) {
+                window['update' + '<?= /* noEscape */ $typeId ?>' + 'Json'] = function () {
+                    var table = $('#<?= /* noEscape */ $eltId ?>_table');
+                    var json = {};
+                    _.each(table.find('tr'), function (tr) {
+                        tr = $(tr);
+                        let searchSelected = $(tr.find("input[type=checkbox][id^=search_]")[0]).prop("checked");
+                        let indexSelected = $(tr.find("input[type=checkbox][id^=index_]")[0]).prop("checked");
+                        let boost = $(tr.find("select[id^=boost_]")[0]).val();
+                        let backendType = tr.attr('backend-type');
+                        let frontendType = tr.attr('frontend-type');
+                        let fuzzy = $(tr.find("select[id^=fuzzy_]")[0]).val();
+                        let analyzer = $(tr.find("select[id^=analyzer_]")[0]).val();
+                        let prefix = $(tr.find("select[id^=prefix_]")[0]).val();
+                        let suffix = $(tr.find("select[id^=suffix_]")[0]).val();
+                        if (typeof tr.attr("attribute-code") !== "undefined") {
+                            json[tr.attr("attribute-code")] = {
+                                "cs": searchSelected ? "1" : "0",
+                                "ci": indexSelected ? "1" : "0",
+                                "bo": boost,
+                                "b": backendType,
+                                "f": frontendType,
+                                "fu": fuzzy,
+                                "an": analyzer,
+                                "pr": prefix,
+                                "su": suffix
+                            };
+                        }
+                    });
+                    $('#<?= /* noEscape */ $eltId ?>').val(JSON.stringify(json));
+                }
+
+                // enable/disable indexation
+                $(document).on('change', '#<?= /* noEscape */ $eltId ?>_table input[type=checkbox][id^=index_]', function () {
+
+                    let indexCheckbox = $(this);
+
+                    let attributeCode = indexCheckbox.attr('attribute-code');
+                    let searchCheckbox = $('#<?= /* noEscape */ $eltId ?>_table input#search_' + attributeCode);
+                    let searchBoost = $('#<?= /* noEscape */ $eltId ?>_table select#boost_' + attributeCode);
+
+                    let indexEnabled = indexCheckbox.prop("checked");
+
+                    if (!indexEnabled) {
+                        searchCheckbox.attr('checked', false);
+                    }
+                    let searchEnabled = searchCheckbox.prop("checked");
+                    let prefix = $('#<?= /* noEscape */ $eltId ?>_table select#prefix_' + attributeCode);
+                    let suffix = $('#<?= /* noEscape */ $eltId ?>_table select#suffix_' + attributeCode);
+                    let analyzer = $('#<?= /* noEscape */ $eltId ?>_table select#analyzer_' + attributeCode);
+                    let fuzzy = $('#<?= /* noEscape */ $eltId ?>_table select#fuzzy_' + attributeCode);
+                    searchBoost.attr('disabled', !searchEnabled);
+                    prefix.attr('disabled', !searchEnabled);
+                    suffix.attr('disabled', !searchEnabled);
+                    analyzer.attr('disabled', !searchEnabled);
+                    fuzzy.attr('disabled', !searchEnabled);
+
+                    searchCheckbox.attr('disabled', !indexEnabled);
+
+                });
+
+                // enable/disable search
+                $(document).on('change', '#<?= /* noEscape */ $eltId ?>_table input[type=checkbox][id^=search_]', function () {
+                    let searchCheckbox = $(this);
+                    let attributeCode = searchCheckbox.attr('attribute-code');
+                    let searchEnabled = searchCheckbox.prop("checked");
+                    let searchBoost = $('#<?= /* noEscape */ $eltId ?>_table select#boost_' + attributeCode);
+                    let prefix = $('#<?= /* noEscape */ $eltId ?>_table select#prefix_' + attributeCode);
+                    let suffix = $('#<?= /* noEscape */ $eltId ?>_table select#suffix_' + attributeCode);
+                    let analyzer = $('#<?= /* noEscape */ $eltId ?>_table select#analyzer_' + attributeCode);
+                    let fuzzy = $('#<?= /* noEscape */ $eltId ?>_table select#fuzzy_' + attributeCode);
+                    searchBoost.attr('disabled', !searchEnabled);
+                    prefix.attr('disabled', !searchEnabled);
+                    suffix.attr('disabled', !searchEnabled);
+                    analyzer.attr('disabled', !searchEnabled);
+                    fuzzy.attr('disabled', !searchEnabled);
+                });
+
+                // a value has been modified?
+                $(document).on('change', '#<?= /* noEscape */ $eltId ?>_table .<?= /* noEscape */ $typeId ?>-attributes', window['update' + '<?= /* noEscape */ $typeId ?>' + 'Json']);
+
+                // expand/collapse attribute groups in the table
+                $(document).on('click', '#<?= /* noEscape */ $eltId ?>_table .frontend_input', function () {
+                    let type = $(this).attr('global_type');
+                    let isOpen = $(this).find('td.open');
+                    if (isOpen.length === 1) {
+                        $('#<?= /* noEscape */ $eltId ?>_table tbody tr.frontend_input td').removeClass('open');
+                        $('#<?= /* noEscape */ $eltId ?>_table tbody tr:not(.frontend_input)').css({'display': 'none'});
+                    } else {
+                        $('#<?= /* noEscape */ $eltId ?>_table tbody tr.frontend_input td').removeClass('open');
+                        $(this).find('td').addClass('open');
+                        $('#<?= /* noEscape */ $eltId ?>_table tbody tr:not(.frontend_input)').css({'display': 'none'});
+                        $('#<?= /* noEscape */ $eltId ?>_table tbody tr[att_type=' + type + ']').css({'display': 'table-row'});
+                    }
+                });
+
+                // update disable input when displaying the block
+                $(document).on('click', '#wyomind_elasticsearchcore_types_<?= /* noEscape */ $typeId ?>-head', function () {
+                    let block = $('#row_wyomind_elasticsearchcore_types_<?= /* noEscape */ $typeId ?>');
+                    block.find('input.disabled, select.disabled').attr('disabled', 'disabled');
+                    block.find('input.disabled, select.disabled').removeClass('disabled');
+                });
+
+
+                $(document).on('change', 'input#wyomind_elasticsearchcore_types_<?= /* noEscape */ $typeId ?>_attributes' + '_inherit', function () {
+                    //debugger;
+                    let checked = jQuery(this).prop('checked');
+                    if (checked) {
+                        $('input#wyomind_elasticsearchcore_types_<?= /* noEscape */ $typeId ?>_attributes').attr('disabled', true);
+                    } else {
+                        $('input#wyomind_elasticsearchcore_types_<?= /* noEscape */ $typeId ?>_attributes').attr('disabled', false);
+                    }
+                });
+            });
+        </script>

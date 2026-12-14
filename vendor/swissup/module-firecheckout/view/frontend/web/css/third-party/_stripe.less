@@ -1,0 +1,10 @@
+.firecheckout {
+    .stripe-payments-billing-address-warning {
+        margin-bottom: 8px;
+    }
+    .stripe-payments .payment-method-title {
+        &:has(input[style*="display: none"]):has(label[style*="display: none"]) {
+            display: none;
+        }
+    }
+}

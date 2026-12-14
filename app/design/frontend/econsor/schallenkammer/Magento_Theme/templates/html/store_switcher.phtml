@@ -1,0 +1,22 @@
+<?php
+$stores = $block->getStores();
+$currentStoreId = $block->getCurrentStoreId();
+?>
+
+<?php if (is_array($stores) && count($stores) > 1): ?>
+    <div class="store-switcher">
+        <label for="switcher-store"><?php echo __('Switch Store') ?></label>
+        <select id="switcher-store" onchange="location.href=this.value;">
+            <?php foreach ($stores as $store): ?>
+                <?php $selected = ($store->getId() == $currentStoreId) ? ' selected' : ''; ?>
+                <option value="<?php echo $store->getCurrentUrl(false); ?>"<?php echo $selected; ?>>
+                    <?php echo $store->getName(); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+<?php elseif (is_array($stores)): ?>
+    <p><?php echo __('There is only one store available.'); ?></p>
+<?php else: ?>
+    <p><?php echo __('Error: Unable to retrieve stores.'); ?></p>
+<?php endif; ?>

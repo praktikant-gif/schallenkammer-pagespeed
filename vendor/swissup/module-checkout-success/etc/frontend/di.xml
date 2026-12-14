@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Sales\Block\Order\Items">
+        <plugin name="swissup_checkoutsuccess_product_image" type="Swissup\CheckoutSuccess\Plugin\Block\Order\Items" sortOrder="1" />
+    </type>
+    <type name="Magento\Framework\App\Response\HeaderProvider\XFrameOptions">
+        <plugin name="swissup_checkoutsuccess_preview_disable_x_frame" type="Swissup\CheckoutSuccess\Plugin\Response\HeaderProvider\XFrameOptions" sortOrder="1" />
+    </type>
+</config>

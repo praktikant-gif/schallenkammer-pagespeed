@@ -1,0 +1,217 @@
+<select class="display-selector">
+    <option value="autocomplete">Autocomplete</option>
+    <option value="multifacetedautocomplete">Multifaceted Autocomplete</option>
+    <option value="layerednavigation">Layered Navigation</option>
+</select>
+<div class="inner-content">
+    <div class="autocomplete-overlay"></div>
+    <div class="autocomplete-overlay2"></div>
+    <div class="view hidden multifacetedautocomplete">
+        <table border="0px" width="100%" height="100%">
+            <tr>
+                <td class="bg-secondary sidebar toolbar">Search By</td>
+                <td class="bg-secondary toolbar">
+                    <span class="border-primary primary mode-left"></span>
+                    <span class="border-primary font-primary mode-right"></span>
+                    <span class="close font-primary"></span>
+                    <span class="sort font-primary"></span>
+                    <span class="breadcrumb">
+                        <span class="border-primary primary code">Color</span>
+                        <span class="border-primary value">Blue</span>
+                        <span class="border-primary primary close">X</span>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="bg-secondary sidebar layer">
+                    <span class="layer-title"></span>
+                    <span class="layer-accordion open"></span>
+                    <span class="layer-option"></span>
+                    <span class="layer-option"></span>
+                    <span class="layer-option"></span>
+                </td>
+                <td class="bg-primary" rowspan="5">
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="autocomplete-block">
+                        <span class="primary section">Did you mean</span>
+                        <span class="section-content"></span>
+                        <span class="primary section">Categories</span>
+                        <span class="section-content"></span>
+                        <span class="primary section">Pages</span>
+                        <span class="section-content"></span>
+                    </span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="bg-secondary sidebar layer">
+                    <span class="layer-title"></span>
+                    <span class="layer-accordion closed"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="bg-secondary sidebar layer">
+                    <span class="layer-title"></span>
+                    <span class="layer-accordion open"></span>
+                    <span style="display:block"></span>
+                    <span class="primary layer-limit"></span>
+                    <span class="layer-slider"></span>
+                    <span class="primary layer-limit"></span>
+                    <span class="font-primary layer-slider-values">€0.00 - €999.00</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="bg-secondary sidebar layer layer2">
+                    <span class="layer-title"></span>
+                    <span class="layer-accordion closed"></span>
+                </td>
+            </tr>
+            <tr>
+                <td height="100%" class="bg-secondary sidebar">&nbsp;</td>
+            </tr>
+        </table>
+    </div>
+    <div class="view autocomplete">
+        <table border="0px" width="100%" height="100%">
+            <tr>
+                <td width="300px" class="primary section did-you-mean">Did you mean?
+                </td>
+                <td class="primary section">Products</td>
+            </tr>
+            <tr>
+                <td class="bg-secondary did-you-mean-content">
+                    <span class="didyoumean-left"></span><span class="didyoumean-right"></span>
+                    <span class="didyoumean-left"></span><span class="didyoumean-right"></span>
+                    <span class="didyoumean-left"></span><span class="didyoumean-right"></span>
+                </td>
+                <td rowspan="5" class="bg-primary">
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                    <span class="product"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="primary section">Categories</td>
+            </tr>
+            <tr>
+                <td class="bg-secondary category-content">
+                    <span class="category"></span>
+                    <span class="category"></span>
+                    <span class="category"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="primary section">Pages</td>
+            </tr>
+            <tr>
+                <td class="bg-secondary page-content">
+                    <span class="page"></span>
+                    <span class="page"></span>
+                    <span class="page"></span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    require(['jquery', 'underscore', 'mage/template'], function ($, _, mageTemplate) {
+
+        $('.display-selector').on('change', function () {
+            $('.inner-content .view').addClass('hidden');
+            $('.view.' + $('.display-selector').val()).removeClass('hidden');
+        });
+
+        let bgSecondary = $('#wyomind_elasticsearchcore_design_background_secondary_color');
+        let bgPrimary = $('#wyomind_elasticsearchcore_design_background_primary_color');
+        let primary = $('#wyomind_elasticsearchcore_design_primary_color');
+        let overlay = $('#wyomind_elasticsearchcore_design_overlay_enable');
+        let blur = $('#wyomind_elasticsearchcore_design_blur_enable');
+
+        $('td.primary, span.primary').css({
+            'color': 'white',
+            'background': primary.val()
+        });
+        $('.font-primary').css({
+            'color': primary.val()
+        });
+
+        $('.border-primary').css({
+            'border': '1px solid ' + primary.val()
+        });
+
+        $('td.bg-primary').css({
+            'background': bgPrimary.val()
+        });
+
+        $('td.bg-secondary').css({
+            'background': bgSecondary.val()
+        });
+
+        if (overlay.val() == 1) {
+            $('.autocomplete-overlay2').addClass('black');
+        } else {
+            $('.autocomplete-overlay2').removeClass('black');
+        }
+
+        if (blur.val() == 1) {
+            $('.autocomplete-overlay').addClass('blur');
+        } else {
+            $('.autocomplete-overlay').removeClass('blur');
+        }
+
+
+        blur.on('change', function () {
+            if (blur.val() == 1) {
+                $('.autocomplete-overlay').addClass('blur');
+            } else {
+                $('.autocomplete-overlay').removeClass('blur');
+            }
+        });
+
+        overlay.on('change', function () {
+            if (overlay.val() == 1) {
+                $('.autocomplete-overlay2').addClass('black');
+            } else {
+                $('.autocomplete-overlay2').removeClass('black');
+            }
+        });
+
+        primary.on('color-changed', function () {
+            $('td.primary, span.primary').css({
+                'background': primary.val()
+            });
+            $('.font-primary').css({
+                'color': primary.val()
+            });
+            $('.border-primary').css({
+                'border': '1px solid ' + primary.val()
+            });
+        });
+
+        bgSecondary.on('color-changed', function () {
+            $('td.bg-secondary').css({
+                'background': bgSecondary.val()
+            });
+        });
+
+        bgPrimary.on('color-changed', function () {
+            $('td.bg-primary').css({
+                'background': bgPrimary.val()
+            });
+        });
+
+
+    });
+</script>
+

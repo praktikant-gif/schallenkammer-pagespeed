@@ -1,0 +1,12 @@
+<?php
+    /** @var \Magento\Framework\Escaper $escaper */
+
+    $text = $block->getText();
+    if (!$text) {
+        return;
+    }
+?>
+
+<div class="widget block block-static-block <?= $escaper->escapeHtmlAttr($block->getBlockCss()) ?>">
+    <?php /* @escapeNotVerified */ echo $block->getText(); ?>
+</div>

@@ -1,0 +1,75 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Settings;
+
+/**  @var Settings $block */
+
+?>
+
+<form class="cr-form">
+    <div class="section">
+        <div class="toggle-button" id="advanced-recipient-import-configuration-button">
+            <span class="triangle"></span>
+            <?= $block->escapeHtml(__('Advanced Recipient Import Configuration')) ?>
+        </div>
+        <div class="cr-content" id="advanced-recipient-import-configuration-content">
+            <div id="configure-email-label-container" class="cr-input-group">
+                <label class="configure-email-label">
+                    <span class="configure-email-filter"><b><?= $block->escapeHtml(__('Configure Email Filter')) ?></b></span>
+                </label>
+                <div><?= $block->escapeHtml(__('Configure filter that excludes emails from being synchronized.')) ?>
+                    <a href="<?= $block->escapeHtml(__('https://support.cleverreach.de/hc/en-us/articles/14920866742418')) ?>"
+                       target="_blank"><?= $block->escapeHtml(__('Learn more about email blocklist filter.')) ?></a>
+                </div>
+            </div>
+
+            <div class="cr-input-group">
+                <label>
+                    <span class="label"><?= $block->escapeHtml(__('Filter type')) ?></span>
+                    <select id="filter-select"
+                            class="cr-forms-options select admin__control-select emails-filter-configuration">
+                        <option value="static"><?= $block->escapeHtml(__('Static')) ?></option>
+                        <option value="wildcard"><?= $block->escapeHtml(__('Wildcard')) ?></option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="email-label-container" class="cr-input-group">
+                <label>
+                    <span class="label"><?= $block->escapeHtml(__('Emails')) ?></span>
+                    <span class="emails-filter-configuration">
+                        <textarea placeholder="john.doe@example.com" class="no-border-radius"
+                                  id="blacklist-emails"></textarea>
+                        <span class="cr-help">
+                            <span class="cr-help-tooltip">
+                               <?= $block->escapeHtml(
+                                   __(
+                                       'Enter one or more email addresses separated by commas (max. 500 email addresses).'
+                                   )
+                               ) ?>
+                            </span>
+                        </span>
+                    </span>
+                </label>
+            </div>
+
+            <div id="pattern-label-container" class="cr-input-group">
+                <label>
+                    <span class="label"><?= $block->escapeHtml(__('Pattern')) ?></span>
+                    <span class="emails-filter-configuration">
+                        <input type="text" placeholder="*@example.com" class="no-border-radius" id="blacklist-patterns">
+                        <span class="cr-help">
+                            <span class="cr-help-tooltip">
+                                <?= $block->escapeHtml(
+                                    __(
+                                        'Use * for any sequence of characters and ? for any single character. E.g. *example.com blocks all emails from example.com; john?@example.com blocks john1@example.com, not john12@example.com.'
+                                    )
+                                ) ?>
+                            </span>
+                        </span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+</form>

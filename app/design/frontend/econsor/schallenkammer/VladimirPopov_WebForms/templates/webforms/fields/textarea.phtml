@@ -1,0 +1,59 @@
+<?php $placeholder = htmlspecialchars(trim($this->getPlaceholder())); ?>
+<textarea name='<?php echo $this->getFieldName()?>' id='<?php echo $this->getFieldId()?>'
+          class='<?php echo $this->getFieldClass()?>'
+          <?php
+          if(($this->getFieldName() == 'field[38]') || ($this->getFieldName()== 'field[10]') || ($this->getFieldName() == 'field[27]')){
+           ?>
+          	maxlength="255"
+          <?php }
+          if ($this->getField()->getHideLabel()) { ?>aria-label="<?php echo $this->getField()->getName() ?>"
+    <?php } else { ?> aria-labelledby="label_<?php echo $this->getFieldId() ?>" <?php } ?>
+          <?php if($this->getField()->getRequired()) {?>aria-required="true"<?php }?>
+          <?php if($this->getField()->getBrowserAutocomplete()) { ?>autocomplete="<?php echo $this->getField()->getBrowserAutocomplete()?>" <?php }?>
+          style='<?php echo $this->getFieldStyle()?>' <?php if ($this->getField()->getDisabled()) { ?> disabled <?php } ?>
+          placeholder="<?php echo $placeholder?>" <?php echo htmlspecialchars($this->getField()->getCustomAttributes())?>><?php echo $this->getFieldValue(); ?></textarea>
+<?php
+
+if($this->getFieldName() == 'field[38]'){ ?>
+	<p class="max-chars"><span id="rchars">210</span> Zeichen übrig</p>
+	<script type="text/javascript">
+		require (['jquery'], function($){
+		var maxLength = 255;
+		$('textarea').keyup(function() {
+  			var textlen = maxLength - $(this).val().length;
+  			$('#rchars').text(textlen);
+		});
+	});
+	</script>
+<?php
+	}
+  if(($this->getFieldName() == 'field[27]')){ ?>
+    <p class="max-chars"><span id="rchars">255</span> Zeichen übrig</p>
+      <script type="text/javascript">
+    require (['jquery'], function($){
+    var maxLength = 255;
+    $('textarea').keyup(function() {
+        var textlen = maxLength - $(this).val().length;
+        $('#rchars').text(textlen);
+    });
+  });
+  </script>
+  <?php
+  }
+?>
+<?php
+  if(($this->getFieldName() == 'field[10]') ){ ?>
+    <p class="max-chars"><span id="ecrchars">255</span> Zeichen übrig</p>
+      <script type="text/javascript">
+    require (['jquery'], function($){
+    var maxLength = 255;
+    $('textarea').keyup(function() {
+        var textlen = maxLength - $(this).val().length;
+        $('#ecrchars').text(textlen);
+    });
+  });
+  </script>
+  <?php
+  }
+?>
+

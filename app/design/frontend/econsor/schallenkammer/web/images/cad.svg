@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #dc092f;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M12,0L1,6v12.1l11,5.9,11-5.9V6.1S12,0,12,0ZM19.9,6.6l-7.9,4.2-7.9-4.3,7.9-4.3,7.9,4.4ZM3,8.2l8,4.4v8.6l-8-4.3v-8.7ZM13,21.2v-8.6l8-4.3v8.6l-8,4.3Z"/>
+</svg>

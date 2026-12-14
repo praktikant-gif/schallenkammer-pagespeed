@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * @var Econsor\Schallenkammer\Block\Product\View\AlternativeProducts $block
+ */
+
+if($block->isRelevantProduct()){
+    $sortedAssociatedProducts = $block->getAssociatedProducts();
+
+    $selectedSku = null;
+    if (isset($_GET['auswahl']))
+    {
+        $selectedSku = strtoupper($_GET['auswahl']);
+    }
+    $attributeCodes = $block->getConfigurableAttributes();
+    $product = $block->getCurrentProduct(); ?>
+    <div class="variation-container-wrapper">
+        <div class="variation-headline"><h3><?php echo __('All products') ?></h3></div>
+        <div class="variation-container">
+
+            <?php foreach($sortedAssociatedProducts as $singleProduct){ ?>
+
+                <?php
+                $isSelectedProductClass = '';
+                $singeProductSku = strtoupper($singleProduct->getSku());
+
+                if($singeProductSku == $selectedSku):
+                    $isSelectedProductClass = ' active';
+                endif;
+                ?>
+                <div class="variation-product-container<?=$isSelectedProductClass?>" id="sku-<?= $singeProductSku;?>">
+                    <div class="variation-product">
+                        <div class="details-left">
+                            <img src="<?php echo $block->getProductThumbnail($singleProduct); ?>">
+                        </div>
+
+                        <div class="details-right">
+                            <span class="product-name"><?php echo $singleProduct->getName(); ?></span>
+                            <div class="product-details">
+                                <span class="sku"><?php echo $singleProduct->getResource()->getAttribute('sku')->getStoreLabel() . ': ' . $singleProduct->getSku(); ?></span>
+                                <?php foreach($attributeCodes as $attributeCode){ ?>
+                                    <span class="<?=$attributeCode?>"><?php echo $singleProduct->getResource()->getAttribute($attributeCode)->getStoreLabel() . ": " . $singleProduct->getAttributeText($attributeCode); ?></span>
+                                <?php }
+                                if($singleProduct->getData('durchmesser_d1_in_')!= ''){ ?>
+                                    <span class="durchmesser_d1_in_"><?php echo $singleProduct->getResource()->getAttribute('durchmesser_d1_in_')->getStoreLabel() . ": " . $singleProduct->getAttributeText('durchmesser_d1_in_'); ?></span>
+
+                                <?php  }
+                                ?>
+                                <span>
+                            <?php
+                            $singleProductId = $singleProduct->getId();
+                            $currentItem=$block->getProductData($singleProductId);
+                            echo $singleProduct->getResource()->getAttribute('delivery_time')->getStoreLabel() . ': ' . $currentItem->getData('delivery_time');
+                            ?>
+                            </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="variation-product-cta">
+                        <a href="#" class="action primary select-variation"><?= __('Artikel auswählen') ?> </a>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+    </div>
+<?php } ?>

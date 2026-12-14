@@ -1,0 +1,9 @@
+<?php
+
+/** @var \CleverReach\CleverReachIntegration\Block\Widget\Form $block */
+
+$formId = $block->getData('cr_select_form');
+$form = $block->transformForm($formId);
+?>
+
+<?= $form ?>

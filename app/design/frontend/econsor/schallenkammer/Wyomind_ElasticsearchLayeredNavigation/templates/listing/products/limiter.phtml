@@ -1,0 +1,19 @@
+<?php
+$toolbarHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Toolbar');
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+$storeId = $dataHelper->getCurrentStoreId();
+$labels = $configHelper->getLabels($storeId);
+$perPageLabels = explode("{{control}}", $labels['per_page_dropdown']);
+if (count($perPageLabels)) {
+    $beforeLabel = $perPageLabels[0];
+} else {
+    $beforeLabel = __("Show");
+}
+if (count($perPageLabels) > 1) {
+    $afterLabel = $perPageLabels[1];
+} else {
+    $afterLabel = __("items per page");
+}
+$total = $block->getData('total');
+?>

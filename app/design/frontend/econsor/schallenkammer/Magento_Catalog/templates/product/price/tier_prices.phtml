@@ -1,0 +1,95 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+?>
+
+<?php
+// phpcs:disable Magento2.Templates.ThisInTemplate
+// phpcs:disable Generic.WhiteSpace.ScopeIndent
+
+/** @var \Magento\Catalog\Pricing\Render\PriceBox $block */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+/** @var \Magento\Catalog\Pricing\Price\TierPrice $tierPriceModel */
+$tierPriceModel = $block->getPrice();
+$tierPrices = $tierPriceModel->getTierPriceList();
+$msrpShowOnGesture = $block->getPriceType('msrp_price')->isShowPriceOnGesture();
+$product = $block->getSaleableItem();
+
+
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$product = $objectManager->create('Magento\Catalog\Model\Product')->load($product->getId());
+$dataKey=0;
+
+$mengeneinheit = $product->getAttributeText('mengeneinheit') ? $product->getAttributeText('mengeneinheit') : __('Pieces'); 
+
+?>
+<?php if (count($tierPrices)||$product->getTypeId()=='simple'): ?>
+<div class="prices-tier-container">
+    <table class="prices-tier items">
+        <tr>
+            <th><?= $block->escapeHtml(__($mengeneinheit)) ?></th>
+            <th><?= $block->escapeHtml(__('Excl. Tax')) ?></th>
+            <th><?= $block->escapeHtml(__('Incl. Tax')) ?></th>
+        </tr>
+        <tr class="item" data-key="<?=$dataKey?>">
+
+            <td><span class="item-qty">1</span></td>
+            <td><span class="price"><?php
+                    //$prices = $block->renderAmount($product->getPriceInfo()->getPrice('final_price')->getAmount(),['include_container' => true]);
+                    					
+					//$priceExclTax = $this->helper('Magento\Framework\Pricing\Helper\Data')->currency(number_format(floatval($product->getFinalPrice()), 2), true, false);
+					$priceExclTax = $this->helper('Magento\Framework\Pricing\Helper\Data')->currency($product->getFinalPrice(), true, false);
+					
+					//$spanPos = strpos($prices, '<span class="price">');
+                    //$spanEndPos = strpos($prices, '</span>', $spanPos);
+                    //echo substr($prices, $spanPos, $spanEndPos-$spanPos);
+					echo($priceExclTax);
+					
+                    ?></span></td>
+            <td><span class="price">
+                    <?php
+                    //$spanPos = strpos($prices, '<span class="price">', $spanEndPos);
+                    //$spanEndPos = strpos($prices, '</span>', $spanPos);
+                    //echo substr($prices, $spanPos, $spanEndPos-$spanPos);
+					$priceInclTax = $this->helper('Magento\Catalog\Helper\Data')->getTaxPrice($product, $product->getFinalPrice(), true);
+					
+					echo($this->helper('Magento\Framework\Pricing\Helper\Data')->currency($priceInclTax, true, false));
+                    ?>
+                </span></td>
+        </tr>
+        <?php foreach ($tierPrices as $index => $price): ?>
+            <tr class="item" data-key="<?=$dataKey?>">
+                <td><span class="item-qty">ab <?= $price['price_qty']?></span></td>
+                <td><span class="price"><?php $prices = $block->renderAmount($price['price'],
+                            [
+
+                                'price_id'          => $index,
+                                'id_suffix'         => '-' . $index,
+                                'include_container' => true
+                            ]
+                        );
+                        $spanPos = strpos($prices, '<span class="price">');
+                        $spanEndPos = strpos($prices, '</span>', $spanPos);
+                        echo substr($prices, $spanPos, $spanEndPos-$spanPos);
+                        ?>
+
+                </span></td>
+                <td><span class="price">
+                        <?php
+                        $spanPos = strpos($prices, '<span class="price">', $spanEndPos);
+                        $spanEndPos = strpos($prices, '</span>', $spanPos);
+                        echo substr($prices, $spanPos, $spanEndPos-$spanPos);
+
+                        ?>
+                    </span></td>
+            </tr>
+
+        <?php $dataKey++;?>
+        <?php endforeach; ?>
+    </table>
+</div>
+
+<?php endif; ?>

@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="magecomp" translate="label" sortOrder="100" class="magecomp-logo">
+            <label><![CDATA[]]></label>
+        </tab>
+        <section id="magecomp_hcaptcha" translate="label" type="text" sortOrder="510" showInDefault="1"
+                 showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>hCaptcha</label>
+            <tab>magecomp</tab>
+            <resource>Magecomp_Hcaptcha::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>General</label>
+                <field id="public_key" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>hCaptcha API website key</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="private_key" translate="label comment" type="password" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>hCaptcha API secret key</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="theme" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Theme</label>
+                    <source_model>Magecomp\Hcaptcha\Model\Config\Source\Theme</source_model>
+                </field>
+                <field id="size" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Size</label>
+                    <source_model>Magecomp\Hcaptcha\Model\Config\Source\Size</source_model>
+                </field>
+            </group>
+            <group id="backend" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Backend</label>
+                <field id="enabled" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1"
+                       showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="frontend" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Frontend</label>
+                <field id="enabled" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1"
+                       showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enabled_login" translate="label" type="select" sortOrder="200" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Customer Login</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enabled_forgot" translate="label" type="select" sortOrder="210" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Forgot Password</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enabled_contact" translate="label" type="select" sortOrder="220" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Contact Us Form</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enabled_create" translate="label" type="select" sortOrder="230" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Customer Registration</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enabled_review" translate="label" type="select" sortOrder="240" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Product Review Form</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enabled_newsletter" translate="label" type="select" sortOrder="250" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Invisible hCaptcha for Newsletter Subscription</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="enabled_sendfriend" translate="label" type="select" sortOrder="260" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Send To Friend Form</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="templates" translate="label comment" type="button" sortOrder="270" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <frontend_model>Magecomp\Hcaptcha\Block\Adminhtml\Collect</frontend_model>
+                    <label>hCaptcha Theme</label>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

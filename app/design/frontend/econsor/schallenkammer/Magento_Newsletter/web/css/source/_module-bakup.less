@@ -1,0 +1,96 @@
+// /**
+//  * Copyright © Magento, Inc. All rights reserved.
+//  * See COPYING.txt for license details.
+//  */
+
+
+
+//
+//  Common
+//  _____________________________________________
+
+& when (@media-common = true) {
+    p.subscribe-note {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    #newsletter-validate-detail {
+        margin: 0 0 20px 0;
+        .flex-display();
+    }
+
+    .block.newsletter {
+        width: 100%;
+        max-width: 100%;
+        background: @gray-400;
+        padding: 50px 0;
+        margin: 0 0 75px 0;
+
+        input {
+            margin-right: 0;
+            padding: 0 0 0 20px;
+            border: none;
+            height: 36px;
+        }
+
+        .field {
+            .flex(1);
+        }
+
+        .action.subscribe {
+            margin-left: 0;
+            padding-top: 9px;
+            padding-bottom: 9px;
+            text-transform: uppercase;
+        }
+    }
+
+    .newsletter-wrapper {
+        max-width: 1540px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 20px;
+        .section-heading {
+            margin-bottom: 30px;
+            span {
+                font-size: 28px;
+                .flex-display;
+                .align-items(center);
+                .justify-content(center);
+                color: @gray-500;
+            }
+        }
+        .content {
+            max-width: 50rem;
+            margin: 0 auto;
+            .subscribe-note {
+                color: lighten(@gray-500, 20%);
+            }
+        }
+
+    }
+}
+
+//
+//  Mobile (style-m.css)
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    .block.newsletter {
+        #newsletter-validate-detail {
+            .flex-direction(column);
+            gap: 1rem;
+            .action.subscribe {
+                width: 100%;
+            }
+        }
+    }
+}
+
+//
+//  Desktop (style-l.css)
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = (@screen__m + 1)) {
+}

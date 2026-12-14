@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CleverReach_CleverReachIntegration::cleverreach_menu"
+             title="CleverReach&#174;"
+             module="CleverReach_CleverReachIntegration"
+             sortOrder="51"
+             dependsOnModule="CleverReach_CleverReachIntegration"
+             resource="CleverReach_CleverReachIntegration::cleverreach"
+             translate="true"
+        />
+
+        <add id="CleverReach_CleverReachIntegration::dashboard_menu"
+             title="Dashboard"
+             module="CleverReach_CleverReachIntegration"
+             sortOrder="10"
+             resource="CleverReach_CleverReachIntegration::cleverreach"
+             parent="CleverReach_CleverReachIntegration::cleverreach_menu"
+             action="cleverreach/content/dashboard"
+             translate="true"
+        />
+
+        <add id="CleverReach_CleverReachIntegration::forms_menu"
+             title="Forms"
+             module="CleverReach_CleverReachIntegration"
+             sortOrder="20"
+             resource="CleverReach_CleverReachIntegration::cleverreach"
+             parent="CleverReach_CleverReachIntegration::cleverreach_menu"
+             action="cleverreach/content/forms"
+             translate="true"
+        />
+
+        <add id="CleverReach_CleverReachIntegration::abandoned_cart_menu"
+             title="Abandoned Cart"
+             module="CleverReach_CleverReachIntegration"
+             sortOrder="30"
+             resource="CleverReach_CleverReachIntegration::cleverreach"
+             parent="CleverReach_CleverReachIntegration::cleverreach_menu"
+             action="cleverreach/content/abandonedcart"
+             translate="true"
+        />
+
+        <add id="CleverReach_CleverReachIntegration::settings_menu"
+             title="Settings"
+             module="CleverReach_CleverReachIntegration"
+             sortOrder="40"
+             resource="CleverReach_CleverReachIntegration::cleverreach"
+             parent="CleverReach_CleverReachIntegration::cleverreach_menu"
+             action="cleverreach/content/settings"
+             translate="true"
+        />
+
+        <add id="CleverReach_CleverReachIntegration::abandoned_cart_records_title"
+             title="CleverReach&#174;"
+             translate="title"
+             module="Magento_Sales"
+             sortOrder="10"
+             parent="Magento_Sales::sales"
+             resource="Magento_Sales::sales"
+        />
+
+
+        <add id="CleverReach_CleverReachIntegration::abandoned_cart_records"
+             title="Abandoned Cart"
+             module="CleverReach_CleverReachIntegration"
+             sortOrder="40"
+             resource="CleverReach_CleverReachIntegration::cleverreach"
+             parent="CleverReach_CleverReachIntegration::abandoned_cart_records_title"
+             action="cleverreach/content/abandonedcartrecords"
+             translate="true"
+        />
+    </menu>
+</config>

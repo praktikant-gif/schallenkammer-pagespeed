@@ -1,0 +1,95 @@
+// Stars
+@star-default: 50% 0%;
+@star-active: 50% 33%;
+@star-selected: 50% 67%;
+@star-empty: 50% 100%;
+
+.mm-rating-wrapper {
+
+  .mm-rating-select {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .mm-rating-container {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      text-decoration: none;
+      height: 36px;
+      width: 36px;
+      font-size: 18px;
+      line-height: 36px;
+      margin-right: 5px;
+      background: url(../../images/stars.svg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: @star-default;
+      transition: transform 0.3s ease;
+      transform: scale(1);
+      margin: 0;
+
+      &:hover {
+        transform: scale(1.2);
+      }
+
+      &.mm-rating-active {
+        background-position: @star-empty;
+      }
+
+      &.mm-rating-selected {
+        background-position: @star-selected;
+
+        &.mm-rating-active {
+          background-position: @star-active;
+        }
+      }
+    }
+  }
+}
+
+.stars-bar {
+  list-style: none;
+  margin: 0px !important;
+  padding: 0px !important;
+  height: 24px;
+  position: relative;
+  background: url(../../images/stars.svg);
+  background-size: 24px;
+  background-position: 0 30%;
+
+  li {
+    padding: 0px;
+    margin: 0px;
+    float: left;
+  }
+
+  li.stars-value {
+    background: url(../../images/stars.svg);
+    position: absolute;
+    height: 24px;
+    display: block;
+    z-index: 1;
+    background-size: 24px;
+    background-position: 0 64%;
+  }
+}
+
+.webforms-rating-summary {
+  .summary {
+    float: left;
+    width: 100%;
+    padding: 0 5px 10px 5px;
+    display: flex;
+    align-items: center;
+
+    .label, .rating-result {
+      float: left;
+      padding-right: 5px;
+    }
+  }
+}

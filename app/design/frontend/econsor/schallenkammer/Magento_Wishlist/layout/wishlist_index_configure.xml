@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+
+    <update handle="catalog_product_view"/>
+
+    <body>
+        <referenceBlock name="product.price.tier" remove="true"/>
+
+        <move element="product.info.social" destination="product.info.addtocart" after="-"/>
+
+        <referenceBlock name="product.info.form.options">
+            <block class="Magento\Catalog\Block\Product\View" name="product.custom.tierprice" template="Magento_Catalog::product/view/customTierPriceOutput.phtml" after="product.info.options.wrapper"/>
+        </referenceBlock>
+        <referenceBlock name="product.info.main">
+            <block class="Magento\Catalog\Block\Product\View" name="product.prominent.phone" template="Magento_Catalog::product/view/prominentPhoneNumber.phtml" after="product.add.form"/>
+        </referenceBlock>
+
+
+        <referenceBlock name="product.info.delivery" remove="true" />
+        <!--  <move element="product.info.stock.sku" destination="product.info.form.options" before="product.custom.tierprice"/> -->
+        <move element="product.info.sku" destination="page.main.title" after="-" />
+        <move element="product.info.overview" destination="page.main.title" after="product.info.sku" />
+
+        
+    </body>
+</page>
+
+

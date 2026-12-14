@@ -1,0 +1,12 @@
+<?php /** @var \Fooman\Surcharge\Block\Adminhtml\Surcharge\Edit $block */ ?>
+<form action="<?= $block->escapeHtml($block->getSaveUrl()) ?>" method="post" id="surcharge-edit-form">
+    <?= $block->getBlockHtml('formkey'); ?>
+</form>
+<script>
+    require([
+        "jquery",
+        "mage/mage"
+    ], function ($) {
+        $('#surcharge-edit-form').mage('form').mage('validation');
+    });
+</script>

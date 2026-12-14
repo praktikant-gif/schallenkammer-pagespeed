@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!--
+  ~ @copyright Copyright (c) 2016 Fooman Limited (http://www.fooman.co.nz)
+  ~
+  ~ For the full copyright and license information, please view the LICENSE
+  ~ file that was distributed with this source code.
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Fooman\Surcharge\Api\Data\CreditmemoAmountOverrideInterface"
+        type="Fooman\Surcharge\Model\Total\Creditmemo\CreditmemoAmountOverride"/>
+    <!-- certain tax settings can't handle calculating negative tax amounts-->
+    <preference for="Magento\Tax\Api\TaxCalculationInterface" type="Fooman\Surcharge\Model\TaxCalculation"/>
+    <type name="Magento\Tax\Model\Config">
+        <plugin name="adjust_apply_after_discount" type="Fooman\Surcharge\Plugin\TaxConfig"/>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="surcharge_manage_listing_data_source"
+                    xsi:type="string">Fooman\Surcharge\Model\ResourceModel\Surcharge\CollectionGrid</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Fooman\Surcharge\Model\ResourceModel\Surcharge\CollectionGrid"
+        type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">fooman_surcharge</argument>
+            <argument name="resourceModel" xsi:type="string">Fooman\Surcharge\Model\ResourceModel\Surcharge</argument>
+        </arguments>
+    </virtualType>
+    <virtualType
+        name="SurchargeGridDataProvider"
+        type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+        <arguments>
+            <argument name="collection"
+                      xsi:type="object"
+                      shared="false">Fooman\Surcharge\Model\ResourceModel\Surcharge\Collection</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="FoomanSurchargeModelConfigReader" type="Magento\Framework\Config\Reader\Filesystem">
+        <arguments>
+            <argument name="fileResolver" xsi:type="object">\Magento\Framework\Config\FileResolverInterface</argument>
+            <argument name="converter" xsi:type="object">\Fooman\Surcharge\Model\Config\Converter</argument>
+            <argument name="schemaLocator" xsi:type="object">\Fooman\Surcharge\Model\Config\SchemaLocator</argument>
+            <argument name="validationState" xsi:type="object">\Magento\Framework\Config\ValidationStateInterface</argument>
+            <argument name="fileName" xsi:type="string">surcharge.xml</argument>
+            <argument name="idAttributes" xsi:type="array"></argument>
+            <argument name="domDocumentClass" xsi:type="string">\Magento\Framework\Config\Dom</argument>
+            <argument name="defaultScope" xsi:type="string">global</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="FoomanSurchargeModelConfigData" type="Magento\Framework\Config\Data">
+        <arguments>
+            <argument name="reader" xsi:type="object">FoomanSurchargeModelConfigReader</argument>
+            <argument name="cache" xsi:type="object">\Magento\Framework\Config\CacheInterface </argument>
+            <argument name="cacheId" xsi:type="string">fooman_surcharge_config_cache</argument>
+        </arguments>
+    </virtualType>
+    <type name="Fooman\Surcharge\Model\Config">
+        <arguments>
+            <argument name="dataContainer" xsi:type="object">FoomanSurchargeModelConfigData</argument>
+        </arguments>
+    </type>
+    <preference for="Fooman\Surcharge\Api\SurchargeInterface" type="Fooman\Surcharge\Model\Surcharge" />
+    <type name="\Magento\Tax\Helper\Data">
+        <plugin name="fooman_surcharge_applied_taxes" type="Fooman\Surcharge\Plugin\AppliedTaxes"/>
+    </type>
+    <type name="Magento\Quote\Model\Cart\TotalsConverter">
+        <plugin name="add_fooman_surcharge_details" type="Fooman\Surcharge\Plugin\ListIndividualSurchargesPlugin"/>
+    </type>
+    <type name="Magento\Sales\Model\Order\Creditmemo">
+        <plugin name="force_tax_calculation" type="Fooman\Surcharge\Plugin\Creditmemo"/>
+    </type>
+    <type name="Magento\Tax\Helper\Data">
+        <plugin name="fix_creditmemo_subtotals" type="Fooman\Surcharge\Plugin\FixCreditmemoTaxRateDisplay"/>
+    </type>
+    <type name="Magento\Tax\Block\Sales\Order\Tax">
+        <plugin name="fix_subtotal_incl_display" type="Fooman\Surcharge\Plugin\FixSubtotalInclDisplay"/>
+    </type>
+    <type name="Magento\Sales\Model\Order\CreditmemoDocumentFactory">
+        <plugin name="fooman_add_creditmemo_overrides" type="Fooman\Surcharge\Plugin\CreditmemoFactory"/>
+    </type>
+</config>

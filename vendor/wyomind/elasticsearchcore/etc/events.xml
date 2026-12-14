@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<!--
+  ~ Copyright © 2021 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- CONFIGURATION -->
+    <event name="admin_system_config_changed_section_wyomind_elasticsearchcore">
+        <observer name="wyomind_elasticsearchcore_admin_system_config_changed_section_after" instance="Wyomind\ElasticsearchCore\Observer\SaveConfig"/>
+    </event>
+
+
+    <event name="admin_system_config_changed_section_wyomind_elasticsearchautocomplete">
+        <observer name="wyomind_elasticsearchautocomplete_admin_system_config_changed_section_after" instance="Wyomind\ElasticsearchCore\Observer\SaveConfig"/>
+    </event>
+    <event name="admin_system_config_changed_section_wyomind_elasticsearchmultifacetedautocomplete">
+        <observer name="wyomind_elasticsearchmultifacetedautocomplete_admin_system_config_changed_section_after" instance="Wyomind\ElasticsearchCore\Observer\SaveConfig"/>
+    </event>
+    <event name="admin_system_config_changed_section_wyomind_elasticsearchlayerednavigation">
+        <observer name="wyomind_elasticsearchlayerednavigation_admin_system_config_changed_section_after" instance="Wyomind\ElasticsearchCore\Observer\SaveConfig"/>
+    </event>
+
+    <!-- Synonyms -->
+    <event name="model_save_commit_after"><!-- no event prefix in the Magento core module ?! -->
+        <observer name="wyomind_elasticsearchcore_search_synonyms_save_commit_after" instance="Wyomind\ElasticsearchCore\Observer\SearchSynonymsSaveCommitAfter"/>
+    </event>
+
+</config>

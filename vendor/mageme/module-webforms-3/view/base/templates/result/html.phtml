@@ -1,0 +1,54 @@
+<?php
+
+use MageMe\WebForms\Api\Data\FieldInterface;
+use MageMe\WebForms\Api\Data\FieldsetInterface;
+use MageMe\WebForms\Block\Result\View;
+use MageMe\WebForms\Block\Form\Element\Field\AbstractField;
+use MageMe\WebForms\Config\Options\Field\DisplayOption;
+use MageMe\WebForms\Model\Logic;
+
+/** @var View $block */
+$result  = $block->getResult();
+$form    = $result->getForm();
+$options = $block->getOptions();
+if (!$result->getData('field')) {
+    $result->addFieldArray();
+}
+?>
+<?php
+foreach ($result->getFieldsToFieldsets($options) as $fieldset) {
+    $k         = false;
+    $fieldHtml = '';
+    if ($fieldset['logic_visibility'] == Logic::VISIBILITY_VISIBLE) {
+
+        /** @var FieldInterface|AbstractField $field */
+        foreach ($fieldset['fields'] as $field) {
+            $fieldVisibility = $field->getData('visible');
+            $value = $field->getValueForResultHtml($result->getData('field_' . $field->getId()), ['result_id' => $result->getId()]);
+            if ($value &&
+                $fieldVisibility &&
+                !in_array($field->getType(), $options['skip_fields']) &&
+                $field->getDisplayInResult() != DisplayOption::OPTION_OFF
+            ) {
+                $fieldName = $field->getName();
+                if (strlen(trim((string)$field->getResultLabel())) > 0) {
+                    $fieldName = $field->getResultLabel();
+                }
+
+                $options['result_id'] = $result->getId();
+                if (!empty($value)) {
+                    $k             = true;
+                    $fieldNameHtml = $field->getDisplayInResult() != DisplayOption::OPTION_VALUE ?
+                        sprintf('<b>%s</b><br>', $fieldName) : '';
+                    $fieldHtml     .= sprintf('%s%s<br><br>', $fieldNameHtml, $value);
+                }
+            }
+        }
+    }
+    if (!empty($fieldset[FieldsetInterface::NAME]) && $k && $fieldset[FieldsetInterface::IS_NAME_DISPLAYED_IN_RESULT]) {
+        $fieldHtml = sprintf('<h2>%s</h2>%s', $fieldset[FieldsetInterface::NAME], $fieldHtml);
+    }
+
+    echo $fieldHtml;
+}
+?>

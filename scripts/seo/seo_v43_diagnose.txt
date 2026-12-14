@@ -1,0 +1,2787 @@
+SCHALLENKAMMER SEO V43 DIAGNOSE
+Basis: V42 | Alle 2163 Produkte | READ ONLY
+V41-CSV dient nur als Vergleichssnapshot.
+Gespeicherte Magento-Werte werden nicht neu gelesen.
+
+=== GENERATOR-KENNZAHLEN V42 ===
+Aktive Produkte geprüft: 2163
+Produkte mit Warnungen: 111
+TITLE > 65 Zeichen: 14
+DESCRIPTION > 160 Zeichen: 0
+DESCRIPTION sehr kurz: 1
+UNBEKANNTE PRODUKTFAMILIE / FALLBACK: 7
+REVIEW: Anführungszeichen in Quelldaten unausgeglichen: 2
+B2B-Suffix fehlt: 0
+Doppelter TITLE-Vorschlag: 73
+Doppelter DESCRIPTION-Vorschlag: 37
+
+=== TEXTAENDERUNGEN V41-CSV -> V42 ===
+Anzahl geaenderter Felder: 22
+
+SKU: 41315 / title
+ALT: Lasthebemagnet | B2B Schallenkammer
+NEU: Lasthebemagnet MaxX TG 150 | B2B Schallenkammer
+
+SKU: 41330 / title
+ALT: Lasthebemagnet | B2B Schallenkammer
+NEU: Lasthebemagnet MaxX TG 300 | B2B Schallenkammer
+
+SKU: 1108501WBGP / title
+ALT: GraviFlex® | B2B Schallenkammer
+NEU: GraviFlex® magnetische Haftnotiz 75×75 | B2B Schallenkammer
+
+SKU: 15362GP / title
+ALT: VisuFlex® Magnettasche | B2B Schallenkammer
+NEU: VisuFlex® Magnettasche transparent | B2B Schallenkammer
+
+SKU: 15362GP / description
+ALT: VisuFlex® Magnettasche. Jetzt konfigurieren und bestellen.
+NEU: Transparente VisuFlex® Magnettasche für Informationen und Dokumente. Jetzt konfigurieren und bestellen.
+
+SKU: 38020GP / title
+ALT: Magnetsystem | B2B Schallenkammer
+NEU: Gummischutzkappe für Magnetsysteme | B2B Schallenkammer
+
+SKU: 38050GP / title
+ALT: Ferrit Magnetsystem Durchgangsbohrung | B2B Schallenkammer
+NEU: Ferrit Magnetsystem 90°-Senkung | B2B Schallenkammer
+
+SKU: 38051VAGP / title
+ALT: Ferrit Magnetsystem Durchgangsbohrung | B2B Schallenkammer
+NEU: Ferrit Magnetsystem Senkung Edelstahl | B2B Schallenkammer
+
+SKU: 38060GP / title
+ALT: Ferrit Magnetsystem Durchgangsbohrung | B2B Schallenkammer
+NEU: Ferrit Magnetsystem Zylinderbohrung | B2B Schallenkammer
+
+SKU: 38060VAGP / title
+ALT: Ferrit Magnetsystem Durchgangsbohrung | B2B Schallenkammer
+NEU: Ferrit Magnetsystem Zylinderbohrung VA | B2B Schallenkammer
+
+SKU: 38148GP / description
+ALT: Magnetsystem mit Durchgangsbohrung mit Bohrung und 90°-Senkung aus Neodym, Metallgehäuse. Jetzt konfigurieren und bestellen.
+NEU: Neodym-Magnetsystem mit Durchgangsbohrung, 90°-Senkung und gedrehtem Metallgehäuse. Jetzt konfigurieren und bestellen.
+
+SKU: 38510GP / title
+ALT: Neodym Magnetsystem Innengewinde | B2B Schallenkammer
+NEU: Neodym Magnetsystem Innengewinde h6 | B2B Schallenkammer
+
+SKU: 3914601GP / title
+ALT: GraviFlex® Ø43×31 | B2B Schallenkammer
+NEU: GraviFlex® Magnet mit Griff Ø43×31 | B2B Schallenkammer
+
+SKU: 3914606GP / title
+ALT: GraviFlex® Ø43×27 | B2B Schallenkammer
+NEU: GraviFlex® Magnet mit Haken Ø43×27 | B2B Schallenkammer
+
+SKU: 3914607GP / title
+ALT: GraviFlex® | B2B Schallenkammer
+NEU: GraviFlex® Magnet mit Doppelbogen 120 mm | B2B Schallenkammer
+
+SKU: 3914620GP / title
+ALT: GraviFlex® | B2B Schallenkammer
+NEU: GraviFlex® Magnetklemme 130×43 | B2B Schallenkammer
+
+SKU: 3914701GP / title
+ALT: GraviFlex® | B2B Schallenkammer
+NEU: GraviFlex® Magnete im Doppelpack Ø43 | B2B Schallenkammer
+
+SKU: 15372GP / title
+ALT: VisuFlex® Magnettasche | B2B Schallenkammer
+NEU: VisuFlex® Magnettasche mit Zipp-Verschluss | B2B Schallenkammer
+
+SKU: 15372GP / description
+ALT: VisuFlex® Magnettasche. Jetzt konfigurieren und bestellen.
+NEU: VisuFlex® Magnettasche mit Zipp-Verschluss zum Schutz vor Feuchtigkeit. Jetzt konfigurieren und bestellen.
+
+SKU: 38150GSGP / description
+ALT: Magnetsystem mit Durchgangsbohrung mit Bohrung und 90°-Senkung aus Neodym, Metallgehäuse. Jetzt konfigurieren und bestellen.
+NEU: Neodym-Magnetsystem mit Durchgangsbohrung, 90°-Senkung und gestanztem Metallgehäuse. Jetzt konfigurieren und bestellen.
+
+SKU: 14590SKGP / title
+ALT: Prospektbox selbstklebend | B2B Schallenkammer
+NEU: VisuFlex® Prospektboxen selbstklebend | B2B Schallenkammer
+
+SKU: 14593roh / title
+ALT: Prospektbox DIN A5 quer glasklar | B2B Schallenkammer
+NEU: Prospektbox A5 quer 217×127 glasklar | B2B Schallenkammer
+
+=== TATSAECHLICHE LAENGENFEHLER ===
+Anzahl: 0
+
+=== DUPLIKATE: TITLE ===
+Gruppen: 97
+Betroffene Produkte: 282
+Davon sichtbar: 16
+
+TEXT: Neodym Sechskantschraube mit Magnetkopf | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38250612 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M6x12, NdFeB, SW10
+38250616 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M6x16, NdFeB, SW10
+38250620 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M6x20, NdFeB, SW10
+38250625 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M6x25, NdFeB, SW10
+38250630 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M6x30, NdFeB, SW10
+38250816 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M8x16, NdFeB, SW13
+38250820 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M8x20, NdFeB, SW13
+38250825 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M8x25, NdFeB, SW13
+38250830 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M8x30, NdFeB, SW13
+38250840 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M8x40, NdFeB, SW13
+38251020 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M10x20, NdFeB, SW17
+38251025 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M10x25, NdFeB, SW17
+38251030 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M10x30, NdFeB, SW17
+38251040 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M10x40, NdFeB, SW17
+38251050 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M10x50, NdFeB, SW17
+38251225 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M12x25, NdFeB, SW19
+38251230 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M12x30, NdFeB, SW19
+38251240 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M12x40, NdFeB, SW19
+38251250 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M12x50, NdFeB, SW19
+38251260 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M12x60, NdFeB, SW19
+38251630 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M16x30, NdFeB, SW24
+38251640 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M16x40, NdFeB, SW24
+38251650 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M16x50, NdFeB, SW24
+38251660 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M16x60, NdFeB, SW24
+38251680 | VIS=1 | simple | Sechskantschraube mit Magnetkopf, M16x80, NdFeB, SW24
+---
+TEXT: Beschriftungsbogen Magnettaschen DIN A4 hoch | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13515 | VIS=1 | simple | Beschriftungsbogen für C-Profil 15 mm, B: 210 mm, H: 15 mm, Format: DIN A4 hoch, weiß
+13520 | VIS=1 | simple | Beschriftungsbogen für C-Profil 20 mm, B: 210 mm, H: 20 mm, Format: DIN A4 hoch, weiß
+13525 | VIS=1 | simple | Beschriftungsbogen für C-Profil 25 mm, B: 210 mm, H: 25 mm, Format: DIN A4 hoch, weiß
+13530 | VIS=1 | simple | Beschriftungsbogen für C-Profil 30 mm, B: 210 mm, H: 30 mm, Format: DIN A4 hoch, weiß
+13540 | VIS=1 | simple | Beschriftungsbogen für C-Profil 40 mm, B: 210 mm, H: 40 mm, Format: DIN A4 hoch, weiß
+13550 | VIS=1 | simple | Beschriftungsbogen für C-Profil 50 mm, B: 210 mm, H: 50 mm, Format: DIN A4 hoch, weiß
+13560 | VIS=1 | simple | Beschriftungsbogen für C-Profil 60 mm, B: 210 mm, H: 60 mm, Format: DIN A4 hoch, weiß
+13570 | VIS=1 | simple | Beschriftungsbogen für C-Profil 70 mm, B: 210 mm, H: 70 mm, Format: DIN A4 hoch, weiß
+---
+TEXT: Magnetsystem gummiert weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39172WS | VIS=1 | simple | Magnetsystem gummiert, Bohrung und 90° Senkung, D: 43 mm, d: 7,5 mm, L: 6 mm, NdFeB, weiß
+39179WS | VIS=1 | simple | Magnetsystem gummiert, Bohrung und 90° Senkung, D: 88 mm, d: 6,6 mm, L: 8,5 mm, NdFeB, weiß
+39185WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 22 mm, d: 4 mm, L: 6 mm, NdFeB, weiß
+39186WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 31 mmm, d: 6 mm, L: 6 mm, NdFeB, weiß
+39188WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 66 mm, d: 5,5 mm, L: 8,5 mm, NdFeB, weiß
+3917212WS | VIS=1 | simple | Magnetsystem gummiert, Bohrung und 90° Senkung, D: 12 mm, d: 3,4 mm, L: 7 mm, NdFeB, weiß
+3918518WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 18 mm, d: 3 mm, L: 6 mm, NdFeB, weiß
+3918557WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 57 mm, d: 8 mm, L: 7,6 mm, NdFeB,weiß
+---
+TEXT: Magnetsystem gummiert schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39172 | VIS=1 | simple | Magnetsystem gummiert, Bohrung und 90° Senkung, D: 43 mm, d: 7,5 mm, L: 6 mm, NdFeB, schwarz
+39179 | VIS=1 | simple | Magnetsystem gummiert, Bohrung und 90° Senkung, D: 88 mm, d: 6,6 mm, L: 8,5 mm, NdFeB, schwarz
+3917212 | VIS=1 | simple | Magnetsystem gummiert, Bohrung und 90° Senkung, D: 12 mm, d: 3,4 mm, L: 7 mm, NdFeB, schwarz
+3915118 | VIS=1 | simple | Magnetsystem gummiert, mit Ösen für Kabelbinder D: 18 mm, H: 13 mm, schwarz
+3915122 | VIS=1 | simple | Magnetsystem gummiert, mit Ösen für Kabelbinder D: 22 mm, H: 16 mm, schwarz
+3915131 | VIS=1 | simple | Magnetsystem gummiert, mit Ösen für Kabelbinder D: 31 mm, H: 16 mm, schwarz
+3915143 | VIS=1 | simple | Magnetsystem gummiert, mit Ösen für Kabelbinder D: 43 mm, H: 16 mm, schwarz
+---
+TEXT: Magnetsystem gummiert | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39143 | VIS=1 | simple | Magnetsystem gummiert, mit Aussengewinde, D: 66m, L: 23,5 mm, M8 x 15, NdFeB
+39185 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 22 mm, d: 4 mm, L: 6 mm, NdFeB
+39186 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 31 mm, d: 6 mm, L: 6 mm, NdFeB
+39188 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 66 mm, d: 5,5 mm, L: 8,5 mm, NdFeB
+3918518 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 18 mm, d: 3 mm, L: 6 mm, NdFeB
+3918557 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, D: 57 mm, d: 8 mm, L: 7,6 mm, NdFeB
+---
+TEXT: GraviFlex® | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3914607 | VIS=1 | simple | GraviFlex® Magnete mit Doppelbogen, B: 120 mm, D: 50 mm (Bogen), rot gummiert
+3914607SW | VIS=1 | simple | GraviFlex® Magnete mit Doppelbogen, B: 120 mm, D: 50 mm (Bogen), schwarz gummiert
+3914607WS | VIS=1 | simple | GraviFlex® Magnete mit Doppelbogen, B: 120 mm, D: 50 mm (Bogen), weiß gummiert
+3914620 | VIS=1 | simple | GraviFlex® Magnetklemme, B: 130 mm, H: 43 mm, rot gummiert
+3914620SW | VIS=1 | simple | GraviFlex® Magnetklemme, B: 130 mm, H: 43 mm, schwarz gummiert
+3914620WS | VIS=1 | simple | GraviFlex® Magnetklemme, B: 130 mm, H: 43 mm, weiß gummiert
+---
+TEXT: GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916921 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12  mm, 2x M4, schwarz
+3916921WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+3916922 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+3916922WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+3916923 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+3916923WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+---
+TEXT: Metallscheibe mit Bohrung | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+30124 | VIS=1 | simple | Metallscheibe D: 23,7 mm, H: 1,5 mm, mit Bohrung und Senkung, vernickelt
+30128 | VIS=1 | simple | Metallscheibe, D: 27 mm, H: 3 mm, mit Bohrung und Senkung, verzinkt
+30129 | VIS=1 | simple | Metallscheibe, D: 45 mm, H: 3 mm, mit Bohrung und Senkung, verzinkt
+30130 | VIS=1 | simple | Metallscheibe, D: 64 mm, H: 3 mm, mit Bohrung und Senkung, verzinkt
+30124GP | VIS=4 | configurable | Metallscheibe mit Bohrung
+---
+TEXT: Metallscheibe Bohrung Anschlagkante | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+30127AK | VIS=1 | simple | Metallscheibe, D: 34,5 mm, H: 3 mm, mit Bohrung, Senkung und Anschlagkante, verzinkt
+30128AK | VIS=1 | simple | Metallscheibe, D: 27 mm, H: 3 mm, mit Bohrung, Senkung und Anschlagkante, verzinkt
+30129AK | VIS=1 | simple | Metallscheibe, D: 45 mm, H: 3 mm, mit Bohrung, Senkung und Anschlagkante, verzinkt
+30130AK | VIS=1 | simple | Metallscheibe, D: 64 mm, H: 3 mm, mit Bohrung, Senkung und Anschlagkante, verzinkt
+30127AKGP | VIS=4 | configurable | Metallscheibe mit Bohrung und Anschlagkante
+---
+TEXT: GraviFlex® Außengewinde M4 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916918WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, M4, weiß
+3916919 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+3916919WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+3916920 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12  mm, M4, schwarz
+3916920WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm,  M4, weiß
+---
+TEXT: Magnetsymbol Wolke 135×95 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+1152001 | VIS=1 | simple | Magnetsymbol &quot;Wolke&quot;, B: 135 mm, H: 95 mm, Stärke: 0,9 mm, weiß
+1152009 | VIS=1 | simple | Magnetsymbol &quot;Wolke&quot;, B: 135 mm, H: 95 mm, Stärke: 0,9 mm, leuchtrot
+1152010 | VIS=1 | simple | Magnetsymbol &quot;Wolke&quot;, B: 135 mm, H: 95 mm, Stärke: 0,9 mm, leuchtgrün
+1152011 | VIS=1 | simple | Magnetsymbol &quot;Wolke&quot;, B: 135 mm, H: 95 mm, Stärke: 0,9 mm, hellblau
+---
+TEXT: Magnettasche A4 hoch | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+152741 | VIS=1 | simple | Magnettasche transparent, in U-Form geboben, für A4 hoch
+15274102 | VIS=1 | simple | Magnettasche transparent, in U-Form geboben, für A4 hoch, mit Ausschnitt
+15352 | VIS=1 | simple | Magnettasche für Rohre, Format: für DIN A4 hoch, transparent
+15362 | VIS=1 | simple | Magnettasche für DIN A4 hoch, B: 237 mm, H: 373 mm, transparent
+---
+TEXT: Ferrit Magnetsystem | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+30040 | VIS=1 | simple | Magnetsystem mit Griff, weiß, D: 25 mm, H: 29,5 mm
+30041 | VIS=1 | simple | Magnetsystem mit Griff, weiß, D: 32 mm, H: 29,5 mm
+30042 | VIS=1 | simple | Magnetsystem mit Griff, weiß, D: 36 mm, H: 29,5 mm
+30043 | VIS=1 | simple | Magnetsystem mit Griff, weiß, D: 40 mm, H: 30 mm
+---
+TEXT: Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916900 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, M5, schwarz
+3916903 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, 2 x M5, schwarz
+3916910 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, M6, schwarz
+3916913 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+---
+TEXT: Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916901 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, M5, schwarz
+3916904 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, 2 x M5, schwarz
+3916911 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, M8, schwarz
+3916914 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+---
+TEXT: Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916901WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, M5, weiß
+3916911WS | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, M8, weiß
+3916914WS | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+3916904WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, 2 x M5, weiß
+---
+TEXT: Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916900WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, M5, weiß
+3916903WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, 2 x M5, weiß
+3916910WS | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, M6, weiß
+3916913WS | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+---
+TEXT: Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916902 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, M6, schwarz
+3916905 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, 2 x M6, schwarz
+3916912 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, M8, schwarz
+3916915 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+---
+TEXT: Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916902WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, M6, weiß
+3916905WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, 2 x M6, weiß
+3916912WS | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, M8, weiß
+3916915WS | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+---
+TEXT: Magnettasche A5 quer | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+15206 | VIS=1 | simple | Magnettasche für DIN A5 quer, B: 225 mm, H: 187 mm, transparent
+15355 | VIS=1 | simple | Magnettasche für Rohre, Format: für DIN A5 quer, transparent
+152752 | VIS=1 | simple | Magnettasche transparent, in U-Form geboben, für A5 quer
+---
+TEXT: Ferrit Organisationsmagnet schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+30102SW | VIS=1 | simple | Organisationsmagnet eckig, L: 37 mm, B: 22 mm, H: 7,5 mm, schwarz, Ferrit
+30103SW | VIS=1 | simple | Organisationsmagnet eckig, L: 55 mm, B: 22,5 mm, H: 8,5 mm, schwarz, Ferrit
+30104SW | VIS=1 | simple | Organisationsmagnet eckig, L: 35 mm, B: 35 mm, H: 8 mm, schwarz, Ferrit
+---
+TEXT: Ferrit Magnetsystem Ø50×10 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38009 | VIS=1 | simple | Magnetsystem, D: 50 mm, L: 10 mm, Ferrit, Metallgehäuse
+38060 | VIS=1 | simple | Magnetsystem mit Bohrung, D: 50 mm, d: 8,5 mm, L: 10 mm, Ferrit, Metallgehäuse
+38060VA | VIS=1 | simple | Magnetsystem mit Bohrung, D: 50 mm, d: 8,5 mm, L: 10 mm, Ferrit, Edelstahlgehäuse
+---
+TEXT: Ferrit Magnetsystem Ø63×14 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38011 | VIS=1 | simple | Magnetsystem, D: 63 mm, L: 14 mm, Ferrit, Metallgehäuse
+38062 | VIS=1 | simple | Magnetsystem mit Bohrung, D: 63 mm, d: 6,5 mm, L: 14 mm, Ferrit, Metallgehäuse
+38062VA | VIS=1 | simple | Magnetsystem mit Bohrung, D: 63 mm, d: 6,5 mm, L: 14 mm, Ferrit, Edelstahlgehäuse
+---
+TEXT: Magnetsystem | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38020 | VIS=1 | simple | Gummischutzkappe für Magnetsysteme, D: 52 mm
+38022 | VIS=1 | simple | Gummischutzkappe für Magnetsysteme, D: 65 mm
+38023 | VIS=1 | simple | Gummischutzkappe für Magnetsysteme, D: 80 mm
+---
+TEXT: Ferrit Magnetsystem Gewindebuchse Ø25 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38029 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 25 mm, L: 15 mm, Ferrit, Metallgehäuse
+38029VA | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 25 mm, L: 16 mm, Ferrit, Edelstahlgehäuse
+3802901 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 25 mm, L: 15 mm, Ferrit, Metallgehäuse gedreht
+---
+TEXT: GraviFlex® Ø43×31 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3914601 | VIS=1 | simple | GraviFlex® Magnete mit Griff, D: 43 mm, H: 31 mm, rot gummiert
+3914601SW | VIS=1 | simple | GraviFlex® Magnete mit Griff, D: 43 mm, H: 31 mm, schwarz gummiert
+3914601WS | VIS=1 | simple | GraviFlex® Magnete mit Griff, D: 43 mm, H: 31 mm, weiß gummiert
+---
+TEXT: GraviFlex® Ø43×27 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3914606 | VIS=1 | simple | GraviFlex® Magnete mit Haken, D: 43 mm, H: 27 mm, rot gummiert
+3914606SW | VIS=1 | simple | GraviFlex® Magnete mit Haken, D: 43 mm, H: 27 mm, schwarz gummiert
+3914606WS | VIS=1 | simple | GraviFlex® Magnete mit Haken, D: 43 mm, H: 27 mm, weiß gummiert
+---
+TEXT: Magnetsystem gummiert 35×22,5 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916918 | VIS=1 | simple | Magnetsystem gummiert, mit Außengewinde, L: 35 mm, B: 22,5 mm, H: 8,5 mm, M4, schwarz
+3916906 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+3916909 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+---
+TEXT: FerroPad® 420×297 Schaumkleber | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+11603 | VIS=1 | simple | FerroPad® Whiteboard, Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber
+1166316 | VIS=1 | simple | FerroPad® Haftfläche für Magnete, B: 420 mm, H: 297 mm, mit Schaumkleber, haselnussbraun
+---
+TEXT: FerroPad® 210×297 Schaumkleber | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+11604 | VIS=1 | simple | FerroPad® Whiteboard, Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber
+1166416 | VIS=1 | simple | FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, haselnussbraun
+---
+TEXT: Magnetband 160 12,5×1,5 mm | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+12505 | VIS=1 | simple | Magnetband 160, Rolle L: 30 m, B: 12,5 mm, Stärke: 1,5 mm, selbstklebend
+12505/B | VIS=1 | simple | Magnetband 160, Rolle 30 m, B: 12,5 mm, Stärke: 1,5 mm, selbstklebend
+---
+TEXT: Schutzstreifen Etikettenleisten 210×15 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13415 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 15 mm, mit glasklarem Schutzstreifen
+13615 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 15 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×20 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13420 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 20 mm, mit glasklarem Schutzstreifen
+13620 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 20 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×25 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13425 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 25 mm, mit glasklarem Schutzstreifen
+13625 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 25 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×30 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13430 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 30 mm, mit glasklarem Schutzstreifen
+13630 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 30 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×40 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13440 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 40 mm, mit glasklarem Schutzstreifen
+13640 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 40 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×50 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13450 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 50 mm, mit glasklarem Schutzstreifen
+13650 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 50 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×60 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13460 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 60 mm, mit glasklarem Schutzstreifen
+13660 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 60 mm
+---
+TEXT: Schutzstreifen Etikettenleisten 210×70 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+13470 | VIS=1 | simple | Magnetisches C-Profil, B: 210 mm, H: 70 mm, mit glasklarem Schutzstreifen
+13670 | VIS=1 | simple | Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 70 mm
+---
+TEXT: Magnettasche für DIN A6 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+15001 | VIS=1 | simple | Magnettasche für DIN A6, B:123 mm, H: 166 mm, Schmalseite offen, weiß/transparent
+15006 | VIS=1 | simple | Magnettasche für DIN A6, B: 166 mm, H: 123 mm, Längsseite offen, weiß/transparent
+---
+TEXT: Magnettasche für DIN A5 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+15002 | VIS=1 | simple | Magnettasche für DIN A5, B: 166 mm, H: 228 mm, Schmalseite offen, weiß/transparent
+15005 | VIS=1 | simple | Magnettasche für DIN A5, B: 228 mm, H: 166 mm, Längsseite offen, weiß/transparent
+---
+TEXT: Magnettasche für DIN A4 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+15003 | VIS=1 | simple | Magnettasche für DIN A4, B: 225 mm, H: 320 mm, Schmalseite offen, weiß/transparent
+15015 | VIS=1 | simple | Magnettasche für DIN A4, B: 320 mm, H: 225 mm, Längsseite offen, weiß/transparent
+---
+TEXT: Magnettasche für DIN A7 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+15007 | VIS=1 | simple | Magnettasche für DIN A7, B:125 mm, H: 90 mm, Längsseite offen, weiß/transparent
+1500704 | VIS=1 | simple | Magnettasche für DIN A7, B: 90 mm, H: 125 mm, Schmalseite offen, weiß/transparent
+---
+TEXT: Magnettasche A3 quer | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+152732 | VIS=1 | simple | Magnettasche transparent, in U-Form geboben, für A3 quer
+15273202 | VIS=1 | simple | Magnettasche transparent, in U-Form geboben, für A3quer, mit Ausschnitt
+---
+TEXT: Magnettasche A4 quer | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+152742 | VIS=1 | simple | Magnettasche transp., U-Form, f. A4 quer
+15353 | VIS=1 | simple | Magnettasche für Rohre, Format: für DIN A4 quer, transparent
+---
+TEXT: Neodym Kegelmagnet Ø12×16 vernickelt | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+30009 | VIS=1 | simple | Kegelmagnet, vernickelt, D: 12 mm, H: 16 mm
+30009GP | VIS=4 | configurable | Kegelmagnet, vernickelt, D: 12 mm, H: 16 mm, Neodym
+---
+TEXT: Neodym Organisationsmagnet schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+30105SW | VIS=1 | simple | Organisationsmagnet eckig, L: 35 mm, B: 35 mm, H: 8 mm, schwarz, NdFeB
+30107SW | VIS=1 | simple | Organisationsmagnet eckig, L: 55 mm, B: 22,5 mm, H: 8,5 mm, schwarz, NdFeB
+---
+TEXT: Ferrit Magnetsystem Ø80×18 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38012 | VIS=1 | simple | Magnetsystem, D: 80 mm, L: 18 mm, Ferrit, Metallgehäuse
+38063 | VIS=1 | simple | Magnetsystem mit Bohrung, D: 80 mm, d: 6,5 mm, L: 18 mm, Ferrit, Metallgehäuse
+---
+TEXT: Ferrit Magnetsystem Ø100×22 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38013 | VIS=1 | simple | Magnetsystem, D: 100 mm, L: 22 mm, Ferrit, Metallgehäuse
+38065 | VIS=1 | simple | Magnetsystem mit Bohrung, D: 100 mm, d: 10,5 mm, L: 22 mm, Ferrit, Metallgehäuse
+---
+TEXT: Ferrit Magnetsystem Gewindebuchse Ø32 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38030 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 32 mm, L: 15 mm, Ferrit, Metallgehäuse
+38030VA | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 32 mm, L: 16 mm, Ferrit, Edelstahlgehäuse
+---
+TEXT: Ferrit Magnetsystem Gewindebuchse Ø40 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38032 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 40 mm, L: 18 mm, Ferrit, Metallgehäuse
+38032VA | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 40 mm, L: 16,5 mm, Ferrit, Edelstahlgehäuse
+---
+TEXT: Ferrit Magnetsystem Gewindebuchse Ø50 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38034 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 50 mm, L: 22 mm, Ferrit, Metallgehäuse
+38034VA | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 50 mm, L: 18,5 mm, Ferrit, Edelstahlgehäuse
+---
+TEXT: Ferrit Magnetsystem Gewindebuchse Ø63 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38036 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 63 mm, L: 30 mm, Ferrit, Metallgehäuse
+38036VA | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 63 mm, L: 22 mm, Ferrit, Edelstahlgehäuse
+---
+TEXT: Samarium-Cobalt Magnetsystem Ø20×6 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38105 | VIS=1 | simple | Magnetsystem, D: 20 mm, L: 6 mm, SmCo, Metallgehäuse
+38140VA | VIS=1 | simple | Magnetsystem mit Bohrung, D: 20 mm, d: 4,5 mm, L: 6 mm, SmCo, Edelstahlgehäuse
+---
+TEXT: Samarium-Cobalt Magnetsystem Ø25×7 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38106 | VIS=1 | simple | Magnetsystem, D: 25 mm, L: 7 mm, SmCo, Metallgehäuse
+38141VA | VIS=1 | simple | Magnetsystem mit Bohrung, D: 25 mm, d: 4,5 mm, L: 7 mm, SmCo, Edelstahlgehäuse
+---
+TEXT: Samarium-Cobalt Magnetsystem Ø32×7 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38107 | VIS=1 | simple | Magnetsystem, D: 32 mm, L: 7 mm, SmCo, Metallgehäuse
+38142VA | VIS=1 | simple | Magnetsystem mit Bohrung, D: 32 mm, d: 5,5 mm, L: 7 mm, SmCo, Edelstahlgehäuse
+---
+TEXT: Neodym Magnetsystem Senkung Ø16×4,5/3,5 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38150 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 16 mm, d: 3,5 mm, L: 4,5 mm, NdFeB
+38150GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 16 mm, d: 3,5 mm, L: 4,5 mm, NdFeB
+---
+TEXT: Neodym Magnetsystem Senkung Ø20×6/4,5 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38151 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 20 mm, d: 4,5 mm, L: 6 mm, NdFeB
+38151GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 20 mm, d: 4,5 mm, L: 6 mm, NdFeB
+---
+TEXT: Neodym Magnetsystem Senkung Ø25×7/4,5 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38152 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 25 mm, d: 4,5 mm, L: 7 mm, NdFeB
+38152GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 25 mm, d: 4,5 mm, L: 7 mm, NdFeB
+---
+TEXT: Neodym Magnetsystem Senkung Ø32×7/5,5 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38153 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 32 mm, d: 5,5 mm, L: 7 mm, NdFeB
+38153GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 32 mm, d: 5,5 mm, L: 7 mm, NdFeB
+---
+TEXT: Neodym Magnetsystem h6 Ø16×20 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38342 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 16 mm, L: 20 mm, NdFeB, Metallgehäuse
+38504 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 16 mm, L: 20 mm, NdFeB, Messinggehäuse
+---
+TEXT: Neodym Magnetsystem h6 Ø20×25 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38343 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 20 mm, L: 25 mm, NdFeB, Metallgehäuse
+38505 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 20 mm, L: 25 mm, NdFeB, Messinggehäuse
+---
+TEXT: Samarium-Cobalt Magnetsystem h6 Ø6×20 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38400 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 6 mm, L: 20 mm, SmCo, Messinggehäuse
+38477 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 6 mm, L: 20 mm, SmCo, Metallgehäuse
+---
+TEXT: Samarium-Cobalt Magnetsystem h6 Ø8×20 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+38401 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 8 mm, L: 20 mm, SmCo, Messinggehäuse
+38478 | VIS=1 | simple | Magnetsystem mit Passungstoleranz h6, D: 8 mm, L: 20 mm, SmCo, Metallgehäuse
+---
+TEXT: Dekorationsmagnet 53×27,5×28 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39114 | VIS=1 | simple | Dekorationsmagnet, L: 53 mm, B: 27,5 mm, H: 28 mm, Ferrit, Kunststoffgehäuse, weiß
+39116 | VIS=1 | simple | Dekorationsmagnet, L: 53 mm, B: 27,5 mm, H: 28 mm, NdFeB, Kunststoffgehäuse, weiß
+---
+TEXT: Magnetsystem Innengew. M5 70×50 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39162F1 | VIS=1 | simple | Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, M5, Ferrit
+39162N1 | VIS=1 | simple | Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, M5, NdFeB
+---
+TEXT: Magnetsystem Innengew. 2×M5 70×50 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39162F2 | VIS=1 | simple | Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, 2 x M5, Ferrit
+39162N2 | VIS=1 | simple | Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, 2 x M5, NdFeB
+---
+TEXT: Magnetsystem gummiert 70×50 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+39162F3 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, L: 70 mm, B: 50 mm, H: 13 mm, 2 x D: 5,5 mm, Ferrit
+39162N3 | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung, L: 70 mm, B: 50 mm, H: 13 mm, 2 x D: 5,5 mm, NdFeB
+---
+TEXT: Profilmagnet 41×6×10,2 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+45210 | VIS=1 | simple | Profilmagnet, schwarz 41 x 6 x 10,2 mm, 10 N, ITEM
+45212 | VIS=1 | simple | Profilmagnet, schwarz 41 x 6 x 10,2 mm, 18 N, ITEM
+---
+TEXT: Profilmagnet 41×8×12,9 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+45211 | VIS=1 | simple | Profilmagnet, schwarz 41 x 8 x 12,9 mm, 18 N, ITEM
+45213 | VIS=1 | simple | Profilmagnet, schwarz 41 x 8 x 12,9 mm, 30 N, ITEM
+---
+TEXT: Profilmagnet 41×8×9,3 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+45220 | VIS=1 | simple | Profilmagnet, schwarz 41 x 8 x 9,3 mm, 18 N, BOSCH
+45222 | VIS=1 | simple | Profilmagnet, schwarz 41 x 8 x 9,3 mm, 30 N, BOSCH
+---
+TEXT: Profilmagnet 41×10×13,2 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+45221 | VIS=1 | simple | Profilmagnet, schwarz 41 x 10 x 13,2 mm, 18 N, BOSCH
+45223 | VIS=1 | simple | Profilmagnet, schwarz 41 x 10 x 13,2 mm, 30 N, BOSCH
+---
+TEXT: Neodym Magnetsystem Innengewinde | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+38188GP | VIS=4 | configurable | Magnetsystem mit Innengewinde, Neodym
+38458GP | VIS=4 | configurable | Magnetsystem mit Innengewinde, Neodym
+---
+TEXT: Neodym Magnetsystem h6 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+38336GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, Neodym
+38500GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, Neodym
+---
+TEXT: Samarium-Cobalt Magnetsystem h6 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+38400GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, SmCo
+38475GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, SmCo
+---
+TEXT: GraviFlex® Gewindebuchse | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+39127GP | VIS=4 | configurable | GraviFlex® mit Gewindebuchse, Neodym
+391690xGP | VIS=4 | configurable | GraviFlex® mit Gewindebuchse, Neodym
+---
+TEXT: GraviFlex® Innengewinde | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+39135GP | VIS=4 | configurable | GraviFlex® mit Innengewinde, Neodym
+3916001GP | VIS=4 | configurable | GraviFlex® mit Innengewinde, Magnetkern NdFeB
+---
+TEXT: GraviFlex® Bohrung & Senkung | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+39172GP | VIS=4 | configurable | GraviFlex® mit Bohrung und 90°-Senkung, Neodym
+39171GP | VIS=4 | configurable | GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+---
+TEXT: Neodym Blockmagnet 10×10×1,5 selbstklebend | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3541501 | VIS=1 | simple | Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+3541502 | VIS=1 | simple | Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+---
+TEXT: Ringmagnet 20/5,3×10 Senkung | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: JA
+3268902 | VIS=1 | simple | Ringmagnet, D: 20 mm, d: 5,3 mm, H: 10 mm, 90° Senkung, Ferrit
+32662EP | VIS=4 | configurable | Ringmagnet, D: 20 mm, d: 5,3 mm, H: 10 mm, 90° Senkung, Ferrit
+---
+TEXT: Prospektbox Visitenkarten quer 87×57 | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+14597 | VIS=1 | simple | Prospektbox für Visitenkarten quer, B: 87 mm, H: 57 mm, T: 27 mm, glasklar, magnethaftend
+14597roh | VIS=1 | simple | Prospektbox für Visitenkarten quer, B: 87 mm, H: 57 mm, T: 27 mm, glasklar
+---
+TEXT: Magnetsystem gummiert 35×22,5 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916906WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+3916909WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+---
+TEXT: Magnetsystem gummiert 55×22,5 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916907 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+3916916 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+---
+TEXT: Magnetsystem gummiert 55×22,5 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916907WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+3916916WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+---
+TEXT: Magnetsystem gummiert 75×22,5 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916908 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+3916917 | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+---
+TEXT: Magnetsystem gummiert 75×22,5 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916908WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+3916917WS | VIS=1 | simple | Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+---
+TEXT: Magnetsystem Innengew. M4 35×22,5 schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3916601 | VIS=1 | virtual | Magnetsystem gummiert, Innengew., bündig,  M4, L: 35 mm, B: 22,5 mm, H: 6,0 mm, schwarz
+3916001 | VIS=1 | simple | Magnetsystem gummiert, Innengew., bündig,  M4, L: 35 mm, B: 22,5 mm, H: 6,0 mm, schwarz
+---
+TEXT: Magnetsystem Senkung 59×45 Ø5,5 weiß | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+3917105WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+3917106WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+---
+TEXT: Classic Whiteboard 120×240 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213240120SW | VIS=1 | simple | Classic Whiteboards 120 x 240 cm, Keramik, weiß, schwarzer Rahmen
+210240120SW | VIS=1 | simple | Classic Whiteboards 120 x 240 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 120×200 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213200120SW | VIS=1 | simple | Classic Whiteboards 120 x 200 cm, Keramik, weiß, schwarzer Rahmen
+210200120SW | VIS=1 | simple | Classic Whiteboards 120 x 200 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 120×180 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213180120SW | VIS=1 | simple | Classic Whiteboards 120 x 180 cm, Keramik, weiß, schwarzer Rahmen
+210180120SW | VIS=1 | simple | Classic Whiteboards 120 x 180 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 120×150 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213150120SW | VIS=1 | simple | Classic Whiteboards 120 x 150 cm, Keramik, weiß, schwarzer Rahmen
+210150120SW | VIS=1 | simple | Classic Whiteboards 120 x 150 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 100×200 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213200100SW | VIS=1 | simple | Classic Whiteboards 100 x 200 cm, Keramik, weiß, schwarzer Rahmen
+210200100SW | VIS=1 | simple | Classic Whiteboards 100 x 200 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 100×150 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213150100SW | VIS=1 | simple | Classic Whiteboards 100 x 150 cm, Keramik, weiß, schwarzer Rahmen
+210150100SW | VIS=1 | simple | Classic Whiteboards 100 x 150 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 100×100 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213100100SW | VIS=1 | simple | Classic Whiteboards 100 x 100 cm, Keramik, weiß, schwarzer Rahmen
+210100100SW | VIS=1 | simple | Classic Whiteboards 100 x 100 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 90×180 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213180090SW | VIS=1 | simple | Classic Whiteboards 90 x 180 cm, Keramik, weiß, schwarzer Rahmen
+210180090SW | VIS=1 | simple | Classic Whiteboards 90 x 180 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+TEXT: Classic Whiteboard 90×120 Rahmen schwarz | B2B Schallenkammer
+SICHTBARE BETEILIGUNG: NEIN
+213120090SW | VIS=1 | simple | Classic Whiteboards 90 x 120 cm, Keramik, weiß, schwarzer Rahmen
+210120090SW | VIS=1 | simple | Classic Whiteboards 90 x 120 cm, lackierter Stahl, weiß, schwarzer Rahmen
+---
+
+=== DUPLIKATE: DESCRIPTION ===
+Gruppen: 17
+Betroffene Produkte: 37
+Davon sichtbar: 12
+
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+3916918WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, M4, weiß
+3916919WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+3916920WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm,  M4, weiß
+---
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+3916921 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12  mm, 2x M4, schwarz
+3916922 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+3916923 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+---
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+3916921WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+3916922WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+3916923WS | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+---
+TEXT: Magnetsystem mit Gewindebuchse aus Ferrit, Ø 25 × 15 mm, Metallgehäuse. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+38029 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 25 mm, L: 15 mm, Ferrit, Metallgehäuse
+3802901 | VIS=1 | simple | Magnetsystem mit Gewindebuchse, D: 25 mm, L: 15 mm, Ferrit, Metallgehäuse gedreht
+---
+TEXT: Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 16 × 4,5 mm, Bohrung Ø 3,5 mm. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+38150 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 16 mm, d: 3,5 mm, L: 4,5 mm, NdFeB
+38150GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 16 mm, d: 3,5 mm, L: 4,5 mm, NdFeB
+---
+TEXT: Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 20 × 6 mm, Bohrung Ø 4,5 mm. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+38151 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 20 mm, d: 4,5 mm, L: 6 mm, NdFeB
+38151GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 20 mm, d: 4,5 mm, L: 6 mm, NdFeB
+---
+TEXT: Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 25 × 7 mm, Bohrung Ø 4,5 mm. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+38152 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 25 mm, d: 4,5 mm, L: 7 mm, NdFeB
+38152GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 25 mm, d: 4,5 mm, L: 7 mm, NdFeB
+---
+TEXT: Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 32 × 7 mm, Bohrung Ø 5,5 mm. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+38153 | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 32 mm, d: 5,5 mm, L: 7 mm, NdFeB
+38153GS | VIS=1 | simple | Magnetsystem mit Bohrung und 90° Senkung, D: 32 mm, d: 5,5 mm, L: 7 mm, NdFeB
+---
+TEXT: Magnetsystem mit Innengewinde aus Neodym. Jetzt konfigurieren und bestellen.
+SICHTBARE BETEILIGUNG: JA
+38188GP | VIS=4 | configurable | Magnetsystem mit Innengewinde, Neodym
+38458GP | VIS=4 | configurable | Magnetsystem mit Innengewinde, Neodym
+---
+TEXT: Magnetsystem, Passungstoleranz h6 aus Neodym. Jetzt konfigurieren und bestellen.
+SICHTBARE BETEILIGUNG: JA
+38336GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, Neodym
+38500GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, Neodym
+---
+TEXT: Magnetsystem, Passungstoleranz h6 aus Samarium-Cobalt. Jetzt konfigurieren und bestellen.
+SICHTBARE BETEILIGUNG: JA
+38400GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, SmCo
+38475GP | VIS=4 | configurable | Magnetsystem mit Passungstoleranz h6, SmCo
+---
+TEXT: GraviFlex® mit Gewindebuchse, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+SICHTBARE BETEILIGUNG: JA
+39127GP | VIS=4 | configurable | GraviFlex® mit Gewindebuchse, Neodym
+391690xGP | VIS=4 | configurable | GraviFlex® mit Gewindebuchse, Neodym
+---
+TEXT: GraviFlex® mit Innengewinde, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+SICHTBARE BETEILIGUNG: JA
+39135GP | VIS=4 | configurable | GraviFlex® mit Innengewinde, Neodym
+3916001GP | VIS=4 | configurable | GraviFlex® mit Innengewinde, Magnetkern NdFeB
+---
+TEXT: GraviFlex® mit Bohrung und Senkung, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+SICHTBARE BETEILIGUNG: JA
+39172GP | VIS=4 | configurable | GraviFlex® mit Bohrung und 90°-Senkung, Neodym
+39171GP | VIS=4 | configurable | GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+---
+TEXT: Blockmagnet aus Neodym, 10 × 10 × 1,5 mm, N45, vernickelt, selbstklebend. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+3541501 | VIS=1 | simple | Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+3541502 | VIS=1 | simple | Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+---
+TEXT: GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, schwarz. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+3916919 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+3916920 | VIS=1 | simple | GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12  mm, M4, schwarz
+---
+TEXT: Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, 59 × 45 × 8,5 mm, Bohrung Ø 5,5 mm, weiß. Jetzt online bestellen.
+SICHTBARE BETEILIGUNG: NEIN
+3917105WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+3917106WS | VIS=1 | simple | Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+---
+
+=== ORIGINAL-V42-WARNUNGSAUSGABE ===
+============================================================
+ SCHALLENKAMMER SEO PREVIEW V38 - READ ONLY
+============================================================
+Pfad: /home/p-mj5p78/html/staging2/shop-staging
+DB:   mysql_uta6zy
+SICHERHEIT: STAGING2 erkannt.
+MODUS: READ ONLY - KEINE SCHREIBVORGAENGE.
+
+============================================================
+SKU:  1166416
+TYPE: simple
+FAMILIE: ferropad
+NAME: FerroPad® Haftfläche für Magnete, B: 210 mm, H: 297 mm, mit Schaumkleber, haselnussbraun
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+FerroPad® 210×297 haselnussbraun Schaumkleber | B2B Schallenkammer
+TITLE LAENGE: 66
+
+VORSCHLAG DESCRIPTION:
+FerroPad® Haftfläche, 210 × 297 mm, haselnussbraun, Schaumkleber. Jetzt online bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  13615
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 15 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×15 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 15 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13620
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 20 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×20 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 20 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13625
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 25 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×25 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 25 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13630
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 30 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×30 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 30 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13640
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 40 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×40 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 40 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13650
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 50 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×50 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 50 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13660
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 60 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×60 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 60 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  13670
+TYPE: simple
+FAMILIE: schutzstreifen
+NAME: Schutzstreifen für magnetische Etikettenleisten, B: 210 mm, H: 70 mm
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Schutzstreifen für magnetische Etikettenleisten 210×70 | B2B Schallenkammer
+TITLE LAENGE: 75
+
+VORSCHLAG DESCRIPTION:
+Schutzstreifen für magnetische Etikettenleisten, 210 × 70 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  15274102
+TYPE: simple
+FAMILIE: magnettasche
+NAME: Magnettasche transparent, in U-Form geboben, für A4 hoch, mit Ausschnitt
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+
+VORSCHLAG TITLE:
+Magnettasche transparent A4 hoch mit Ausschnitt | B2B Schallenkammer
+TITLE LAENGE: 68
+
+VORSCHLAG DESCRIPTION:
+Magnettasche DIN A4 hoch, transparent, U-Form, mit Ausschnitt. Jetzt online bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  18530
+TYPE: simple
+FAMILIE: wertstrom_magnet
+NAME: Wertstrom-Magnet "Int.Transport (Milkrun), Format: DIN A7 quer
+
+WARNUNGEN:
+ - REVIEW: Anführungszeichen in Quelldaten unausgeglichen
+
+VORSCHLAG TITLE:
+Wertstrom-Magnet Int.Transport (Milkrun) | B2B Schallenkammer
+TITLE LAENGE: 61
+
+VORSCHLAG DESCRIPTION:
+Wertstrom-Magnet Int.Transport (Milkrun), DIN A7 quer. Jetzt online bestellen.
+DESCRIPTION LAENGE: 78
+
+============================================================
+SKU:  38029
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Gewindebuchse, D: 25 mm, L: 15 mm, Ferrit, Metallgehäuse
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem mit Gewindebuchse Ø25×15 | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Gewindebuchse aus Ferrit, Ø 25 × 15 mm, Metallgehäuse. Jetzt online bestellen.
+DESCRIPTION LAENGE: 95
+
+============================================================
+SKU:  38150
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 16 mm, d: 3,5 mm, L: 4,5 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem Senkung Ø16×4,5/3,5 | B2B Schallenkammer
+TITLE LAENGE: 60
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 16 × 4,5 mm, Bohrung Ø 3,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 109
+
+============================================================
+SKU:  38151
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 20 mm, d: 4,5 mm, L: 6 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem Senkung Ø20×6/4,5 | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 20 × 6 mm, Bohrung Ø 4,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  38152
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 25 mm, d: 4,5 mm, L: 7 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem Senkung Ø25×7/4,5 | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 25 × 7 mm, Bohrung Ø 4,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  38153
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 32 mm, d: 5,5 mm, L: 7 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem Senkung Ø32×7/5,5 | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 32 × 7 mm, Bohrung Ø 5,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  39143
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, D: 66m, L: 23,5 mm, M8 x 15, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert | B2B Schallenkammer
+TITLE LAENGE: 42
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, M8 × 15. Jetzt online bestellen.
+DESCRIPTION LAENGE: 68
+
+============================================================
+SKU:  39162F3
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, L: 70 mm, B: 50 mm, H: 13 mm, 2 x D: 5,5 mm, Ferrit
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 70×50 | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Ferrit, 70 × 50 × 13 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 76
+
+============================================================
+SKU:  39162N1
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, M5, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 70×50 | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Innengewinde aus Neodym, 70 × 50 × 13 mm, M5. Jetzt online bestellen.
+DESCRIPTION LAENGE: 97
+
+============================================================
+SKU:  39162N2
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Innengewinde, L: 70 mm, B: 50 mm, H: 13 mm, 2 x M5, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 70×50 | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Innengewinde aus Neodym, 70 × 50 × 13 mm, 2 × M5. Jetzt online bestellen.
+DESCRIPTION LAENGE: 101
+
+============================================================
+SKU:  39162N3
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, L: 70 mm, B: 50 mm, H: 13 mm, 2 x D: 5,5 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 70×50 | B2B Schallenkammer
+TITLE LAENGE: 48
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 70 × 50 × 13 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 76
+
+============================================================
+SKU:  39172
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 43 mm, d: 7,5 mm, L: 6 mm, NdFeB, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 43 × 6 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 105
+
+============================================================
+SKU:  39172WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 43 mm, d: 7,5 mm, L: 6 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 43 × 6 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 102
+
+============================================================
+SKU:  39179
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 88 mm, d: 6,6 mm, L: 8,5 mm, NdFeB, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 88 × 8,5 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  39179WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 88 mm, d: 6,6 mm, L: 8,5 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 88 × 8,5 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 104
+
+============================================================
+SKU:  39185
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 22 mm, d: 4 mm, L: 6 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert | B2B Schallenkammer
+TITLE LAENGE: 42
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 22 × 6 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 72
+
+============================================================
+SKU:  39185WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 22 mm, d: 4 mm, L: 6 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 22 × 6 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 78
+
+============================================================
+SKU:  39186
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 31 mm, d: 6 mm, L: 6 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert | B2B Schallenkammer
+TITLE LAENGE: 42
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 31 × 6 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 72
+
+============================================================
+SKU:  39186WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 31 mmm, d: 6 mm, L: 6 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 65
+
+============================================================
+SKU:  39188
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 66 mm, d: 5,5 mm, L: 8,5 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert | B2B Schallenkammer
+TITLE LAENGE: 42
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 66 × 8,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 74
+
+============================================================
+SKU:  39188WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 66 mm, d: 5,5 mm, L: 8,5 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 66 × 8,5 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  3802901
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Gewindebuchse, D: 25 mm, L: 15 mm, Ferrit, Metallgehäuse gedreht
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Ferrit Magnetsystem Gewindebuchse Ø25 | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Gewindebuchse aus Ferrit, Ø 25 × 15 mm, Metallgehäuse. Jetzt online bestellen.
+DESCRIPTION LAENGE: 95
+
+============================================================
+SKU:  1152001GP
+TYPE: configurable
+FAMILIE: fallback
+NAME: Wolken - Für Gedanken die haften bleiben
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Wolken - Für Gedanken die haften bleiben | B2B Schallenkammer
+TITLE LAENGE: 61
+
+VORSCHLAG DESCRIPTION:
+Wolken - Für Gedanken die haften bleiben. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 76
+
+============================================================
+SKU:  11540GP
+TYPE: configurable
+FAMILIE: fallback
+NAME: Kreis, D: 95 mm
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Kreis Ø95 | B2B Schallenkammer
+TITLE LAENGE: 30
+
+VORSCHLAG DESCRIPTION:
+Kreis, Ø 95 mm. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 50
+
+============================================================
+SKU:  21510GP
+TYPE: configurable
+FAMILIE: fallback
+NAME: Leiste aus weiß lackiertem Stahlblech hält Magnete
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Magnetleiste aus weißem Stahlblech | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Leiste aus weiß lackiertem Stahlblech hält Magnete, weiß. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  38188GP
+TYPE: configurable
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Innengewinde, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem Innengewinde | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Innengewinde aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 76
+
+============================================================
+SKU:  38336GP
+TYPE: configurable
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Passungstoleranz h6, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem h6 | B2B Schallenkammer
+TITLE LAENGE: 43
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem, Passungstoleranz h6 aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  38400GP
+TYPE: configurable
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Passungstoleranz h6, SmCo
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Samarium-Cobalt Magnetsystem h6 | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem, Passungstoleranz h6 aus Samarium-Cobalt. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  38458GP
+TYPE: configurable
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Innengewinde, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem Innengewinde | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Innengewinde aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 76
+
+============================================================
+SKU:  38475GP
+TYPE: configurable
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Passungstoleranz h6, SmCo
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Samarium-Cobalt Magnetsystem h6 | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem, Passungstoleranz h6 aus Samarium-Cobalt. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  38500GP
+TYPE: configurable
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Passungstoleranz h6, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Neodym Magnetsystem h6 | B2B Schallenkammer
+TITLE LAENGE: 43
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem, Passungstoleranz h6 aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  38920GP
+TYPE: configurable
+FAMILIE: fallback
+NAME: Griff mit Gewindezapfen
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Griff mit Gewindezapfen | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+Griff mit Gewindezapfen. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 59
+
+============================================================
+SKU:  39127GP
+TYPE: configurable
+FAMILIE: graviflex
+NAME: GraviFlex® mit Gewindebuchse, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Gewindebuchse | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Gewindebuchse, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  39135GP
+TYPE: configurable
+FAMILIE: graviflex
+NAME: GraviFlex® mit Innengewinde, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Innengewinde | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Innengewinde, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  39172GP
+TYPE: configurable
+FAMILIE: graviflex
+NAME: GraviFlex® mit Bohrung und 90°-Senkung, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Bohrung & Senkung | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Bohrung und Senkung, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 93
+
+============================================================
+SKU:  300GP2
+TYPE: configurable
+FAMILIE: fallback
+NAME: Organisationsmagnet rund
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Organisationsmagnet rund | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+Runder Organisationsmagnet. Verschiedene Ausführungen konfigurieren und bestellen.
+DESCRIPTION LAENGE: 82
+
+============================================================
+SKU:  301GP2
+TYPE: configurable
+FAMILIE: fallback
+NAME: Organisationsmagnet
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Organisationsmagnet | B2B Schallenkammer
+TITLE LAENGE: 40
+
+VORSCHLAG DESCRIPTION:
+Organisationsmagnet. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 55
+
+============================================================
+SKU:  11078GP
+TYPE: configurable
+FAMILIE: ampel
+NAME: Ampeln
+
+WARNUNGEN:
+ - DESCRIPTION sehr kurz
+
+VORSCHLAG TITLE:
+Ampeln | B2B Schallenkammer
+TITLE LAENGE: 27
+
+VORSCHLAG DESCRIPTION:
+Ampeln. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 42
+
+============================================================
+SKU:  11545GP
+TYPE: configurable
+FAMILIE: wendemagnet
+NAME: Wendemagnet "Kreis
+
+WARNUNGEN:
+ - REVIEW: Anführungszeichen in Quelldaten unausgeglichen
+
+VORSCHLAG TITLE:
+Wendemagnet Kreis | B2B Schallenkammer
+TITLE LAENGE: 38
+
+VORSCHLAG DESCRIPTION:
+Wendemagnet Kreis. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 53
+
+============================================================
+SKU:  3541501
+TYPE: simple
+FAMILIE: neodym
+NAME: Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Blockmagnet 10×10×1,5 selbstklebend | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Blockmagnet aus Neodym, 10 × 10 × 1,5 mm, N45, vernickelt, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 97
+
+============================================================
+SKU:  3541502
+TYPE: simple
+FAMILIE: neodym
+NAME: Blockmagnet, L: 10 mm, B: 10 mm, H: 1,5 mm, NdFeB-N45, vernickelt, selbstklebend
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Blockmagnet 10×10×1,5 N45 | B2B Schallenkammer
+TITLE LAENGE: 46
+
+VORSCHLAG DESCRIPTION:
+Blockmagnet aus Neodym, 10 × 10 × 1,5 mm, N45, vernickelt, selbstklebend. Jetzt online bestellen.
+DESCRIPTION LAENGE: 97
+
+============================================================
+SKU:  3917212
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 12 mm, d: 3,4 mm, L: 7 mm, NdFeB, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 12 × 7 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 105
+
+============================================================
+SKU:  3917212WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, Bohrung und 90° Senkung, D: 12 mm, d: 3,4 mm, L: 7 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, Ø 12 × 7 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 102
+
+============================================================
+SKU:  3918518
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 18 mm, d: 3 mm, L: 6 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert | B2B Schallenkammer
+TITLE LAENGE: 42
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 18 × 6 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 72
+
+============================================================
+SKU:  3918518WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 18 mm, d: 3 mm, L: 6 mm, NdFeB, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 18 × 6 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 78
+
+============================================================
+SKU:  3918557
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 57 mm, d: 8 mm, L: 7,6 mm, NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert | B2B Schallenkammer
+TITLE LAENGE: 42
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 57 × 7,6 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 74
+
+============================================================
+SKU:  3918557WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung, D: 57 mm, d: 8 mm, L: 7,6 mm, NdFeB,weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 57 × 7,6 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 80
+
+============================================================
+SKU:  38151GS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 20 mm, d: 4,5 mm, L: 6 mm, NdFeB
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem mit Bohrung und 90° Senkung Ø20×6 | B2B Schallenkammer
+TITLE LAENGE: 67
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 20 × 6 mm, Bohrung Ø 4,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  38152GS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 25 mm, d: 4,5 mm, L: 7 mm, NdFeB
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem mit Bohrung und 90° Senkung Ø25×7 | B2B Schallenkammer
+TITLE LAENGE: 67
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 25 × 7 mm, Bohrung Ø 4,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  38150GS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 16 mm, d: 3,5 mm, L: 4,5 mm, NdFeB
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem mit Bohrung und 90° Senkung Ø16×4,5 | B2B Schallenkammer
+TITLE LAENGE: 69
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 16 × 4,5 mm, Bohrung Ø 3,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 109
+
+============================================================
+SKU:  38153GS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem mit Bohrung und 90° Senkung, D: 32 mm, d: 5,5 mm, L: 7 mm, NdFeB
+
+WARNUNGEN:
+ - TITLE > 65 Zeichen
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem mit Bohrung und 90° Senkung Ø32×7 | B2B Schallenkammer
+TITLE LAENGE: 67
+
+VORSCHLAG DESCRIPTION:
+Magnetsystem mit Bohrung und 90°-Senkung aus Neodym, Ø 32 × 7 mm, Bohrung Ø 5,5 mm. Jetzt online bestellen.
+DESCRIPTION LAENGE: 107
+
+============================================================
+SKU:  3916900
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, M5, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 14,7 mm, M5, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  3916910
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, M6, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, M6, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 90
+
+============================================================
+SKU:  3916913
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, 2 × M6, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 94
+
+============================================================
+SKU:  3916901
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, M5, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 14,7 mm, M5, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  3916901WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, M5, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 14,7 mm, M5, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916900WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, M5, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 14,7 mm, M5, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916903WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 59 mm, B: 45 mm, H: 14,7 mm, 2 x M5, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 14,7 mm, 2 × M5, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916910WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, M6, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, M6, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  3916911
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, M8, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, M8, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 90
+
+============================================================
+SKU:  3916911WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, M8, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, M8, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  3916914
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 56
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, 2 × M6, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 94
+
+============================================================
+SKU:  3916914WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 74 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 8,5 mm, 2 × M6, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  3916904WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 74 mm, B: 45 mm, H: 14,7 mm, 2 x M5, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 74×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 74 × 45 × 14,7 mm, 2 × M5, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916913WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 59 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 59×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 53
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 59 × 45 × 8,5 mm, 2 × M6, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  3916902
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, M6, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 57
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 14,7 mm, M6, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916912
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, M8, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 57
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, M8, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 91
+
+============================================================
+SKU:  3916915
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, 2 x M6, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 schwarz | B2B Schallenkammer
+TITLE LAENGE: 57
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, 2 × M6, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 95
+
+============================================================
+SKU:  3916902WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, M6, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 14,7 mm, M6, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  3916905WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 110 mm, B: 45 mm, H: 14,7 mm, 2 x M6, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 14,7 mm, 2 × M6, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 93
+
+============================================================
+SKU:  3916912WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, M8, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, M8, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916915WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 110 mm, B: 45 mm, H: 8,5 mm, 2 x M6, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 110×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 54
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 110 × 45 × 8,5 mm, 2 × M6, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  1287850GP
+TYPE: configurable
+FAMILIE: fallback
+NAME: Smileys - lachend, neutral und ärgerlich
+
+WARNUNGEN:
+ - UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+VORSCHLAG TITLE:
+Smileys - lachend | B2B Schallenkammer
+TITLE LAENGE: 38
+
+VORSCHLAG DESCRIPTION:
+Smileys - lachend. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 53
+
+============================================================
+SKU:  391690xGP
+TYPE: configurable
+FAMILIE: graviflex
+NAME: GraviFlex® mit Gewindebuchse, Neodym
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Gewindebuchse | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Gewindebuchse, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  3916918
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Außengewinde, L: 35 mm, B: 22,5 mm, H: 8,5 mm, M4, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 35×22,5 schwarz | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 35 × 22,5 × 8,5 mm, M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916918WS
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, M4, weiß
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® rechteckig M4 | B2B Schallenkammer
+TITLE LAENGE: 45
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  3916919
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® rechteckig schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916919WS
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® rechteckig weiß | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  3916920
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde M4 | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916920WS
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde M4 | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 85
+
+============================================================
+SKU:  3916921
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2x M4, schwarz
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+TITLE LAENGE: 47
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916921WS
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  3916922
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916922WS
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  3916923
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916923WS
+TYPE: simple
+FAMILIE: graviflex
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Außengewinde 2×M4 | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Außengewinde, Magnetkern aus Neodym, 2 × M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 89
+
+============================================================
+SKU:  3916906WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 35×22,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 35 × 22,5 × 11 mm, M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916907WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 55×22,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 55 × 22,5 mm, M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 83
+
+============================================================
+SKU:  3916908WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 75×22,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 75 × 22,5 × 11 mm, M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 88
+
+============================================================
+SKU:  3916909
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 35×22,5 schwarz | B2B Schallenkammer
+TITLE LAENGE: 58
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 35 × 22,5 × 11 mm, 2 × M4, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 95
+
+============================================================
+SKU:  3916909WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 35×22,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 35 × 22,5 mm, 2 × M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  3916916WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 55×22,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 55 × 22,5 mm, 2 × M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 87
+
+============================================================
+SKU:  3916917WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert 75×22,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 55
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, 75 × 22,5 × 11 mm, 2 × M4, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 92
+
+============================================================
+SKU:  3916001GP
+TYPE: configurable
+FAMILIE: graviflex
+NAME: GraviFlex® mit Innengewinde, Magnetkern NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Innengewinde | B2B Schallenkammer
+TITLE LAENGE: 44
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Innengewinde, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 86
+
+============================================================
+SKU:  39171GP
+TYPE: configurable
+FAMILIE: graviflex
+NAME: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+GraviFlex® Bohrung & Senkung | B2B Schallenkammer
+TITLE LAENGE: 49
+
+VORSCHLAG DESCRIPTION:
+GraviFlex® mit Bohrung und Senkung, Magnetkern aus Neodym. Jetzt konfigurieren und bestellen.
+DESCRIPTION LAENGE: 93
+
+============================================================
+SKU:  3917105WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem Senkung 59×45 Ø5,5 weiß | B2B Schallenkammer
+TITLE LAENGE: 57
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, 59 × 45 × 8,5 mm, Bohrung Ø 5,5 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 125
+
+============================================================
+SKU:  3917106WS
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Bohrung und Senkung, L: 59 mm, B: 45 mm, H: 8,5 mm, Ø 5,5, weiß
+
+WARNUNGEN:
+ - Doppelter DESCRIPTION-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem Senkung 59×45 weiß | B2B Schallenkammer
+TITLE LAENGE: 52
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem mit Bohrung und Senkung aus Neodym, 59 × 45 × 8,5 mm, Bohrung Ø 5,5 mm, weiß. Jetzt online bestellen.
+DESCRIPTION LAENGE: 125
+
+============================================================
+SKU:  3915118
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 18 mm, H: 13 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 18 × 13 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 82
+
+============================================================
+SKU:  3915122
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 22 mm, H: 16 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 22 × 16 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 82
+
+============================================================
+SKU:  3915131
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 31 mm, H: 16 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 31 × 16 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 82
+
+============================================================
+SKU:  3915143
+TYPE: simple
+FAMILIE: magnetsystem
+NAME: Magnetsystem gummiert, mit Ösen für Kabelbinder D: 43 mm, H: 16 mm, schwarz
+
+WARNUNGEN:
+ - Doppelter TITLE-Vorschlag
+
+VORSCHLAG TITLE:
+Magnetsystem gummiert schwarz | B2B Schallenkammer
+TITLE LAENGE: 50
+
+VORSCHLAG DESCRIPTION:
+Gummiertes Magnetsystem aus Neodym, Ø 43 × 16 mm, schwarz. Jetzt online bestellen.
+DESCRIPTION LAENGE: 82
+
+
+============================================================
+ ZUSAMMENFASSUNG V32
+============================================================
+Aktive Produkte geprüft: 2163
+Produkte mit Warnungen: 111
+Produkte ohne Warnungen: 2052
+
+WARNUNGEN NACH TYP:
+TITLE > 65 Zeichen                                            : 14
+DESCRIPTION > 160 Zeichen                                     : 0
+DESCRIPTION sehr kurz                                         : 1
+UNBEKANNTE PRODUKTFAMILIE / FALLBACK                          : 7
+REVIEW: Anführungszeichen in Quelldaten unausgeglichen       : 2
+B2B-Suffix fehlt                                              : 0
+Doppelter TITLE-Vorschlag                                     : 73
+Doppelter DESCRIPTION-Vorschlag                               : 37
+
+FAMILIEN IM KOMPLETTTEST:
+ablagewinkel                    : 1
+alnico                          : 46
+ampel                           : 5
+aufbewahrungsbox                : 1
+beschriftungsbogen              : 11
+c_profil                        : 1
+dekorationsmagnet               : 22
+drehtafel                       : 17
+einsteckhuelle                  : 7
+fallback                        : 7
+ferrit                          : 189
+ferro_smiley                    : 3
+ferropad                        : 87
+graviflex                       : 75
+haftnotiz                       : 20
+ideenspeicher                   : 2
+klemmschiene                    : 11
+knieschutz                      : 1
+kombiboard                      : 2
+kunststoffgriff                 : 3
+kvp_erfolgsausweis              : 1
+lasthebemagnet                  : 12
+magnetband                      : 32
+magnetetiketten                 : 2
+magnetfilterstab                : 46
+magnetfolie                     : 398
+magnetgummi                     : 17
+magnetpapier                    : 3
+magnetpfeil                     : 11
+magnetplaettchen                : 5
+magnetpunkte                    : 5
+magnetschild                    : 1
+magnetsymbol                    : 41
+magnetsystem                    : 462
+magnettasche                    : 45
+magnetwrite                     : 1
+metallband                      : 3
+metallklammer                   : 7
+metallleiste                    : 2
+metallscheibe                   : 19
+neodym                          : 290
+polanzeiger                     : 2
+polpruefer                      : 1
+profilmagnet                    : 10
+prospektbox                     : 24
+register                        : 1
+reinigungszubehoer              : 3
+schutzstreifen                  : 16
+sensorfolie                     : 3
+sherpa                          : 17
+smco                            : 30
+stifte_set                      : 1
+stifthalter                     : 2
+todo_board                      : 3
+wendemagnet                     : 21
+werkzeughalter                  : 3
+wertstrom_magnet                : 30
+whiteboard                      : 77
+wohlfuehlbarometer              : 2
+work_board                      : 3
+
+============================================================
+FERTIG.
+READ ONLY: Keine Magento-Daten verändert.
+

@@ -1,0 +1,6 @@
+<?php
+// Template for Magento\Framework\View\Element\Html\Link element to remove <li> wrapper
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+
+<a <?= /* @noEscape */ $this->getLinkAttributes() ?>><?= $escaper->escapeHtml($this->getLabel()) ?></a>

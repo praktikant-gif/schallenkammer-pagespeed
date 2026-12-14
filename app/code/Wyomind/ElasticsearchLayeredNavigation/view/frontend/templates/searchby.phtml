@@ -1,0 +1,34 @@
+<?php
+
+// RESULTS
+$frontendHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend');
+$result = $frontendHelper->getResult($block->getType());
+// LABELS
+
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+$storeId = $dataHelper->getCurrentStoreId();
+$labels = $configHelper->getLabels($storeId);
+
+// CUSTOM THEME
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+$themeClass = "";
+$theme = ['model' => $themeHelper->getThemeModel()];
+if (stripos($theme['model'], "infortis") !== false) {
+    $themeClass = "ultimo";
+}
+
+
+?>
+<div class="eln-layer-title-section sidebar-main <?= $themeClass ?>">
+    <div class="wyomind-bg-secondary" style="height: 50px;">
+        <span class="eln-layer-title"><?= $labels['search_by'] ?></span>
+        <?php if ($configHelper->isBreadcrumbEnabled($block->getType(), "top")) : ?>
+            <a class="eln-layer-clear-all clear <?php if (empty($result['selectedFilters'])) :
+?>hidden<?php
+endif; ?>"
+               href="#"><?= $labels['clear_all'] ?>
+            </a>
+        <?php endif; ?>
+    </div>
+</div>

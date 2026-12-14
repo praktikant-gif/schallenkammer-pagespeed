@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+
+    <body>
+        <referenceBlock name="authentication-popup">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="authenticationPopup" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="magecomp_hcaptcha" xsi:type="array">
+                                    <item name="component" xsi:type="string">Magecomp_Hcaptcha/js/Hcaptcha</item>
+                                    <item name="displayArea" xsi:type="string">additional-login-form-fields</item>
+                                    <item name="configSource" xsi:type="string">checkoutConfig</item>
+                                    <item name="hCaptchaId" xsi:type="string">magecomp-hcaptcha-popup-login</item>
+                                    <item name="zone" xsi:type="string">login</item>
+                                    <item name="badge" xsi:type="string">inline</item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="footer">
+            <block class="Magecomp\Hcaptcha\Block\Frontend\Hcaptcha"
+                   name="magecomp-hcaptcha-newsletter"
+                   after="-"
+                   template="Magecomp_Hcaptcha::magecomp_hcaptcha_newsletter.phtml">
+                <arguments>
+                    <argument name="jsLayout" xsi:type="array">
+                        <item name="components" xsi:type="array">
+                            <item name="magecomp-hcaptcha" xsi:type="array">
+                                <item name="component" xsi:type="string">Magecomp_Hcaptcha/js/Hcaptcha</item>
+                                <item name="hCaptchaId" xsi:type="string">magecomp-hcaptcha-newsletter</item>
+                                <item name="zone" xsi:type="string">newsletter</item>
+                                <item name="badge" xsi:type="string">bottomright</item>
+                                <item name="settings" xsi:type="array">
+                                    <item name="size" xsi:type="string">invisible</item>
+                                </item>
+                            </item>
+                        </item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

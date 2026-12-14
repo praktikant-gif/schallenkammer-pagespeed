@@ -1,0 +1,198 @@
+<?php
+/**
+ * Copyright © 2019 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+$storeId = $dataHelper->getCurrentStoreId();
+$labels = $configHelper->getLabels($storeId);
+$breadcrumbOnTop = $configHelper->isBreadcrumbEnabledTop($block->getType(), $storeId);
+$mergeValues = $configHelper->isMergeValuesEnabled($block->getType(), $storeId)
+?>
+
+<?php //if ($configHelper->isBreadcrumbEnabled($block->getType())) : ?>
+
+    <?php
+    // CUSTOM THEME
+    $themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+    $themeClass = "";
+    $theme = ['model' => $themeHelper->getThemeModel()];
+    if (stripos($theme['model'], "infortis") !== false) :
+        $themeClass = "ultimo";
+    endif;
+
+    ?>
+    <script id="eln-product-breadcrumb-filter-template" type="text/x-magento-template">
+        <% if (!_.isEmpty(filters)) { %>
+        <ol class="items">
+            <% _.each(filters, function(filter, key) { %>
+            <% if (key == "final_price") { %>
+            <li class="item wyomind-primary-bgcolor">
+                        <span class="filter-label">
+                            <a href="#" attribute-code="<%= key %>" class="remove-after">
+                                <?php echo __("Price"); ?>
+                            </a>
+                        </span>
+                <span class="filters">
+                            <span class="filter-value">
+                                <a href="#" attribute-code="<%= key %>" class="remove-after">
+                                    <%= _.getFormattedPrice(filter.values.min) %>-<%= _.getFormattedPrice(filter.values.max) %>
+                                </a>
+                            </span>
+                        </span>
+                <a class="action remove" href="#" attribute-code="<%= key %>"
+                   title="<?= __("Remove Price") ?> <%= filter.values.min %>-<%= filter.values.max %>">
+                    <span>Remove Price</span>
+                </a>
+            </li>
+            <% } else { %>
+            <% if (key == "rating") { %>
+            <?php if ($breadcrumbOnTop || $mergeValues) : ?>
+            <li class="item wyomind-primary-bgcolor">
+                            <span class="filter-label">
+                                <a href="#" attribute-code="<%= key %>" class="remove-after">
+                                <?php echo __("Rating"); ?>
+                                </a>
+                            </span>
+                <span class="filters">
+                                <% _.each(filter.values, function(label, id) { %>
+                                    <% id = id.replace('_','-'); %>
+                                    <% if (id != -1) { %>
+                                        <span class="filter-value">
+                                            <a href="#" attribute-code="<%= key %>" option-id="<%= id %>" option-label="<%= id %>"
+                                               class="remove-after-and-others">
+                                                <div title="<%= id %> & up"
+                                                     style="float: none;max-width: 100%;width: 100%; display:inline">
+                                                    <div class="product-reviews-summary short"
+                                                         style="display:inline-block">
+                                                        <div class="rating-summary">
+                                                            <span class="label"><span>Rating:</span></span>
+                                                            <div class="rating-result" title="<%= id %>%">
+                                                                <span style="width:<%= id %>%"><span><%= id %>%</span></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </span>
+                                    <% } else { %>
+                                        <span class="filter-value">
+                                            <a href="#" attribute-code="<%= key %>" option-id="<%= id %>"  option-label="<%= id %>"
+                                               class="remove-after-and-others">
+                                            <?php echo __("No rating"); ?>
+                                            </a>
+                                        </span>
+                                    <% } %>
+                                <% }) %>
+                            </span>
+                <a class="action remove" href="#" attribute-code="<%= key %>"
+                   title="Remove <?php echo __("Rating"); ?>">
+                    <span>Remove <?php echo __("Rating"); ?></span>
+                </a>
+            </li>
+            <?php else : ?>
+                <% _.each(filter.values, function(label, id) { %>
+                <li class="item wyomind-primary-bgcolor">
+                    <span class="filter-label">
+                        <a href="#" attribute-code="<%= key %>" class="remove"  option-id="<%= id %>"  option-label="<%= id %>">
+                        <?php echo __("Rating"); ?>
+                        </a>
+                    </span>
+                        <span class="filters">
+                            <% id = id.replace('_','-'); %>
+                            <% if (id != -1) { %>
+                                <span class="filter-value">
+                                    <a href="#" attribute-code="<%= key %>" option-id="<%= id %>" option-label="<%= id %>"
+                                       class="remove">
+                                        <div title="<%= id %> & up"
+                                             style="float: none;max-width: 100%;width: 100%; display:inline">
+                                            <div class="product-reviews-summary short"
+                                                 style="display:inline-block">
+                                                <div class="rating-summary">
+                                                    <span class="label"><span>Rating:</span></span>
+                                                    <div class="rating-result" title="<%= id %>%">
+                                                        <span style="width:<%= id %>%"><span><%= id %>%</span></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </span>
+                            <% } else { %>
+                                <span class="filter-value">
+                                    <a href="#" attribute-code="<%= key %>" option-id="<%= id %>"  option-label="<%= id %>"
+                                       class="remove">
+                                    <?php echo __("No rating"); ?>
+                                    </a>
+                                </span>
+                            <% } %>
+                    </span>
+                    <a class="action remove" href="#" attribute-code="<%= key %>"  option-id="<%= id %>"  option-label="<%= id %>"
+                       title="Remove <?php echo __("Rating"); ?>">
+                        <span>Remove <?php echo __("Rating"); ?></span>
+                    </a>
+                </li>
+                <% }) %>
+            <?php endif; ?>
+            <% } else { %>
+            <% if (typeof filter.label != "undefined") { %>
+            <?php if ($breadcrumbOnTop || $mergeValues) : ?>
+                <li class="item wyomind-primary-bgcolor">
+                                <span class="filter-label">
+                                    <a href="#" attribute-code="<%= key %>" class="remove-after">
+                                        <%= filter.label %>
+                                    </a>
+                                </span>
+                    <span class="filters">
+                                    <% _.each(filter.values, function(label, id) { %>
+                                     <% var enclose = '"'; if (label.includes('"')) { enclose = "'"; } %>
+                                        <span class="filter-value">
+                                            <a href="#" attribute-code="<%= key %>" option-id="<%= id %>" option-label=<%= enclose+label+enclose %>
+                                               class="remove-after-and-others">
+                                                <%= label %>
+                                            </a>
+                                        </span>
+                                    <% }) %>
+                                </span>
+                    <a class="action remove" href="#" attribute-code="<%= key %>"
+                       title="Remove <%= filter.label %>">
+                        <span>Remove <%= filter.label %></span>
+                    </a>
+                </li>
+            <?php else : ?>
+                <% _.each(filter.values, function(label, id) { %>
+                <% var enclose = '"'; if (label.includes('"')) { enclose = "'"; } %>
+                <li class="item wyomind-primary-bgcolor">
+                                <span class="filter-label">
+                                    <a href="#" attribute-code="<%= key %>" option-id="<%= id %>" option-label=<%= enclose+label+enclose %> class="remove">
+                                        <%= filter.label %>
+                                    </a>
+                                </span>
+                    <span class="filters">
+                                        <span class="filter-value">
+                                            <a href="#" attribute-code="<%= key %>" option-id="<%= id %>" option-label=<%= enclose+label+enclose %>
+                                               class="remove">
+                                                <%= label %>
+                                            </a>
+                                        </span>
+                                </span>
+                    <a class="action remove" href="#" attribute-code="<%= key %>" option-id="<%= id %>" option-label=<%= enclose+label+enclose %>
+                        title="Remove <%= filter.label %>">
+                        <span>Remove <%= filter.label %></span>
+                    </a>
+                </li>
+                <% }) %>
+            <?php endif; ?>
+            <% } %>
+            <% } %>
+            <% } %>
+            <% }) %>
+        </ol>
+        <div class="block-actions filter-actions">
+            <a class="action filter-clear clear" href="#"><?= $labels['clear_all'] ?></a>
+        </div>
+        <% } %>
+    </script>
+
+<?php //endif; ?>

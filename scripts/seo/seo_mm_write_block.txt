@@ -1,0 +1,35 @@
+    $update=$db->prepare(
+        "UPDATE `$table` SET value=?
+         WHERE value_id=? AND entity_id=? AND store_id=?
+         AND attribute_id=84 AND value=?"
+    );
+
+    foreach($rows as $r) {
+        $update->execute([
+            $r[5],(int)$r[2],(int)$r[1],(int)$r[3],$r[4]
+        ]);
+
+        if($update->rowCount()!==1)
+            throw new RuntimeException("Update fehlgeschlagen: ".$r[0]);
+    }
+
+    $record=[
+        'database'=>'mysql_uta6zy',
+        'csv_sha256'=>$hash,
+        'count'=>3169,
+        'status'=>'committed'
+    ];
+
+    $json=json_encode($record,JSON_THROW_ON_ERROR);
+    $fh=fopen($manifest,'x');
+    if(!$fh) throw new RuntimeException("Manifest nicht erstellbar");
+
+    if(fwrite($fh,$json)!==strlen($json) || !fflush($fh)) {
+        fclose($fh);
+        throw new RuntimeException("Manifest unvollstaendig");
+    }
+    fclose($fh);
+
+    $db->commit();
+    echo "MM-KORREKTUR ERFOLGREICH: 3169\n";
+    echo "Protokoll: $manifest\n";

@@ -1,0 +1,66 @@
+<div id="contact-popup-modal" style="display:none;">
+    <?php echo $this->getLayout()
+        ->createBlock('Magento\Cms\Block\Block')
+        ->setBlockId('contact_us_modal_popup')
+        ->toHtml();
+    ?>
+    <div class="modal-footer" hidden="true"></div>
+</div>
+
+<script>
+    require(['jquery', 'domReady!'], function ($) {
+        var $contactModal = $('#contact-popup-modal'),
+            modalReady = false,
+            modalLoading = false;
+
+        if (!$contactModal.length) {
+            return;
+        }
+
+        $('#action-contact').on('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (modalReady) {
+                $contactModal.modal('openModal');
+                return;
+            }
+
+            if (modalLoading) {
+                return;
+            }
+
+            var fallbackUrl = this.href;
+            modalLoading = true;
+
+            require(['Magento_Ui/js/modal/modal'], function (modal) {
+                modal({
+                    type: 'popup',
+                    responsive: true,
+                    innerScroll: true,
+                    buttons: [],
+                    opened: function () {
+                        var $popup = $contactModal.closest('.modal-popup');
+
+                        $popup.find('.modal-footer').hide();
+                        requestAnimationFrame(function () {
+                            $popup.find('.modal-content, .modal-inner-wrap').each(function () {
+                                this.scrollTop = 0;
+                            });
+                        });
+                    }
+                }, $contactModal);
+
+                modalReady = true;
+                modalLoading = false;
+                $contactModal.modal('openModal');
+            }, function () {
+                modalLoading = false;
+                window.location.assign(fallbackUrl);
+            });
+        });
+    });
+</script>

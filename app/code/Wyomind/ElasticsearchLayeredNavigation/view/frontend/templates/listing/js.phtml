@@ -1,0 +1,373 @@
+<?php
+
+/** @var \Wyomind\ElasticsearchCore\Helper\Data $dataHelper */
+
+use Wyomind\ElasticsearchLayeredNavigation\Helper\Config;
+
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+/** @var \Wyomind\ElasticsearchCore\Helper\Currency $currencyHelper */
+$currencyHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Currency');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Category $categoryHelper */
+$categoryHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Category');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Config $configHelper */
+$configHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Config');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Toolbar $toolbarHelper */
+$toolbarHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Toolbar');
+/** @var \Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend $frontendHelper */
+$frontendHelper = $this->helper('Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend');
+/** @var \Wyomind\ElasticsearchCore\Helper\Tax $taxHelper */
+$taxHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Tax');
+/** @var \Wyomind\ElasticsearchCore\Helper\Theme $themeHelper */
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+/** @var \Wyomind\Framework\Helper\Module $framework */
+$framework = $this->helper('Wyomind\Framework\Helper\Module');
+
+$themeModel = $themeHelper->getThemeModel();
+
+
+$elasticsearchUrl = $this->getUrl("elasticsearch/result/index");
+
+
+$storeId = $dataHelper->getCurrentStoreId();
+$storeCode = $dataHelper->getCurrentStoreCode();
+
+$searchTerm = "";
+
+$params = $frontendHelper->getParams();
+if (isset($params['q']) && $params['q'] !== null) {
+    $searchTerm = $params['q'];
+}
+$currentMode = $toolbarHelper->getCurrentMode();
+
+
+$currentOrder = $toolbarHelper->getCurrentOrder($block->getType());
+$currentDirection = $toolbarHelper->getCurrentDirection($block->getType());
+
+
+$perPageDefaultValue = $toolbarHelper->getPerPageDefaultValue();
+$currentPerPage = $toolbarHelper->getCurrentPerPage();
+
+$urlsEnableAttributeCode = $configHelper->getUrlEnableAttributeCodes($storeId);
+$urlsUseAttributeLabel = $configHelper->getAttributeIdentifier() == Config::LABEL;
+$filterableAttributes = $configHelper->getFilterableAttributesJson($block->getType(), $storeId, $categoryHelper->getCurrentCategory());
+$isInfiniteScrollEnabled = $configHelper->isInfiniteScrollEnabled($block->getType(), $storeId);
+$infiniteScrollStep = $configHelper->getInfiniteScrollStep($block->getType(), $storeId);
+$isInfiniteScrollAutomatic = $configHelper->isInfiniteScrollAutomatic($block->getType(), $storeId);
+$infiniteScrollOffset = $configHelper->getInfiniteScrollOffset($block->getType(), $storeId);
+$isAutoRefreshEnabled = $configHelper->isAutoRefreshEnabled($storeId);
+$isAjaxCartEnabled = $configHelper->isAjaxCartEnabled($block->getType(), $storeId);
+$isAddToCompareEnabled = $configHelper->isAddToCompareEnabled($block->getType(), $storeId);
+$isHighlightEnabled = $configHelper->isHighlightEnabled($storeId);
+$isLayerHideOneValue = $configHelper->isLayerHideOneValue($block->getType(), $storeId);
+$isLayerUpdateEnabled = $configHelper->isLayerUpdateEnabled($block->getType(), $storeId);
+if ($isLayerUpdateEnabled) {
+    $layerUpdateMethod = $configHelper->getLayerUpdateMethod($block->getType(), $storeId);
+} else {
+    $layerUpdateMethod = -1;
+}
+$updateSearchTerm = $configHelper->getUpdateSearchTerm($storeId);
+$layerUpdateSorting = $configHelper->getLayerUpdateSorting($block->getType(), $storeId);
+$isStickyLayerEnabled = $configHelper->isStickyLayerEnabled($block->getType(), $storeId);
+
+$labels = $configHelper->getLabels($storeId);
+
+$displayInputBoxesForPriceFilter = $configHelper->displayInputBoxesForPriceFilter($block->getType(), $storeId);
+$edd = $framework->moduleIsEnabled("Wyomind_EstimatedDeliveryDate") && $framework->getStoreConfig("estimateddeliverydate/common/enabled", $storeId);
+
+
+$eaConfig = json_encode($configHelper->getEaConfig($storeId));
+
+$size = $isInfiniteScrollEnabled ? $infiniteScrollStep : $currentPerPage;
+
+// CUSTOM THEME
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+$themeClass = "";
+$theme = ['model' => $themeHelper->getThemeModel()];
+if (stripos($theme['model'], "infortis") !== false) {
+    $themeClass = "ultimo";
+    $ultimo = $this->helper('Infortis\Base\Helper\Data');
+    $theme['config'] = $ultimo->getCfgGroup('category_grid');
+}
+
+$result = $frontendHelper->getResult($block->getType());
+
+if (isset($result['customerGroupId'])) {
+    $customerGroupId = $result['customerGroupId'];
+} else {
+    $customerGroupId = 0;
+}
+$currentCategory = $categoryHelper->getCurrentCategoryId();
+
+
+$configurableIndex = [];
+$configurableImages = [];
+$optionsPrices = [];
+$optionsSalable = [];
+foreach ($result['products'] as $product) :
+    if (isset($product['configurable_index'])) :
+        $configurableIndex[$product['id']] = $product['configurable_index'];
+        $configurableImages[$product['id']] = $product['configurable_images'];
+    endif;
+endforeach;
+
+?>
+
+<script>
+    require(['jquery', 'underscore', 'Magento_Catalog/js/price-utils', 'mage/cookies', 'wyoeln', 'truncate'], function ($, _, utils, cookie, wyoeln, truncate) {
+        'use strict';
+
+        _.mixin({
+            getFormattedPrice: function (price, productTaxClassId) {
+                return _.formatPrice(_.calculateTax(_.convertPrice(price), productTaxClassId));
+            },
+            formatPrice: function (price) {
+                var priceFormat = <?= /* @noEscape */ $this->helper('Magento\Tax\Helper\Data')->getPriceFormat($block->getStore()); ?>;
+
+                return utils.formatPrice(price, priceFormat);
+            },
+            calculateTax: function (price, productTaxClassId) {
+                return price;
+                var needPriceConversion = <?= $block->escapeHtml($taxHelper->needPriceConversion() ? 'true' : 'false') ?>;
+                var taxRates = <?= /* @noEscape */ json_encode($taxHelper->getRates()) ?>;
+
+                if (!needPriceConversion || !taxRates[productTaxClassId]) {
+                    return price;
+                }
+
+                var rate = taxRates[productTaxClassId] / 100;
+                var priceIncludesTax = <?= $block->escapeHtml($taxHelper->priceIncludesTax() ? 'true' : 'false') ?>;
+
+                if (priceIncludesTax) {
+                    return price / (1 + rate);
+                }
+
+                return price + price * rate;
+            },
+            convertPrice: function (price) {
+                var rate = <?= /* @noEscape */ $currencyHelper->getCurrentCurrencyRate()?>;
+
+                return price * rate;
+            },
+            getCookie: function (cname) {
+                var name = cname + "=";
+                var decodedCookie = decodeURIComponent(document.cookie);
+                var ca = decodedCookie.split(';');
+                for (var i = 0; i < ca.length; i++) {
+                    var c = ca[i];
+                    while (c.charAt(0) == ' ') {
+                        c = c.substring(1);
+                    }
+                    if (c.indexOf(name) == 0) {
+                        return c.substring(name.length, c.length);
+                    }
+                }
+                return "";
+            },
+            createFilterUrl: function (attributeCode, optionLabel) {
+                var url = "";
+                if (wyoeln.search.term != "") {
+                    url = "/catalogsearch/result/" + wyoeln.search.term + "/" + wyoeln.encodeFilters(wyoeln.filtersLabels, {
+                        "attributeCode": attributeCode,
+                        "optionLabel": optionLabel
+                    });
+                } else {
+                    url = wyoeln.search.categoryUrl.replace('<?= $block->escapeUrl($configHelper->getSEOCategoryUrlSuffix($storeId)) ?>', '') + "/" + wyoeln.encodeFilters(wyoeln.filtersLabels, {
+                        "attributeCode": attributeCode,
+                        "optionLabel": optionLabel
+                    }) + '<?= $block->escapeUrl($configHelper->getSEOCategoryUrlSuffix($storeId)) ?>';
+                }
+
+                return url;
+            },
+            createFilterUrlMinus: function (attributeCode, optionLabel) {
+                var url = "";
+                if (wyoeln.search.term != "") {
+                    url = "/catalogsearch/result/" + wyoeln.search.term + "/" + wyoeln.encodeFiltersMinus(wyoeln.filtersLabels, {
+                        "attributeCode": attributeCode,
+                        "optionLabel": optionLabel
+                    });
+                } else {
+                    url = wyoeln.search.categoryUrl.replace('<?= $block->escapeUrl($configHelper->getSEOCategoryUrlSuffix($storeId)) ?>', '') + "/" + wyoeln.encodeFiltersMinus(wyoeln.filtersLabels, {
+                        "attributeCode": attributeCode,
+                        "optionLabel": optionLabel
+                    }) + '<?= $block->escapeUrl($configHelper->getSEOCategoryUrlSuffix($storeId)) ?>';
+                }
+                return url;
+            },
+            formatFilter: function (optionLabel) {
+                return optionLabel.toLowerCase()
+                    .replace(new RegExp(/\//g),'')
+                    .replace(new RegExp(/&/g),'')
+                    .replace(new RegExp(/%/g),'')
+                    .replace(new RegExp(/"/g),'_')
+                    .replace(new RegExp(/#/g),'_')
+                    .replace(new RegExp(/-/g), '_')
+                    .replace(new RegExp(/ +/g),'_');
+            }
+        });
+
+
+        <?php if ($isInfiniteScrollEnabled && (count($result['products']) < (int)$infiniteScrollStep || ($result['amount']['total'] === ($result['amount']['current'] * $result['amount']['size'])))) : ?>
+            wyoeln.infiniteScrollNoMoreProduct = true;
+            $("#eln-infinite-scroll-end").addClass('active');
+            $('#eln-manual-infinite-scroll').addClass('hidden');
+        <?php endif; ?>
+
+
+        wyoeln.config = {
+            elasticsearchUrl: "<?= $block->escapeUrl($elasticsearchUrl) ?>",
+            storeCode: "<?= $block->escapeHtml($storeCode) ?>",
+            filterableAttributes: <?= /* @noEscape */ $filterableAttributes ?>,
+            infiniteScroll: {
+                enabled: <?= $isInfiniteScrollEnabled ? 'true' : 'false' ?>,
+                automatic: <?= $isInfiniteScrollAutomatic ? 'true' : 'false' ?>,
+                offset: '<?= $block->escapeHtml($infiniteScrollOffset) ?>'
+            },
+            displayInputBoxesForPriceFilter: <?= $displayInputBoxesForPriceFilter ? 'true' : 'false'; ?>,
+            ajaxCart: {
+                enabled: <?= $isAjaxCartEnabled ? 'true' : 'false' ?>
+            },
+            addToCompare: {
+                enabled: <?= $isAddToCompareEnabled ? 'true' : 'false' ?>
+            },
+            theme: <?= json_encode($theme) ?>,
+            highlightEnabled: <?= $isHighlightEnabled ? 'true' : 'false' ?>,
+            layerHideOneValue: <?= $isLayerHideOneValue ? 'true' : 'false' ?>,
+            layerUpdateMethod: '<?= $block->escapeHtml($layerUpdateMethod) ?>',
+            layerUpdateSorting: '<?= $block->escapeHtml($layerUpdateSorting) ?>',
+            labels: <?= /* @noEscape */ json_encode($labels) ?>,
+            customerGroupId: <?= /* @noEscape */ $customerGroupId ?>,
+            pageTitle: "<?= $block->escapeHtml(\Wyomind\ElasticsearchLayeredNavigation\Block\Search\Header::TITLE); ?>",
+            autoRefresh: <?= $isAutoRefreshEnabled ? 'true' : 'false'; ?>,
+            updateSearchTerm: <?= $updateSearchTerm ? 'true' : 'false'; ?>,
+            updateSearchTermUrl: "<?= $block->getUrl('elasticsearchcore/searchTerm/add'); ?>",
+            eaConfig: <?= /* @noEscape */$eaConfig ?>,
+            stickyLayer: <?= $isStickyLayerEnabled ? 'true' : 'false' ?>,
+            seoCategoryUrlSuffix: '<?= $block->escapeUrl($configHelper->getSEOCategoryUrlSuffix($storeId)) ?>',
+            edd: <?= $edd ? 'true' : 'false'; ?>,
+            urlsEnableAttributeCode: <?= $urlsEnableAttributeCode ? 'true' : 'false'; ?>,
+            urlsUseAttributeLabel: <?= $urlsUseAttributeLabel ? 'true' : 'false'; ?>,
+            displayMode: 'magento',
+            mageworxUrls: <?= $configHelper->useMageworxUrlsStyle($storeId)? 'true':'false' ?>,
+            mageworxUrlParam: '<?= $block->escapeUrl($configHelper->getMageworxUrlParam($storeId)) ?>'
+        };
+        wyoeln.search = {
+            categoryId: <?= $block->escapeHtml($currentCategory) ?>,
+            categoryUrl: "<?= $block->escapeUrl($categoryHelper->getCurrentCategoryUrl()); ?>",
+            term: "<?= $block->escapeHtml($searchTerm) ?>"
+        };
+        wyoeln.paging = {
+            from: "0",
+            size: '<?= $isInfiniteScrollEnabled ? (int)$infiniteScrollStep : (int)$currentPerPage ?>'
+        };
+        wyoeln.sorter = {
+            order: "<?= $block->escapeHtml($currentOrder) ?>",
+            direction: "<?= $block->escapeHtml($currentDirection) ?>"
+        };
+
+        wyoeln.filtersLabels = wyoeln.decodeFilters(<?= /* @noEscape */ json_encode($params['filters'] ?? []) ?>);
+
+
+        <?php if (isset($result['ids'])) : ?>
+        wyoeln.ids = <?= /* noEscape */ json_encode($result['ids']); ?>
+        <?php endif; ?>
+
+        <?php
+        $allowUrls = [];
+        $attributes = json_decode($filterableAttributes, true);
+        foreach ($attributes as $uid => $atts) {
+            foreach ($atts as $att) {
+                if ($att[6]) {
+                    $allowUrls[] = $att[0];
+                }
+            }
+        }
+        ?>
+
+        wyoeln.allowUrls = <?= /* @noEscape */ json_encode($allowUrls); ?>;
+
+        wyoeln.configurableIndex = <?= /* @noEscape */ json_encode($configurableIndex); ?>;
+        wyoeln.configurableImages = <?= /* @noEscape */ json_encode($configurableImages); ?>;
+
+        <?php if (stripos($themeModel, "weltpixel") !== false) :
+        $_weltpixelHelper = $this->helper('WeltPixel\CategoryPage\Helper\Data');
+        $displayWishlist = $_weltpixelHelper->displayAddToWishlist();
+        $displayCompare = $_weltpixelHelper->displayAddToCompare();
+        $displayAddToCart = $_weltpixelHelper->displayAddToCart();
+        $displaySwatches = $_weltpixelHelper->displaySwatches();
+        ?>
+        wyoeln.weltpixel = {
+            displayWishlist: '<?= $displayWishlist ?>',
+            displayCompare: '<?= $displayCompare ?>',
+            displayAddToCart: '<?= $displayAddToCart ?>',
+            displaySwatches: '<?= $displaySwatches ?>'
+        };
+        <?php endif; ?>
+
+
+        wyoeln.lastRequestData = <?= json_encode($result); ?>;
+
+        wyoeln.initObservers();
+        wyoeln.initPriceSliders();
+
+
+
+        <?php $options = json_encode($result['options']??[]); ?>
+        <?php if ($options == null) {
+$options = '{}';
+} ?>
+        wyoeln.updateConfigurableOptions(<?= $options ?>);
+
+        <?php
+        $allProductIds = [];
+        foreach ($result['products'] as $product) :
+            $allProductIds[] = $product['id'];
+        endforeach;
+        ?>
+
+        <?php if ($urlsEnableAttributeCode && $urlsUseAttributeLabel) : ?>
+            <?php
+            $codeLabelMapping = [];
+            try {
+                $config = new \Wyomind\ElasticsearchCore\Helper\Autocomplete\Config($dataHelper->getCurrentStoreCode());
+                $configData = $config->getData();
+                foreach ($configData['swatches'] as $code => $swatche) {
+                    $codeLabelMapping[$code] = $frontendHelper->formatFilter($swatche['label']);
+                }
+            } catch (\Exception $e) {
+            }
+            ?>
+            wyoeln.codeLabelMapping = <?php echo json_encode($codeLabelMapping) ?>;
+        <?php endif; ?>
+
+
+        wyoeln.updateEstimatedDeliveryDate(<?= /* @noEscape */ json_encode($allProductIds) ?>);
+
+        $(document).ready(function () {
+
+            // if search page && if auto refresh enabled
+            <?php if ($isAutoRefreshEnabled) : ?>
+            if ($('body').hasClass('catalogsearch-result-index')) {
+                $('body').addClass('eln-auto-refresh');
+                $('#search').attr('data-mage-init', '{}');
+            }
+            <?php endif; ?>
+
+        });
+
+
+    });
+</script>
+
+<script id="eln-product-items-template" type="text/x-magento-template">
+    <div class="products wrapper <?php echo $currentMode; ?> products-<?php echo $currentMode; ?>">
+        <% if (count > 0) { %>
+        <ol class="products list items product-items">
+        </ol>
+        <% } else { %>
+        <div class="message notice">
+            <div><?= __('Your search returned no results.') ?></div>
+        </div>
+        <% } %>
+    </div>
+</script>

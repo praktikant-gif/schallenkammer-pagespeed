@@ -1,0 +1,27 @@
+{
+    "fooman_surcharge": {
+        "column": {
+            "id": true,
+            "store_id": true,
+            "type": true,
+            "description": true,
+            "explanation": true,
+            "tax_class_id": true,
+            "tax_inclusive": true,
+            "sort_order": true,
+            "data_rule": true,
+            "creation_time": true,
+            "update_time": true,
+            "is_active": true
+        },
+        "index": {
+            "FOOMAN_SURCHARGE_STORE_ID": true,
+            "FOOMAN_SURCHARGE_SORT_ORDER": true,
+            "FOOMAN_SURCHARGE_TYPE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FOOMAN_SURCHARGE_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}

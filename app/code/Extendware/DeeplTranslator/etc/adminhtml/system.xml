@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+	<system>
+		<tab id="extendware" translate="label" sortOrder="999">
+			<label>extendware</label>
+		</tab>
+        <section id="deepltranslator" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+			<label>DeepL Translator</label>
+			<tab>extendware</tab>
+			<resource>Extendware_DeeplTranslator::config_extendware_deepltranslator</resource>
+            <group id="info" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>DeepL Information</label>
+				<frontend_model>Extendware\DeeplTranslator\Block\Adminhtml\System\Info</frontend_model>
+			</group>
+			<group id="general" sortOrder="200" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+				<label>General</label>
+                <field id="api" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Api</label>
+					<comment/>
+					<source_model>Extendware\DeeplTranslator\Model\Config\Source\Api</source_model>
+				</field>
+                <field id="key" sortOrder="10" type="password" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Key</label>
+					<comment/>
+					<config_path>deepltranslator/general/key</config_path>
+				</field>
+                <field id="source_store_locale" translate="label" type="select" sortOrder="20" showInDefault="1">
+                    <label>Translate Source</label>
+                    <source_model>Extendware\DeeplTranslator\Model\Config\Source\Stores</source_model>
+                </field>
+                <field id="ignoretags" sortOrder="30" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Ignore Tags</label>
+					<comment>pass tags into comma saperated format eg: img,span</comment>
+					<config_path>deepltranslator/general/ignoretags</config_path>
+				</field>
+                <field id="tag_handling" translate="label" type="select" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Tag Handling</label>
+                    <source_model>Extendware\DeeplTranslator\Model\Config\Source\TagHandlingOptions</source_model>
+                    <comment>Choose whether to handle tags as HTML or XML</comment>
+                </field>
+				<field id="formality" translate="label" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+					<label>Formality</label>
+					<source_model>Extendware\DeeplTranslator\Model\Config\Source\FormalityOptions</source_model>
+					<comment>Sets whether the translated text should lean towards formal or informal language. This feature currently only works for target languages DE (German), FR (French), IT (Italian), ES (Spanish), NL (Dutch), PL (Polish), PT-BR and PT-PT (Portuguese), JA (Japanese), and RU (Russian).</comment>
+				</field>
+				<field id="handle_backticks" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label" canRestore="1">
+					<label>Handle  Backticks</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<comment>Used mainly when page builder is enable to deal with backticks added by magento component</comment>
+					<config_path>deepltranslator/general/handle_backticks</config_path>
+				</field>
+                <field id="product_attributes" type="multiselect" sortOrder="40" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+					<label>Product Attributes To Translate</label>
+					<comment/>
+					<source_model>Extendware\DeeplTranslator\Model\Config\Source\ProductAttributes</source_model>
+				</field>
+                <field id="category_attributes" type="multiselect" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" translate="label">
+        	<label>Category Attributes To Translate</label>
+         	<source_model>Extendware\DeeplTranslator\Model\Config\Source\CategoryAttributes</source_model>
+      	</field>
+                <field id="page_attributes" type="multiselect" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" translate="label">
+        	<label>Page Attributes To Translate</label>
+         	<source_model>Extendware\DeeplTranslator\Model\Config\Source\PageAttributes</source_model>
+      	</field>
+                <field id="allowed_languages" type="multiselect" sortOrder="70" showInWebsite="0" showInStore="0" showInDefault="0" translate="label">
+					<label>Allowed Languages</label>
+					<comment/>
+					<source_model>Extendware\DeeplTranslator\Model\Config\Source\AllowedLanguages</source_model>
+				</field>
+			</group>
+		</section>
+	</system>
+</config>

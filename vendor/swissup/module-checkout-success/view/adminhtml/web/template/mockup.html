@@ -1,0 +1,24 @@
+<p data-label-for="available"><%= $t('Available blocks') %></p>
+<div data-type="container" data-name="available">
+    <% (availableBlocks || []).forEach((block) => { %>
+        <div data-type="block" data-name="<%= block %>" data-config=''>
+            <span class="handle" title="<%= $t('Grab to move it') %>"></span>
+            <%= block %>
+            <button class="button-action button-settings" title="<%= $t('Settings') %>"></button>
+            <button class="button-action button-delete" title="<%= $t('Remove') %>"></button>
+        </div>
+    <% }) %>
+</div>
+<p data-label-for="success-page"><%= $t('Checkout Success Page mockup') %></p>
+<% Object.keys(containers).forEach((key) => { %>
+    <div data-type="container" data-name="<%= containers[key].name %>">
+        <% (containers[key].children || []).forEach((block) => { %>
+            <div data-type="block" data-name="<%= block.name %>" data-config='<%= JSON.stringify(block.config) %>'>
+                <span class="handle" title="<%= $t('Grab to move it') %>"></span>
+                <%= block.name %>
+                <button class="button-action button-settings" title="<%= $t('Settings') %>"></button>
+                <button class="button-action button-delete" title="<%= $t('Remove') %>"></button>
+            </div>
+        <% }) %>
+    </div>
+<% }) %>

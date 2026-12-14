@@ -1,0 +1,568 @@
+.mm-dynamic-grid, .webforms-results-value {
+  .dynamic-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px 8px;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f2f2f2;
+      text-align: left;
+
+      &.required {
+        &:after {
+          content: '*';
+          color: #e02b27;
+          font-size: 1.2rem;
+          margin: 0 0 0 5px;
+        }
+      }
+    }
+
+    td {
+      input[type="text"],
+      input[type="number"]:not(.dynamic-grid-qty-input),
+      select {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      .field.field-reserved {
+        margin: 0;
+
+        .field-messages {
+          margin-top: 4px;
+          text-align: center;
+        }
+      }
+
+      .dynamic-grid-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        &.dynamic-grid-qty-group {
+          justify-content: center;
+          align-items: center;
+          gap: 4px;
+
+          .dynamic-grid-qty-input {
+            width: 60px;
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            box-sizing: border-box;
+
+            -moz-appearance: textfield;
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+              margin: 0;
+            }
+          }
+
+          .dynamic-grid-qty-btn {
+            all: initial;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            min-height: 28px;
+            max-width: 28px;
+            max-height: 28px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            color: #495057;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            user-select: none;
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            line-height: 1;
+            text-align: center;
+            vertical-align: middle;
+
+            &:hover {
+              background-color: #e9ecef;
+              border-color: #adb5bd;
+              transform: scale(1.05);
+            }
+
+            &:active {
+              transform: scale(0.95);
+              background-color: #dee2e6;
+            }
+
+            &:focus {
+              outline: 2px solid #007bff;
+              outline-offset: 2px;
+            }
+          }
+        }
+
+        &.dynamic-grid-checkbox-group,
+        &.dynamic-grid-radio-group {
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          padding: 4px;
+          flex-wrap: wrap;
+
+          input[type="radio"],
+          input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0 4px 0 0;
+            cursor: pointer;
+            accent-color: #007bff;
+          }
+
+          label {
+            margin: 0 12px 0 0;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            user-select: none;
+
+            &:last-child {
+              margin-right: 0;
+            }
+
+            &:hover {
+              color: #007bff;
+            }
+          }
+        }
+      }
+
+      .dynamic-grid-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 8px center;
+        background-repeat: no-repeat;
+        background-size: 16px 12px;
+        padding-right: 32px;
+      }
+    }
+
+    .remove-item-btn {
+      display: block;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 8px 12px;
+      margin: 0 auto;
+      white-space: nowrap;
+      color: #888;
+      text-decoration: none;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s ease;
+      min-width: 70px;
+
+      &:hover {
+        text-decoration: none;
+        color: white;
+        background: #dc3545;
+        border-color: #dc3545;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+
+        &:hover {
+          background: #f5f5f5;
+          color: #888;
+          border-color: #ddd;
+        }
+      }
+    }
+  }
+
+  .add-item-btn {
+    padding: 10px 20px;
+    border: 1px solid #28a745;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      text-decoration: none;
+      background-color: #218838;
+      border-color: #1e7e34;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.admin__scope-old {
+  .mm-dynamic-grid, .webforms-results-value {
+    .dynamic-grid {
+      td {
+        input[type="text"],
+        input[type="number"]:not(.dynamic-grid-qty-input),
+        select {
+          width: auto;
+          min-width: 120px;
+        }
+
+        .dynamic-grid-qty-group {
+          .dynamic-grid-qty-input {
+            width: 50px;
+          }
+
+          .dynamic-grid-qty-btn {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            min-height: 24px;
+            max-width: 24px;
+            max-height: 24px;
+            font-size: 14px;
+          }
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+          width: 14px;
+          height: 14px;
+        }
+      }
+    }
+  }
+}
+
+// Enhanced Mobile Responsive Design
+@media (max-width: 767px) {
+  .mm-dynamic-grid, .webforms-results-value {
+    .dynamic-grid {
+      // Hide table structure on mobile
+      border: 0;
+
+      thead {
+        border: none;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        width: 1px;
+      }
+
+      tbody {
+        display: block;
+      }
+
+      tr {
+        // Transform rows into cards
+        display: block;
+        background: #fff;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        padding: 16px;
+        position: relative;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      td {
+        // Transform cells into card rows
+        display: block;
+        border: none;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 12px 0;
+        text-align: left;
+        position: relative;
+
+        .field {
+          padding-left: 0;
+          padding-right: 0;
+          .mm-error{
+            float: none;
+          }
+        }
+
+        &:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+          text-align: center;
+        }
+
+        // Add field labels using data attributes
+        &:before {
+          content: attr(data-label);
+          font-weight: 600;
+          font-size: 14px;
+          color: #495057;
+          display: block;
+          margin-bottom: 6px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        // Actions column styling
+        &:last-child:before {
+          display: none;
+        }
+
+        // Enhanced form controls for mobile
+        input[type="text"],
+        input[type="number"]:not(.dynamic-grid-qty-input) {
+          width: 100%;
+          padding: 12px 16px;
+          transition: all 0.2s ease;
+
+          &:focus {
+            border-color: #007bff;
+            background-color: #fff;
+          }
+        }
+
+        .field.field-reserved {
+          margin: 0;
+
+          .field-messages {
+            margin-top: 8px;
+            text-align: left;
+            font-size: 14px;
+          }
+        }
+
+        .dynamic-grid-group {
+          width: 100%;
+          justify-content: flex-start;
+          gap: 12px;
+
+          &.dynamic-grid-qty-group {
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 0;
+            border-radius: 6px;
+
+            .dynamic-grid-qty-input {
+              width: 80px;
+              padding: 12px 16px;
+              font-size: 18px;
+              border: 2px solid #e9ecef;
+              background: white;
+
+              &:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+              }
+            }
+
+            .dynamic-grid-qty-btn {
+              width: 44px;
+              height: 44px;
+              min-width: 44px;
+              min-height: 44px;
+              max-width: 44px;
+              max-height: 44px;
+              font-size: 20px;
+              background-color: white;
+
+              &:hover, &:active {
+                background-color: #007bff;
+                color: white;
+                transform: scale(1);
+              }
+
+              &:focus {
+                outline: 3px solid rgba(0, 123, 255, 0.3);
+                outline-offset: 2px;
+              }
+            }
+          }
+
+          &.dynamic-grid-checkbox-group,
+          &.dynamic-grid-radio-group {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 6px;
+
+            .dynamic-grid-radio-field,
+            .dynamic-grid-checkbox-field {
+              display: flex;
+              align-items: center;
+              width: 100%;
+              padding: 8px 0;
+            }
+
+            input[type="radio"],
+            input[type="checkbox"] {
+              width: 20px;
+              height: 20px;
+              margin: 0 12px 0 0;
+            }
+
+            label {
+              margin: 0;
+              font-size: 16px;
+              line-height: 1.5;
+              flex: 1;
+            }
+          }
+        }
+
+        .dynamic-grid-select {
+          background-size: 20px 15px;
+          background-position: right 12px center;
+          padding-right: 40px;
+        }
+      }
+
+      .remove-item-btn {
+        width: 100%;
+        max-width: 200px;
+        padding: 14px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 6px;
+        margin: 16px auto 0;
+        border: 2px solid #e9ecef;
+        color: #6c757d;
+
+        &:hover {
+          background: #dc3545;
+          border-color: #dc3545;
+          color: white;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          transform: none;
+          box-shadow: none;
+
+          &:hover {
+            border-color: #e9ecef;
+            color: #6c757d;
+          }
+        }
+      }
+    }
+
+    .add-item-btn {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-top: 20px;
+      background: #28a745;
+      border: 2px solid #28a745;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(40, 167, 69, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Tablet adjustments (768px to 991px)
+@media (min-width: 768px) and (max-width: 991px) {
+  .mm-dynamic-grid, .webforms-results-value {
+    .dynamic-grid {
+      th, td {
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+
+      td {
+        input[type="text"],
+        input[type="number"]:not(.dynamic-grid-qty-input) {
+          padding: 8px 10px;
+          font-size: 14px;
+        }
+
+        .dynamic-grid-group {
+          &.dynamic-grid-qty-group {
+            .dynamic-grid-qty-input {
+              width: 55px;
+              padding: 8px 10px;
+            }
+
+            .dynamic-grid-qty-btn {
+              width: 32px;
+              height: 32px;
+              min-width: 32px;
+              min-height: 32px;
+              max-width: 32px;
+              max-height: 32px;
+              font-size: 18px;
+            }
+          }
+
+          &.dynamic-grid-checkbox-group,
+          &.dynamic-grid-radio-group {
+            gap: 8px;
+
+            input[type="radio"],
+            input[type="checkbox"] {
+              width: 18px;
+              height: 18px;
+            }
+
+            label {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+
+      .remove-item-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+    }
+
+    .add-item-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+    }
+  }
+}

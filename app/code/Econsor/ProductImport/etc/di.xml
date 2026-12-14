@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="econsor_productimport_fix_images_command" xsi:type="object">Econsor\ProductImport\Console\Command\FixImagesCommand</item>
+                <item name="econsor_productimport_fix_swatches_command" xsi:type="object">Econsor\ProductImport\Console\Command\FixSwatchesCommand</item>
+            </argument>
+            <!--<argument name="compare.export.files.command" xsi:type="array">
+                <item name="econsor_productimport_compare_export_files_command" xsi:type="object">Econsor\ProductImport\Console\Command\CompareExportFilesCommand</item>
+            </argument>-->
+        </arguments>
+    </type>
+
+    <type name="Econsor\ProductImport\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="Econsor\ProductImport\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">importLogging</argument>
+            <argument name="handlers"  xsi:type="array">
+                <item name="system" xsi:type="object">Econsor\ProductImport\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\CatalogImportExport\Model\Import\Product">
+        <plugin name="before.validate.data" type="Econsor\ProductImport\Plugin\ImportExport\AbstractEntity" />
+    </type>
+    <preference for="Magento\CatalogImportExport\Model\Import\Product"
+                type="Econsor\ProductImport\Model\Import\Product"/>
+</config>

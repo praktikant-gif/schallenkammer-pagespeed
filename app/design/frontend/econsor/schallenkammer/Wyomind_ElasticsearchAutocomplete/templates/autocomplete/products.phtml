@@ -1,0 +1,60 @@
+<?php
+$configHelper = $this->helper('\Wyomind\ElasticsearchCore\Helper\Config');
+$imageSize = $configHelper->getStoreConfig('wyomind_elasticsearchcore/types/product/image_size');
+
+$parentProducts = $this->helper('\Econsor\Schallenkammer\Helper\ProductHelper')->getAllParentProducts();
+?>
+
+<script id="ea-products-template" type="text/x-magento-template">
+    <% if (enabled) { %>
+    <% let parentProducts = <?php echo $parentProducts ?> %>
+    <span class="section wyomind-primary-bgcolor">
+<span class="section-name"><%= title %></span>
+<span aria-hidden="true" class="section-amount"><%= count %></span>
+</span>
+    <div class="ea-products-grid">
+        <% let normalPrice, reducedPrice; %>
+        <% _.each(products,function(doc) { %>
+        <div class="ea-product wyomind-primary-color-hover">
+            <%
+            let url = null;
+            if (typeof doc.shortest_url != "undefined")
+            {
+            url = doc.shortest_url;
+            }
+            else
+            {
+            url = doc.url;
+            }
+
+            if(doc.type_id == 'simple' && 'parent_ids' in doc && doc.parent_ids.length > 0)
+            {
+            let parent_id = doc.parent_ids[0];
+            if(parent_id in parentProducts)
+            {
+            url = parentProducts[parent_id]+'?auswahl='+doc.sku.replace(/(<([^>]+)>)/gi, "");
+            }
+            }
+            %>
+            <a href="<%= url %>">
+                <% if (doc.image) { %>
+                <div class="ea-image">
+                    <img src="<%- doc.image %>" width="<?= /* @noEscape */$imageSize?>" height="<?= /* @noEscape */$imageSize?>"/>
+                </div>
+                <% } %>
+                <div class="info">
+                    <span class="name"><%= doc.name %></span>
+                    <% if (doc.sku && !doc.sku.toLowerCase().includes('gp')) { %>
+                    <span class="sku"><?= __('Item number: ')?><%= doc.sku %></span>
+                    <% } %>
+                    <span class="category"><?= /* @noEscape */ __('in') ?> <%= doc.category %></span>
+                    <!--                <% if (typeof doc.highlight != "undefined" && typeof doc.highlight.description != "undefined") { %>-->
+                    <!--                <span class="description"><%= doc.description %></span>-->
+                    <!--                <% } %>-->
+                </div>
+            </a>
+        </div>
+        <% }) %>
+    </div>
+    <% } %>
+</script>

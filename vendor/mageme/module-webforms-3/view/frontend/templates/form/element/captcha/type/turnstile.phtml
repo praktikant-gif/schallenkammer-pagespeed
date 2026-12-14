@@ -1,0 +1,28 @@
+<?php
+/** @var \MageMe\WebForms\Block\Form\Element\Captcha\Type\Turnstile $block */
+
+use MageMe\WebForms\Model\Captcha\Type\Turnstile;
+
+?>
+<?php
+/** @var Turnstile $turnstile 1*/
+$turnstile = $block->getCaptcha();
+?>
+<script type="text/x-magento-init">
+{
+    "#captcha-container-<?= /* @noEscape */ $block->getUid() ?>": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "<?= $block->getUid() ?>": {
+                    "component": "webformsTurnstile",
+                    "publicKey": "<?= $turnstile->getPublicKey() ?>",
+                    "size": "<?= $turnstile->getSize() ?>",
+                    "theme": "<?= $turnstile->getTheme() ?>",
+                    "languageCode": "<?= $block->getLocale() ?>",
+                    "responseFieldName": "<?= $turnstile->getResponseName() ?>"
+                }
+            }
+        }
+    }
+}
+</script>

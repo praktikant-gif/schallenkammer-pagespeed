@@ -1,0 +1,22 @@
+<?php
+
+// Clone checkoutConfig to fix issues with third-party modules that override it
+// in ajax requests or minicart (from local storage).
+
+$scriptString = <<<JS
+    function fcCreateCheckoutConfig() {
+        window.fcCheckoutConfig = window.checkoutConfig;
+    }
+
+    if (window.checkoutConfig) {
+        fcCreateCheckoutConfig();
+    } else {
+        setTimeout(fcCreateCheckoutConfig, 1);
+    }
+JS;
+
+if (isset($secureRenderer)) {
+    /* @noEscape */ echo $secureRenderer->renderTag('script', ['data-defer-js-ignore' => true], $scriptString, false);
+} else {
+    /* @noEscape */ echo "<script data-defer-js-ignore>{$scriptString}</script>";
+}

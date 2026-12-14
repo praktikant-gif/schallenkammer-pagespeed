@@ -1,0 +1,19 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+?>
+<?php
+/**
+ * Category view template
+ *
+ * @var $block \Magento\Catalog\Block\Category\View
+ */
+?>
+<?php if ($block->isContentMode() || $block->isMixedMode()) :?>
+    <div class="category-cms">
+		<?php $cmsBlock = preg_replace('/h[12345678]/', 'p', $block->getCmsBlockHtml()); ?>
+		<?= $cmsBlock ?>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,33 @@
+<?php
+/** @var Magento\Framework\View\Element\Template $block */
+
+use MageMe\WebForms\Config\CssOrder;
+
+?>
+<script>
+    require([
+        'MageMe_WebForms/js/sceditor'
+    ], function () {
+        sceditor.create(document.getElementById('<?= $block->getData('field_uid') ?>'), {
+            format: 'xhtml',
+            icons: 'monocons',
+            height: '300px',
+            width:'100%',
+            toolbarExclude: 'emoticon',
+            autoUpdate: true,
+            style: '<?= $block->getViewFileUrl('MageMe_WebForms::css/lib/sceditor/themes/content/default.css') ?>'
+        });
+    });
+</script>
+<script>
+    'use strict';
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/lib/sceditor/themes/default.css'); ?>',
+            '<?= CssOrder::LIBS; ?>'
+        );
+    })();
+</script>

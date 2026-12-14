@@ -1,0 +1,268 @@
+@import '_cms-grid';
+//
+//  Icons
+//  ---------------------------------------------
+
+/* HELP
+Responsive: https://devdocs.magento.com/guides/v2.4/frontend-dev-guide/responsive-web-design/rwd_css.html
+*/
+
+//@import '@{baseDir}css/source/_prefix.less';
+
+// Colors
+
+//@primary: @green;
+@secondary: @gray-900;
+@dark: @gray-900;
+@color-white: #fff;
+@color-black: #000;
+@theme-colors: primary, secondary, dark; // add colors for utilities
+
+//
+& when (@media-common = true) {
+    //Buttons Transition
+
+    #contact-popup-modal{
+        .link.newsletter.controls-link {
+            position: relative;
+            margin-top: 20px;
+            .text {
+                background: @gray-400;
+                position: relative;
+                display: -webkit-inline-flex;
+                display: -ms-inline-flexbox;
+                display: -ms-inline-flex;
+                display: inline-flex;
+                clip: unset;
+                width: auto;
+                height: auto;
+                border: 1px solid @gray-400;
+                .icon-contact-mail;
+                &::before {
+                    .icon;
+                    padding: 12px 15px;
+                    border-right: 1px solid @color-white;
+                    color: @primary;
+                    font-size: 16px;
+                }
+                .newsletter-label {
+                    padding: 12px 15px;
+                    line-height: 1;
+                }
+            }
+        }
+    }
+
+    .cms-page-view:not(.cms-index-index) #maincontent,
+    .blog-page #maincontent{
+        margin-top: 50px;
+    }
+
+    html{
+        scroll-behavior: smooth;
+    }
+
+    .action{
+        &.primary,
+        &.secondary {
+            &small {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            text-transform: uppercase;
+            .transition(all 350ms ease-in-out);
+        }
+    }
+    .footer-container{
+        .flex-display();
+        .flex-wrap(wrap);
+        span{
+            display: block;
+            margin: 0 0 35px 0;
+            text-transform: uppercase;
+            color: #707070;
+            letter-spacing: 1px;
+        }
+        .one-fourth {
+            .flex(1);
+            &.four {
+                .flex(2);
+                p {
+                    color: #707070;
+                    //font-size: 1.2rem;
+                    margin-top: 10px;
+                }
+            }
+
+            .link-list li {
+                margin-bottom: 15px;
+            }
+        }
+        .payment-icons {
+            .flex-display();
+            .flex-wrap(wrap);
+            img {
+                .align-self(center);
+                margin: 0 10px 0 0;
+            }
+        }
+    }
+    .action.primary:hover,
+    .action-primary:hover {
+        border-color: @primary;
+        background: @color-white;
+    }
+}
+
+@media only screen and (min-width: 769px){ //768px
+    .sections.nav-sections {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+    }
+
+    .cms-page-view{
+        .page-main-full-width{
+            .page-title-wrapper{
+                max-width: 1500px;
+                margin: 0 auto;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+    }
+}
+
+
+@media only screen and (min-width: 769px){ //640px
+    .footer-container{
+        .payment-icons {
+          .flex-wrap(wrap);
+            img {
+                margin: 0 15px 0 0;
+            }
+        }
+    }
+}
+
+// Mobile
+
+@media only screen and (max-width: 768px){ //768px
+    .footer-container{
+        .flex-direction(column);
+        .align-items(center);
+        text-align: center;
+    }
+
+    /* Buttons Styling */
+    .action.primary,
+    .action-primary {
+        .lib-button-s(@_button-s-padding: @button__padding__s);
+        width: 100%;
+    }
+
+    .cms-page-view{
+        .page-main-full-width{
+            .page-title-wrapper{
+                margin-top: 30px;
+                margin-left: 20px;
+            }
+        }
+    }
+
+}
+
+@media only screen and (max-width: 768px){ //640px
+    .footer-container{
+        .payment-icons {
+            .flex-wrap(wrap);
+            .justify-content(center);
+            img {
+                margin: 0 0 30px 0;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .page-header{
+        .header.content{
+           padding: 0;
+            .controls.holder{
+                width: 100%;
+                .block-search {
+                    input {
+                        min-width: 190px;
+                    }
+                    .label.active + .control input {
+                        position: absolute;
+                        left: 0;
+                    }
+                }
+            }
+            .logo {
+                min-width: 110px;
+            }
+            .minicart-wrapper{
+                .block-minicart {
+                    width: 320px;
+                    .items-total {
+                        float: none;
+                        margin-bottom: 20px;
+                    }
+                    .subtotal{
+                        text-align: left;
+                    }
+                }
+                .product-item-details{
+                    padding-left: 48px;
+                }
+                .action.showcart{
+                    .counter.qty {
+                        right: -2px;
+                        top: -9px;
+                    }
+                }
+            }
+        }
+    }
+    .nav-sections-item-title{
+        width: 50%;
+    }
+    .sections.nav-sections{
+        .nav-sections-items{
+            .nav-sections-item-content{
+                .custom-link.account-link{
+                    font-size: 1.5rem;
+                    padding: 0 40px;
+                    line-height: 45px;
+                }
+            }
+        }
+    }
+}
+
+@import './_header.less';
+@import './_fixed-buttons.less';
+
+
+
+&when (@media-common = true) {
+    .custom-hint {
+        .with-announcement-icon {
+            .lib-vendor-prefix-display();
+            justify-content: center;
+            &::before {
+                content: "\f05a";
+                font-family: 'Font Awesome 5 Free';
+                margin-right: 1rem;
+                align-self: center;
+                color: @color-white;
+            }
+        }
+        p {
+            margin-bottom: 0;
+        }
+    }
+}
+

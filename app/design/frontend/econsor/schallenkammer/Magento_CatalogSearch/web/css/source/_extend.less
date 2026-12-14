@@ -1,0 +1,21 @@
+
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) {
+    .header.content .controls.holder {
+        .block-search {
+            .field.search {
+                .flex-display();
+                .flex-direction(row-reverse);
+                border: 1px solid @gray-500;
+                padding: 0 15px;
+                width: 100%;
+
+                .control {
+                    width: 100%;
+                    margin: 0;
+                    padding: 0;
+                }
+            }
+        }
+    }
+}

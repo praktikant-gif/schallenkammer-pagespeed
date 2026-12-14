@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-ui-components.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-icofont.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-autoconfigure.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.autoconfigure.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Autoconfigure"
+                   name="cleverreach_block_adminhtml_autoconfigure"
+                   template="CleverReach_CleverReachIntegration::autoconfigure.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,27 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.cart.shipping">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="block-summary" xsi:type="array">
+                            <item name="config" xsi:type="array">
+                                <item name="componentDisabled" xsi:type="boolean">true</item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+
+        <referenceBlock name="checkout.cart.coupon" remove="true" />
+
+         <referenceContainer name="checkout.cart.container">
+            <block class="Econsor\Schallenkammer\Block\Checkout\CartSurcharge" name="checkout.cart.ec.surcharge" template="Magento_Checkout::cart/ec-surcharge.phtml" before="checkout.cart.form" />
+            <block class="Econsor\EProcurement\Block\EProcurementBlock" name="ec_eprocurement_block" template="Magento_Checkout::onepage/link.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="cart.summary">
+            <block class="Econsor\EProcurement\Block\EProcurementBlock" name="checkout.cart.summary.eProc.button" template="Magento_Checkout::eProcCart.phtml" after="checkout.cart.totals.container" />
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,20 @@
+{
+    "name": "mageme/module-core",
+    "description": "description",
+    "type": "magento2-module",
+    "version": "1.1.5",
+    "license": "https://mageme.com/license/",
+    "require": {
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-curl": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageMe\\Core\\": ""
+        }
+    }
+}

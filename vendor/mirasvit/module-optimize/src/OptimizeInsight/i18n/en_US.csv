@@ -1,0 +1,6 @@
+Insight,Insight
+"last check: %1","last check: %1"
+"There is no data available yet. Don't worry, the extension will collect the page speed score automatically by cron.","There is no data available yet. Don't worry, the extension will collect the page speed score automatically by cron."
+"URLs for monitoring","URLs for monitoring"
+"Google API key","Google API key"
+"Follow this link to create your Google API key: <a target="_blank" href="https://developers.google.com/speed/docs/insights/v5/get-started#APIKey">https://developers.google.com/speed/docs/insights/v5/get-started#APIKey</a>","Follow this link to create your Google API key: <a target="_blank" href="https://developers.google.com/speed/docs/insights/v5/get-started#APIKey">https://developers.google.com/speed/docs/insights/v5/get-started#APIKey</a>"

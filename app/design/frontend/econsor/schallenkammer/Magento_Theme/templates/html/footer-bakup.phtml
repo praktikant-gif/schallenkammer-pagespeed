@@ -1,0 +1,55 @@
+<?php
+/**
+ * @var Magento\Framework\View\Element\Template $block
+ */
+?>
+<div class="footer-container">
+	<div class="one-fourth one">
+		<span><?php echo __('Online-Shop') ?></span>
+		<ul class="link-list">
+            <li><a href="/<?php echo __('grundsatzliches-zur-prasentation-und-bestellung') ?>" title="<?php echo __('Grundsätzliches') ?>"><?php echo __('Grundsätzliches') ?></a></li>
+            <li><a href="/<?php echo __('zahlungsmethoden') ?>" title="<?php echo __('Zahlungsmethoden') ?>"><?php echo __('Zahlungsmethoden') ?></a></li>
+            <li><a href="/<?php echo __('lieferung') ?>" title="<?php echo __('Liefer- und Versandkosten') ?>"><?php echo __('Liefer- und Versandkosten') ?></a></li>
+            <li><a href="/<?php echo __('agb') ?>" title="<?php echo __('AGB') ?>"><?php echo __('AGB') ?></a></li>
+            <li><a href="/<?php echo __('datenschutz') ?>" title="<?php echo __('Datenschutzerklärung') ?>"><?php echo __('Datenschutzerklärung') ?></a></li>
+            <li><a href="##" class="cky-banner-element"><?php echo __('Cookie-Einstellungen') ?></a></li>
+        </ul>
+	</div>
+	<div class="one-fourth two">
+		<span><?php echo __('Unternehmen') ?></span>
+		<ul class="link-list">
+			<li><a href="/<?php echo __('aktuelles') ?>" title="<?php echo __('Aktuelles') ?>"><?php echo __('Aktuelles') ?></a></li>
+			<li><a href="/<?php echo __('unternehmen') ?>" title="<?php echo __('Über SCHALLENKAMMER®') ?>"><?php echo __('Über SCHALLENKAMMER®') ?></a></li>
+			<li><a href="/<?php echo __('kontakt') ?>" title="<?php echo __('Kontakt') ?>"><?php echo __('Kontakt') ?></a></li>
+			<li><a href="/<?php echo __('impressum') ?>" title="<?php echo __('Impressum') ?>"><?php echo __('Impressum') ?></a></li>
+			<li><a href="/<?php echo __('katalog-bestellen') ?>" title="<?php echo __('Katalog bestellen') ?>"><?php echo __('Katalog bestellen') ?></a></li>
+			<li><a href="/<?php echo __('datenschutzbelehrung') ?>" title="<?php echo __('Datenschutzbelehrung') ?>"><?php echo __('Datenschutzbelehrung') ?></a></li>
+		</ul>
+	</div>
+	<div class="one-fourth three">
+		<span><?php echo __('Magnetsysteme') ?></span>
+		<ul class="link-list">
+			<li><a href="/<?php echo __('magnetische-begriffe') ?>" title="<?php echo __('Magnetische Begriffe') ?>"><?php echo __('Magnetische Begriffe') ?></a></li>
+			<li><a href="/<?php echo __('magnetisierungsarten') ?>" title="<?php echo __('Magnetisierungsarten') ?>"><?php echo __('Magnetisierungsarten') ?></a></li>
+			<li><a href="/<?php echo __('farbcodes') ?>" title="<?php echo __('Farbcodes') ?>"><?php echo __('Farbcodes') ?></a></li>
+			<li><a href="/<?php echo __('anwendungsbeispiele') ?>" title="<?php echo __('Anwendungsbeispiele') ?>"><?php echo __('Anwendungsbeispiele') ?></a></li>
+			<li><a href="/<?php echo __('information-zur-haftkraft') ?>" title="<?php echo __('Information zur Haftkraft') ?>"><?php echo __('Information zur Haftkraft') ?></a></li>
+		</ul>
+	</div>
+	<div class="one-fourth four">
+		<span><?php echo __('Schnell und einfach bezahlen') ?></span>
+		<div class="payment-footer">
+            <div class="payment-icons">
+                <img class="payment-icon" src="/media/payments/pp.png" alt="<?php echo __('PayPal Logo') ?>">
+                <img class="payment-icon" src="/media/payments/visa.png" alt="<?php echo __('Visacard Logo') ?>">
+                <?php /*  <img class="payment-icon" src="/media/payments/amex.png" alt="<?php echo __('Amerikan Express Logo') ?>"> */ ?>
+                <img class="payment-icon" src="/media/payments/master.png" alt="<?php echo __('Mastercard Logo') ?>">
+                <?php /* <img class="payment-icon" src="/media/payments/sepa.png" alt="<?php echo __('Lastschrift Logo') ?>"> */ ?>
+                <img class="payment-icon" src="/media/payments/bill.png" alt="<?php echo __('Rechnungs Logo') ?>">
+            </div>
+            <div class="footer-note">
+            <p><?= __('Verkauf nur an gewerbliche Abnehmer.') ?></p>
+            </div>
+        </div>
+    </div>
+</div>

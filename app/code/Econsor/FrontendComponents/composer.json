@@ -1,0 +1,20 @@
+{
+  "name": "econsor/module-frontend-components",
+  "version": "1.0.0",
+  "description": "This module will add base functionality for frontend styling",
+  "type": "magento2-module",
+  "require": {
+    "magento/framework": "*"
+  },
+  "license": [
+    "Proprietary"
+  ],
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Econsor\\FrontendComponents\\": ""
+    }
+  }
+}

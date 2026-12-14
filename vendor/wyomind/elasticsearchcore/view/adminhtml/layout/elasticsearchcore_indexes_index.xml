@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright © 2021 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Wyomind_ElasticsearchCore::css/indexes.css"/>
+        <css src="Wyomind_Framework::css/progress.css"/>
+        <css src="Wyomind_ElasticsearchCore::css/jquery.jsonview.min.css"/>
+        <link src="Wyomind_ElasticsearchCore::js/indexes.js"/>
+        <link src="Wyomind_Framework::js/progress.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <uiComponent name="elasticsearchcore_indexes"/>
+            <block template="Wyomind_ElasticsearchCore::indexes/mapping.phtml" class="Magento\Backend\Block\Template"
+                   name="elasticsearchcore_indexes_mapping"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,104 @@
+#saveErrorPanel {
+    margin-bottom: 30px;
+}
+
+.cr-container .cr-icon:before {
+    font-family: 'cr-icofont';
+}
+
+.cr-container .cr-forms #crWarningMessage {
+    margin-right: 15px;
+    width: unset;
+    min-width: 40px;
+}
+
+.cr-container .cr-forms #crWarningMessage .admin__field-tooltip-content {
+    right: -1.25rem;
+}
+
+.cr-container .cr-forms .cr-icon:before {
+    color: #ec6425;
+    font-size: 30px;
+}
+
+
+.cr-container .cr-form-item {
+    border-top: solid 1px gray;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cr-container .cr-form-item .cr-form-default {
+    margin-right: 5px;
+    margin-bottom: 0;
+}
+
+.cr-container .cr-form-options {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.cr-container .cr-form-options .cr-forms-options {
+    margin-right: 40px;
+}
+
+.cr-container #crSignupForms {
+    border-top: 1px solid #a8a8a8;
+    padding-top: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cr-container .cr-signup-forms {
+    border-top: 1px solid #a8a8a8;
+    border-bottom: 1px solid #a8a8a8;
+}
+
+.cr-container .cr-signup-form-item {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #a8a8a8;
+}
+
+.cr-container .cr-signup-form-item:first-child {
+    border: none;
+}
+
+.cr-container .cr-signup-form-item > p {
+    width: 33%;
+}
+
+.cr-container .cr-edit-form {
+    margin-right: 20px;
+}
+
+.cr-main {
+    position: relative;
+}
+
+.loading-mask {
+    position: absolute;
+    z-index: 0;
+}
+
+.loading-mask .popup {
+    position: absolute;
+}
+
+.cr-confirm {
+    top: 25%;
+}
+
+.cr-confirm .modal-inner-wrap {
+    max-width: 700px;
+    height: 225px;
+}

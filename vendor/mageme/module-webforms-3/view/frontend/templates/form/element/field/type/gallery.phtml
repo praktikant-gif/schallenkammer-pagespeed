@@ -1,0 +1,151 @@
+<?php
+/**
+ * @var Gallery $block
+ */
+
+use MageMe\WebForms\Block\Init;
+use MageMe\WebForms\Block\Form\Element\Field\Type\Gallery;
+
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+$images = $block->getFieldValue();
+$width = $block->getImagesWidth();
+$height = $block->getImagesHeight();
+$isPreviewEnabled = $block->getIsPreviewEnabled();
+$previewWidth = $block->getPreviewWidth();
+$previewHeight = $block->getPreviewHeight();
+$initialLimit = $block->getInitialLimit();
+$showMoreButton = $block->getIsShowMoreButton();
+$showLettersNav = $block->getIsShowLettersNav();
+$moreButtonText = $block->getMoreButtonText();
+$popupTitle = $block->getPopupTitle();
+$imgPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {$width} {$height}' width='{$width}' height='{$height}'%3E%3Cstyle%3E@keyframes dot%7B0%25%7Bopacity:0.2%7D20%25%7Bopacity:1%7D100%25%7Bopacity:0.2%7D%7D circle%7Banimation:dot 1.4s infinite ease-in-out%7D circle:nth-child(2)%7Banimation-delay:0.2s%7D circle:nth-child(3)%7Banimation-delay:0.4s%7D%3C/style%3E%3Ccircle cx='" . ($width / 2 - 30) . "' cy='" . ($height / 2) . "' r='8' fill='%23cccccc'/%3E%3Ccircle cx='" . ($width / 2) . "' cy='" . ($height / 2) . "' r='8' fill='%23cccccc'/%3E%3Ccircle cx='" . ($width / 2 + 30) . "' cy='" . ($height / 2) . "' r='8' fill='%23cccccc'/%3E%3C/svg%3E";
+?>
+
+<?= $block->getLayout()->createBlock(Init::class)->getInlineCss('MageMe_WebForms::css/image-picker.css')?>
+
+<?php if ($block->getIsShowSelectedValues()) { ?>
+    <p id="<?= $block->getFieldId() ?>selected_values" class="selected_values"></p>
+<?php } ?>
+<select id='<?= $block->getFieldId() ?>'
+        name='<?= $block->getFieldName() ?>'
+        class='<?= $block->getFieldClass() ?>'
+        style='display: none'
+    <?php if ($block->getIsMultiselect()) echo 'multiple' ?>
+    <?php if ($validationRules) { ?>
+        data-validate="{<?= implode(", ", $validationRules); ?>}"
+    <?php } ?>
+    <?php foreach ($validationDescriptions as $key => $data) {
+        echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+    }
+    ?>
+        data-uid="<?= $block->getFieldUid() ?>"
+>
+    <option value=""></option>
+    <?php foreach ($images as $image) { ?>
+        <?php if (!$image['disabled']) {
+            $selected = isset($image['selected']) && $image['selected'] ? 'selected' : '';
+            ?>
+            <option data-img-src="<?= $image['url'] ?>"
+                    data-full-img-src="<?= $image['url'] ?>"
+                    data-img-alt="<?= $image['label'] ?>"
+                    data-img-width="<?= $width ?>"
+                    data-img-height="<?= $height ?>"
+                    data-preview-enabled="<?= $isPreviewEnabled ?>"
+                    data-preview-width="<?= $previewWidth ?>"
+                    data-preview-height="<?= $previewHeight ?>"
+                    value="<?= $image['value_id'] ?>"
+                    <?= $selected ?>
+            ><?= $block->applyTranslation($image['label']); ?></option>
+        <?php } ?>
+    <?php } ?>
+</select>
+<?php $count = 0 ?>
+<ul id="<?= $block->getFieldId() ?>selector" class="thumbnails image_picker_selector">
+    <?php foreach ($images as $image) {
+        $count++;
+        $selected = isset($image['selected']) && $image['selected'] ? 'selected' : '';
+        $style = $count > $initialLimit && $showMoreButton && !$selected ? 'display:none' : '';
+        ?>
+        <?php if (!$image['disabled']) { ?>
+            <li data-value="<?= $image['value_id'] ?>" style="<?= $style ?>">
+                <div class="thumbnail <?= $selected ?>" data-role="thumbnail">
+                    <img class="image_picker_image"
+                         data-src="<?= $image['url'] ?>"
+                         src="<?= $imgPlaceholder?>"
+                         width="<?= $width ?>" height="<?= $height ?>"
+                         alt="<?= $block->applyTranslation($image['label']); ?>"
+                         data-role="image-picker-image">
+                    <?php if ($block->getIsLabeled()) { ?>
+                        <p style="max-width: <?= $width ?>px;"><?= $block->applyTranslation($image['label']); ?></p>
+                    <?php } ?>
+                </div>
+            </li>
+        <?php } ?>
+    <?php  } ?>
+</ul>
+
+<script>
+    require(['imagePicker'], function () {
+        mmWebformsImagePicker.imagepicker(document.getElementById( "<?= $block->getFieldId() ?>"), {
+            showLabel: <?= json_encode($block->getIsLabeled()) ?>,
+            pickerId: "<?= $block->getFieldId() ?>selector",
+            initialLimit: <?= $initialLimit ?>,
+            showMoreButton: <?= json_encode($showMoreButton)?>,
+            imgPlaceholder: "<?= $imgPlaceholder?>",
+            showLettersNav: <?= json_encode($showLettersNav)?>,
+            texts: {
+                popupTitle: "<?= $block->escapeJs($popupTitle)?>",
+                moreButton: "<?= $block->escapeJs($moreButtonText);?>",
+                confirmButton: "<?= $block->escapeJs(__("Confirm"))?>",
+                confirmPopupClose: "<?= $block->escapeJs(__("You didn't confirm the selection. Do you want to close the window?"))?>",
+                searchInput: "<?= $block->escapeJs(__("Search..."))?>",
+                allLetters: "<?= $block->escapeJs(__("ALL"))?>"
+            }
+        });
+    });
+</script>
+<script>
+    (() => {
+        const input = document.getElementById("<?= $block->getFieldId() ?>");
+        if (input) {
+            input.loadData = function (val) {
+                if (Array.isArray(val)) {
+                    input.querySelectorAll('option').forEach((opt) => {
+                        opt.selected = val.includes(opt.value);
+                    });
+                } else {
+                    input.value = val;
+                }
+                input.dispatchEvent(new Event('change'));
+            }
+            input.initValidation = function (form) {
+                input.parentElement.addEventListener('focusout', () => {
+                    if (!input.value && !form.validateRequired) {
+                        return;
+                    }
+                    form.validateField(input);
+                });
+                input.parentElement.tabIndex = -1;
+            }
+        }
+    })();
+</script>
+<?php if ($block->getIsShowSelectedValues()) { ?>
+    <script>
+        (() => {
+            const select = document.getElementById("<?= $block->getFieldId() ?>");
+            const display = document.getElementById("<?= $block->getFieldId() ?>selected_values");
+            select.addEventListener('change', () => {
+                const value = Array.from(select.selectedOptions)
+                    .map(v => v.dataset.imgAlt || v.value)
+                    .filter(v => v)
+                    .join(', ');
+                display.textContent = value ? '- ' + value : '';
+            });
+            if (select.selectedOptions.length) {
+                select.dispatchEvent(new Event('change'));
+            }
+        })();
+    </script>
+<?php } ?>

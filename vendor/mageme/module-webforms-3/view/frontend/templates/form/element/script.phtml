@@ -1,0 +1,75 @@
+<?php
+/** @var MageMe\WebForms\Block\Form\Element\Script $block */
+
+use MageMe\WebForms\Config\CssOrder;
+
+?>
+<?php
+$_form = $block->getForm();
+$_uid  = $block->getUid();
+?>
+<?= $block->getSubmitScript()->toHtml() ?>
+<?= $block->getLogicScript()->toHtml() ?>
+
+<?= $block->getCaptchaRenderer()->useCaptcha() ? $block->getCaptchaRenderer()->toHtml() : '' ?>
+
+<script>
+    require([], function () {
+        // prevent from accidental submit by hitting enter button
+        [...document.getElementById('webform_<?= $_uid ?>_form').querySelectorAll("input")].forEach((input) => {
+            input.onkeydown = function(e) {
+                const key = e.charCode || e.keyCode || 0;
+                if (key === 13) {
+                    const index = [...input.form].indexOf(this);
+                    if (input.form.elements[index + 1] != null) {
+                        input.form.elements[index + 1].focus();
+                    }
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+    });
+
+    <?php if ($_form->getOnLoadScript()) { ?>
+    <?php if ($_form->getIsAsyncLoaded()) { ?>
+    window.addEventListener("webformsAsyncLoad", () => {
+        <?php echo $block->getFormOnLoadScript(); ?>
+    });
+    <?php } else { ?>
+    window.addEventListener("mm_webform_loaded<?= $_uid; ?>", () => {
+        <?php echo $block->getFormOnLoadScript(); ?>
+    });
+    <?php } ?>
+    <?php } ?>
+</script>
+
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        <?php if ($_form->getIsReviewedBeforeSubmit()) { ?>
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_Core::css/lib/tingle.css'); ?>',
+            '<?= CssOrder::LIBS; ?>'
+        );
+        <?php } ?>
+    })();
+</script>
+
+<?php if (str_contains($block->getForm()->getTemplate(), 'multistep')) { ?>
+    <script>
+        require(['MageMe_WebForms/js/steps'], function (multistep) {
+            multistep({
+                uid: '<?= $_uid ?>',
+                showReview: <?= var_export($_form->getIsReviewedBeforeSubmit()); ?>,
+                submitButtonText: '<?= $block->applyTranslation($_form->getSubmitButtonText()) ?>'
+            });
+        });
+    </script>
+<?php } ?>
+
+<script defer>
+    window.dispatchEvent(new CustomEvent("mm_webform_loaded<?= $_uid; ?>"));
+</script>

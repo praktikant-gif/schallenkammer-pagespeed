@@ -1,0 +1,13 @@
+<!--@subject New customer message: {{var result.subject}} @-->
+
+<p>{{var customer_name}} wrote:</p>
+
+{{var reply.message|raw}}
+
+<i>Original message (submitted on {{var result.date}}):</i>
+
+<blockquote>
+
+	<p>{{var result.html|html}}</p>
+
+</blockquote>

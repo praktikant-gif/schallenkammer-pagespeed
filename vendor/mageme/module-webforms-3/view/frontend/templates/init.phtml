@@ -1,0 +1,34 @@
+<?php
+/**
+ * @var Init $block
+ */
+
+use MageMe\WebForms\Block\Init;
+
+?>
+<?= $block->getLayout()->createBlock(\MageMe\Core\Block\Init::class)->toHtml() ?>
+
+<script>
+    'use strict';
+
+    (() => {
+        if (typeof window.MageMe !== 'object') {
+            window.MageMe = {};
+        }
+        if (typeof window.MageMe.WebForms !== 'object') {
+            window.MageMe.WebForms = {};
+        }
+        window.MageMe.WebForms.loadValidation = () => {
+            if (!document.getElementById("mm_validation")) {
+                return fetch("<?= $block->escapeUrl($block->getUrl('webforms/form/validation')); ?>").then(
+                    response => response.text()
+                ).then(html => {
+                    if (!document.getElementById("mm_validation"))
+                        document.head.append(document.createRange().createContextualFragment(html));
+                });
+            } else {
+                return Promise.resolve();
+            }
+        };
+    })();
+</script>

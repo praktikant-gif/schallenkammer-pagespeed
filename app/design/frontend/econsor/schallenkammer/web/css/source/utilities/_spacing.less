@@ -1,0 +1,50 @@
+//
+//  Spacing
+//  ---------------------------------------------
+
+//
+//  Common (styles-m.css)
+//  _____________________________________________
+& when (@media-common = true) {
+  .spacing(@type: m; @view: -; @style: margin);
+  .spacing(@type: p; @view: -; @style: padding);
+}
+
+//
+//  480px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__s) {
+  .spacing(@type: m; @view: -s-; @style: margin);
+  .spacing(@type: p; @view: -s-; @style: padding);
+}
+
+
+//
+//  768px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+  .spacing(@type: m; @view: -m-; @style: margin);
+  .spacing(@type: p; @view: -m-; @style: padding);
+}
+
+
+//
+//  1024px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
+  .spacing(@type: m; @view: -l-; @style: margin);
+  .spacing(@type: p; @view: -l-; @style: padding);
+}
+
+
+//
+//  1440px +
+//  _____________________________________________
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__xl) {
+  .spacing(@type: m; @view: -xl-; @style: margin);
+  .spacing(@type: p; @view: -xl-; @style: padding);
+}

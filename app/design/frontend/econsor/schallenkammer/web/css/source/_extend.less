@@ -1,0 +1,183 @@
+//
+//  Icons
+//  ---------------------------------------------
+
+/* HELP
+Responsive: https://devdocs.magento.com/guides/v2.4/frontend-dev-guide/responsive-web-design/rwd_css.html
+*/
+
+// Mixins
+@import "_prefix.less";
+@import '_headlines.less';
+
+// Icons
+//@import '../../fonts/fontawesome/css/all.min.css';
+@import '../../fonts/schallenkammer/css/style.less';
+
+// Utilities
+@import 'utilities/_control.less';
+
+// Components
+@import 'components/_home.less';
+@import 'components/_configurable-product.less';
+@import 'components/_product.less';
+@import 'components/_contact-popup.less';
+@import 'components/_account.less';
+@import 'components/_grouped-product.less';
+@import 'components/_content.less';
+@import 'components/_recruiting.less';
+
+
+& when (@media-common = true) {
+    // General
+
+    .message.error {
+        background: @primary;
+        color: #fff;
+        > :first-child::before {
+            color: #fff;
+        }
+    }
+
+    // Color Tables
+
+    .color-tables-container{
+        .pagebuilder-column-group{
+            column-gap: 80px;
+        }
+        td[bgcolor]{
+            width: 128px;
+        }
+    }
+
+    div.ea-overlay {
+        z-index: 5 !important;
+    }
+
+    // Catalogue Form
+
+    .max-chars{
+        text-align: right;
+        font-size: 12px;
+        color: @gray-500;
+    }
+}
+
+@media only screen and (max-width: 768px) { //768px
+
+    // Content Tables
+
+    div[data-content-type="html"]{
+        overflow-x: scroll;
+    }
+}
+
+
+/* PAGESPEED_CUSTOM_CSS_INTEGRATED */
+.block.block-search .actions {
+    display: none;
+}
+.ves-menu .ves-megamenu {
+    padding: 0px;
+}
+.hero-slider-text-only p {
+    font-size: 62px;
+    font-weight: 400;
+    line-height: 62px;
+}
+.hero-slider-text-only p:not(:first-child) {
+    font-size: 35px;
+    font-weight: 400;
+}
+.category-grid p {
+    font-size: 35px;
+}
+.catalog-product-view .variation-container-wrapper a.action.primary.select-variation:hover, .product-info-main button#product-addtocart-button:hover, .minicart-wrapper button#top-cart-btn-checkout:hover {
+    background: transparent;
+    color: #dc092f;
+}
+
+.catalog-product-view .variation-container-wrapper a.action.primary.select-variation, .product-info-main button#product-addtocart-button, .minicart-wrapper button#top-cart-btn-checkout {
+    background: #dc092f;
+    border: 1px solid #dc092f;
+}
+.product-info-main h1.page-title.text-primary span {
+    color: #dc092f;
+}
+.toolbar-products .pages {
+    display: inline-block;
+}
+iframe {
+    border: none;
+}
+@media(max-width:1199px){
+    .category-grid p {
+        font-size: 32px;
+    }
+    .hero-slider-text-only p {
+        font-size: 56px;
+        line-height: 56px;
+    }
+    .hero-slider-text-only p:not(:first-child) {
+        font-size: 32px;
+    }
+}
+
+@media(max-width:991px){
+    .category-grid p {
+        font-size: 29px;
+    }
+    .hero-slider-text-only p {
+        font-size: 49px;
+        line-height: 49px;
+    }
+    .hero-slider-text-only p:not(:first-child) {
+        font-size: 29px;
+    }
+}
+
+
+@media(max-width:767px){
+    .category-grid p {
+        font-size: 26px;
+    }
+    .hero-slider-text-only p {
+        font-size: 40px;
+        line-height: 40px;
+    }
+    .hero-slider-text-only p:not(:first-child) {
+        font-size: 26px;
+    }
+
+}
+
+.toolbar-products{
+    clear: both;
+}
+.toolbar-products .pages {
+     display: block;
+}
+.eln-toolbar.toolbar {
+    display: inline-block;
+    width: 100%;
+}
+@media(min-width: 767px) {
+    div.ea-search-autocomplete {
+        margin: 0 auto !important;
+        left: 50% !important;
+        transform: translateX(-50%);
+        right: 0 !important;
+    }
+}
+
+/* PAGESPEED_STAGING2_SLIDER_TEST */
+.cms-home-silder div[data-content-type="slider"]:not(.slick-initialized) {
+    visibility: visible;
+}
+
+.cms-home-silder div[data-content-type="slider"]:not(.slick-initialized) > .slick-slide:first-child {
+    display: block;
+    float: none;
+}
+/* END PAGESPEED_STAGING2_SLIDER_TEST */
+

@@ -1,0 +1,43 @@
+<?php
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php $order = $this->getOrder(); ?>
+<?php if ($order): ?>
+    <?php $fields = $this->getFields($order); ?>
+    <?php if (!$fields) return; ?>
+    <table>
+        <tr class="email-summary">
+            <td>
+                <h3><?= $escaper->escapeHtml(__('Additional Information')) ?></h3>
+            </td>
+        </tr>
+    </table>
+    <?php if (count($fields)): ?>
+        <table class="email-items">
+            <tbody>
+            <?php foreach ($fields as $field): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($field->getLabel()); ?></td>
+                    <td class="col"><strong>
+                        <?php
+                            $fieldValue = $field->getValue();
+                            if (is_array($fieldValue)) {
+                                foreach ($fieldValue as $value) {
+                                    echo $escaper->escapeHtml($value);
+                                    echo '<br>';
+                                }
+                            } else {
+                                echo $escaper->escapeHtml(nl2br($fieldValue));
+                            }
+                        ?>
+                    </strong></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php else: ?>
+        <?= $escaper->escapeHtml(__('No additional information found.')) ?>
+    <?php endif; ?>
+<?php endif; ?>

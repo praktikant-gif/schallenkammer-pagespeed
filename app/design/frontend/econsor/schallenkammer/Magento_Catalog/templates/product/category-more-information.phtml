@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * Econsor More Information
+ *
+ * @var $block \Magento\Catalog\Block\Category\View
+ */
+
+$category = $block->getCurrentCategory();
+if ($category->getData('more_information')){
+?>
+<div class="category-more-information-container">
+    <div class="category-more-information" data-mage-init='{"categoryJs": {}}'>
+        <div class="more-information-head">
+            <span class="headline h2"><?php echo __('More Information') ?></span>
+            <div class="ec-toggle-content">
+                <span class="action primary small read-more"><?php echo __('Weiterlesen') ?></span>
+                <span class="action primary small read-less"><?php echo __('Close') ?></span>
+
+            </div>
+        </div>
+        <div class="more-information-content" style="display:none;">
+            <?php echo $category->getData('more_information') ?>
+        </div>
+    </div>
+</div>
+
+<style type="text/css">
+	.action.primary.read-less {
+		display:none;
+	}
+
+</style>
+
+<?php
+	}
+?>

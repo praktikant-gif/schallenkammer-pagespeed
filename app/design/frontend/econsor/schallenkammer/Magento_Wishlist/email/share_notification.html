@@ -1,0 +1,53 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<!--@subject {{trans "Neue Anfrage von %customer_name" customer_name=$customerName}} @-->
+<!--@vars {
+"var store.frontend_name":"Store Name",
+"var customerName":"Customer Name",
+"var viewOnSiteLink":"View Wish List URL",
+"var items|raw":"Wish List Items",
+"var message|raw":"Wish List Message"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "Sie haben eine neue Anfrage erhalten:"}}</p>
+<p>{{trans "Name: %customer_name" customer_name=$customerName}}</p>
+<p>{{trans "E-Mail: %customer_email" customer_email=$customerEmail}}</p>
+
+{{depend customerCompany}}
+<p>{{trans "Firma: %customer_company" customer_company=$customerCompany}}</p>
+{{/depend}}
+<p>{{trans "Adresse: %customer_street" customer_street=$customerStreet}}</p>
+<p>{{trans "PLZ, Ort: %customer_postcode, " customer_postcode=$customerPostCode}}{{trans "%customer_city"  customer_city=$customerCity}}</p>
+<p>{{trans "Land: %customer_country" customer_country=$customerCountry}}</p>
+{{depend customerTel}}
+<p>{{trans "Telefon: %customer_telephone" customer_telephone=$customerTel}}</p>
+{{/depend}}
+{{depend customerVat}}
+<p>{{trans "Ust-IdNr.: %customer_vat" customer_vat=$customerVat}}</p>
+{{/depend}}
+
+
+{{depend message}}
+<table class="message-info">
+    <tr>
+        <td>
+            <h3>{{trans "Message from %customer_name:" customer_name=$customerName}}</h3>
+            {{var message|raw}}
+        </td>
+    </tr>
+</table>
+<br />
+{{/depend}}
+
+{{var items|raw}}
+<br/>
+
+<p><a href="{{var viewOnSiteLink}}">{{trans "Alle Artikel der Anfrageliste ansehen"}}</a></p>
+
+{{template config_path="design/email/footer_template"}}

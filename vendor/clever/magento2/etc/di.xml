@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <preference for="CleverReach\CleverReachIntegration\Services\Infrastructure\InitServiceInterface"
+                type="CleverReach\CleverReachIntegration\Services\BusinessLogic\InitService"/>
+
+    <preference for="CleverReach\CleverReachIntegration\Repository\Orders\OrderItemRepositoryInterface"
+                type="CleverReach\CleverReachIntegration\Repository\Orders\OrderItemRepository"/>
+
+    <preference for="Magento\Customer\Model\AccountManagement"
+                type="CleverReach\CleverReachIntegration\Services\BusinessLogic\Automation\Model\AccountManagement"/>
+
+    <type name="Magento\Framework\App\Request\CsrfValidator">
+        <plugin name="cleverreach" type="CleverReach\CleverReachIntegration\Helper\CsrfValidatorSkip"/>
+    </type>
+
+    <type name="Magento\Framework\App\Response\HeaderProvider\XFrameOptions">
+        <plugin name="cleverreach" type="CleverReach\CleverReachIntegration\Helper\XFrameOptionWrapper"/>
+    </type>
+
+    <type name="Magento\Cms\Model\Wysiwyg\Config">
+        <plugin name="cleverreach_cleverreachintegration_add_form_plugin"
+                type="CleverReach\CleverReachIntegration\Plugin\Wysiwyg\ConfigPlugin"/>
+    </type>
+
+    <preference for="Magento\Newsletter\Model\Subscriber"
+                type="CleverReach\CleverReachIntegration\Services\BusinessLogic\DOI\Model\Subscriber"/>
+
+
+    <!--    Checkout subscribe stuff -->
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="save-newsletter-subscribe-in-quote"
+                type="CleverReach\CleverReachIntegration\Model\Plugin\Checkout\ShippingInformationManagement"
+                sortOrder="10"/>
+    </type>
+
+    <type name="Magento\Checkout\Api\ShippingInformationManagementInterface">
+        <plugin name="save-newsletter-subscribe-in-quote"
+                type="CleverReach\CleverReachIntegration\Model\Plugin\Checkout\ShippingInformationManagement"
+                sortOrder="10"/>
+    </type>
+
+    <type name="CleverReach\CleverReachIntegration\Ui\DataProvider\AbandonedCartRecordsProvider">
+        <plugin name="cleverreach_cleverreachintegration_abandoned_cart" type="CleverReach\CleverReachIntegration\Plugin\AbandonedCartGrid\AbandonedCartRecordsGridProvider"/>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="abandoned_cart_records_data_source" xsi:type="string">CleverReach\CleverReachIntegration\Model\ResourceModel\AutomationEntity\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

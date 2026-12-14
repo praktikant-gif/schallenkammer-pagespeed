@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author     Kristof Ringleff
+ * @package    Fooman_SurchargeMinimumAmount
+ * @copyright  Copyright (c) 2016 Fooman Limited (http://www.fooman.co.nz)
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Fooman_Surcharge:etc/surcharge.xsd">
+    <types>
+        <minimum_amount>
+            <label>Small Order Fee</label>
+            <instance>Fooman\SurchargeMinimumAmount\Model\MinimumAmountType</instance>
+            <tab>Fooman\SurchargeMinimumAmount\Block\MinimumAmountTab</tab>
+        </minimum_amount>
+        <enforced_amount>
+            <label>Minimum Order Fee</label>
+            <instance>Fooman\SurchargeMinimumAmount\Model\EnforcedAmountType</instance>
+            <tab>Fooman\SurchargeMinimumAmount\Block\EnforcedAmountTab</tab>
+        </enforced_amount>
+    </types>
+</config>

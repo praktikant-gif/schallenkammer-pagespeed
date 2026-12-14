@@ -1,0 +1,59 @@
+<?php
+
+/** @var MageMe\WebForms\Block\Form $block */
+
+use MageMe\WebForms\Config\Options\Status;
+use MageMe\WebForms\Controller\Form\Load;
+
+if ($block->getForm()->getIsActive() == Status::STATUS_DISABLED || !$block->isDirectAvailable()) {
+    echo $block->getNotAvailableMessage();
+} else { ?>
+
+    <?php if ($block->getSuccess()) { ?>
+        <div class="webforms-success-text">
+            <?= $block->getSuccessText() ?>
+        </div>
+        <script>
+            <?= $block->getAfterSubmissionScript(); ?>
+        </script>
+    <?php } ?>
+
+    <?php if (($block->getSuccess() && $block->getForm()->getIsDisplayedAfterSubmission()) || !$block->getSuccess()) { ?>
+        <div id="webform-async-<?= $block->getUid() ?>"></div>
+        <script>
+            require(['jquery', 'MageMe_WebForms/js/form-key'], function ($, getFormKey) {
+                fetch('<?= $block->getData('async_url')?>', {
+                    method: 'POST',
+                    body:new URLSearchParams({
+                        form_key: getFormKey(),
+                        <?=Load::FORM_ID?>: '<?= $block->getForm()->getId()?>',
+                        <?=Load::FORM_LOADED?>: 1,
+                        <?=Load::FOCUS?>: '<?= $block->getData(Load::FOCUS)?>',
+                        <?=Load::CURRENT_URL?>: '<?= $block->getData(Load::CURRENT_URL)?>',
+                        <?=Load::SLIDER_POSITION?>: '<?= $block->getData(Load::SLIDER_POSITION)?>',
+                        <?=Load::BUTTON_TEXT?>: '<?= $block->getData(Load::BUTTON_TEXT)?>',
+                        <?=Load::BUTTON_COLOR?>: '<?= $block->getData(Load::BUTTON_COLOR)?>',
+                        <?=Load::BUTTON_TEXT_COLOR?>: '<?= $block->getData(Load::BUTTON_TEXT_COLOR)?>',
+                        <?=Load::BACKGROUND_COLOR?>: '<?= $block->getData(Load::BACKGROUND_COLOR)?>',
+                        <?=Load::BORDER_COLOR?>: '<?= $block->getData(Load::BORDER_COLOR)?>',
+                        <?=Load::FORM_WIDTH?>: '<?= $block->getData(Load::FORM_WIDTH)?>',
+                        <?=Load::FORM_MARGIN_BOTTOM?>: '<?= $block->getData(Load::FORM_MARGIN_BOTTOM)?>',
+                        <?=Load::IS_SLIDE_OUT ?>: '<?= $block->getData(Load::IS_SLIDE_OUT)?>'
+                    }),
+                    headers: {
+                        contentType: "application/x-www-form-urlencoded; charset=UTF-8",
+                    },
+                }).then(
+                    response => response.text()
+                ).then(html => {
+                    $('#webform-async-<?= $block->getUid() ?>').html(html).trigger('contentUpdated');
+                    try {
+                        $('#webform-async-<?= $block->getUid() ?> form').applyBindings();
+                    } catch (e) {}
+                }).then(() => {
+                    window.dispatchEvent(new CustomEvent("webformsAsyncLoad"));
+                });
+            });
+        </script>
+    <?php } ?>
+<?php } ?>

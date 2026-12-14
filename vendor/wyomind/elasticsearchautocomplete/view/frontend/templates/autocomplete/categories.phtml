@@ -1,0 +1,29 @@
+<?php
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+$configHelper = $this->helper('Wyomind\ElasticsearchAutocomplete\Helper\Config');
+$storeId = $dataHelper->getCurrentStoreId();
+$labels = $configHelper->getLabels($storeId);
+?>
+<script id="ea-category-template" type="text/x-magento-template">
+    <% if (enabled && (displayEmpty || count > 0)) { %>
+    <span class="section wyomind-primary-bgcolor">
+        <span class="section-name"><%= title %></span>
+        <span aria-hidden="true" class="section-amount"><%= count %></span>
+    </span>
+    <div class="ea-category-grid wyomind-bg-secondary <% if (count == 0) { %>no-result<% } %>">
+        <% _.each(categories, function(doc) { %>
+        <div class="ea-category">
+            <a href="<%- doc.url %>">
+                <div class="info">
+                    <span class="name"><%= doc.path %></span>
+                </div>
+            </a>
+        </div>
+        <% }) %>
+        <% if (count == 0) { %>
+        <?= /* @noEscape */ $labels['no_category'] ?>
+        <% } %>
+    </div>
+    <% } %>
+
+</script>

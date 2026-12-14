@@ -1,0 +1,35 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/* @var \Magento\Wishlist\Block\Link $block */
+?>
+<div class="link wishlist controls-link" data-bind="scope: 'wishlist'">
+    <a <?= /* @noEscape */ $block->getLinkAttributes() ?> class="text">
+
+        <span class="wishlist-label"><?= $block->escapeHtml($block->getLabel()) ?></span>
+        <!-- ko if: wishlist().counter -->
+        <span class="counter qty" data-bind="text: wishlist().counter.replace(/[^0-9]+/g, ''), visible: wishlist().counter" style="display: none;">
+            <span class="counter-number">
+                <!-- ko text: wishlist().items.length --><!-- /ko -->
+            </span>
+        </span>
+        <!-- /ko -->
+    </a>
+</div>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                    "wishlist": {
+                        "component": "Magento_Wishlist/js/view/wishlist"
+                    }
+                }
+            }
+        }
+    }
+
+</script>

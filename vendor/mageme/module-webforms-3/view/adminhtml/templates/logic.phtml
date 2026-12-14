@@ -1,0 +1,81 @@
+<?php
+
+use MageMe\WebForms\Api\Data\FieldInterface;
+use MageMe\WebForms\Model\Logic;
+
+$result = null;
+if ($this->getResult()) {
+    if ($this->getResult()->getId()) {
+        $result = $this->getResult()->addFieldArray();
+    }
+}
+$webform = $this->getForm();
+$logic_rules = $webform->getLogic();
+$fields_to_fieldsets = $webform->getFieldsToFieldsets(false, $result, [$webform::FF_USE_CACHED => true]);
+$targets = $webform->_getLogicTarget();
+$uid = $this->getUid();
+$containerId = $this->getLogicContainer();
+
+// create field map
+$field_map = array();
+foreach ($fields_to_fieldsets as $fieldset_id => $fieldset) {
+    foreach ($fieldset["fields"] as $field) {
+        $field_map['fieldset_' . $fieldset_id][] = $field->getId();
+    }
+}
+if (empty($field_map['fieldset_0'])) {
+    $field_map['fieldset_0'] = array();
+}
+$field_map['fieldset_0'][] = 'submit';
+
+if (!$uid) {
+    $uid = 'result';
+}
+?>
+<script type="text/javascript">
+    require(['jquery', 'webformsLogic'], function ($, mmLogic) {
+        var logicRules_<?= $webform->getId()?> = [];
+        var targets_<?= $webform->getId()?> = <?= json_encode($targets)?>;
+        var fieldMap_<?= $webform->getId()?> = <?= json_encode($field_map)?>;
+
+        <?php
+        foreach ($fields_to_fieldsets as $fieldset) {
+
+            /** @var FieldInterface $field */
+            foreach ($fieldset['fields'] as $field) {
+                if ($field->getData('logic_visibility') == Logic::VISIBILITY_VISIBLE) {
+                    continue;
+                }
+        ?>
+                if ($('#field_<?= $field->getId() ?>_container')) {
+                    $('#field_<?= $field->getId() ?>_container').addClass('mm-logic-hidden');
+                }
+        <?php
+            }
+        }
+
+        foreach ($logic_rules as $logic) {
+        if ($logic->getIsActive()) {
+        ?>
+        logicRules_<?= $webform->getId()?>.push({
+            'field_id': '<?= $logic->getFieldId()?>',
+            'action': '<?= $logic->getAction()?>',
+            'logic_condition': '<?= $logic->getLogicCondition()?>',
+            'aggregation': '<?= $logic->getAggregation()?>',
+            'value':<?= json_encode($logic->getValue())?>,
+            'target':<?= json_encode($logic->getTarget())?>
+        });
+        <?php
+        }
+        }
+        ?>
+        new mmLogic({
+            targets: targets_<?= $webform->getId()?>,
+            logicRules: logicRules_<?= $webform->getId()?>,
+            fieldMap: fieldMap_<?= $webform->getId()?>,
+            uid: '<?= $uid?>',
+            isAdmin: true,
+            containerId: '<?= $containerId ?>'
+        });
+    })
+</script>

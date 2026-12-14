@@ -1,0 +1,12 @@
+<?php
+
+$themeHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Theme');
+$themeModel = $themeHelper->getThemeModel();
+
+if (stripos($themeModel, "infortis") !== famse) {
+    echo $block->getChildHtml("wyo.eln.listing.products.grid.ultimo");
+} elseif (stripos($themeModel, "codazon") !== false) {
+    echo $block->getChildHtml("wyo.eln.listing.products.grid.codazon");
+} else {
+    echo $block->getChildHtml("wyo.eln.listing.products.grid.default");
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+         <tab id="magecomp" translate="label" sortOrder="100" class="magecomp-logo">
+            <label>
+                <![CDATA[ ]]>
+            </label>
+        </tab>
+        <section id="altimage" translate="label" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Alt Image</label>
+            <tab>magecomp</tab>
+            <resource>Magecomp_Altimage::altimage_config</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Configuration</label>
+                <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <validate>required-entry</validate>
+                    <label>Alt Image</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+                <field id="altimage_text" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                     <validate>required-entry validate-data</validate>
+                    <label>Alternate Text</label>
+                    <comment><![CDATA[ This text will display as alternate text of image whose alt text is not available. ]]>
+                    </comment>
+                </field>
+            </group>
+
+            <group id="product_alt_text" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Product image</label>
+                 <depends>
+                    <field id="altimage/general/enable">1</field>
+                </depends>
+                <field id="product_altimage_text" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                     <validate>required-entry</validate>
+                    <label>Alt text structure</label>
+                    <comment><![CDATA[ This text will display as alternate text of product image. ]]>
+                    </comment>
+                </field>
+                <field id="product_altimage_multiselect" translate="label" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                     <source_model>Magecomp\Altimage\Model\Config\Source\Altproductvalue</source_model>
+                    <label>Default values</label>
+                    <validate>validate-select</validate>
+                </field>
+            </group> 
+            <group id="cms_page_alt_text" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>CMS Images Alt text</label>
+                <depends>
+                    <field id="altimage/general/enable">1</field>
+                </depends>
+                <field id="cms_page_altimage_text" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                     <validate>required-entry</validate>
+                    <label>Alt text structure</label>
+                    <comment><![CDATA[ This text will display as alternate text of cms page image. ]]>
+                    </comment>
+                </field>
+                <field id="cms_page_altimage_multiselect" translate="label" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                     <source_model>Magecomp\Altimage\Model\Config\Source\Altcmsvalue</source_model>
+                    <label>Default values</label>
+                   <validate>validate-select</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

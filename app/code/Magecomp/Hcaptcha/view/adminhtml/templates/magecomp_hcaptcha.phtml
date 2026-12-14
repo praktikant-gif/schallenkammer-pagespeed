@@ -1,0 +1,40 @@
+<?php
+
+/** @var $block Magecomp\Hcaptcha\Block\Adminhtml\Hcaptcha */
+$class = $block->getSize() === 'invisible' ? 'field-hcaptcha' : 'field-hcaptcha';
+?>
+<div class="admin__field <?= /* @noEscape */
+$class ?>">
+
+    <div id="admin-hcaptcha"></div>
+</div>
+
+<script type="text/javascript">
+    require([
+        'jquery'
+    ], function (
+        $
+    ) {
+        $(document).ready(function () {
+
+            const element = document.createElement('script');
+            const scriptTag = document.getElementsByTagName('script')[0];
+            element.async = true;
+            element.src = 'https://hcaptcha.com/1/api.js'
+                + '?onload=globalOnHcaptchaOnLoadCallback&render=explicit';
+
+            let token = '';
+
+            this.widgetId = hcaptcha.render('admin-hcaptcha', {
+                'sitekey': '<?= $block->escapeJs($block->getPublicKey()) ?>',
+                'size': '<?= $block->escapeJs($block->getSize()) ?>',
+                'badge': 'inline',
+                'callback': function (token) { // jscs:ignore jsDoc
+                    this.token = token;
+                    $('#login-form').submit();
+                }.bind(this)
+            });
+            scriptTag.parentNode.insertBefore(element, scriptTag);
+        });
+    });
+</script>

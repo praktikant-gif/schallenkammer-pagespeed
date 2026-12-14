@@ -1,0 +1,9 @@
+<?php
+/** @var Renderer $block */
+
+use MageMe\WebForms\Block\Form\Element\Captcha\Renderer;
+
+$captcha = $block->getCaptcha();
+if ($captcha && $captcha->isConfigured()) {
+    echo $block->getCaptchaBlock()->toHtml();
+}

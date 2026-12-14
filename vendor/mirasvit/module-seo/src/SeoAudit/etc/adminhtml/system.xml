@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xs">
+    <system>
+        <section id="seo_audit" translate="label" type="text" sortOrder="460" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>SEO audit</label>
+            <tab>mirasvit</tab>
+            <resource>Mirasvit_SeoAudit::config_seoaudit</resource>
+
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General settings</label>
+                <fieldset_css>mst_seo_group_config</fieldset_css>
+                <comment><![CDATA[Core configuration settings that control the SEO audit functionality.]]></comment>
+
+                <field id="is_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <config_path>seo_audit/general/is_enabled</config_path>
+                    <label>Enable SEO audit</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[When enabled, the module will perform scheduled SEO audits based on the configuration. Disabling will pause all automated audit functionality.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

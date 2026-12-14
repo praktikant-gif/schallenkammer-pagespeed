@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="CleverReach_CleverReachIntegration::css/cr-abandoned-cart.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-initial-sync-settings.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-settings.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-ui-components.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-font-awesome.css"/>
+        <css src="CleverReach_CleverReachIntegration::css/cr-icofont.css"/>
+
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.ajax.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.abandoned-cart.js"/>
+        <link src="CleverReach_CleverReachIntegration::js/cleverreach.thea-status-checker.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="CleverReach\CleverReachIntegration\Block\Adminhtml\Content\AbandonedCart"
+                   name="cleverreach_block_adminhtml_abandonedcart"
+                   template="CleverReach_CleverReachIntegration::abandoned-cart.phtml">
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">
+                        CleverReach\CleverReachIntegration\ViewModel\AbandonedCart\ViewModel
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

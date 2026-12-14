@@ -1,0 +1,22 @@
+{
+    "name": "econsor/checklist",
+    "description": "E-Mage Checklist",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Dominik Tetzloff",
+            "email": "dominik.tetzloff@econsor.de",
+            "homepage": "https://www.econsor.de",
+            "role": "Developer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Econsor\\EMageChecklist\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    }
+}

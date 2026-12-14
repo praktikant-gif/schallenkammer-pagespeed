@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Product Attachments Base for Magento 2
+ */-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\Pool">
+        <arguments>
+            <argument name="modifiers" xsi:type="array">
+                <item name="amasty_product_attachments" xsi:type="array">
+                    <item name="class" xsi:type="string">Amasty\ProductAttachment\Model\Product\DataProvider\Form</item>
+                    <item name="sortOrder" xsi:type="number">201</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Catalog\Model\Category\DataProvider">
+        <plugin name="AmastyProductAttachmentModifier" type="Amasty\ProductAttachment\Model\Category\DataProvider\Form" />
+    </type>
+
+    <type name="Magento\Catalog\Model\Product\Copier">
+        <plugin name="Amasty_ProductAttachment::SaveProductAttachments" type="Amasty\ProductAttachment\Plugin\Catalog\Model\Product\Copier\SaveProductAttachments" />
+    </type>
+
+    <!-- Import Config -->
+    <virtualType name="Amasty\ProductAttachment\Model\Import\ValidatorPool" type="Amasty\Base\Model\Import\Validation\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="basic" xsi:type="object">Amasty\ProductAttachment\Model\Import\Validation\Basic</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="Amasty\ProductAttachment\Model\Import\Behavior\BehaviorProvider" type="Amasty\Base\Model\Import\Behavior\BehaviorProvider">
+        <arguments>
+            <argument name="behaviors" xsi:type="array">
+                <item name="custom" xsi:type="object">Amasty\ProductAttachment\Model\Import\Behaviors\Add</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Amasty\ProductAttachment\Model\Import\ImportFieldsPool">
+        <arguments>
+            <argument name="fields" xsi:type="array">
+                <item name="import_file_id" sortOrder="10" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\ImportFileId</item>
+                <item name="attachment_type" sortOrder="20" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\AttachmentType</item>
+                <item name="import_id" sortOrder="30" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\ImportId</item>
+                <item name="store_id" sortOrder="40" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\StoreId</item>
+                <item name="filename" sortOrder="50" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\Filename</item>
+                <item name="label" sortOrder="60" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\Label</item>
+                <item name="customer_groups" sortOrder="70" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\CustomerGroups</item>
+                <item name="is_visible" sortOrder="80" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\IsVisible</item>
+                <item name="include_in_order" sortOrder="90" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\IncludeInOrder</item>
+                <item name="products" sortOrder="90" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\Products</item>
+                <item name="categories" sortOrder="90" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\Categories</item>
+                <item name="product_skus" sortOrder="100" xsi:type="object">Amasty\ProductAttachment\Model\Import\Field\ProductSkus</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Amasty\ProductAttachment\Model\Import\ImportProcess">
+        <arguments>
+            <argument name="entityTypeCode" xsi:type="string">amfile_files_import</argument>
+            <argument name="validatorPool" xsi:type="object">Amasty\ProductAttachment\Model\Import\ValidatorPool</argument>
+            <argument name="behaviorProvider" xsi:type="object">Amasty\ProductAttachment\Model\Import\Behavior\BehaviorProvider</argument>
+            <argument name="mapping" xsi:type="object">Amasty\ProductAttachment\Model\Import\Mapping</argument>
+        </arguments>
+    </type>
+    <!-- End Import Config -->
+
+    <!-- Import Entities Promo Start -->
+    <virtualType name="AmastyAttachmentImportEntity" type="Amasty\ImportCore\Import\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file</item>
+                <item name="name" xsi:type="string">Amasty Attachments</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreProductImportEntity" type="Amasty\ImportCore\Import\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store_product</item>
+                <item name="name" xsi:type="string">Amasty Store Attachment Products</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreCategoryImportEntity" type="Amasty\ImportCore\Import\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store_category</item>
+                <item name="name" xsi:type="string">Amasty Store Attachments Categories</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentIconImportEntity" type="Amasty\ImportCore\Import\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_icon</item>
+                <item name="name" xsi:type="string">Amasty Attachments Icon</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentReportImportEntity" type="Amasty\ImportCore\Import\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_report</item>
+                <item name="name" xsi:type="string">Amasty Attachments Reports</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Amasty\ImportCore\Import\Config\DemoEntitiesPool">
+        <arguments>
+            <argument name="demoEntities" xsi:type="array">
+                <item name="amasty_file" xsi:type="object">AmastyAttachmentImportEntity</item>
+                <item name="amasty_file_store_product" xsi:type="object">AmastyAttachmentStoreProductImportEntity</item>
+                <item name="amasty_file_store_category" xsi:type="object">AmastyAttachmentStoreCategoryImportEntity</item>
+                <item name="amasty_file_icon" xsi:type="object">AmastyAttachmentIconImportEntity</item>
+                <item name="amasty_file_report" xsi:type="object">AmastyAttachmentReportImportEntity</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Import Entities Promo End -->
+
+    <!-- Export Entities Promo Start -->
+    <virtualType name="AmastyAttachmentExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file</item>
+                <item name="name" xsi:type="string">Amasty Attachments</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store</item>
+                <item name="name" xsi:type="string">Amasty Store Attachments</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreCustomerGroupExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store_customer_group</item>
+                <item name="name" xsi:type="string">Amasty Store Attachments Customer Groups</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreProductExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store_product</item>
+                <item name="name" xsi:type="string">Amasty Store Attachment Products</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreCategoryExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store_category</item>
+                <item name="name" xsi:type="string">Amasty Store Attachments Categories</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentStoreCategoryProductExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_store_category_product</item>
+                <item name="name" xsi:type="string">Amasty Store Attachments Category Product</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentIconExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_icon</item>
+                <item name="name" xsi:type="string">Amasty Attachments Icon</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentIconExtensionExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_icon_extension</item>
+                <item name="name" xsi:type="string">Amasty Attachments Icon Extension</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="AmastyAttachmentReportExportEntity" type="Amasty\ExportCore\Export\Config\DemoEntityConfig">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="entity_code" xsi:type="string">amasty_file_report</item>
+                <item name="name" xsi:type="string">Amasty Attachments Reports</item>
+                <item name="group" xsi:type="string">Amasty Product Attachments</item>
+                <item name="is_hidden_in_lists" xsi:type="boolean">false</item>
+                <item name="additional_data" xsi:type="array">
+                    <item name="promoLink" xsi:type="string">https://amasty.com/amcustomer/account/products/?utm_source=extension&amp;utm_medium=backend&amp;utm_campaign=subscribe_productattachmentsimportexport</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Amasty\ExportCore\Export\Config\DemoEntitiesPool">
+        <arguments>
+            <argument name="demoEntities" xsi:type="array">
+                <item name="amasty_file" xsi:type="object">AmastyAttachmentExportEntity</item>
+                <item name="amasty_file_store" xsi:type="object">AmastyAttachmentStoreExportEntity</item>
+                <item name="amasty_file_store_customer_group" xsi:type="object">AmastyAttachmentStoreCustomerGroupExportEntity</item>
+                <item name="amasty_file_store_product" xsi:type="object">AmastyAttachmentStoreProductExportEntity</item>
+                <item name="amasty_file_store_category" xsi:type="object">AmastyAttachmentStoreCategoryExportEntity</item>
+                <item name="amasty_file_store_category_product" xsi:type="object">AmastyAttachmentStoreCategoryProductExportEntity</item>
+                <item name="amasty_file_icon" xsi:type="object">AmastyAttachmentIconExportEntity</item>
+                <item name="amasty_file_icon_extension" xsi:type="object">AmastyAttachmentIconExtensionExportEntity</item>
+                <item name="amasty_file_report" xsi:type="object">AmastyAttachmentReportExportEntity</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Export Entities Promo End -->
+</config>

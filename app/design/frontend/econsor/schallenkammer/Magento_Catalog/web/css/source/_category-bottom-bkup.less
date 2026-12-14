@@ -1,0 +1,76 @@
+&when (@media-common = true) {
+    .catalog-category-view {
+        .page-wrapper > .page-bottom {
+            width: 100%;
+            max-width: unset;
+            padding: 0;
+            .individual-request-container {
+                background-color: fade(@gray-400, 50%);
+                .individual-request-content {
+                    position: relative;
+                    .lib-vendor-prefix-display(flex);
+                    gap: 50px;
+                    margin-left: auto;
+                    margin-right: auto;
+                    width: 100%;
+                    max-width: @layout__max-width;
+                    padding: 0 @layout-indent__width;
+                    box-sizing: border-box;
+                    .lib-vendor-box-align(center);
+                    .individual-request-img {
+                        .lib-vendor-prefix-display(flex);
+                        .flex(1);
+                        .align-self(flex-end);
+                    }
+                    .individual-request-text {
+                        padding: 20px 0;
+                        .flex(1);
+                        .h4{
+                            margin-bottom: 10px;
+                        }
+                        p{
+                            color: @gray-500;
+                            vline-height: 1.55em;
+                            margin-bottom: 30px;
+                            max-width: 570px;
+                        }
+                    }
+                }
+            }
+            .category-more-information-container {
+                background-color: @gray-400;
+                .category-more-information {
+                    max-width: @layout__max-width;
+                    width: 100%;
+                    margin: 0 auto;
+                    padding: 50px @layout-indent__width;
+                    .more-information-head {
+                        position: relative;
+                        .lib-vendor-prefix-display(flex);
+                        .justify-content(space-between);
+                        .lib-vendor-box-align(center);
+                        width: 100%;
+                        .read-more,
+                        .read-less {
+                            position: relative;
+                            padding: 10px 35px 10px 15px;
+                            &::after {
+                                content: "+";
+                                margin-left: 10px;
+                                font-size: 23px;
+                                position: absolute;
+                                top: 50%;
+                                line-height: 0;
+                            }
+                        }
+                        .read-less {
+                            &::after {
+                                content: "-";
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

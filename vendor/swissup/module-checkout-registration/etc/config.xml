@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <checkout_registration>
+            <general>
+                <mode>default</mode>
+                <enabled_for_api>1</enabled_for_api>
+            </general>
+        </checkout_registration>
+    </default>
+</config>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="bold_checkout_payment_booster_order" resource="default" engine="innodb" comment="Bold Checkout Order Additional Data">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" identity="false" comment="Magento Order ID"/>
+        <column xsi:type="varchar" name="public_id" nullable="true" length="255" comment="Bold Order Public ID"/>
+        <column xsi:type="smallint" name="is_capture_in_progress" nullable="false" default="0" comment="Is Capture Event In Progress Flag"/>
+        <column xsi:type="smallint" name="is_refund_in_progress" nullable="false" default="0" comment="Is Refund Event In Progress Flag"/>
+        <column xsi:type="smallint" name="is_cancel_in_progress" nullable="false" default="0" comment="Is Cancel Event In Progress Flag"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <index referenceId="BOLD_CHECKOUT_PAYMENT_BOOSTER_ORDER_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+    </table>
+    <table name="bold_booster_magento_quote_bold_order" resource="checkout" engine="innodb" comment="Magento Quote Link to Bold Order">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="false" comment="Magento Quote Identifier"/>
+        <column xsi:type="varchar" name="bold_order_id" nullable="false" length="255" comment="Bold Public Order Identifier"/>
+        <column xsi:type="timestamp" name="successful_hydrate_at" nullable="true" comment="Last Successful Hydrate Bold Order"/>
+        <column xsi:type="timestamp" name="successful_auth_full_at" nullable="true" comment="Last Successful Bold Full Amount Authorization"/>
+        <column xsi:type="timestamp" name="successful_state_at" nullable="true" comment="Last Successful Bold Order State Update"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="BOLD_BOOSTER_MAGENTO_QUOTE_BOLD_ORDER_QUOTE_ID">
+            <column name="quote_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="BOLD_BOOSTER_MAGENTO_QUOTE_BOLD_ORDER_QUOTE_ID_QUOTE_ENTITY_ID" table="bold_booster_magento_quote_bold_order" column="quote_id" referenceTable="quote" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+    <table name="quote">
+        <column xsi:type="boolean" name="is_digital_wallets" nullable="false" default="false" comment="Is a Digital Wallets Quote"/>
+    </table>
+</schema>

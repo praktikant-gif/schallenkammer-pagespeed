@@ -1,0 +1,194 @@
+<?php
+/**
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+/** @var \Wyomind\ElasticsearchCore\Helper\Data $dataHelper */
+$dataHelper = $this->helper('Wyomind\ElasticsearchCore\Helper\Data');
+
+$stores = $dataHelper->getAllStoreviews();
+$groups = $dataHelper->getCustomerGroups();
+
+?>
+
+
+<div class="test-search-toolbar admin__data-grid-filters-wrap _show">
+    <fieldset class="admin__fieldset admin__data-grid-filters">
+
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Search terms</span>
+            </label>
+            <div class="admin__form-field-control">
+                <input class="admin__control-text" type="text" placeholder="Search terms"
+                       id="test-search-terms" value="Luma"/>
+            </div>
+        </div>
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Results limit</span>
+            </label>
+            <div class="admin__form-field-control">
+                <select class="admin__control-select" id="test-search-limit">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Storeview</span>
+            </label>
+            <div class="admin__form-field-control">
+                <select class="admin__control-select" id="test-search-store">
+                    <?php foreach ($stores as $store) : ?>
+                        <option value="<?= /* noEscape */ $store['code'] ?>"><?= /* noEscape */ $store['label'] ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+
+        <div class="admin__form-field">
+            <label class="admin__form-field-label">
+                <span>Customer Group</span>
+            </label>
+            <div class="admin__form-field-control">
+                <select class="admin__control-select" id="test-search-group">
+                    <?php foreach ($groups as $group) : ?>
+                        <option value="<?= /* noEscape */ $group['value'] ?>"><?= /* noEscape */ $group['label'] ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+
+    </fieldset>
+    <div class="admin__data-grid-filters-footer">
+        <div class="admin__footer-main-actions">
+            <button class="action-primary" id="test-search-run">
+                <span>Search</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="test-search-results" class="admin__data-grid-wrap"></div>
+
+<script id="test-search-results-template" type="text/x-magento-template">
+    <h3><%= amount.total %> products found</h3>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th" width="10%">Product</th>
+            <th class="data-grid-th" width="5%">Score</th>
+            <th class="data-grid-th">Data</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% _.each(products,function(data,i) { %>
+        <tr>
+            <td><%= data.name %></td>
+            <td><%= data.explanation.value %></td>
+            <td>
+                <a href="#" class="show-details" product-id="<%= data.id %>">show details</a>
+                <a href="#" class="hide-details hide" product-id="<%= data.id %>">hide details</a>
+                <div class="hide" id="product-<%= data.id %>">
+                </div>
+            </td>
+        </tr>
+        <% }); %>
+        </tbody>
+    </table>
+    <div id="test-search-results-json"></div>
+</script>
+
+<script>
+    require(['jquery', 'underscore', 'mage/template', 'elasticsearchcore_jsonview'], function ($, _, mageTemplate) {
+
+        $(document).on('click', '#test-search-run', function (evt) {
+            $('#test-search-results').html("");
+            $('#test-search-results').addClass('loading');
+            let data = {
+                "store": $('#test-search-store').val(),
+                "categoryId": -1,
+                "searchTerm": $('#test-search-terms').val(),
+                "from": 0,
+                "size": $('#test-search-limit').val(),
+                "order": 'relevance',
+                "direction": 'desc',
+                "filters": {},
+                "loadAggregations": false,
+                "loadSelectedFilters": false,
+                "highlightEnabled": false,
+                "customerGroupId": $('#test-search-group').val(),
+                "debug": true
+            };
+            $("#test-search-results").html("");
+
+            $.ajax({
+                url: '<?= /* @noEscape */ $dataHelper->getElasticsearchUrl(null) ?>',
+                method: "POST",
+                async: true,
+                data: data,
+                dataType: "json"
+            }).done(function (data) {
+                if (typeof data.error !== "undefined") {
+                    let msg = data.error.root_cause[0].reason;
+                    if (data.error.root_cause[0].type === "script_exception") {
+                        msg += "<br/><br/>";
+                        msg += "You need to edit the Elasticsearch server configuration elasticsearch.yml file such as below:<br/><br/>";
+                        msg += "script.engine.groovy.inline.search: on<br/>";
+                        msg += "script.allowed_types: inline<br/>";
+                        msg += "script.allowed_contexts: search, update​<br/>";
+                    }
+                    $("#test-search-results").html(msg);
+                }
+                if (typeof data.amount === "undefined" || typeof data.products === "undefined") {
+                    $(document).trigger('blackbox-hide-loader');
+                    return;
+                }
+                let html = mageTemplate("#test-search-results-template", {
+                    amount: data.amount,
+                    products: data.products
+                });
+                $("#test-search-results").html(html);
+                _.each(data.products, function (product, i) {
+                    $("#product-" + product.id).JSONView(JSON.stringify(product), {
+                        collapsed: true,
+                        recursive_collapser: true
+                    });
+                });
+                $(document).trigger('blackbox-hide-loader');
+            }).fail(function (data) {
+                $(document).trigger('blackbox-hide-loader');
+                $("#test-search-results").html(data.responseText);
+            });
+        });
+
+        $(document).on('click', '.show-details', function (evt) {
+            let elt = $(evt.target);
+            let productId = elt.attr('product-id');
+            $('.hide-details[product-id=' + productId + ']').removeClass('hide');
+            elt.addClass('hide');
+            $('div#product-' + productId).removeClass('hide');
+        });
+        $(document).on('click', '.hide-details', function (evt) {
+            let elt = $(evt.target);
+            let productId = elt.attr('product-id');
+            $('.show-details[product-id=' + productId + ']').removeClass('hide');
+            elt.addClass('hide');
+            $('div#product-' + productId).addClass('hide');
+        });
+
+
+    });
+</script>
+

@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp/etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="instagram-script" type="host">*.instagram.com</value>
+                <value id="gooogle-script" type="host">*.google.com</value>
+                <value id="googleapis-script" type="host">*.googleapis.com</value>
+                <value id="googleads-script" type="host">googleads.g.doubleclick.net</value>
+                <value id="facebook-script" type="host">*.facebook.com</value>
+                <value id="facebook-connect-script" type="host">*.facebook.net</value>
+                <value id="googletagmanager-script" type="host">*.googletagmanager.com</value>
+                <value id="jquery-cookie-script" type="host">cdnjs.cloudflare.com</value>
+                <value id="paypal-jquery-script" type="host">paypalobjects.com</value>
+                <value id="gstatic-recaptcha-script" type="host">*.gstatic.com</value>
+                <value id="cookieyes" type="host">cdn-cookieyes.com</value>
+                <value id="static-cloudlfare" type="host">*.cloudflareinsights.com</value>
+                <value id="dntfctn-script" type="host">dntfctn.com</value><!-- FCRM: 2602 - loaded by google tag manager - what is this? -->
+                <value id="leadinfo-script" type="host">cdn.leadinfo.net</value><!-- FCRM: 2602 - loaded by google tag manager - what is this? -->
+                <value id="ldnfrpl-script" type="host">https://cdn.ldnfrpl.com/</value><!-- FCRM: 2602 - loaded by google tag manager - what is this? -->
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="googleapis-style" type="host">*.googleapis.com</value>
+                <value id="google-style" type="host">*.google.com</value>
+                <value id="gstatic-style" type="host">*.gstatic.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="googleapis-img" type="host">*.googleapis.com</value>
+                <value id="fbcdn-img" type="host">*.fbcdn.net</value>
+                <value id="google-img-de" type="host">*.google.de</value>
+                <value id="google-img-com" type="host">*.google.com</value>
+                <value id="facebook-img" type="host">*.facebook.com</value>
+                <value id="cdninstagram-img" type="host">*.cdninstagram.com</value>
+                <value id="instagram-img" type="host">*.instagram.com</value>
+                <value id="paypal-img" type="host">*.paypal.com</value>
+                <value id="youtube-img" type="host">*.youtube.com</value>
+                <value id="cdn-cookieyes-sub-connect" type="host">*.cdn-cookieyes.com</value>
+                <value id="cdn-cookieyes-connect" type="host">cdn-cookieyes.com</value>
+                <value id="googletagmanager-img" type="host">*.googletagmanager.com</value>
+                <value id="gifer-img" type="host">i.gifer.com</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="paypal-connect" type="host">*.paypal.com</value>
+                <value id="google-connect" type="host">*.google.com</value>
+                <value id="google-analytics-connect" type="host">*.google-analytics.com</value>
+                <value id="gstatic-connect" type="host">*.gstatic.com</value>
+                <value id="cookieyes-connect" type="host">cdn-cookieyes.com</value>
+                <value id="cookieyes-sub-connect" type="host">*.cookieyes.com</value>
+                <value id="doubleclick-connect" type="host">*.doubleclick.net</value>
+                <value id="leadinfo-connect" type="host">*.leadinfo.net</value><!-- FCRM: 2602 - loaded by google tag manager - what is this? -->
+                <value id="leadinfo-connect-api" type="host">api.leadinfo.com</value><!-- FCRM: 2602 - loaded by google tag manager - what is this? -->
+                <value id="google-connect-de" type="host">*.google.de</value>
+            </values>
+        </policy>
+        <policy id="form-action">
+            <values>
+                <value id="paypal-form-connect" type="host">*.paypal.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="youtube-script" type="host">*.youtube.com</value>
+                <value id="youtube-nc-script" type="host">*.youtube-nocookie.com</value>
+                <value id="google-recaptcha-script" type="host">*.google.com</value>
+                <value id="cad-frame" type="host">*.partcommunity.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

@@ -1,0 +1,154 @@
+/*
+ * Copyright © 2021 Wyomind. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+span.error {
+  color: red;
+}
+
+span.success {
+  color: green;
+}
+
+label[for^=wyomind_elasticsearchcore_types_][for$=_attributes] {
+  display: none;
+}
+
+tr#row_wyomind_elasticsearchcore_types_category_attributes[style="display: none;"] + tr,
+tr#row_wyomind_elasticsearchcore_types_cms_attributes[style="display: none;"] + tr,
+tr#row_wyomind_elasticsearchcore_types_product_attributes[style="display: none;"] + tr,
+tr[id^="row_wyomind_elasticsearchcore_types_"][id$="_attributes"][style="display: none;"] + tr {
+  display: none;
+}
+
+.page-actions {
+  &:not(._fixed) {
+    .path {
+      display: none;
+    }
+  }
+  .path {
+    display: inline-block;
+    margin-top: 14px;
+    padding-left: 20px;
+  }
+}
+
+tbody.ui-sortable tr.sortable {
+  &.hidden {
+    display: none;
+  }
+  select {
+    width: 95% !important;
+  }
+  span.handle:before {
+    content: '\e63E';
+    font-family: 'Admin Icons';
+    cursor: ns-resize;
+  }
+  span.delete:before {
+    content: '\e630';
+    font-family: 'Admin Icons';
+    cursor: pointer;
+  }
+  td.hide * {
+    display: none;
+  }
+}
+
+tbody.ui-sortable tr {
+  &.add {
+    td {
+      border-top: 0.1rem solid #d6d6d6;
+      border-bottom: 0.1rem solid #d6d6d6;
+    }
+    span.add {
+      padding: 5px;
+      display: block;
+      font-size: 1.2em;
+      &:before {
+        content: '\e61D';
+        font-family: 'Admin Icons';
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+span.color-preview {
+  display: inline-block;
+  padding: 4px;
+  border: 1px solid grey;
+  &._0879A1 {
+    background: #0879A1;
+    color: white;
+  }
+  &._FAFFBA {
+    background: #FAFFBA;
+    color: dimgrey;
+  }
+  &._FFFFFF {
+    background: #FFFFFF;
+    color: dimgrey;
+  }
+  &._F9F9F9 {
+    background: #F9F9F9;
+    color: dimgrey;
+  }
+}
+
+#wyomind_elasticsearchcore_design {
+  .tooltip-content {
+    width: auto;
+    max-width: 400px;
+  }
+  .system-config {
+    background-repeat: no-repeat;
+    background-size: 400px auto;
+    width: 400px;
+    &.small {
+      background-size: 200px auto;
+      width: 200px;
+    }
+    &.design-colors-primary {
+      background-image: url('../images/design-colors-primary.png');
+      height: 200px;
+    }
+    &.design-colors-secondary {
+      background-image: url('../images/design-colors-secondary.png');
+      height: 200px;
+    }
+    &.design-colors-bg-primary {
+      background-image: url('../images/design-colors-bg-primary.png');
+      height: 200px;
+    }
+    &.design-colors-bg-secondary {
+      background-image: url('../images/design-colors-bg-secondary.png');
+      height: 200px;
+    }
+  }
+}
+
+.CodeMirror-scroll {
+  &.readonly {
+    background: #eee;
+    color: #555 !important;
+    .cm-string {
+      color: #555 !important;
+    }
+    .cm-number {
+      color: #555 !important;
+    }
+    .CodeMirror-activeline-background {
+      background: #eee !important;
+    }
+    .CodeMirror-matchingbracket {
+      color: #555 !important;
+    }
+  }
+}
+
+.note.list ul li {
+  list-style: none;
+}

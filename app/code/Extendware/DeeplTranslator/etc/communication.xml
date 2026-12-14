@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+  web-vision GmbH
+  Do not edit or add to this file if you wish to upgrade Magento to newer
+  versions in the future. If you wish to customize Magento for your
+  needs please refer to https://www.web-vision.de for more information.
+  @category    Extendware
+  @copyright   Copyright (c) 2001-2022 web-vision GmbH (https://www.web-vision.de)
+  @author      Parth Trivedi <parth@web-vision.de>
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Communication/etc/communication.xsd">
+    <topic
+            name="product_action_attribute.translate"
+            request="Magento\AsynchronousOperations\Api\Data\OperationInterface"
+    >
+        <handler
+                name="product_action_attribute.translate"
+                type="Extendware\DeeplTranslator\Model\Translator\Consumer"
+                method="process"
+        />
+    </topic>
+
+    <topic
+            name="category_action_attribute.translate"
+            request="Magento\AsynchronousOperations\Api\Data\OperationInterface"
+    >
+        <handler
+                name="category_action_attribute.translate"
+                type="Extendware\DeeplTranslator\Model\Translator\ConsumerCategory"
+                method="process"
+        />
+    </topic>
+
+    <topic
+            name="attribute_action_attribute.translate"
+            request="Magento\AsynchronousOperations\Api\Data\OperationInterface"
+    >
+        <handler
+                name="attribute_action_attribute.translate"
+                type="Extendware\DeeplTranslator\Model\Translator\ConsumerAttribute"
+                method="process"
+        />
+    </topic>
+
+    <topic
+            name="page_action_attribute.translate"
+            request="Magento\AsynchronousOperations\Api\Data\OperationInterface"
+    >
+        <handler
+                name="page_action_attribute.translate"
+                type="Extendware\DeeplTranslator\Model\Translator\ConsumerPage"
+                method="process"
+        />
+    </topic>
+
+    <topic
+            name="block_action_attribute.translate"
+            request="Magento\AsynchronousOperations\Api\Data\OperationInterface"
+    >
+        <handler
+                name="block_action_attribute.translate"
+                type="Extendware\DeeplTranslator\Model\Translator\ConsumerBlock"
+                method="process"
+        />
+    </topic>
+</config>

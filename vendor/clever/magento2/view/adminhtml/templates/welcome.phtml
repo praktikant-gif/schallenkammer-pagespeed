@@ -1,0 +1,29 @@
+<?php
+
+use CleverReach\CleverReachIntegration\Block\Adminhtml\Content\Welcome;
+
+/** @var $block Welcome */
+
+$welcomeConfig = $block->getWelcomeConfig();
+?>
+
+<div class="cr-container">
+
+    <input type="hidden" id="loaderText" value="<?= __('Connecting...') ?>">
+    <input type="hidden" id="crCheckStatusUrl" value="<?= $welcomeConfig['checkStatusUrl'] ?>">
+
+    <div class="cr-content-window-wrapper">
+
+        <div class="cr-content-window">
+            <?php if ( $welcomeConfig['isGroupDeleted'] ) { ?>
+                <div class="message message-warning">
+                    <p>
+                        <?= $block->escapeHtml(__('The sync is not working because the initial connected group is deleted in CleverReach. Please reconnect your account to use the app.')) ?>
+                    </p>
+                </div>
+            <?php } ?>
+            <iframe id="cr-iframe" scrolling="no" src="<?= $welcomeConfig['authUrl'] ?>"></iframe>
+        </div>
+    </div>
+
+</div>

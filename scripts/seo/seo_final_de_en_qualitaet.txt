@@ -1,0 +1,1014 @@
+SCHALLENKAMMER SEO - DE/EN QUALITAET
+Pruefung ohne Magento-Datenbankaenderung
+
+Sichtbare Produkte: 293
+Nicht einzeln sichtbare Produkte: 1870
+Andere Sichtbarkeit: 0
+DE-Warnungsprodukte sichtbar: 9
+DE-Warnungsprodukte nicht sichtbar: 25
+EN-Prueffaelle sichtbar: 125
+EN-Prueffaelle nicht sichtbar: 1091
+Sichtbare Produkte ohne EN-Title: 27
+Sichtbare EN-Title-Duplikatzeilen: 47
+DE-Produkte mit Store-Overrides: 1
+Geplante DE-Texte ueber Limit: 82
+
+Prueflisteneintraege: 1248
+
+=== PRIORITAET 1: DE UND FEHLENDE EN-TITLES ===
+
+SKU: 1152001GP
+NAME: Wolken - Für Gedanken die haften bleiben
+DE TITLE: Wolken - Für Gedanken die haften bleiben | B2B Schallenkammer
+EN TITLE: Clouds - For thoughts that stick | B2B Schallenkammer
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+SKU: 11540GP
+NAME: Kreis, D: 95 mm
+DE TITLE: Kreis Ø95 | B2B Schallenkammer
+EN TITLE: Circle Ø95mm | B2B Schallenkammer
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+SKU: 11545GP
+NAME: Wendemagnet "Kreis
+DE TITLE: Wendemagnet Kreis | B2B Schallenkammer
+EN TITLE: Turning magnet "Circle | B2B Schallenkammer
+GRUND: DE: REVIEW: Anführungszeichen in Quelldaten unausgeglichen
+
+SKU: 1287850GP
+NAME: Smileys - lachend, neutral und ärgerlich
+DE TITLE: Smileys - lachend | B2B Schallenkammer
+EN TITLE: Smileys - green Ø50mm | B2B Schallenkammer
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+SKU: 13575
+NAME: Beschriftungsbogen für Magnettaschen für Palettenregale, H: 67 mm, Format: A4h, weiß
+DE TITLE: Beschriftungsbogen Magnettaschen A4 hoch | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 13615GP
+NAME: Schutzstreifen für Beschriftungsbogen C-Profil L: 210 mm
+DE TITLE: Schutzstreifen für C-Profil | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 15263
+NAME: Magnettasche aus Hartfolie für DIN A6 quer, B: 150 mm, H: 105 mm,
+DE TITLE: Magnettasche aus Hartfolie für DIN A6 quer | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 18400
+NAME: Scrumkit für magnetische Whiteboardtafeln
+DE TITLE: Scrumkit für magnetische Whiteboardtafeln
+EN TITLE: Scrum kit for magnetic whiteboards | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 18515
+NAME: Wertstrom-Magnet "Kanban Lager / Supermarkt", Format: DIN A7 hoch
+DE TITLE: Wertstrom-Magnet "Kanban Lager / Supermarkt" | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 18528
+NAME: Wertstrom-Magnet "Ext.Transport (AIR)", Format: DIN A7 quer
+DE TITLE: Wertstrom-Magnet "Ext.Transport (AIR)" | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 18529
+NAME: Wertstrom-Magnet "Ext.Transport (SEA)", Format: DIN A7 quer
+DE TITLE: Wertstrom-Magnet "Ext.Transport (SEA)" | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 18530
+NAME: Wertstrom-Magnet "Int.Transport (Milkrun), Format: DIN A7 quer
+DE TITLE: Wertstrom-Magnet Int.Transport (Milkrun) | B2B Schallenkammer
+EN TITLE: 
+GRUND: DE: REVIEW: Anführungszeichen in Quelldaten unausgeglichen || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 210100100SW
+NAME: Classic Whiteboards 100 x 100 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 100 x 100 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210120090SW
+NAME: Classic Whiteboards 90 x 120 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 90 x 120 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210150100SW
+NAME: Classic Whiteboards 100 x 150 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 100 x 150 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210150120SW
+NAME: Classic Whiteboards 120 x 150 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 120 x 150 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210180090SW
+NAME: Classic Whiteboards 90 x 180 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 90 x 180 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210180120SW
+NAME: Classic Whiteboards 120 x 180 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 120 x 180 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210200100SW
+NAME: Classic Whiteboards 100 x 200 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 100 x 200 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210200120SW
+NAME: Classic Whiteboards 120 x 200 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 120 x 200 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210240120SW
+NAME: Classic Whiteboards 120 x 240 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 120 x 240 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 210300120SW
+NAME: Classic Whiteboards 120 x 300 cm, lackierter Stahl, weiß, schwarzer Rahmen
+DE TITLE: Classic Whiteboards 120 x 300 cm, lackierter Stahl, weiß, schwarzer Rahmen
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 212120075
+NAME: Beidseitiges Work Board 120 x 75 cm, beidseitig Keramik, weiß, rollbar
+DE TITLE: beidseitiges-work-board-120-x-75-cm-beidseitig-keramik-weiss-rollbar
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 212120090WTLS
+NAME: Beidseitige Drehtafel 120 x 90 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-120-x-90-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 120 x 90 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 212150100WTLS
+NAME: Beidseitige Drehtafel 150 x 100 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-150-x-100-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 150 x100 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212150120
+NAME: Beidseitiges Work Board 150 x 120 cm, beidseitig Keramik, weiß, rollbar
+DE TITLE: beidseitiges-work-board-150-x-120-cm-beidseitig-keramik-weiss-rollbar
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 212150120WTLS
+NAME: Beidseitige Drehtafel 150 x 120 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-150-x-120-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 150 x120 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212180075
+NAME: Hohes mobiles Whiteboard 180 x 75 cm, full size, beidseitig Keramik, weiß, rollbar
+DE TITLE: hohes-mobiles-whiteboard-180-x-75-cm-full-size-beidseitig-keramik-weiss-rollbar
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 212180100WTLS
+NAME: Beidseitige Drehtafel 180 x 100 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-180-x-100-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 180 x100 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212180120
+NAME: Hohes mobiles Whiteboard 180 x 120 cm, full size, beidseitig Keramik, weiß, rollbar
+DE TITLE:  hohes-mobiles-whiteboard-180-x-120-cm-full-size-beidseitig-keramik-weiss-rollbar  
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 212180120WTLS
+NAME: Beidseitge Drehtafel 180 x 120 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitge-drehtafel-180-x-120-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 180 x120 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212200100WTLS
+NAME: Beidseitige Drehtafel 200 x 100 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-200-x-100-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 200 x100 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212200120WTKP
+NAME: Kombi Projekionstafel 200 x 120 cm, beidseitig Keramik, einseitig Projektion, weiß
+DE TITLE: Kombi Projekionstafel 200 x 120 cm, beidseitig Keramik, einseitig Projektion, weiß
+EN TITLE: Reversible board 200x120 cm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212200120WTLS
+NAME: Beidseitige Drehtafel 200 x 120 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-200-x-120-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 200 x120 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 212220120WTLS
+NAME: Beidseitige Drehtafel 220 x 120 cm, lackierter Stahl, Drehgestell, fahrbar
+DE TITLE: beidseitige-drehtafel-220-x-120-cm-lackierter-stahl-drehgestell-fahrbar
+EN TITLE: Reversible board 220 x 120 cm white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 213098098UF
+NAME: "Die Dünne" Whiteboad 98 x 98 cm, lackierter Stahl, weiß
+DE TITLE: "Die Dünne" Whiteboard, rahmenlos 98x 98 cm, lackierter Stahl, weiß
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 213120090KT
+NAME: Softline 16mm Kombiboard 120 x 90 cm, Keramik weiß und Pinnoberfläche
+DE TITLE: Softline 16mm Kombiboard 120 x 90 cm, Keramik weiß und Pinnoberfläche
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 213148098UF
+NAME: "Die Dünne" Whiteboad 148 x 98 cm, lackierter Stahl, weiß
+DE TITLE: "Die Dünne" Whiteboard, rahmenlos 148x 98 cm, lackierter Stahl, weiß
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 213198098UF
+NAME: "Die Dünne" Whiteboad 198 x 98 cm, lackierter Stahl, weiß
+DE TITLE: "Die Dünne" Whiteboard, rahmenlos 198x 98 cm, lackierter Stahl, weiß
+EN TITLE: Magnetic board white | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 21510GP
+NAME: Leiste aus weiß lackiertem Stahlblech hält Magnete
+DE TITLE: Magnetleiste aus weißem Stahlblech | B2B Schallenkammer
+EN TITLE: 
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 30040GP
+NAME: Magnet mit Kegelgriff und Magnetkern aus Ferrit
+DE TITLE: Ferritmagnet mit Kegelgriff | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 300GP2
+NAME: Organisationsmagnet rund
+DE TITLE: Organisationsmagnet rund | B2B Schallenkammer
+EN TITLE: Organization magnet round | B2B Schallenkammer
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+SKU: 30105WSGP
+NAME: Magnetsymbol ""Smiley lachend"", L: 35 mm, B: 35 mm, H: 9 mm""
+DE TITLE: Smileys im Quadrat, grün, gelb, rot, extra starke Haftung durch Neodym-Kern
+EN TITLE: Magnetic symbol ""Laughing smiley"" | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || DE: Store-View-Override kontrollieren
+
+SKU: 301GP2
+NAME: Organisationsmagnet
+DE TITLE: Organisationsmagnet | B2B Schallenkammer
+EN TITLE: Organization magnet | B2B Schallenkammer
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+SKU: 34300GP
+NAME: Blockmagnet, Samarium-Cobalt
+DE TITLE: Blockmagnet, Samarium-Cobalt
+EN TITLE: Block magnet | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 35336GP
+NAME: Blockmagnet, Neodym
+DE TITLE: Blockmagnet, Neodym
+EN TITLE: Block magnet neodymium | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38025GP
+NAME: Magnetsystem mit Gewindebuchse und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit Gewindebuchse und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38029VAGP
+NAME: Magnetsystem mit Gewindebuchse, Edelstahlgehäuse und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit Gewindebuchse, Edelstahlgehäuse und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: Magnetic system with threaded socket ferrite | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38050GP
+NAME: Magnetsystem mit Durchgangsbohrung und 90° Senkung, Ferrit
+DE TITLE: Magnetsystem mit Durchgangsbohrung und 90° Senkung aus Ferrit | Schallenkammer 
+EN TITLE: Magnetic system with through-hole ferrite | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 38051VAGP
+NAME: Magnetsystem mit Durchgangsbohrung, 90° Senkung, Edelstahlgehäuse und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit Durchgangsbohrung, 90° Senkung, Edelstahlgehäuse und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: Magnetic system with through-hole ferrite | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 38060GP
+NAME: Magnetsystem mit zylindrischer Durchgangsbohrung und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit zylindrischer Durchgangsbohrung und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38060VAGP
+NAME: Magnetsystem mit zylindrischer Durchgangsbohrung, Edelstahlgehäuse und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit zylindrischer Durchgangsbohrung, Edelstahlgehäuse und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38075GP
+NAME: Magnetsystem mit Außengewinde und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit Aussengewinde und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38100GP
+NAME: Magnetsystem, Topfmagnet mit Magnetkern aus Samarium-Cobalt
+DE TITLE: Topfmagnet mit Magnetkern aus Samarium-Cobalt | Schallenkammer 
+EN TITLE: Magnetic system | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 38125GP
+NAME: Magnetsystem mit Gewindebuchse und Magnetkern aus Samarium-Cobalt
+DE TITLE: Magnetsystem mit Gewindebuchse und Magnetkern aus Samarium-Cobalt | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 3814001GP
+NAME: Magnetsystem mit Durchgangsbohrung, 90° Senkung und Magnetkern aus Samarium-Cobalt
+DE TITLE: Magnetsystem mit Durchgangsbohrung, 90° Senkung und Magnetkern aus Samarium-Cobalt | Schallenkammer 
+EN TITLE: Magnetic system with through-hole | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38140VAGP
+NAME: Magnetsystem VA mit zylindrischer Durchgangsbohrung, SmCo
+DE TITLE: Magnetsystem VA mit zylindrischer Durchgangsbohrung aus Samarium-Cobalt |Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38148GP
+NAME: Magnetsystem mit Durchgangsbohrung, 90° Senkung, gedrehtes Metallgehäuse und Magnetkern aus Neodym
+DE TITLE: Magnetsystem mit Durchgangsbohrung, 90° Senkung, gedrehtes Metallgehäuse und Magnetkern aus Neodym | Schallenkammer 
+EN TITLE: Magnetic system with through-hole neodymium | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38150GSGP
+NAME: Magnetsystem mit Durchgangsbohrung, 90° Senkung, gestanztes Metallgehäuse und Magnetkern aus Neodym
+DE TITLE: Magnetsystem mit Durchgangsbohrung, 90° Senkung, gestanztes Metallgehäuse und Magnetkern aus Neodym | Schallenkammer 
+EN TITLE: Magnet system with through-hole neodymium | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38176GP
+NAME: Magnetsystem mit Innengewinde und Magnetkern aus Ferrit
+DE TITLE: Magnetsystem mit Innengewinde und Magnetkern aus Ferrit | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38188GP
+NAME: Magnetsystem mit Innengewinde, Neodym
+DE TITLE: Magnetsystem mit Innengewinde mit Kern aus Neodym | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38225GP
+NAME: Magnetsystem mit Gewindebuchse und Magnetkern aus Neodym
+DE TITLE: Magnetsystem mit Gewindebuchse und Magnetkern aus Neodym | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38250612GP
+NAME: Sechskantschraube mit Magnetkopf aus Neodym
+DE TITLE: Sechskantschraube mit Magnetkopf aus Neodym | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38273GP
+NAME: Magnetsystem mit Außengewinde und Magnetkern aus Neodym
+DE TITLE: Magnetsystem mit Aussengewinde und Magnetkern aus Neodym | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38325GP
+NAME: Magnetsystem mit Passungstoleranz h6, AlNiCo 500
+DE TITLE: Magnetsystem mit Passungstoleranz h6 aus AlNiCo 500 | Schallenkammer 
+EN TITLE: Magnet system with fit tolerance h6 | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: DUPLICATE_TITLE
+
+SKU: 38458GP
+NAME: Magnetsystem mit Innengewinde, Neodym
+DE TITLE: zylindrisches Magnetsystem mit Innengewinde aus Neodym | Schallenkammer 
+EN TITLE: Magnet system with internal thread neodymium | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38650GP
+NAME: Topfmagnet mit Durchgangsbohrung und 90°-Senkung, AlNiCo 500
+DE TITLE: Topfmagnet mit Durchgangsbohrung und 90°-Senkung aus AlNiCo 500 | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 38801
+NAME: Hufeisenmagnet, L: 15 mm, B: 60 mm, H: 80 mm, AlNiCo 500, rot/grün
+DE TITLE: Hufeisenmagnet, L: 15 mm, B: 60 mm, H: 80 mm, AlNiCo 500, rot/grün
+EN TITLE: Horseshoe magnet 15×60×80mm red | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 38920GP
+NAME: Griff mit Gewindezapfen
+DE TITLE: Griff mit Gewindezapfen | B2B Schallenkammer
+EN TITLE: Handle with threaded pin | B2B Schallenkammer
+GRUND: DE: UNBEKANNTE PRODUKTFAMILIE / FALLBACK
+
+SKU: 3914712
+NAME: GraviFlex® Magnete beidseitig haftend, D: 12 mm, H: 8 mm, schwarz gummiert
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN TITLE: GraviFlex® Magnete beidseitig haftend Ø12mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW
+
+SKU: 3914718
+NAME: GraviFlex® Magnete beidseitig haftend, D: 18 mm, H: 6 mm, schwarz gummiert
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN TITLE: GraviFlex® Magnete beidseitig haftend Ø18mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW
+
+SKU: 3914722
+NAME: GraviFlex® Magnete beidseitig haftend, D: 22 mm, H: 9 mm, schwarz gummiert
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN TITLE: GraviFlex® Magnete beidseitig haftend Ø22mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW
+
+SKU: 3914731
+NAME: GraviFlex® Magnete beidseitig haftend, D: 31 mm, H: 6 mm, schwarz gummiert
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN TITLE: GraviFlex® Magnete beidseitig haftend Ø31mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW
+
+SKU: 3914743
+NAME: GraviFlex® Magnete beidseitig haftend, D: 43 mm, H: 9 mm, schwarz gummiert
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN TITLE: GraviFlex® Magnete beidseitig haftend Ø43mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW
+
+SKU: 39147xxGP
+NAME: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+DE TITLE: GraviFlex® Magnetsystem beidseitig haftend, rund, Magnetkern NdFeB
+EN TITLE: GraviFlex® Magnetsystem beidseitig haftend | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW
+
+SKU: 3915500GP
+NAME: Magnetsystem aus Edelstahl mit Außengewinde
+DE TITLE: Magnetsystem Außengewinde | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 3915600GP
+NAME: Magnetsystem VA mit Innengewinde
+DE TITLE: Magnetsystem Innengewinde | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 3916906WS
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, M4, weiß
+EN TITLE: Magnetsystem gummiert M4 35×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916907
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+EN TITLE: Magnetsystem gummiert M4 55×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916907WS
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, M4, weiß
+EN TITLE: Magnetsystem gummiert M4 55×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916908
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, M4, schwarz
+EN TITLE: Magnetsystem gummiert M4 75×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916909
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+EN TITLE: Magnetsystem gummiert 2×M4 35×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916909WS
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 35 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+EN TITLE: Magnetsystem gummiert 2×M4 35×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916916
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+EN TITLE: Magnetsystem gummiert 2×M4 55×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916916WS
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 55 mm, B: 22,5 mm, H: 6/11mm, 2xM4, weiß
+EN TITLE: Magnetsystem gummiert 2×M4 55×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916917
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, schwarz
+EN TITLE: Magnetsystem gummiert 2×M4 75×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916917WS
+NAME: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+DE TITLE: Magnetsystem gummiert, mit Gewindebuchse, L: 75 mm, B: 22,5 mm, H: 11 mm, 2xM4, weiß
+EN TITLE: Magnetsystem gummiert 2×M4 75×22,5mm | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916919
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, schwarz
+EN TITLE: GraviFlex® rechteckig M4 | B2B Schallenkammer
+GRUND: DE: Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916919WS
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, M4, weiß
+EN TITLE: GraviFlex® rechteckig M4 | B2B Schallenkammer
+GRUND: DE: Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916920
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, schwarz
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12  mm, M4, schwarz
+EN TITLE: GraviFlex® rechteckig M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916920WS
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, M4, weiß
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm,  M4, weiß
+EN TITLE: GraviFlex® rechteckig M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916921
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2x M4, schwarz
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12  mm, 2x M4, schwarz
+EN TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+GRUND: DE: Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916921WS
+NAME: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 35 x 22,5 x 6/12 mm, 2xM4, weiß
+EN TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916922
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, schwarz
+EN TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916922WS
+NAME: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 55 x 22,5 x 6/12 mm, 2x M4, weiß
+EN TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916923
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, schwarz
+EN TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 3916923WS
+NAME: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+DE TITLE: GraviFlex® rechteckig, Außengewinde, 75 x 22,5 x 6/12 mm, 2x M4, weiß
+EN TITLE: GraviFlex® rechteckig 2×M4 | B2B Schallenkammer
+GRUND: DE: Doppelter TITLE-Vorschlag | Doppelter DESCRIPTION-Vorschlag || DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 39171GP
+NAME: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+DE TITLE: GraviFlex® mit Bohrung und Senkung; Magnetkern NdFeB
+EN TITLE: 
+GRUND: EN: LANGUAGE_REVIEW | BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 39172GP
+NAME: GraviFlex® mit Bohrung und 90°-Senkung, Neodym
+DE TITLE: GraviFlex® mit Bohrung und 90°-Senkung aus Neodym | Schallenkammer 
+EN TITLE: GraviFlex® with bore and 90° countersink | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 39330GP
+NAME: SHERPA® magnetische Wandhalter für Sichtafeln
+DE TITLE: SHERPA® Wandhalter Sichttafeln | B2B Schallenkammer
+EN TITLE: 
+GRUND: EN: BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 41209-1GP
+NAME: Lasthebemagnete für dünnwandige Teile
+DE TITLE: Lasthebemagnete für dünnwandige Teile | Schallenkammer 
+EN TITLE: 
+GRUND: EN: LANGUAGE_REVIEW | BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 41209GP
+NAME: Lasthebemagnet für die Unterstützung in Produktion & Logistik
+DE TITLE: Lasthebemagnet für die Unterstützung in Produktion & Logistik | Schallenkammer 
+EN TITLE: 
+GRUND: DE: Geplanter Text überschreitet Limit || EN: LANGUAGE_REVIEW | BASE_TOO_LONG_OR_MISSING | INVALID_DRAFT || EN: Title fehlt
+
+SKU: 45210GP
+NAME: Profilmagnet für ITEM-Profil
+DE TITLE: Profilmagnet für ITEM-Profil | Schallenkammer 
+EN TITLE: Profile magnet for ITEM profile | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+SKU: 45220GP
+NAME: Profilmagnet für BOSCH-Profil
+DE TITLE: Profilmagnet für BOSCH-Profil | Schallenkammer 
+EN TITLE: Profile magnet for BOSCH profile | B2B Schallenkammer
+GRUND: DE: Geplanter Text überschreitet Limit
+
+=== PRIORITAET 2: SICHTBARE EN-PRUEFFÄLLE ===
+
+SKU: 10191
+EN TITLE: Magnetic foil 190 1,000×300mm | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 11081
+EN TITLE: Magnetschild "nächstes Audit" | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 1107810
+EN TITLE: KVP-Magnetband | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 11082xxGP
+EN TITLE: Magnetpfeile farbig | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 1115903
+EN TITLE: Ideenspeicher - hält Gedanke | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 11400GP
+EN TITLE: FerroPad® Whiteboard | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 11450GP
+EN TITLE: MagnetWrite M | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 11653GP
+EN TITLE: FerroPad® farbig DIN A3 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 11654GP
+EN TITLE: FerroPad® farbig DIN A4 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 1165GP2
+EN TITLE: FerroPad® colored self-adhesive | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 11663GP
+EN TITLE: FerroPad® farbig DIN A3 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 11664GP
+EN TITLE: FerroPad® farbig DIN A4 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW | DUPLICATE_TITLE
+
+SKU: 1166GP2
+EN TITLE: FerroPad® colored self-adhesive | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 1170005GP
+EN TITLE: ToDo - Board | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 12000GP
+EN TITLE: Magnetic tape 160 | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 12310GP
+EN TITLE: Magnetic tape 170 | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 12320GP
+EN TITLE: Magnetic tape 170 self-adhesive | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 12880GP
+EN TITLE: Self-adhesive magnetic discs | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 13255
+EN TITLE: KVP-Streifen für Klemmschiene | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 17200
+EN TITLE: Magnetic foil 165 brown | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 18501
+EN TITLE: Value-stream magnet "Timeline | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 18502
+EN TITLE: Value-stream magnet "Timeline | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 21100
+EN TITLE: Schreib- und Reinigungs-Set | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 21101
+EN TITLE: Ideenspeicher mit Zubehör-Set | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 21161
+EN TITLE: Reinigungstuch aus Microfaser | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 1288903
+EN TITLE: Magnetpunkte für Wohlfühlbarometer Ø15mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 11700002
+EN TITLE: Wohlfühlbarometer | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 12890GP
+EN TITLE: Self-adhesive magnetic discs | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 14590GP
+EN TITLE: VisuFlex® brochure boxes | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 14590RHGP
+EN TITLE: VisuFlex® brochure boxes | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 14590roh
+EN TITLE: Brochure box for DIN A4 portrait Ø32mm | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 14592roh
+EN TITLE: Brochure box for DIN A5 portrait Ø34mm | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 14594roh
+EN TITLE: Brochure box for DIN A6 portrait Ø35mm | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 1459507roh
+EN TITLE: Brochure box for DIN A4 landscape Ø30mm | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 14595roh
+EN TITLE: Brochure box for DIN A6 landscape Ø30mm | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 17100GP
+EN TITLE: Magnetfolie 170 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 17300GP
+EN TITLE: Magnetfolie 200 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 17600GP
+EN TITLE: Magnetic rubber 150 | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 212120075GP
+EN TITLE: Double-sided ceramic work board white | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE
+
+SKU: 212120090GP
+EN TITLE: Double-sided rotating panel | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE
+
+SKU: 212180075GP
+EN TITLE: Tall mobile whiteboard | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE
+
+SKU: 21300GP
+EN TITLE: Whiteboards | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE | LANGUAGE_REVIEW
+
+SKU: 213098098UFGP
+EN TITLE: "Die Dünne" Whiteboard | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE | LANGUAGE_REVIEW
+
+SKU: 213120090GP
+EN TITLE: Classic Whiteboards | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE | LANGUAGE_REVIEW
+
+SKU: 219120090GP
+EN TITLE: Glas-Whiteboard Premium | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE | LANGUAGE_REVIEW
+
+SKU: 219120090WSGP
+EN TITLE: Glas-Whiteboard | B2B Schallenkammer
+GRUND: EN: MISSING_EN_SOURCE | LANGUAGE_REVIEW
+
+SKU: 300091BLGP
+EN TITLE: Cone magnet Ø17mm neodymium | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 300092BLGP
+EN TITLE: Cone magnet Ø17mm neodymium | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 30016GE01
+EN TITLE: Magnetsymbol "Baustelle" Ø36mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 30105WS06
+EN TITLE: Magnetsymbol "Qualität" 35×35mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 32662EP
+EN TITLE: Ring magnet ferrite | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 33000GP
+EN TITLE: Rod magnet | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 33200GP
+EN TITLE: Rod magnet | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 3564401GP
+EN TITLE: Ringmagnet | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 38200GP
+EN TITLE: Magnetic system neodymium | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38300GP
+EN TITLE: Magnetic system | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38311GP
+EN TITLE: Magnetic system neodymium | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38336GP
+EN TITLE: Magnet system with fit tolerance h6 | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38400GP
+EN TITLE: Magnet system with fit tolerance h6 SmCo | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38475GP
+EN TITLE: Magnet system with fit tolerance h6 SmCo | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38500GP
+EN TITLE: Magnet system with fit tolerance h6 | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 38510GP
+EN TITLE: Magnet system with fit tolerance h6 | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 39127GP
+EN TITLE: GraviFlex® with threaded socket neodymium | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 3916001GP
+EN TITLE: GraviFlex® mit Innengewinde NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 391690xGP
+EN TITLE: GraviFlex® with threaded socket neodymium | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 3919xxGP
+EN TITLE: GraviFlex® Magnetsystem mit Saugnapf | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41209
+EN TITLE: Lasthebemagnet MaxX 125 79×76mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41210
+EN TITLE: Lasthebemagnet MaxX 250 79×143mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41211
+EN TITLE: Lasthebemagnet MaxX 500 106×199mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41212
+EN TITLE: Lasthebemagnet MaxX 1000 133×284mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41213
+EN TITLE: Lasthebemagnet MaxX 1500 | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41214
+EN TITLE: Lasthebemagnet MaxX 2000 166×390mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41220
+EN TITLE: Lasthebemagnet MaxX 300 E 79×143mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41221
+EN TITLE: Lasthebemagnet MaxX 600 106×199mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41315
+EN TITLE: Lasthebemagnet MaxX TG 150 79×170mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 41330
+EN TITLE: Lasthebemagnet MaxX TG 300 106×230mm | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 45001GP
+EN TITLE: Magnetic tool holder | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 48120
+EN TITLE: Magnetfiltergitter 150×150mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48122
+EN TITLE: Magnetfiltergitter 250×250mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48124
+EN TITLE: Magnetfiltergitter 300×300mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48125
+EN TITLE: Magnetfiltergitter 400×400mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48126
+EN TITLE: Magnetfiltergitter 500×500mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48649
+EN TITLE: Magnetfiltergitter Ø100mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48650
+EN TITLE: Magnetfiltergitter Ø150mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48651
+EN TITLE: Magnetfiltergitter Ø200mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48652
+EN TITLE: Magnetfiltergitter Ø250mm NdFeb | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48653
+EN TITLE: Magnetfiltergitter Ø300mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48654
+EN TITLE: Magnetfiltergitter Ø350mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 48655
+EN TITLE: Magnetfiltergitter Ø400mm NdFeB | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 50001
+EN TITLE: Sensorfolie | B2B Schallenkammer
+GRUND: EN: LANGUAGE_REVIEW
+
+SKU: 50012
+EN TITLE: Magnetic polarity viewer | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+SKU: 50013
+EN TITLE: Magnetic polarity viewer | B2B Schallenkammer
+GRUND: EN: DUPLICATE_TITLE
+
+Status: KEIN IMPORT, keine Magento-Aenderung.

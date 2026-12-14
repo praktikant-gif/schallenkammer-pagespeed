@@ -1,0 +1,193 @@
+// /**
+//  * Copyright © Magento, Inc. All rights reserved.
+//  * See COPYING.txt for license details.
+//  */
+
+//
+//  Default appearance styles
+//  _____________________________________________
+
+& when (@media-common = true) {
+    [data-content-type='button-item'] {
+        max-width: 100%;
+        [data-element='link'],
+        [data-element='empty_link'] {
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        [data-element='empty_link'] {
+            cursor: default;
+        }
+    }
+
+    a,
+    button,
+    div {
+        &.pagebuilder-button-link {
+            .lib-button-l();
+            .lib-button-as-link(
+                @_margin: 0 10px 10px 0,
+                @_padding: @button__padding__l
+            );
+            .lib-css(font-weight, @font-weight__semibold);
+            box-shadow: none;
+            box-sizing: border-box;
+            display: inline-block;
+        }
+
+        &.pagebuilder-button-primary {
+            position: relative;
+            .lib-link-as-button();
+            .lib-button-primary(@_button-margin: 0, @_button-color: @color-white);
+            .lib-button-l();
+            .lib-css(border-radius, @button__border-radius);
+            box-shadow: none;
+            text-transform: uppercase;
+            .transition(all 300ms ease-in-out);
+            padding: 10px;
+            &.inverted {
+                .lib-button-primary(@_button-background: transparent);
+            }
+            &:hover {
+                color: @primary;
+                background-color: @color-white;
+                border-color: @primary;
+            }
+          &.email-icon {
+            @media only screen and (max-width: 768px){
+              font-size: 16px;
+            }
+            .icon-email;
+            &::before {
+              .icon;
+              width: 24px;
+              height: 24px;
+              margin-bottom: 0;
+              display: block;
+              margin-left: 0;
+              position: absolute;
+              left: 16px;
+              @media only screen and (max-width: 768px){
+                top: 6px;
+              }
+            }
+            &:hover {
+              color: @color-white;
+              background-color: @primary;
+              border-color: @primary;
+            }
+          }
+          &.phone-icon {
+            padding: 13px 16px !important;
+            padding-left: 50px !important;
+            @media only screen and (max-width: 768px){
+              font-size: 16px;
+            }
+            .icon-phone;
+            &.white-icon {
+              .icon-phone-white;
+            }
+            &::before {
+              .icon;
+              width: 24px;
+              height: 24px;
+              margin-bottom: 0;
+              display: block;
+              margin-left: 0;
+              position: absolute;
+              left: 16px;
+              @media only screen and (max-width: 768px){
+                top: 6px;
+              }
+            }
+            &:hover {
+              color: @color-white;
+              background-color: @primary;
+              border-color: @primary;
+            }
+          }
+        }
+
+        &.pagebuilder-button-secondary {
+            position: relative;
+            .lib-link-as-button();
+            .lib-button(@_button-background: transparent, @_button-color: @button-primary__background, @_button-margin: 0);
+            .lib-button-l();
+            .lib-css(border-radius, @button__border-radius);
+            box-shadow: none;
+            text-transform: uppercase;
+            border-color: @button-primary__background;
+            .transition(all 300ms ease-in-out);
+            padding: 10px ~"clamp(10px,4vw,60px)";
+            &:hover {
+                color: @color-white;
+                border-color: @primary;
+                background-color: @primary;
+
+            }
+        }
+      &.email-icon {
+        a,button {
+          @media only screen and (max-width: 768px){
+            font-size: 16px;
+          }
+          .icon-email;
+          &::before {
+            .icon;
+            width: 24px;
+            height: 24px;
+            margin-bottom: 0;
+            display: block;
+            margin-left: 0;
+            position: absolute;
+            left: 16px;
+            @media only screen and (max-width: 768px){
+              top: 6px;
+            }
+          }
+          &:hover {
+            color: @color-white;
+            background-color: @primary;
+            border-color: @primary;
+          }
+        }
+      }
+      &.phone-icon {
+        a:not(.pagebuilder-button-link),button:not(.pagebuilder-button-link) {
+          @media only screen and (max-width: 768px){
+            font-size: 16px;
+          }
+          .icon-phone;
+          &.white-icon {
+            .icon-phone-white;
+          }
+          &::before {
+            .icon;
+            width: 24px;
+            height: 24px;
+            margin-bottom: 0;
+            display: block;
+            margin-left: 0;
+            position: absolute;
+            left: 16px;
+            @media only screen and (max-width: 768px){
+              top: 6px;
+            }
+          }
+          &:hover {
+            color: @color-white;
+            background-color: @primary;
+            border-color: @primary;
+          }
+        }
+      }
+    }
+}
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__m) { //768px
+    a.pagebuilder-button-primary,
+    button.pagebuilder-button-primary,
+    div.pagebuilder-button-primary {
+        .lib-button-s(@_button-s-padding: @button__padding__s);
+    }
+}

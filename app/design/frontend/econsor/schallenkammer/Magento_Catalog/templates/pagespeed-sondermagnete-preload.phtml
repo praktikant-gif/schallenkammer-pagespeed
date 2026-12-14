@@ -1,0 +1,27 @@
+<?php
+if (
+    BP !== '/home/p-btsd26/html/staging-2-kopie/shop-staging' ||
+    strtolower((string) $block->getRequest()->getServer('HTTP_HOST'))
+        !== 'pagespeed.schallenkammer.de' ||
+    (int) $block->getCurrentStoreId() !== 1 ||
+    !in_array(
+        parse_url($block->getRequest()->getRequestUri(), PHP_URL_PATH),
+        ['/sondermagnete', '/sondermagnete/'],
+        true
+    )
+) {
+    return;
+}
+?>
+<link rel="preload"
+      as="image"
+      href="/media/pagespeed-sondermagnete/Banner-Sondermagnete-mobile.webp"
+      media="only screen and (max-width: 768px)"
+      type="image/webp"
+      fetchpriority="high">
+<link rel="preload"
+      as="image"
+      href="/media/pagespeed-sondermagnete/Banner-Sondermagnete-desktop.webp"
+      media="only screen and (width > 768px)"
+      type="image/webp"
+      fetchpriority="high">

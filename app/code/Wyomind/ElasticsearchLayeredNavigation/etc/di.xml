@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+  Copyright © 2021 Wyomind. All rights reserved.
+  See LICENSE.txt for license details.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <type name="Wyomind\ElasticsearchCore\Observer\SaveConfig">
+        <arguments>
+            <argument name="invalidate" xsi:type="array">
+                <item name="product" xsi:type="array">
+                    <item name="elsln_layer_attributes" xsi:type="string">settings/display/.*/layer/.*/attributes</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Wyomind\ElasticsearchCore\Model\Indexer\Product">
+        <plugin name="wyomind_elasticsearchlayerednavigation_plugin_elasticsearchCore_Model_Indexer_Product" type="Wyomind\ElasticsearchLayeredNavigation\Plugin\ElasticsearchCore\Model\Indexer\Product"/>
+    </type>
+
+
+
+    <type name="Wyomind\ElasticsearchLayeredNavigation\Controller\Router">
+        <arguments>
+            <argument name="configHelper" xsi:type="object">Wyomind\ElasticsearchLayeredNavigation\Helper\Config\Proxy</argument>
+            <argument name="frontendHelper" xsi:type="object">Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend\Proxy</argument>
+            <argument name="categoryResourceModel" xsi:type="object">Wyomind\ElasticsearchLayeredNavigation\Model\ResourceModel\Category\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Wyomind\ElasticsearchLayeredNavigation\Controller\Result\Index">
+        <arguments>
+            <argument name="configHelper" xsi:type="object">Wyomind\ElasticsearchLayeredNavigation\Helper\Config\Proxy</argument>
+            <argument name="frontendHelper" xsi:type="object">Wyomind\ElasticsearchLayeredNavigation\Helper\Frontend\Proxy</argument>
+        </arguments>
+    </type>
+
+</config>

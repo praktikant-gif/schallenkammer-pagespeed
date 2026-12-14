@@ -1,0 +1,47 @@
+{
+  "authors": [
+    {
+      "name": "Dominik Tetzloff"
+    }
+  ],
+  "config": {
+    "sort-packages": true
+  },
+  "description": "Econsor E-Mage",
+  "license": "ECONSOR GmbH",
+  "name": "econsor/emage",
+  "minimum-stability": "stable",
+  "type": "library",
+  "version": "0.3.0",
+  "repositories": {
+    "amasty": {
+      "type": "composer",
+      "url": "https://composer.amasty.com/community/"
+    },
+    "magento": {
+      "type": "composer",
+      "url": "https://repo.magento.com/"
+    },
+    "econsor": {
+      "type": "composer",
+      "url": "https://git.econsor.net/api/v4/group/54/-/packages/composer/packages.json"
+    }
+  },
+  "require": {
+    "ethanyehuda/magento2-cronjobmanager": "^1.0",
+    "firegento/magesetup2": "^1.0.0",
+    "amasty/module-optimizer-pro": "^2.2.0",
+    "mageplaza/module-lazy-loading": "^4.0.0",
+    "mageplaza/module-smtp": "^1.7.0",
+    "splendidinternet/mage2-locale-de-de": "^1.66.0",
+    "econsor/configuration": "^1.0",
+    "econsor/email-attachment": "^1.0",
+    "econsor/body-class": "^1.0",
+    "econsor/csp": "^1.0",
+    "econsor/checklist": "^1.0",
+    "econsor/disablemsi": "^1.0"
+  },
+  "scripts": {
+    "post-install-cmd": "Econsor\\EMage\\Setup\\Installer::postInstallPackages"
+  }
+}

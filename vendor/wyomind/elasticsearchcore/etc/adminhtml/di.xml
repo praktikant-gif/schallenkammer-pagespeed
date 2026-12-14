@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+
+<!--
+  ~ Copyright © 2021 Wyomind. All rights reserved.
+  ~ See LICENSE.txt for license details.
+  -->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="   urn:magento:framework:ObjectManager/etc/config.xsd">
+
+
+    <type name="Magento\Config\Model\Config">
+        <plugin name="wyomind_elasticsearchcore_plugin_config_model_config" type="Wyomind\ElasticsearchCore\Plugin\Config\Model\Config"/>
+    </type>
+
+
+    <type name="Magento\Config\Model\Config\Structure\Element\Section">
+        <plugin name="wyomind_elasticsearchcore_plugin_config_model_config_structure_element_section" type="Wyomind\ElasticsearchCore\Plugin\Config\Model\Config\Structure\Element\Section"/>
+    </type>
+    <type name="Magento\Config\Model\Config\Structure\Data">
+        <plugin name="wyomind_elasticsearchcore_plugin_config_model_config_structure_data" type="Wyomind\ElasticsearchCore\Plugin\Config\Model\Config\Structure\Data"/>
+    </type>
+
+    <!-- Magento 2.2 -->
+    <type name="Magento\Ui\Config\Data">
+        <plugin name="wyomind_elasticsearchcore_plugin_ui_config_data" type="Wyomind\ElasticsearchCore\Plugin\Ui\Config\Data" sortOrder="1"/>
+    </type>
+
+    <type name="Magento\Catalog\Model\Product\Action">
+        <plugin name="wyomind_elasticsearchcore_plugin_catalog_model_product_action" type="Wyomind\ElasticsearchCore\Plugin\Catalog\Model\Product\Action"/>
+    </type>
+
+
+    <!-- NOTIFICATIONS -->
+    <type name="Magento\Framework\Notification\MessageList">
+        <arguments>
+            <argument name="messages" xsi:type="array">
+                <item name="wyomind_elasticsearchcore_notification" xsi:type="string">\Wyomind\ElasticsearchCore\Model\System\Message\Notification</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--<virtualType name="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\AttributesAdvancedNoClosed" type="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\AttributesAdvanced">-->
+    <!--<arguments>-->
+    <!--<argument name="closed" xsi:type="boolean">0</argument>-->
+    <!--</arguments>-->
+    <!--</virtualType>-->
+
+    <virtualType name="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributesNoClosed"
+                 type="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributes">
+        <arguments>
+            <argument name="closed" xsi:type="boolean">false</argument>
+        </arguments>
+    </virtualType>
+
+
+    <virtualType name="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributesNoGenerateUrlNoNoFollow"
+                 type="Wyomind\ElasticsearchCore\Block\Adminhtml\System\Config\Form\Field\LayerAttributes">
+        <arguments>
+            <argument name="generateUrl" xsi:type="boolean">false</argument>
+            <argument name="noFollow" xsi:type="boolean">false</argument>
+        </arguments>
+    </virtualType>
+</config>

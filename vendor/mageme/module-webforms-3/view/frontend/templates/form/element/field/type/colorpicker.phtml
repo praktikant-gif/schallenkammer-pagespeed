@@ -1,0 +1,80 @@
+<?php
+/**
+ * @var Colorpicker $block
+ */
+
+use MageMe\WebForms\Block\Form\Element\Field\Type\Colorpicker;
+use MageMe\WebForms\Config\CssOrder;
+
+$validationRules = $block->getValidationRules();
+$validationDescriptions = $block->getValidationDescriptions();
+?>
+<div class="colorpicker square">
+<input id='<?= $block->getFieldId() ?>'
+       name='<?= $block->getFieldName() ?>'
+       type='text'
+       class='<?= $block->getFieldClass() ?>'
+       style='<?= $block->getFieldStyle() ?>'
+       value="<?= htmlspecialchars((string)$block->getFieldValue()); ?>"
+       placeholder="<?= $block->getPlaceholder() ?>"
+       <?php if ($validationRules) { ?>
+           data-validate="{<?= implode(", ", $validationRules); ?>}"
+       <?php } ?>
+       <?php foreach ($validationDescriptions as $key => $data) {
+           echo $key . '=' . '"' . htmlspecialchars((string)$data) . '"';
+       }
+       ?>
+       data-coloris
+       <?php if ($block->getIsLabelHidden()) { ?>aria-label="<?= $block->getFieldLabel() ?>"
+       <?php } else { ?> aria-labelledby="label_<?= $block->getFieldId() ?>" <?php } ?>
+       <?php if ($block->getIsRequired()) { ?>aria-required="true"<?php } ?>
+       <?php if ($block->getAutocomplete()) { ?>autocomplete="<?= $block->getAutocomplete() ?>" <?php } ?>
+       <?= htmlspecialchars((string)$block->getCustomAttributes()) ?>
+/>
+</div>
+
+<script>
+    require(["MageMe_WebForms/js/coloris"], function () {
+        const input = document.getElementById('<?= $block->getFieldId() ?>');
+        Coloris.wrapField(input);
+        input.addEventListener('click', () => {
+            const options = {
+                alpha: false
+            }
+            const modal = document.querySelector('.tingle-modal--visible');
+            if (modal && modal.querySelector('#<?= $block->getFieldId() ?>')) {
+                options.parent = '.tingle-modal--visible';
+            } else {
+                options.parent = 'body';
+            }
+            Coloris(options);
+        });
+    });
+</script>
+<script>
+    (() => {
+        if (!window.MageMe || !MageMe.loader) {
+            return;
+        }
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/lib/coloris/coloris.min.css'); ?>',
+            '<?= CssOrder::LIBS; ?>'
+        );
+        MageMe.loader.addCssOrdered(
+            '<?= $block->getViewFileUrl('MageMe_WebForms::css/field/colorpicker.css'); ?>',
+            '<?= CssOrder::FIELDS; ?>'
+        );
+    })();
+</script>
+<script>
+    'use strict';
+    (() => {
+        const input = document.getElementById('<?= $block->getFieldId() ?>');
+        if (input) {
+            input.loadData = function (val) {
+                input.value = val;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }
+    })();
+</script>
