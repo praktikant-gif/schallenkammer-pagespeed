@@ -80,7 +80,7 @@ class AlternativeProducts extends \Magento\Framework\View\Element\Template
 		return $attributeCodes;
 	}
 
-	public function getAssociatedProducts(){
+	public function getAssociatedProducts(?array $attributeCodes = null){
 
 		$current_product = $this->getCurrentProduct();
         $sortAttribute = $current_product->getAttributeText('sort_attribute');
@@ -92,11 +92,12 @@ class AlternativeProducts extends \Magento\Framework\View\Element\Template
 		}
 
 		$collection = $this->_productCollectionFactory->create();
-		$collection->addAttributeToSelect('*');
-		if(count($childIds) > 0)
-		{
-		$collection->addFieldToFilter('entity_id', ['in' => $childIds]);
-		}
+        // Magento marks an empty ID filter as loaded, preventing a full catalog scan.
+        $collection->addIdFilter($childIds);
+        $collection->addAttributeToSelect(array_merge(
+            ['name', 'small_image', 'delivery_time', 'durchmesser_d1_in_'],
+            $attributeCodes ?? $this->getConfigurableAttributes()
+        ));
         if ($sortOrder != NULL && $sortAttribute != NULL){
         	$sortedAssociatedProducts = $collection->addAttributeToSort( $sortAttribute, $sortOrder);
     	}else{

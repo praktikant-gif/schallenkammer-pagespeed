@@ -5,15 +5,15 @@
  */
 
 if($block->isRelevantProduct()){
-    $sortedAssociatedProducts = $block->getAssociatedProducts();
+    $attributeCodes = $block->getConfigurableAttributes();
+    $sortedAssociatedProducts = $block->getAssociatedProducts($attributeCodes);
 
     $selectedSku = null;
     if (isset($_GET['auswahl']))
     {
         $selectedSku = strtoupper($_GET['auswahl']);
     }
-    $attributeCodes = $block->getConfigurableAttributes();
-    $product = $block->getCurrentProduct(); ?>
+    ?>
     <div class="variation-container-wrapper">
         <div class="variation-headline"><h3><?php echo __('All products') ?></h3></div>
         <div class="variation-container">
@@ -31,7 +31,8 @@ if($block->isRelevantProduct()){
                 <div class="variation-product-container<?=$isSelectedProductClass?>" id="sku-<?= $singeProductSku;?>">
                     <div class="variation-product">
                         <div class="details-left">
-                            <img src="<?php echo $block->getProductThumbnail($singleProduct); ?>">
+                            <img loading="lazy" decoding="async" alt=""
+                                 src="<?= $escaper->escapeUrl($block->getProductThumbnail($singleProduct)) ?>">
                         </div>
 
                         <div class="details-right">
@@ -48,9 +49,7 @@ if($block->isRelevantProduct()){
                                 ?>
                                 <span>
                             <?php
-                            $singleProductId = $singleProduct->getId();
-                            $currentItem=$block->getProductData($singleProductId);
-                            echo $singleProduct->getResource()->getAttribute('delivery_time')->getStoreLabel() . ': ' . $currentItem->getData('delivery_time');
+                            echo $singleProduct->getResource()->getAttribute('delivery_time')->getStoreLabel() . ': ' . $escaper->escapeHtml($singleProduct->getData('delivery_time'));
                             ?>
                             </span>
                             </div>
