@@ -1,4 +1,6 @@
 """Mittwald CLI 1.31.2. Validate metadata and print a template only."""
+import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,6 +9,7 @@ import stat
 import subprocess
 import sys
 
+IDENTITY_SHA256 = 'SHA256:kvXllw6S58tk6rEqcC8It9zkEsR8NQJyTUt0/idjJww'
 HOST = 'ssh.isenstedt.project.host'
 USER = 'ssh-uj28et@a-w11wuc'
 BASE = '/home/p-btsd26/html/staging-2-kopie'
@@ -49,6 +52,22 @@ def key_ready():
             and stat.S_IMODE(s.st_mode) in (0o400, 0o600) and s.st_size > 0)
 
 
+def verified_identity():
+    """Derive only the public key in memory, without agent, prompts or CLI secrets."""
+    if not key_ready():
+        return False
+    try:
+        result = subprocess.run(
+            ['/usr/bin/ssh-keygen', '-y', '-P', '', '-f', os.environ['MITTWALD_SSH_IDENTITY_FILE']],
+            env={'SSH_ASKPASS_REQUIRE': 'never'}, stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10, check=True)
+        blob = base64.b64decode(result.stdout.split()[1], validate=True)
+        digest = base64.b64encode(hashlib.sha256(blob).digest()).decode('ascii').rstrip('=')
+        return 'SHA256:' + digest == IDENTITY_SHA256
+    except (OSError, subprocess.SubprocessError, IndexError, ValueError):
+        return False
+
+
 def mw(*args):
     return subprocess.run(['mw', *args], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, text=True, timeout=45, check=True).stdout
@@ -63,8 +82,8 @@ if __name__ == '__main__':
         template = plan(project, app, mw('app','ssh','a-w11wuc','--info'))
         print('API-Ziel bestätigt. Kein SSH-Login.')
         if sys.argv[1:] == ['--prepare']:
-            if not key_ready():
-                sys.exit('Geschützte SSH-Datei fehlt oder Dateirechte ungeeignet.')
+            if not verified_identity():
+                sys.exit('SSH-Datei, nichtinteraktive Lesbarkeit oder Fingerabdruck nicht bestätigt.')
             print('Nur Vorlage. Keine Verbindung über SSH hergestellt.')
             print(template)
     except Exception:

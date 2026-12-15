@@ -223,7 +223,7 @@ nicht automatisch in diese Cloud übernommen.
    Es erfolgen API-Lesezugriffe und eine temporäre lokale Kontextsetzung.
    Die Vorlage wird nur bei übereinstimmenden Projekt- und App-IDs, Host,
    Benutzer, App-Verzeichnis und geeigneten Dateirechten ausgegeben.
-   Die Datei wird nur per Metadaten geprüft. Keine SSH-Anmeldung.
+   Die lokale Prüfung umfasst Metadaten und den Fingerabdruck. Keine SSH-Anmeldung.
 5. Die Vorlage jetzt nicht ausführen. Erst nach Freigabe ausschließlich ein
    temporäres, geprüftes Verzeichnis ohne Filterdatei, Links, Konfiguration
    oder Kundendaten als VERIFIED_SOURCE_DIRECTORY verwenden. Der abschließende
@@ -258,3 +258,34 @@ Vor dem Einsatz der obigen Vorlage erforderlich:
   eine erfolgreiche Anmeldung. Keine abweichenden Hostschlüssel akzeptieren.
 
 Offline-Tests ab Repository-Wurzel mit python3 -IB scripts/cloud-cli/test-prepare.py.
+
+### Bestehendes Schlüsselpaar codex_pagespeed
+
+Der über Windows und mStudio bestätigte öffentliche Fingerabdruck ist in
+prepare-upload.py fixiert. Der Schalter --prepare prüft zusätzlich mit
+ssh-keygen -y lokal die Übereinstimmung der geschützten Schlüsseldatei.
+Es wird kein Schlüssel erzeugt. Die Prüfung erwartet einen ohne Interaktion
+lesbaren Schlüssel. Bei einem passwortgeschützten Schlüssel bricht sie ab.
+Den Schlüsselschutz nicht entfernen. Der Vergleich ersetzt weder die Prüfung
+des Mittwald-Hostschlüssels noch den Nachweis der Benutzerberechtigungen.
+
+Nur im geprüften Setup-Checkout mit einem geschützten MITTWALD_API_TOKEN
+der auf p-btsd26 begrenzten Identität ausführen. Kein mw login token im Runner.
+
+- bash scripts/cloud-cli/preflight.sh prüft die API-Zuordnung.
+- bash scripts/cloud-cli/preflight.sh --prepare prüft zusätzlich die Identität
+  und gibt die Vorlage für mw app upload aus. Keine Übertragung.
+
+Projekt und App werden mit -o json abgefragt. Für login status, context set
+und app ssh --info bietet die installierte CLI 1.31.2 laut Hilfe keine
+JSON-Option. Ihre Rohdaten werden nicht ausgegeben.
+
+GitHub-hosted Ubuntu kann die offizielle CLI mit kompatiblem Node, npm,
+OpenSSH und rsync ausführen. Die Cloud-Installation wird nicht übernommen.
+Der vorhandene Connectivity-Workflow enthält keine CLI-Aufrufe. Erst nach
+Betreiberfreigabe wäre dafür ein eigener Schritt im vorhandenen Ablauf nötig.
+Nur das geschützte Environment pagespeed-staging verwenden. Den Schlüssel
+nur während des freigegebenen Schritts in einem privaten temporären
+Verzeichnis bereitstellen und danach entfernen. Vorher den verifizierten
+Server-Hostschlüssel, die Beschränkung auf den vorgesehenen SSH-Benutzer
+und die Zulässigkeit von rsync prüfen. Bestehende Zwangsbefehle beibehalten.

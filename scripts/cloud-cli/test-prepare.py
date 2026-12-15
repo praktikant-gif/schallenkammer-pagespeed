@@ -1,4 +1,5 @@
 import os
+import subprocess
 import runpy
 import tempfile
 import unittest
@@ -13,6 +14,26 @@ info = "hostname: 'ssh.isenstedt.project.host'\nusername: 'ssh-uj28et@a-w11wuc'\
 
 
 class Prepare(unittest.TestCase):
+    def test_fingerprint(self):
+        verify = mod['verified_identity']
+        with patch.dict(verify.__globals__, key_ready=lambda: True), \
+                patch.dict(os.environ, MITTWALD_SSH_IDENTITY_FILE='/tmp/fixture'), \
+                patch('subprocess.run') as run:
+            run.return_value.stdout = b'synthetic YWJj comment'
+            self.assertFalse(verify())
+            with patch.dict(verify.__globals__, IDENTITY_SHA256='SHA256:ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0'):
+                self.assertTrue(verify())
+            self.assertEqual(run.call_args.kwargs['env'], {'SSH_ASKPASS_REQUIRE':'never'})
+            run.return_value.stdout = b'invalid'
+            self.assertFalse(verify())
+            run.side_effect = subprocess.CalledProcessError(1, 'ssh-keygen')
+            self.assertFalse(verify())
+
+    def test_missing_identity(self):
+        with patch.dict(os.environ, MITTWALD_SSH_IDENTITY_FILE=''), patch('subprocess.run') as run:
+            self.assertFalse(mod['verified_identity']())
+            run.assert_not_called()
+
     def test_subdir(self):
         cmd = plan({'project':p},{'appInstallation':a},info.format(mod['BASE']))
         self.assertTrue(cmd.endswith('--remote-sub-directory shop-staging'))
