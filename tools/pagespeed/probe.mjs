@@ -33,6 +33,7 @@ for(let i=0;i<2;i++) {
    new PerformanceObserver(l=>l.getEntries().forEach(x=>window.lcp.push([x.element?.tagName,x.element?.className?.toString().slice(0,40),x.url?.split('?')[0].split('/').pop()?.slice(-70),Math.round(x.startTime)]))).observe({type:'largest-contentful-paint',buffered:true})
   });
   const errors=[];page.on('pageerror',()=>errors.push(1));
+  const blocked=[];page.on("request",r=>{if(r.method()==="POST"&&new URL(r.url()).origin===origin)blocked.push(new URL(r.url()).pathname.split("/").slice(1,3).join("/").replace(/[^a-z_\/]/gi,"").slice(0,40))});
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
   await new Promise(r=>setTimeout(r,6500));
   if(!i && path.endsWith('.html')){
@@ -42,11 +43,9 @@ for(let i=0;i<2;i++) {
       const f=n.callFrame.functionName;
       if(/^[a-zA-Z_$][a-zA-Z_$0-9.]{2,44}$/.test(f))counts[f]=(counts[f]||0)+(n.hitCount||0);
     }
-    console.log('::notice::cpu '+JSON.stringify([path,Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,14)]));
     await client.send('Emulation.setCPUThrottlingRate',{rate:1});
   }
   const assets=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin+'/media/')).sort((a,b)=>b.encodedBodySize-a.encodedBodySize).slice(0,7).map(x=>[new URL(x.name).pathname.slice(-115),Math.round(x.encodedBodySize/1024),Math.round(x.startTime)]));
-  console.log('::notice::assets '+JSON.stringify([path,profile,assets]));
   // Page-specific checks
   const detail=await page.evaluate(()=>{
     const large=performance.getEntriesByType('resource').filter(r=>r.transferSize>180000).map(r=>[r.initiatorType,new URL(r.name).pathname.split('/').pop().slice(-60),Math.round(r.transferSize/1024)]);
@@ -90,7 +89,6 @@ for(let i=0;i<2;i++) {
       await new Promise(r=>setTimeout(r,500));
     }
     await new Promise(r=>setTimeout(r,1700));
-    console.log('::notice::interaction '+JSON.stringify([path,profile,before,await inspect(),errors.length]));
     const pricing=await page.evaluate(async()=>{
       const results=[];
       for(const item of document.querySelectorAll('.swatch-attribute:first-of-type .swatch-option:not(.disabled)')){
@@ -109,6 +107,7 @@ for(let i=0;i<2;i++) {
       return results;
     });
     console.log('::notice::price '+JSON.stringify([path,profile,pricing]));
+    console.log("::notice::product "+JSON.stringify([path,profile,errors.length,[...new Set(blocked)].slice(0,6),await page.evaluate(()=>({quote:/anfrag/i.test(document.querySelector(".product-info-main")?.innerText||""),tier:document.querySelectorAll(".custom-tier-price-container").length,hide:!!document.querySelector(".action.warn-invalid-conf")?.getClientRects().length,form:!!document.querySelector("form#product_addtocart_form")}))]));
   }
  }finally{await browser.close()}
 }
