@@ -1,0 +1,32 @@
+name: PageSpeed Mittwald Connectivity
+
+on:
+  push:
+    branches:
+      - pagespeed-deploy
+
+permissions:
+  contents: read
+
+jobs:
+  connectivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check Mittwald DNS
+        run: |
+          getent hosts ssh.isenstedt.project.host
+
+      - name: Check Mittwald SSH Port
+        run: |
+          timeout 15 bash -c \
+            'echo > /dev/tcp/ssh.isenstedt.project.host/22'
+
+      - name: Check PageSpeed Website
+        run: |
+          curl --head --max-time 30 \
+            https://pagespeed.schallenkammer.de/
+
+      - name: Connection successful
+        run: echo "Mittwald connectivity confirmed"
