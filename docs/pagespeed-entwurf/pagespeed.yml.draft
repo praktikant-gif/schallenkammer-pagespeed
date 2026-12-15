@@ -1,0 +1,38 @@
+name: PageSpeed staging release
+'on':
+  push:
+    branches: [pagespeed-deploy]
+permissions:
+  contents: read
+concurrency:
+  group: pagespeed-staging-p-btsd26
+  cancel-in-progress: false
+jobs:
+  staging:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && !github.event.deleted && !github.event.forced
+    environment: pagespeed-staging
+    runs-on: [self-hosted, linux, x64, pagespeed-staging]
+    timeout-minutes: 80
+    steps:
+      - name: Load independently reviewed runner tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e .pagespeed-action
+          mkdir .pagespeed-action
+          cp /opt/pagespeed/runner/{action.yml,index.cjs} .pagespeed-action/
+          test "${{ github.sha }}" = "$GITHUB_SHA"
+      - name: Check, sign, pull, verify and report
+        uses: ./.pagespeed-action
+        env:
+          GH_READ: ${{ github.token }}
+          MW_HOST: ${{ vars.MITTWALD_SSH_HOST }}
+          MW_USER: ${{ vars.MITTWALD_SSH_USER }}
+          MW_PROJECT: ${{ vars.MITTWALD_PROJECT_ID }}
+          MW_APP: ${{ vars.MITTWALD_APP_ID }}
+          MW_PATH: ${{ vars.MAGENTO_PATH }}
+          SHOP_URL: ${{ vars.PAGESPEED_URL }}
+          SSH_KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          SSH_HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+          SIGN_SEED: ${{ secrets.PAGESPEED_RELEASE_SEED }}
+          SHOP_AUTH: ${{ secrets.PAGESPEED_HTTP_AUTH }}

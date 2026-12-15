@@ -1,0 +1,244 @@
+--- a/scripts/mittwald/pull.php
++++ b/scripts/mittwald/pull.php
+@@ -52,10 +52,18 @@
+             continue;
+         }
+         allowed($name);
+-        ensure(preg_match('/^:(100644|100755) (100644|100755) ([0-9a-f]{40}) ([0-9a-f]{40}) M$/D',
+-            $items[$i], $parts) === 1 && $parts[1] === $parts[2], 'only existing regular files supported');
+-        $old = hash('sha256', gitCommand('cat-file', 'blob', $parts[3]));
+-        $data = gitCommand('cat-file', 'blob', $parts[4]);
++        if (preg_match('/^:000000 100644 0{40} ([0-9a-f]{40}) A$/D', $items[$i], $added)) {
++            physical(dirname(ROOT."/".$name));
++            ensure(!existsAt(ROOT."/".$name), "addition collision");
++            $old = null;
++            $blob = $added[1];
++        } else {
++            ensure(preg_match('/^:(100644|100755) (100644|100755) ([0-9a-f]{40}) ([0-9a-f]{40}) M$/D',
++                $items[$i], $parts) === 1 && $parts[1] === $parts[2], 'only additions and edits supported');
++            $old = hash('sha256', gitCommand('cat-file', 'blob', $parts[3]));
++            $blob = $parts[4];
++        }
++        $data = gitCommand('cat-file', 'blob', $blob);
+         $size += strlen($data);
+         ensure($size <= LIMIT, 'release too large');
+         $changes[$name] = [$old, base64_encode($data)];
+@@ -63,7 +71,38 @@
+     return $changes;
+ }
+
++function eventLine(int $timeout): string {
++    $in = [STDIN];
++    $write = $except = null;
++    ensure(stream_select($in, $write, $except, $timeout) === 1, 'event timeout');
++    $line = fgets(STDIN, 2048);
++    ensure(is_string($line) && str_ends_with($line, "\n"), 'event disconnected');
++    return trim($line);
++}
++
++function eventRelease(): void {
++    requireIsolation();
++    ensure(!existsAt(PENDING) && !existsAt(FLAG) && !existsAt(APPROVAL), 'not ready');
++    $base = validate();
++    $head = fetchHead();
++    echo 'READY ', $base, ' ', $head, PHP_EOL;
++    flush();
++    if ($head === $base) {
++        return;
++    }
++    $proof = json_decode(eventLine(600), true, 8, JSON_THROW_ON_ERROR);
++    ensure(ISOLATION_PIN !== RELEASE_PIN, 'separate signers required');
++    attestation('release', RELEASE_PIN, ['checks-passed', $base, $head], 3600, $proof);
++    atomic(STATE.'/release.json', json_encode($proof, JSON_THROW_ON_ERROR));
++    define('EVENT_CHECKS', true);
++    pull(['--auto-install']);
++}
++
+ function pull(array $args): void {
++    if ($args === ['--event']) {
++        eventRelease();
++        return;
++    }
+     $mode = $args[0] ?? '--fetch';
+     if ($mode === '--rollback' && count($args) === 2) {
+         restore($args[1]);
+--- a/scripts/mittwald/worker.php
++++ b/scripts/mittwald/worker.php
+@@ -100,13 +100,15 @@
+ const ISOLATION_PIN = '';
+ const RELEASE_PIN = '';
+
+-function attestation(string $kind, string $pin, array $expected, int $maxAge): void {
++function attestation(string $kind, string $pin, array $expected, int $maxAge, ?array $record = null): void {
+     ensure(function_exists('sodium_crypto_sign_verify_detached') && strlen($pin) === 64 &&
+         preg_match('/^[0-9a-f]+$/D', $pin) === 1, 'installation disabled: no trusted verifier');
+-    $path = STATE.'/'.$kind.'.json';
+-    regular($path);
+-    ensure(filesize($path) <= 8192 && !(fileperms($path) & 0022), 'unsafe attestation');
+-    $record = readJson($path);
++    if ($record === null) {
++        $path = STATE.'/'.$kind.'.json';
++        regular($path);
++        ensure(filesize($path) <= 8192 && !(fileperms($path) & 0022), 'unsafe attestation');
++        $record = readJson($path);
++    }
+     $signature = base64_decode($record['signature'] ?? '', true);
+     $issued = $record['issued'] ?? null;
+     $expires = $record['expires'] ?? null;
+@@ -268,6 +270,12 @@
+     ensure(is_array($files) && $files !== [], 'empty manifest');
+     foreach ($files as $name => [$old, $new, $mode]) {
+         allowed($name);
++        if ($old === null) {
++            $dst = ROOT.'/'.$name;
++            physical(dirname($dst));
++            ensure(($recovering && !existsAt($dst)) || checksum($dst) === $new, 'new file drift');
++            continue;
++        }
+         ensure(checksum($folder.'/'.$name) === $old &&
+             in_array(checksum(ROOT.'/'.$name), $recovering ? [$old, $new] : [$new], true) &&
+             is_int($mode) && $mode >= 0 && $mode <= 0777, 'backup or target mismatch');
+@@ -276,8 +284,14 @@
+         atomic(PENDING, $token);
+     }
+     maintain($token);
+-    foreach ($files as $name => [$old, , $mode]) {
++    foreach ($files as $name => [$old, $new, $mode]) {
+         $dst = ROOT.'/'.$name;
++        if ($old === null) {
++            if (existsAt($dst)) {
++                ensure(checksum($dst) === $new && unlink($dst), 'new file changed');
++            }
++            continue;
++        }
+         $backup = readFileSafe($folder.'/'.$name);
+         ensure(hash('sha256', $backup) === $old, 'backup changed');
+         atomic($dst, $backup, $mode);
+@@ -316,15 +330,22 @@
+     $size = 0;
+     foreach ($changes as $name => [$expected, $encoded]) {
+         $dst = ROOT.'/'.$name;
+-        ensure(checksum($dst) === $expected, 'server drift');
++        if ($expected === null) {
++            ensure(defined('MITTWALD_PULL') && !existsAt($dst), 'addition collision');
++            physical(dirname($dst));
++        } else {
++            ensure(checksum($dst) === $expected, 'server drift');
++        }
+         $data = base64_decode($encoded, true);
+         ensure($data !== false && ($size += strlen($data)) <= LIMIT, 'invalid release data');
+-        $backup = $folder.'/'.$name;
+-        if (!is_dir(dirname($backup))) {
+-            ensure(mkdir(dirname($backup), 0700, true), 'backup path failed');
++        if ($expected !== null) {
++            $backup = $folder.'/'.$name;
++            if (!is_dir(dirname($backup))) {
++                ensure(mkdir(dirname($backup), 0700, true), 'backup path failed');
++            }
++            atomic($backup, readFileSafe($dst));
++            ensure(checksum($backup) === $expected, 'backup verification failed');
+         }
+-        atomic($backup, readFileSafe($dst));
+-        ensure(checksum($backup) === $expected, 'backup verification failed');
+         if (preg_match('/\.(php|phtml)$/D', $name)) {
+             $tmp = $folder.'/.lint';
+             atomic($tmp, $data);
+@@ -334,7 +355,7 @@
+                 unlink($tmp);
+             }
+         }
+-        $files[$name] = [$expected, hash('sha256', $data), fileperms($dst) & 0777];
++        $files[$name] = [$expected, hash('sha256', $data), $expected === null ? 0644 : fileperms($dst) & 0777];
+     }
+     atomic($folder.'/manifest.json', json_encode(compact('base', 'head', 'files'), JSON_THROW_ON_ERROR));
+     echo 'BACKUP ', $token, PHP_EOL;
+@@ -343,13 +364,25 @@
+         maintain($token);
+         foreach ($files as $name => [$old, $new, $mode]) {
+             $dst = ROOT.'/'.$name;
+-            ensure(checksum($dst) === $old, 'late drift');
+-            atomic($dst, base64_decode($changes[$name][1], true), $mode);
++            if ($old === null) {
++                physical(dirname($dst));
++                $stage = $folder.'/.add';
++                atomic($stage, base64_decode($changes[$name][1], true), $mode);
++                ensure(link($stage, $dst) && unlink($stage), 'exclusive addition failed');
++            } else {
++                ensure(checksum($dst) === $old, 'late drift');
++                atomic($dst, base64_decode($changes[$name][1], true), $mode);
++            }
+             ensure(checksum($dst) === $new, 'write verification failed');
+         }
+         rebuild($files);
+         releaseFlag($token);
+         smoke();
++        if (defined('EVENT_CHECKS')) {
++            echo 'VERIFY ', $head, PHP_EOL;
++            flush();
++            ensure(eventLine(1500) === 'PASS '.$head, 'external checks failed');
++        }
+         atomic(CURRENT, $head);
+         ensure(unlink(PENDING), 'pending cleanup failed');
+     } catch (Throwable $e) {
+--- a/scripts/mittwald/test_pull.py
++++ b/scripts/mittwald/test_pull.py
+@@ -202,9 +202,9 @@
+         self.assertEqual(asset.read_bytes(), before)
+         self.assertEqual(self.current.read_text(), base)
+
+-    def test_added_file_denied(self):
++    def test_new_parent_denied(self):
+         self.approve(self.commit('app/code/New/Extra.php', NEW))
+-        self.assertIn('only existing', self.run_pull('--install', ok=False))
++        self.assertIn('unsafe directory', self.run_pull('--install', ok=False))
+         self.untouched()
+
+     def test_fetch_detects_divergent_installed_version(self):
+@@ -341,3 +341,47 @@
+             (self.state / name).unlink()
+         self.assertIn('ROLLBACK OK', self.run_pull('--rollback', token))
+         self.assertEqual(self.file.read_bytes(), OLD)
++
++    def test_event_addition_confirm_and_manual_rollback(self):
++        path = 'app/design/frontend/demo/theme/templates/added.phtml'
++        self.head = self.commit(path, NEW)
++        self.sign_release()
++        with subprocess.Popen([self.tools / 'bash', self.admin / 'pull.sh', '--event'],
++                env=self.env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
++                stderr=subprocess.PIPE, text=True) as proc:
++            self.assertEqual(proc.stdout.readline().strip(), 'READY '+self.base+' '+self.head)
++            proc.stdin.write((self.state / 'release.json').read_text()+'\n')
++            proc.stdin.flush()
++            observed = []
++            for line in proc.stdout:
++                observed.append(line)
++                if line.startswith('VERIFY '):
++                    self.assertEqual(self.current.read_text(), self.base)
++                    self.assertEqual((self.root / path).read_bytes(), NEW)
++                    proc.stdin.write('PASS '+self.head+'\n')
++                    proc.stdin.flush()
++            self.assertEqual(proc.wait(timeout=5), 0, proc.stderr.read())
++            self.assertIn('VERIFY '+self.head+'\n', observed)
++        self.assertEqual(self.current.read_text(), self.head)
++        self.run_pull('--rollback', next(self.state.glob('*/manifest.json')).parent.name)
++        self.assertFalse((self.root / path).exists())
++        self.assertEqual(self.file.read_bytes(), OLD)
++
++    def test_event_disconnect_restores_additions(self):
++        path = 'app/design/frontend/demo/theme/templates/added.phtml'
++        self.head = self.commit(path, NEW)
++        self.sign_release()
++        result = subprocess.run([self.tools / 'bash', self.admin / 'pull.sh', '--event'],
++            env=self.env, input=(self.state / 'release.json').read_text()+'\n',
++            text=True, capture_output=True, timeout=15)
++        self.assertIn('AUTO-ROLLBACK OK', result.stdout)
++        self.assertNotEqual(result.returncode, 0)
++        self.assertFalse((self.root / path).exists())
++        self.assertEqual(self.file.read_bytes(), OLD)
++
++    def test_new_path_collision(self):
++        path = 'app/design/frontend/demo/theme/templates/added.phtml'
++        self.approve(self.commit(path, NEW))
++        (self.root / path).write_bytes(b'local')
++        self.assertIn('addition collision', self.run_pull('--install', ok=False))
++        self.assertEqual((self.root / path).read_bytes(), b'local')
