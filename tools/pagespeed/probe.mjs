@@ -67,6 +67,15 @@ for(let i=0;i<2;i++) {
     await page.evaluate(()=>document.querySelector('[data-background-images*="Glass_board_Premium_2"]')?.scrollIntoView());
     await new Promise(r=>setTimeout(r,4500));
     console.log('::notice::scroll '+profile+' '+await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('Glass_board_Premium_2')).map(r=>r.encodedBodySize).join(',')));
+    const watch=await page.evaluate(async()=>{
+      const k='Glass_board_Premium_2';
+      const el=document.querySelector('[data-background-images*="'+k+'"]');
+      const dim=e=>e?[e.tagName,e.dataset.contentType,Math.floor(e.getBoundingClientRect().top),e.offsetWidth,e.offsetHeight]:[];
+      const pic=new Image();pic.src='/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2.webp';
+      await pic.decode();
+      return {images:[pic.naturalWidth,pic.naturalHeight],base:dim(el),slider:dim(el?.closest('[data-content-type="slider"]')),bg:getComputedStyle(el).backgroundImage.includes(k),style:[...document.querySelectorAll('style')].filter(s=>s.textContent.includes(k)).map(s=>[s.textContent.includes('!important'),s.textContent.length]),bytes:performance.getEntriesByType('resource').filter(r=>r.name.includes(k)).map(r=>[r.initiatorType,r.transferSize])};
+    });
+    console.log('::notice::post '+profile+' '+JSON.stringify(watch));
   }
   if(path.endsWith('.html')){
     const inspect=()=>page.evaluate(()=>({
