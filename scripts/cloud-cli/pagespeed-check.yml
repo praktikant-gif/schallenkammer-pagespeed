@@ -1,0 +1,58 @@
+name: PageSpeed staging check
+'on':
+  push:
+    branches: [pagespeed-deploy]
+permissions:
+  contents: read
+concurrency:
+  group: pagespeed-staging-p-btsd26
+  cancel-in-progress: false
+env:
+  KIT: dbb94de336c6e6f3c5d412bcee2fbd3fcd68ecf8
+jobs:
+  staging:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: pagespeed-staging
+    outputs:
+      metrics: ${{ steps.event.outputs.metrics }}
+    steps:
+      - name: Fetch immutable management code from this repository
+        shell: bash
+        env:
+          READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = praktikant-gif/schallenkammer-pagespeed
+          test "$GITHUB_REF" = refs/heads/pagespeed-deploy
+          auth="$(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          git init -q --bare --template= "$RUNNER_TEMP/kit.git"
+          git --git-dir="$RUNNER_TEMP/kit.git" -c http.followRedirects=false fetch -q --depth=1 --no-tags --no-recurse-submodules "https://github.com/$GITHUB_REPOSITORY.git" "$KIT"
+          test "$(git --git-dir="$RUNNER_TEMP/kit.git" rev-parse FETCH_HEAD)" = "$KIT"
+          mkdir .kit
+          git --git-dir="$RUNNER_TEMP/kit.git" archive "$KIT:docs/pagespeed-hosted" | tar -xf - -C .kit
+      - name: Verify tools, run isolated tests and restrict browser egress
+        shell: bash
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash .kit/runner/prepare.sh
+      - name: Verify staging without installing
+        id: event
+        uses: ./.kit/runner
+        env:
+          RELEASE_MODE: check
+          GH_READ: ${{ github.token }}
+          MW_HOST: ${{ vars.MITTWALD_SSH_HOST }}
+          MW_USER: ${{ vars.MITTWALD_SSH_USER }}
+          MW_PROJECT: ${{ vars.MITTWALD_PROJECT_ID }}
+          MW_APP: ${{ vars.MITTWALD_APP_ID }}
+          MW_PATH: ${{ vars.MAGENTO_PATH }}
+          SHOP_URL: ${{ vars.PAGESPEED_URL }}
+          SSH_KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          SSH_HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+          SIGN_SEED: ${{ secrets.PAGESPEED_RELEASE_SEED }}
+          SHOP_AUTH: ${{ secrets.PAGESPEED_HTTP_AUTH }}

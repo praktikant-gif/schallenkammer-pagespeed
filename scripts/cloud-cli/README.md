@@ -109,3 +109,88 @@ sind nachfolgend aufgeführt. Nur die Hilfe wurde geprüft. Auch dry-run
 Keine Synchronisation des gesamten Repositories. Upload oder SSH-Ausführung
 ersetzen weder Freigaben noch Backup, Funktionstests und Rollback des
 bestehenden Deployment-Dienstes. Der Installationsmodus bleibt unverändert.
+
+## Betrieb mit dem vorhandenen Mittwald-Dienst
+
+Die Konfiguration in .mw-context.json gilt im Checkout dieses Branches.
+Die CLI-Einrichtung und der Deployment-Zweig bleiben getrennt. Bei der
+Einrichtung anderer Branches die Datei nur in ein isoliertes Arbeitsverzeichnis
+mitnehmen. Die Prüfskripte aus dem Setup-Checkout am Repository-Stamm ausführen.
+Die Versionen und die beiden unveränderlichen Referenzen stehen in versions.env.
+Fehlt gh, versucht install.sh den Bezug der fixierten Debian-Version aus
+den signierten Paketlisten des Images. Falls sie fehlt, das bestehende Image
+mit gh verwenden. Für die Tests PHP 8.2 mit Sodium, Python 3, rsync und Node
+bereitstellen. Python läuft nur im Testtreiber auf der Cloud bzw. dem Runner.
+
+### Erstprüfung ohne Serverzugriff
+
+```bash
+git fetch --no-tags origin refs/heads/setup/mittwald-deployment:refs/remotes/origin/setup/mittwald-deployment refs/heads/pagespeed-deploy:refs/remotes/origin/pagespeed-deploy
+bash scripts/cloud-cli/install.sh
+bash scripts/cloud-cli/test.sh
+bash scripts/cloud-cli/verify.sh preview bb7eb6f155f20087ccb202f750c804d9ce94340d
+```
+
+Der letzte Befehl vergleicht den lokalen Stand von origin/pagespeed-deploy
+mit dem damaligen main-Stand. Bei späteren Prüfungen die SHA des tatsächlich
+installierten, bestätigten Vorgängers einsetzen. Der lokale Vergleich führt
+keine SSH-Befehle aus und beweist keinen Serverstand. Die Tests laden aus
+dem lokalen Git-Objektspeicher exakt denselben Prüfcode wie der Hosted-Runner.
+Keine Kandidatenskripte ausführen. Neue und geänderte reguläre Dateien unter
+app/code und app/design/frontend werden nach Pfad, Typ, Git-Modus und
+Gesamtgröße geprüft. PHP, JavaScript und XML erhalten zusätzliche Syntaxprüfungen.
+Die Verwaltung und .github gehören nicht zum Shop-Paket. Die Autorisierung
+für eine Installation erfolgt separat im Dienst.
+
+### API-Prüfung bei Bedarf
+
+Das Cloud-System unterstützt Vault-Referenzen als Laufzeitvariablen sowie
+domänenbeschränkte Netzwerk-Secrets. Für MITTWALD_API_TOKEN bevorzugt eine
+Netzwerkbindung nur für api.mittwald.de einrichten und die CLI-Kompatibilität
+mit dem Projekt-Lesetoken verifizieren. Beim Einsatz einer direkten
+Vault-Laufzeitvariable ist der Wert für Prozesse lesbar. Dafür nur einen
+isolierten Prüf-Task mit geprüftem Setup und ohne Shop-Codeausführung verwenden.
+Keine Klartextvariable oder persistente Token-Datei. auth.env.example enthält
+ausschließlich die Namen. Die persönliche API-Identität vorher in mStudio
+auf p-btsd26 begrenzen. Der Hosted-Weg benötigt diesen Token nicht.
+
+```bash
+bash scripts/cloud-cli/preflight.sh
+```
+
+Die Prüfung unterdrückt Kontodaten und verwendet einen temporären Schreibkontext.
+Nur bei bestätigtem Ziel, direktem SSH-Netz, verifizierter Host-Bindung und
+separater zulässiger Testidentität kommt mw app ssh a-w11wuc --test infrage.
+CLI 1.31.2 startet dafür /bin/true und wertet in der untersuchten Implementierung
+den spawnSync-Status nicht aus. Ein Exitcode 0 allein ist kein SSH-Nachweis.
+Den eingeschränkten Ereignisschlüssel niemals dafür umwidmen.
+
+### GitHub Actions als Übertragungsweg
+
+[Verbindliche Einrichtung des bestehenden Dienstes](https://github.com/praktikant-gif/schallenkammer-pagespeed/blob/5a7c0083ad3e61b5dfdb33fcc21ed5de854d62f6/docs/pagespeed-hosted/README.md)
+einschließlich SSH-Zwangsbefehl, getrennten Schlüsseln, Isolationsprüfung,
+Branchschutz und Schutz der anonymen Testantworten anwenden. Den vorhandenen
+Dienst zuerst auf Kompatibilität mit dem gepinnten Kit prüfen. Keine alte
+Installation ungeprüft überschreiben. Ohne echten Nachweis keine Freigabe.
+
+Nur nach diesen Prüfungen kann der Betreiber pagespeed-check.yml als
+.github/workflows/pagespeed-check.yml ausschließlich auf pagespeed-deploy
+übernehmen. Das löst einen echten Hosted-Check aus. Er holt den Branch in
+den Verwaltungscache, liest den Basisstand, prüft Release-Pin, Shoprouten
+und Änderungen. Er installiert keine Shop-Dateien. Der Modus check ist
+fest kodiert, der Folgejob entfernt. Der Check ist kein rein lokaler Dry-Run.
+Erwartet wird das Artefakt pagespeed-SHA-RUN-VERSUCH mit status checked.
+
+Im Environment pagespeed-staging die sechs Zielvariablen und vier Secrets
+exakt gemäß Abschnitt 3 der verlinkten Anleitung prüfen. PAGESPEED_MODE=check,
+PAGESPEED_CODEX_ENABLED=false. Für den späteren Betrieb nach ausdrücklicher
+Freigabe den Check durch den dort fixierten vollständigen Workflow ersetzen,
+keine parallelen Release-Jobs einrichten. Dieser nutzt den Server-Pull,
+signierte Freigaben, Backup, Funktionstests, sechs Lighthouse-Kombinationen
+und Rollback. Die drei Routen sind /, /whiteboards und /magnetfolie-190-roh.html.
+Eine Folgeschleife benötigt zusätzlich die in Abschnitt 6 genannten Einstellungen.
+Keine Aktivierung in der Einrichtungsphase.
+
+Offizielle Referenzen für [Installation](https://developer.mittwald.de/de/docs/v2/cli/usage/install/),
+[CLI](https://developer.mittwald.de/de/docs/v2/cli/usage/intro/) und
+[API-Zugriff](https://developer.mittwald.de/de/docs/api/intro/#obtaining-an-api-token).
