@@ -1,4 +1,4 @@
-"""Mittwald CLI 1.31.2. Validate metadata and print a template only."""
+"""Mittwald CLI 1.31.2. Validate metadata and prepare a template or run a guarded preview."""
 import base64
 import hashlib
 import json
@@ -81,6 +81,17 @@ if __name__ == '__main__':
         app = json.loads(mw('app','get','a-w11wuc','-o','json'))
         template = plan(project, app, mw('app','ssh','a-w11wuc','--info'))
         print('API-Ziel bestätigt. Kein SSH-Login.')
+        if sys.argv[1:] == ['--agent-preview']:
+            root = Path.cwd()
+            if (not key_ready() or os.environ['MITTWALD_SSH_USER'] != 'ssh-uj28et'
+                    or os.environ['MITTWALD_SSH_IDENTITY_FILE'] != str(root/'codex_pagespeed')
+                    or os.environ['SSH_AUTH_SOCK'] != str(root/'socket')):
+                sys.exit('Agent-Kontext fehlt')
+            args = ['app','upload','a-w11wuc','--source',str(root/'verified')+'/',
+                    '--ssh-identity-file',str(root/'codex_pagespeed'),'--dry-run']
+            if '--remote-sub-directory' in template:
+                args.extend(['--remote-sub-directory','shop-staging'])
+            mw(*args)
         if sys.argv[1:] == ['--prepare']:
             if not verified_identity():
                 sys.exit('SSH-Datei, nichtinteraktive Lesbarkeit oder Fingerabdruck nicht bestätigt.')

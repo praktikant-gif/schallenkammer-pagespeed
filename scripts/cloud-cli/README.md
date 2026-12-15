@@ -351,3 +351,41 @@ Offline-Test mit bash scripts/cloud-cli/test-agent.sh ohne Laufzeit-Secrets.
 Sechs synthetische Fälle lokal bestanden, darunter falscher Fingerabdruck,
 falsche Passphrase, unverschlüsselter Schlüssel, falscher Hosteintrag,
 falscher Branch und der erfolgreiche verschlüsselte Testfall.
+
+### Inaktiver Schritt für den offiziellen Dry-Run
+
+Der Standardaufruf von agent-check.sh bleibt lokal. Nur die Option --preview
+ruft innerhalb der Agentenlaufzeit mw login status, Kontext, JSON-Prüfungen,
+mw app ssh --info und mw app upload --dry-run auf. Die zusätzliche lokale
+rsync-Argumentprüfung akzeptiert nur den geprüften vollständigen Zielpfad und
+eine feste synthetische Textdatei. Sie erzwingt die verifizierten Hostschlüssel
+und übergibt keine API-Zugangsdaten an rsync. Kein Schreibmodus implementiert.
+
+Erst nach Entzug aller weitergehenden Codex-Schreibzugriffe und Bestätigung
+der SSH-Isolation vom Betreiber in den bestehenden GitHub-hosted Ablauf
+integrieren. Ausschließlich aus diesem geprüften Commit per vollständiger SHA
+die drei Dateien agent-check.sh, prepare-upload.py und preview-rsync.py nach
+$RUNNER_TEMP/mw-kit laden. Kein Checkout oder Code aus dem veränderbaren
+Shop-Branch im privilegierten Job. CLI 1.31.2, kompatibles Node, OpenSSH,
+Python 3 und /usr/bin/rsync vorher ohne Secrets bereitstellen und überprüfen.
+Nur in einem separaten, sauberen Job mit environment: pagespeed-staging,
+permissions: contents: read und dem bestehenden Push-Filter verwenden.
+
+Inaktiver Auszug für den Betreiber, keine Workflow-Aktivierung:
+
+```yaml
+- name: Mittwald CLI preview
+  shell: bash
+  timeout-minutes: 5
+  env:
+    RUNNER_ENVIRONMENT: ${{ runner.environment }}
+    MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+    MITTWALD_KNOWN_HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+    MITTWALD_SSH_PRIVATE_KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+    MITTWALD_SSH_PASSPHRASE: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+  run: bash "$RUNNER_TEMP/mw-kit/agent-check.sh" --preview
+```
+
+Dieser Schritt ist nur für die Vorschau. Ein späterer Einzeldateitest
+erfordert gesonderte Zustimmung, Ausschluss einer vorhandenen gleichnamigen
+Datei und Prüfung des Inhalts am Ziel. Kein Entfernen einer Sperre.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local preparation only. No SSH login, no transfer and no agent across steps.
+# Default: offline agent check. Explicit --preview: official mw dry-run only.
 set +x
 set -euo pipefail
 umask 077
@@ -11,7 +11,11 @@ umask 077
    -n ${MITTWALD_KNOWN_HOSTS:-} ]] || exit 2
 # Do not pass these inputs to unrelated subprocesses.
 export -n MITTWALD_SSH_PRIVATE_KEY MITTWALD_SSH_PASSPHRASE MITTWALD_KNOWN_HOSTS
-unset SSH_AUTH_SOCK SSH_AGENT_PID SSH_ASKPASS MITTWALD_API_TOKEN
+unset SSH_AUTH_SOCK SSH_AGENT_PID SSH_ASKPASS
+export -n MITTWALD_API_TOKEN
+[[ $# == 0 || ( $# == 1 && $1 == --preview && -n ${MITTWALD_API_TOKEN:-} ) ]] || exit 2
+kit=$(cd "$(dirname "$0")" && pwd -P)
+runner_path=$PATH
 export PATH=/usr/bin:/bin
 d=$(mktemp -d /tmp/mw-agent.XXXXXXXX)
 cleanup() {
@@ -51,5 +55,19 @@ rm -f -- "$d/askpass"
 expected='SHA256:kvXllw6S58tk6rEqcC8It9zkEsR8NQJyTUt0/idjJww'
 actual=$(ssh-add -l -E sha256 2>/dev/null | awk '{print $2}')
 [[ "$actual" == "$expected" ]] || exit 7
-# Scope ends here intentionally. No commands accepted from the caller.
+# Never run caller-provided commands.
 echo 'OK: encrypted identity matched in temporary destination-constrained agent'
+if [[ ${1:-} == --preview ]]; then
+  cd "$d"
+  mkdir verified bin config
+  printf '%s\n' 'PageSpeed CLI connectivity check' > verified/pagespeed-cli-check.txt
+  install -m 700 "$kit/preview-rsync.py" bin/rsync
+  export PATH="$d/bin:$runner_path" MW_CONFIG_DIR="$d/config" NO_COLOR=1
+  export MITTWALD_API_TOKEN
+  [[ $(mw --version) == '@mittwald/cli/1.31.2 '* ]] || exit 8
+  timeout 45 mw login status </dev/null >/dev/null 2>&1 || exit 9
+  timeout 45 mw context set --project-id=p-btsd26 </dev/null >/dev/null 2>&1 || exit 10
+  python3 -IB "$kit/prepare-upload.py" --agent-preview
+  test -f "$d/preview-ok"
+  echo 'OK: rsync dry-run only'
+fi
