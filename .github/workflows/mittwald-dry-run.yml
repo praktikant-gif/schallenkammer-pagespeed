@@ -1,4 +1,4 @@
-name: PageSpeed – ursprüngliches Startseitenlayout wiederherstellen
+name: Deploy L1
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'ce31efed54ee59223209901f9c1eac8c3d126666' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '6560a1f18430310c53ffb4f1442d9a620d0c95ad' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -15,13 +15,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/design/frontend/econsor/schallenkammer/Magento_Theme/layout/cms_index_index.xml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/cms_index_index.xml"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-      - name: Startseitenlayout sichern, übertragen und prüfen
+          php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
+      - name: Plugin sichern, übertragen und prüfen
         shell: bash
         env:
           MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
@@ -58,10 +59,10 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/design/frontend/econsor/schallenkammer/Magento_Theme/layout
-          file=cms_index_index.xml
-          old=775b05c36e53e61f94599c5981b7d1360064addc0a75eaef87ad08b5a77a1f35
-          new=f97cc2b76fc02e607f99e162c5e9a2e2f387808a0f2d6cc0953e22ef59510127
+          dir=app/code/Econsor/Schallenkammer/Plugin
+          file=PagespeedCriticalWhiteboards.php
+          old=e07d1cd2cae18a1daea24975b7ccbe5cb9e581662c9f937d795e840f04496b2e
+          new=be68be55a5f249c29b8b03e493691be0afae477add2bc76253f81454a153257b
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -75,16 +76,20 @@ jobs:
           test "$actual" = "$3" || { echo "::error::Abweichender Serverstand $actual"; exit 1; }
           test -d var
           test "$(realpath var)" = "$1/var"
-          echo "$4  var/codex-49563107848-cms_index_index.xml.bak" | sha256sum -c
-          echo "::notice::Originalbackup entspricht dem Wiederherstellungsstand"
+          umask 077
+          set -C
+          backup=var/codex-$5-ps.bak
+          cat "$2" > "$backup"
+          cmp "$2" "$backup"
+          echo "::notice::Backup $backup"
           PRE
           cat > bin/rsync <<'RSYNC'
           #!/bin/bash
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/design/frontend/econsor/schallenkammer/Magento_Theme/layout/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/cms_index_index.xml" "${@: -1}"
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalWhiteboards.php" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/$dir" || { echo '::error::Upload fehlgeschlagen'; exit 1; }
@@ -92,20 +97,29 @@ jobs:
           cd "$1"
           echo "$4  $2" | sha256sum -c
           echo "::notice::Serverdatei bytegenau bestätigt"
-          php bin/magento cache:clean layout full_page
-          echo "::notice::Layout und Full Page Cache bereinigt"
+          php bin/magento cache:clean full_page
+          echo "::notice::Full Page Cache bereinigt"
           POST
-      - name: Startseite prüfen
-        env:
-          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
-          HTTP_PASS: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+  audit:
+    needs: check
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        page: [3,8]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          if [[ -z "$HTTP_USER" || -z "$HTTP_PASS" ]]; then
-            echo "::warning::HTTP-Zugang fehlt, Sichtprüfung offen"
-            exit 0
-          fi
-          curl --silent --show-error --max-time 45 -u "$HTTP_USER:$HTTP_PASS" https://pagespeed.schallenkammer.de/ -o "$RUNNER_TEMP/home" -w '%{http_code}' | grep -qx 200 || { echo "::error::Kein HTTP 200"; exit 1; }
-          grep -q 'cms-index-index' "$RUNNER_TEMP/home" || exit 1
-          if grep -Eq 'codex-upload-notice|Automatischer Mittwald-Upload' "$RUNNER_TEMP/home"; then exit 1; fi
-          echo "::notice::Startseite ohne Testbalken bestätigt"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure.mjs?ref=$GITHUB_SHA" > measure.mjs
+          npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node measure.mjs ${{ matrix.page }}
+      - if: always()
+        run: |
+          test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401

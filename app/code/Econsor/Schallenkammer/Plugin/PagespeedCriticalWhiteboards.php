@@ -20,6 +20,38 @@ class PagespeedCriticalWhiteboards
         Layout $subject,
         Layout $result,
         ResponseInterface $response
+        // Prioritize only the verified images on the two German entry pages.
+        if (BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
+            && strtolower((string)$this->request->getServer('HTTP_HOST')) === 'pagespeed.schallenkammer.de'
+            && method_exists($response, 'getContent') && method_exists($response, 'setContent')
+        ) {
+            $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            $heroes = [
+                '/magnetfolien' => '/media/iopt/uploads/2018/02/magnetfolie-165-170.webp',
+                '/anwendungsbeispiele' => '/media/iopt/wysiwyg/KVP-Dokumentation-Magnetfolie-beschreibbar-1107601001-01-web-1_1.webp',
+            ];
+            if (isset($heroes[$route])) {
+                $image = $heroes[$route];
+                $page = (string)$response->getContent();
+                $head = stripos($page, '</head>');
+                if ($head !== false && !str_contains(substr($page, 0, $head), $image)
+                    && str_contains($page, $image) && is_readable(BP . '/pub' . $image)
+                ) {
+                    $preload = '<link rel="preload" as="image" fetchpriority="high" href="' . $image . '">';
+                    $page = substr_replace($page, $preload, $head, 0);
+                    $page = preg_replace_callback('~<img\b[^>]*>~i', static function ($match) use ($image) {
+                        if (!str_contains($match[0], $image)) {
+                            return $match[0];
+                        }
+                        return str_replace('loading="lazy"', 'loading="eager"', $match[0]);
+                    }, $page);
+                    if ($page !== null) {
+                        $response->setContent($page);
+                    }
+                }
+            }
+        }
+
     ) {
         // PageSpeed D1: isolated mobile critical CSS for three German categories.
         if (
