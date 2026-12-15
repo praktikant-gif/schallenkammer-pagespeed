@@ -1,4 +1,4 @@
-name: PageSpeed Startseitenhinweis
+name: PageSpeed – ursprüngliches Startseitenlayout wiederherstellen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '0a8590f23aae0e6980a2775ce5f9890cc20bf82a' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'ce31efed54ee59223209901f9c1eac8c3d126666' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -60,8 +60,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/design/frontend/econsor/schallenkammer/Magento_Theme/layout
           file=cms_index_index.xml
-          old=f97cc2b76fc02e607f99e162c5e9a2e2f387808a0f2d6cc0953e22ef59510127
-          new=775b05c36e53e61f94599c5981b7d1360064addc0a75eaef87ad08b5a77a1f35
+          old=775b05c36e53e61f94599c5981b7d1360064addc0a75eaef87ad08b5a77a1f35
+          new=f97cc2b76fc02e607f99e162c5e9a2e2f387808a0f2d6cc0953e22ef59510127
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -75,12 +75,8 @@ jobs:
           test "$actual" = "$3" || { echo "::error::Abweichender Serverstand $actual"; exit 1; }
           test -d var
           test "$(realpath var)" = "$1/var"
-          backup=var/codex-$5-cms_index_index.xml.bak
-          umask 077
-          set -C
-          cat "$2" > "$backup"
-          cmp "$2" "$backup"
-          echo "::notice::Backup geprüft $backup"
+          echo "$4  var/codex-49563107848-cms_index_index.xml.bak" | sha256sum -c
+          echo "::notice::Originalbackup entspricht dem Wiederherstellungsstand"
           PRE
           cat > bin/rsync <<'RSYNC'
           #!/bin/bash
@@ -110,5 +106,6 @@ jobs:
             exit 0
           fi
           curl --silent --show-error --max-time 45 -u "$HTTP_USER:$HTTP_PASS" https://pagespeed.schallenkammer.de/ -o "$RUNNER_TEMP/home" -w '%{http_code}' | grep -qx 200 || { echo "::error::Kein HTTP 200"; exit 1; }
-          grep -Fq '✓ CODEX – Automatischer Mittwald-Upload erfolgreich' "$RUNNER_TEMP/home" || { echo "::error::Text fehlt im HTML"; exit 1; }
-          echo "::notice::Hinweis im Startseiten-HTML bestätigt"
+          grep -q 'cms-index-index' "$RUNNER_TEMP/home" || exit 1
+          if grep -Eq 'codex-upload-notice|Automatischer Mittwald-Upload' "$RUNNER_TEMP/home"; then exit 1; fi
+          echo "::notice::Startseite ohne Testbalken bestätigt"

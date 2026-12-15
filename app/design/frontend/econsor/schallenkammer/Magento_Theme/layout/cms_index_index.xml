@@ -8,14 +8,6 @@
         <remove src="Magefan_Blog::css/blog-custom.css"/>
     </head>
     <body>
-        <referenceContainer name="main.content">
-            <block class="Magento\Framework\View\Element\Text" name="pagespeed.codex.upload.notice" before="-">
-                <arguments>
-                    <argument name="text" xsi:type="string"><![CDATA[<div id="codex-upload-notice" style="display:block;width:fit-content;max-width:100%;margin:8px auto;padding:5px 12px;border-radius:6px;background:#166534;color:#fff;font:600 14px/1.4 sans-serif;text-align:center">✓ CODEX – Automatischer Mittwald-Upload erfolgreich</div>]]></argument>
-                </arguments>
-            </block>
-        </referenceContainer>
-
 
         <referenceBlock name="page.main.title" remove="true"/>
 
