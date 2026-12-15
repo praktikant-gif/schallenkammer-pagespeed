@@ -30,10 +30,12 @@ for(let i=0;i<2;i++) {
   const errors=[];page.on('pageerror',()=>errors.push(1));
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
   await new Promise(r=>setTimeout(r,6500));
+  const assets=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin+'/media/')).sort((a,b)=>b.encodedBodySize-a.encodedBodySize).slice(0,7).map(x=>[new URL(x.name).pathname.slice(-115),Math.round(x.encodedBodySize/1024),Math.round(x.startTime)]));
+  console.log('::notice::assets '+JSON.stringify([path,profile,assets]));
   const stats=await page.evaluate(()=>{
-   const imgs=[...document.querySelectorAll('main img')], resources=performance.getEntriesByType('resource');
+   const imgs=[...document.querySelectorAll('img')], resources=performance.getEntriesByType('resource');
    const info=imgs.map(x=>[x.currentSrc.split('?')[0].split('/').pop().slice(-55),Math.round(x.getBoundingClientRect().top),x.width,x.naturalWidth,x.loading,x.fetchPriority,Math.round((resources.find(r=>r.name===x.currentSrc)?.encodedBodySize||0)/1024)]);
-   return {lcp:window.lcp.slice(-2),long:window.long.sort((a,b)=>b-a).slice(0,5),images:imgs.length,srcset:imgs.filter(x=>x.srcset).length,lazy:imgs.filter(x=>x.loading==='lazy').length,first:info.filter(x=>x[2]).slice(0,4),heavy:info.sort((a,b)=>b[6]-a[6]).slice(0,3), js:resources.filter(x=>x.initiatorType==='script').length,modules:Object.keys(window.requirejs?.s?.contexts?._?.defined||{}).length,
+   return {lcp:window.lcp.slice(-2),long:window.long.sort((a,b)=>b-a).slice(0,5),priority:[...document.querySelectorAll('link[as=image],img[fetchpriority=high]')].map(e=>(e.href||e.src).split('/').pop().slice(-45)).slice(0,5),images:imgs.length,srcset:imgs.filter(x=>x.srcset).length,lazy:imgs.filter(x=>x.loading==='lazy').length,first:info.filter(x=>x[2]).slice(0,4),heavy:info.sort((a,b)=>b[6]-a[6]).slice(0,3), js:resources.filter(x=>x.initiatorType==='script').length,modules:Object.keys(window.requirejs?.s?.contexts?._?.defined||{}).length,
     checks:['h1','main','.navigation','.price','.fotorama','.super-attribute-select','#product-addtocart-button','.prices-tier'].map(x=>document.querySelectorAll(x).length)}
   });
   console.log('::notice::'+JSON.stringify({path,profile,errors:errors.length,...stats}));
