@@ -60,16 +60,21 @@ function allowed(string $name): void {
         (str_contains($name, '/layout/') && str_ends_with($name, '.xml'))), 'unsupported change');
 }
 
-function validate(): string {
-    foreach ([ROOT, STATE, ROOT.'/var', ROOT.'/pub'] as $dir) {
-        physical($dir);
-    }
+function validateState(): void {
+    physical(STATE);
     ensure(fileowner(STATE) === (int)$GLOBALS['argv'][1] && (fileperms(STATE) & 0077) === 0,
         'private state directory required');
+    ensure(readJson(STATE.'/identity.json') === IDENTITY, 'wrong project, app or path');
+}
+
+function validate(): string {
+    validateState();
+    foreach ([ROOT, ROOT.'/var', ROOT.'/pub'] as $dir) {
+        physical($dir);
+    }
     foreach (['bin/magento', 'app/etc/env.php', 'pub/index.php'] as $file) {
         regular(ROOT.'/'.$file);
     }
-    ensure(readJson(STATE.'/identity.json') === IDENTITY, 'wrong project, app or path');
     return sha(trim(readFileSafe(CURRENT)));
 }
 
@@ -93,8 +98,15 @@ function atomic(string $path, string $bytes, int $mode = 0600): void {
 // Use argv directly, suppress child diagnostics and drain output without blocking.
 function command(array $args): string {
     $env = array_intersect_key(getenv(), array_flip(['PATH', 'HOME', 'LANG', 'LC_ALL']));
+    $git = $args[0] === 'git';
+    $capture = $git || $args[0] === 'curl';
+    if ($git) {
+        $env['GIT_TERMINAL_PROMPT'] = '0';
+        $env['GIT_NO_REPLACE_OBJECTS'] = '1';
+        $env['GIT_SSH_COMMAND'] = 'ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -oForwardAgent=no -oClearAllForwardings=yes';
+    }
     $spec = [['file', '/dev/null', 'r'], ['pipe', 'w'], ['file', '/dev/null', 'w']];
-    $process = proc_open($args, $spec, $pipes, ROOT, $env);
+    $process = proc_open($args, $spec, $pipes, $git ? STATE : ROOT, $env);
     ensure(is_resource($process), 'cannot start command');
     $output = '';
     $deadline = hrtime(true) + 900000000000;
@@ -103,7 +115,7 @@ function command(array $args): string {
         do {
             $chunk = fread($pipes[1], 65536);
             ensure($chunk !== false && hrtime(true) < $deadline, 'command timeout or pipe error');
-            if ($args[0] === 'curl') {
+            if ($capture) {
                 $output .= $chunk;
                 ensure(strlen($output) <= LIMIT, 'response too large');
             }
@@ -112,8 +124,9 @@ function command(array $args): string {
             }
             $status = proc_get_status($process);
         } while ($status['running']);
-        if ($args[0] === 'curl') {
+        if ($capture) {
             $output .= stream_get_contents($pipes[1]);
+            ensure(strlen($output) <= LIMIT, 'response too large');
         }
         ensure($status['exitcode'] === 0, 'command failed: '.($args[2] ?? $args[0]));
     } finally {
@@ -298,7 +311,7 @@ function deploy(array $request): void {
     echo 'DEPLOY OK ', $head, PHP_EOL;
 }
 
-function worker(): void {
+function worker(?callable $pull = null): void {
     ensure(PHP_SAPI === 'cli', 'CLI required');
     ensure(PHP_VERSION_ID >= 80200 && PHP_VERSION_ID < 80300, 'PHP 8.2 required');
     ensure(preg_match('/^[0-9]+$/D', $GLOBALS['argv'][1] ?? '') === 1, 'missing account ID');
@@ -313,19 +326,31 @@ function worker(): void {
             });
         }
     }
-    validate();
+    if ($pull === null) {
+        validate();
+    } else {
+        validateState();
+    }
     $path = STATE.'/lock';
     if (existsAt($path)) {
         regular($path);
     }
     $lock = fopen($path, 'c');
     ensure($lock !== false && flock($lock, LOCK_EX | LOCK_NB), 'deployment locked');
+    if ($pull !== null) {
+        $pull();
+        return;
+    }
     $request = json_decode(stream_get_contents(STDIN, 2 * LIMIT + 1), true, 32, JSON_THROW_ON_ERROR);
     if (isset($request['rollback'])) {
         restore($request['rollback']);
     } else {
         deploy($request);
     }
+}
+
+if (defined('MITTWALD_PULL')) {
+    return;
 }
 
 try {

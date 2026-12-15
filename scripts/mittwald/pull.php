@@ -1,0 +1,126 @@
+<?php
+declare(strict_types=1);
+
+// Install these management files separately. Never include a file from the Git cache.
+const MITTWALD_PULL = true;
+require __DIR__.'/worker.php';
+
+const CACHE = STATE.'/source.git';
+const REF = 'refs/heads/pagespeed-deploy';
+const APPROVAL = STATE.'/install.sha';
+const SSH_SOURCE = 'git@github.com:praktikant-gif/schallenkammer-pagespeed.git';
+const HTTPS_SOURCE = 'https://github.com/praktikant-gif/schallenkammer-pagespeed.git';
+
+function gitCommand(string ...$args): string {
+    return command(['git', '--git-dir='.CACHE, '-c', 'core.hooksPath=/dev/null',
+        '-c', 'fetch.fsckObjects=true', '-c', 'protocol.allow=never',
+        '-c', 'protocol.ssh.allow=always', '-c', 'protocol.https.allow=always',
+        '-c', 'http.followRedirects=false', '-c', 'gc.auto=0', ...$args]);
+}
+
+function fetchHead(): string {
+    $transport = existsAt(STATE.'/transport') ? trim(readFileSafe(STATE.'/transport')) : 'ssh';
+    $url = match ($transport) {
+        'ssh' => SSH_SOURCE,
+        'https' => HTTPS_SOURCE,
+        default => throw new RuntimeException('invalid transport'),
+    };
+    if (!existsAt(CACHE)) {
+        ensure(mkdir(CACHE, 0700), 'cache creation failed');
+        command(['git', 'init', '--quiet', '--bare', '--template=', '--initial-branch=pagespeed-deploy', CACHE]);
+    }
+    physical(CACHE);
+    ensure(fileowner(CACHE) === (int)$GLOBALS['argv'][1] && (fileperms(CACHE) & 0077) === 0,
+        'unsafe Git cache');
+    regular(CACHE.'/config');
+    ensure(trim(gitCommand('rev-parse', '--is-bare-repository')) === 'true', 'bare cache required');
+    ensure(trim(gitCommand('ls-remote', '--get-url', $url)) === $url, 'unexpected repository rewrite');
+    // No forced update. Git rejects non-fast-forward changes to a local heads ref.
+    gitCommand('fetch', '--no-tags', '--no-recurse-submodules', '--no-write-fetch-head',
+        '--no-auto-maintenance', $url, REF.':'.REF);
+    return sha(trim(gitCommand('rev-parse', '--verify', REF.'^{commit}')));
+}
+
+function changesBetween(string $base, string $head): array {
+    $raw = gitCommand('diff-tree', '--no-commit-id', '-r', '-z', '--raw', '--no-abbrev',
+        '--no-renames', '--no-ext-diff', $base, $head, '--');
+    $items = explode("\0", $raw);
+    ensure(array_pop($items) === '' && count($items) % 2 === 0, 'invalid Git diff');
+    $changes = [];
+    $size = 0;
+    for ($i = 0; $i < count($items); $i += 2) {
+        $name = $items[$i + 1];
+        if (str_starts_with($name, 'scripts/mittwald/') || str_starts_with($name, '.github/')) {
+            continue;
+        }
+        allowed($name);
+        ensure(preg_match('/^:(100644|100755) (100644|100755) ([0-9a-f]{40}) ([0-9a-f]{40}) M$/D',
+            $items[$i], $parts) === 1 && $parts[1] === $parts[2], 'only existing regular files supported');
+        $old = hash('sha256', gitCommand('cat-file', 'blob', $parts[3]));
+        $data = gitCommand('cat-file', 'blob', $parts[4]);
+        $size += strlen($data);
+        ensure($size <= LIMIT, 'release too large');
+        $changes[$name] = [$old, base64_encode($data)];
+    }
+    return $changes;
+}
+
+function pull(array $args): void {
+    $mode = $args[0] ?? '--fetch';
+    if ($mode === '--rollback' && count($args) === 2) {
+        restore($args[1]);
+        return;
+    }
+    ensure(in_array($mode, ['--fetch', '--install'], true) && count($args) <= 1,
+        'usage: pull.sh [--fetch | --install | --rollback BACKUP_ID]');
+    if ($mode === '--install') {
+        ensure(!existsAt(PENDING), 'pending recovery');
+        ensure(existsAt(APPROVAL), 'installation disabled');
+        regular(APPROVAL);
+        ensure(fileowner(APPROVAL) === (int)$GLOBALS['argv'][1] && (fileperms(APPROVAL) & 0077) === 0,
+            'unsafe approval');
+        $approved = sha(trim(readFileSafe(APPROVAL)));
+    }
+    $head = fetchHead();
+    echo 'FETCH OK ', $head, PHP_EOL;
+    if ($mode === '--fetch' && !existsAt(CURRENT)) {
+        echo 'BASELINE UNSET', PHP_EOL;
+        return;
+    }
+    $base = sha(trim(readFileSafe(CURRENT)));
+    if ($mode === '--install') {
+        ensure($head === $approved, 'branch tip does not match approval');
+    }
+    if ($base === $head) {
+        echo 'UP TO DATE', PHP_EOL;
+        return;
+    }
+    ensure(trim(gitCommand('merge-base', $base, $head)) === $base, 'not a descendant of installed version');
+    if ($mode === '--fetch') {
+        echo 'UPDATE AVAILABLE ', $base, ' -> ', $head, PHP_EOL;
+        return;
+    }
+    $changes = changesBetween($base, $head);
+    ensure($changes !== [], 'no deployable changes');
+    validate();
+    ensure(!existsAt(FLAG), 'maintenance active');
+    // Consume this exact release once. Neither retries nor rollback re-arm it.
+    ensure(trim(readFileSafe(APPROVAL)) === $head && unlink(APPROVAL), 'approval changed');
+    deploy(compact('base', 'head', 'changes'));
+}
+
+try {
+    ensure(__DIR__ === STATE.'/admin', 'management path mismatch');
+    foreach ([__DIR__, __FILE__, __DIR__.'/worker.php', __DIR__.'/pull.sh'] as $path) {
+        ensure(fileowner($path) === (int)$argv[1] && !(fileperms($path) & 0022), 'unsafe management permissions');
+    }
+    // Keep Git data private without changing Magento's inherited umask.
+    $mask = umask(0077);
+    worker(static function () use ($argv, $mask) {
+        umask($mask);
+        pull(array_slice($argv, 2));
+    });
+} catch (Throwable $error) {
+    fwrite(STDERR, ($error instanceof RuntimeException ? $error->getMessage() : 'pull failed').PHP_EOL);
+    exit(1);
+}

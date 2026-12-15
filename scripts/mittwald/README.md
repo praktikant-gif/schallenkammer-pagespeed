@@ -1,8 +1,111 @@
 # Mittwald – Deployment von Codeänderungen
 
-Das ausführbare Skript läuft auf einem getrennten Linux-Runner. Es überträgt die
-Differenz zwischen zwei Git-Commits über SSH. Die vorliegende Version richtet
-keine Automatisierung ein. Sie benötigt keinen lokalen PC.
+Zwei Betriebsarten verwenden denselben PHP-Worker, dieselbe Sperre und dasselbe
+Backup-Format. Der Pull-Betrieb läuft vollständig auf Mittwald. Der bisherige
+Push-Betrieb läuft über einen getrennten Linux-Runner mit SSH. Beide benötigen
+keinen lokalen PC. Es wird kein Zeitplan eingerichtet.
+
+## Serverseitiger Pull-Betrieb
+
+### Getrennte Verwaltung
+
+Nach gesonderter Freigabe die geprüften Dateien `pull.sh`, `pull.php` und
+`worker.php` aus demselben vertrauenswürdigen Stand separat unter
+`/home/p-btsd26/.pagespeed-a-w11wuc/admin/` bereitstellen. Das Verzeichnis und
+pull.sh benötigen Modus 0700, die PHP-Dateien 0600. Eigentümer ist das
+Verwaltungskonto. Die Administration muss unabhängig vom Deployment-Branch
+aktualisiert werden. Der Abruf lädt niemals eine neue Fassung dieser Skripte
+in das Verzeichnis admin. Die hier aufgeführten Befehle sind Beispiele für
+einen später freigegebenen Betrieb.
+
+Das private Verwaltungsverzeichnis mit Modus 0700 enthält die weiter unten
+beschriebene identity.json. Diese beiden Voraussetzungen genügen für den
+ersten Abruf. Die Shop-Konfiguration, current, netrc und routes.json werden
+zur Installation benötigt. Eine fehlende current-Datei wird niemals automatisch
+mit dem neuesten Commit befüllt. Der installierte Ausgangsstand muss bekannt sein.
+
+| Eintrag im Verwaltungsverzeichnis | Zweck |
+|---|---|
+| admin/ | Separat bereitgestellte Programme |
+| source.git/ | Privates Bare-Repository ohne Arbeitskopie |
+| lock | Gemeinsame Sperre von Push und Pull |
+| current | Tatsächlich installierte Git-SHA des Shops |
+| install.sha | Optionale, einmalige Freigabe für genau eine SHA |
+| pending | Sicherungs-ID einer laufenden oder unterbrochenen Installation |
+| Verzeichnis mit 32 Hex-Zeichen | Originaldateien und manifest.json |
+
+Git verwendet standardmäßig SSH zum fest hinterlegten Repository
+`git@github.com:praktikant-gif/schallenkammer-pagespeed.git`. Für den bereits
+eingerichteten HTTPS-Zugang kann die Datei `transport` den Wert `https` enthalten.
+Nur diese beiden Transportarten sind zulässig. Keine URL und keine Zugangsdaten
+in diese Datei eintragen. Das Konto braucht nichtinteraktiven Lesezugriff mit
+geprüftem Hostschlüssel bzw. HTTPS-Zugang über einen vertrauenswürdigen
+Credential-Helper. Es werden weder SSH-Agent noch beliebige Umgebungsvariablen
+weitergereicht. Git-URL-Umschreibungen und HTTP-Weiterleitungen werden abgelehnt.
+
+### Abruf ohne Installation
+
+```bash
+ADMIN=/home/p-btsd26/.pagespeed-a-w11wuc/admin
+"$ADMIN/pull.sh" --fetch
+```
+
+Auch ein Aufruf ohne Parameter führt nur den Abruf aus, selbst wenn eine
+Freigabedatei vorliegt. Er schreibt ausschließlich in den privaten Git-Cache
+und verwendet die Sperre. Er führt keine Shop-Befehle aus. Git holt nur den
+Branch pagespeed-deploy einschließlich seiner Historie, ohne Tags, Submodule
+oder Checkout. Ausgaben sind FETCH OK mit der SHA und anschließend BASELINE
+UNSET, UPDATE AVAILABLE oder UP TO DATE. Die Versionsprüfung verlangt eine
+gemeinsame, vorwärts laufende Historie. Bei abweichender Historie, Abruffehler
+oder unerwarteter Quelle endet der Lauf mit Fehler. Kein Rückgriff auf einen
+veralteten Cache. Ein erfolgreiches Fetch prüft noch keine Dateidifferenzen.
+
+### Einmalige Freigabe und Installation
+
+**Standardmäßig ist die Pull-Installation deaktiviert.** Nur ein separater
+Freigabeprozess darf nach Prüfung des Commits eine reguläre, private
+Datei `install.sha` mit dessen vollständiger 40-stelliger SHA in Kleinbuchstaben
+bereitstellen. Sie muss dem Verwaltungskonto gehören und Modus 0600 haben.
+Diese Datei stammt niemals aus Git. Ohne sie bricht --install vor dem Abruf ab.
+
+```bash
+"$ADMIN/pull.sh" --install
+```
+
+Der Befehl ruft den Branch erneut ab und akzeptiert nur den freigegebenen
+Stand. Git liefert die Blob-Inhalte direkt. Es gibt keinen Checkout in den
+Shop und keine Verzeichnissynchronisierung. Nur geänderte, bereits vorhandene
+reguläre Dateien mit unverändertem Git-Modus werden übertragen. Maximal
+32 MiB neue Dateiinhalte je Paket. Änderungen unter scripts/mittwald und
+.github bleiben außen vor. Ein reines Verwaltungspaket wird abgewiesen.
+
+Die Freigabe wird unmittelbar vor dem Aufruf des Workers verbraucht. Fehler
+vor diesem Punkt können die Datei bestehen lassen. Dann Freigabe prüfen oder
+widerrufen. Nach einem Installationsversuch mit automatischem Rollback
+erfolgt keine erneute Installation ohne neue Freigabe. Der Worker prüft die
+Zieldateien, sichert sie, installiert, testet und aktualisiert current erst bei
+Erfolg. Fehlgeschlagene Läufe liefern einen Fehlerstatus, auch wenn der
+automatische Rollback erfolgreich war.
+
+### Rücksicherung ohne GitHub-Verbindung
+
+```bash
+"$ADMIN/pull.sh" --rollback "$BACKUP_ID"
+```
+
+Die Sicherungs-ID stammt aus der Ausgabe BACKUP oder aus pending. Eine
+Rücksicherung führt keinen Fetch aus und benötigt keine Installationsfreigabe.
+Die HTTPS-Funktionsprüfung des Shops bleibt erforderlich. Die Grenzen des
+Datei-Rollbacks und die Behandlung einer abgebrochenen Wiederherstellung sind
+unten beschrieben.
+
+Die Trennung der Verzeichnisse verhindert eine automatische Aktualisierung
+der Verwaltung über die Dateiauswahl. Sie trennt keine Unix-Rechte. Unter
+derselben UID ausgeführter PHP-Code könnte die Verwaltung und Freigaben
+ändern. Deshalb ausschließlich geprüfte Änderungen freigeben. Die weiter
+unten beschriebenen organisatorischen und technischen Grenzen gelten auch
+für den Pull-Betrieb. Die bisherige SSH-Ausführung hat ihren eigenen
+--execute-Schalter und ist unabhängig von install.sha.
 
 ## Grenzen
 
@@ -26,7 +129,7 @@ ACLs und erweiterte Attribute werden nicht rekonstruiert.
 
 ## Voraussetzungen vor dem ersten echten Einsatz
 
-- Vertrauenswürdiger Runner mit Python ab 3.10, Git, OpenSSH, vollständiger
+- Nur für Push und SSH-Preflight erforderlich ist ein vertrauenswürdiger Runner mit Python ab 3.10, Git, OpenSSH, vollständiger
   Git-Historie und unverändertem Checkout des aktuellen pagespeed-deploy-Tipps.
   Skript aus geprüftem Stand verwenden. CI-Zugriff auf Secrets auf diesen
   freigegebenen Zweig beschränken. Keine Secrets in Git oder Kommandoargumenten.
@@ -148,7 +251,7 @@ Für echte Trennung vor Freigabe mit Mittwald klären und separat umsetzen:
    ohne vertrauliche Fremddaten betreiben. Bis zur Prüfung bleibt die
    serverseitige Trennung offen.
 
-## Aufruf
+## Aufruf des SSH-Runners
 
 Offline-Tests aus dem Repository-Stamm. TEST_PHP kann auf einen PHP-8.2-Wrapper zeigen.
 
