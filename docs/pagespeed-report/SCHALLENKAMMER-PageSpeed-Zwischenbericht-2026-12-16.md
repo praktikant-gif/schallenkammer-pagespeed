@@ -1,6 +1,6 @@
 # SCHALLENKAMMER® · Nachtbericht 15./16.12.2026
 
-15.12.2026 15:33 UTC
+15.12.2026 15:39 UTC
 
 ## Stand der Optimierung
 
@@ -56,6 +56,28 @@ Commit 363fb594133b78691228f2f18944c7f2da9da349 · Actions 49576581046
 Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
 
 Gesichert in var/codex-49576581046-ps.bak. Hash geprüft, Full Page Cache bereinigt.
+
+## G1   /   Glassboards im Scrolltest
+
+Keine messbare Verbesserung
+
+Das Page-Builder-Hintergrundbild liegt 4.407 Pixel unter dem mobilen Seitenanfang. Die Datei enthält 2.575.700 Bytes. Lazy Loading der normalen Bild-Tags greift hier nicht.
+
+Ein IntersectionObserver blendet das CSS-Bild zunächst aus und entfernt diese Regel in der Nähe des Sliders. Ohne Skript bleibt die ursprüngliche Darstellung.
+
+- Glassboards Mobil 72 → 67    -5 P. (-6.9 %) · LCP ms 4195 → 4530   ·   TBT ms 166 → 176   ·   Bild KiB 5864 → 5864
+
+- Glassboards Desktop 93 → 93    +0 P. (+0.0 %) · LCP ms 1067 → 1058   ·   TBT ms 0 → 8   ·   Bild KiB 5957 → 5957
+
+Lighthouse überträgt mobil weiterhin rund 5.864 KiB Bilder. Der Median fällt um fünf Punkte. Die CSS-Regel verhindert den frühen Download nicht verlässlich. Rücknahme vorgesehen.
+
+Im mobilen Browser zunächst kein großer Download, am Desktop bereits beim Einstieg. Nach Scrollen beide Male die Originalgröße bestätigt. Keine sichtbare Qualitätsreduktion durch Neukodierung, da keine Bilddatei geändert wurde.
+
+Commit f7f285ee8b8f7f027ac8b201767aa4ab3cc091bb · Actions 49577531495
+
+Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
+
+Sicherung var/codex-49577531495-ps.bak. Hash und Full Page Cache bestätigt.
 
 ## Entscheidungen und nächste Schritte
 
