@@ -91,6 +91,24 @@ for(let i=0;i<2;i++) {
     }
     await new Promise(r=>setTimeout(r,1700));
     console.log('::notice::interaction '+JSON.stringify([path,profile,before,await inspect(),errors.length]));
+    const pricing=await page.evaluate(async()=>{
+      const results=[];
+      for(const item of document.querySelectorAll('.swatch-attribute:first-of-type .swatch-option:not(.disabled)')){
+        if(results.length>=5)break;
+        if(!item.classList.contains('selected'))item.click();
+        await new Promise(r=>setTimeout(r,450));
+        for(const att of document.querySelectorAll('.swatch-attribute')){
+          if(!att.querySelector('.selected'))att.querySelector('.swatch-option:not(.disabled)')?.click();
+        }
+        await new Promise(r=>setTimeout(r,700));
+        const el=document.querySelector('#product-addtocart-button');
+        const prices=[...document.querySelectorAll('.prices-tier tr.item,.price-tier_price .price')].filter(e=>e.getBoundingClientRect().width);
+        const gal=document.querySelector('.fotorama__active img');
+        results.push([prices.length,!!el?.getClientRects().length,!!gal?.naturalWidth,document.querySelectorAll('.swatch-option.selected').length]);
+      }
+      return results;
+    });
+    console.log('::notice::price '+JSON.stringify([path,profile,pricing]));
   }
  }finally{await browser.close()}
 }
