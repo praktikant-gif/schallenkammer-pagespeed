@@ -20,6 +20,7 @@ class PagespeedCriticalWhiteboards
         Layout $subject,
         Layout $result,
         ResponseInterface $response
+    ) {
         // Prioritize only the verified images on the two German entry pages.
         if (BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
             && strtolower((string)$this->request->getServer('HTTP_HOST')) === 'pagespeed.schallenkammer.de'
@@ -52,7 +53,6 @@ class PagespeedCriticalWhiteboards
             }
         }
 
-    ) {
         // PageSpeed D1: isolated mobile critical CSS for three German categories.
         if (
             BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'

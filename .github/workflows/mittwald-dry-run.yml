@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '6560a1f18430310c53ffb4f1442d9a620d0c95ad' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '54882920081c95f247b3229d6af808100f38df64' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -62,7 +62,7 @@ jobs:
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
           old=e07d1cd2cae18a1daea24975b7ccbe5cb9e581662c9f937d795e840f04496b2e
-          new=be68be55a5f249c29b8b03e493691be0afae477add2bc76253f81454a153257b
+          new=59b52b30ca889a69f63c5d1578f4e434be8cd8029680dd8a1a4108cbf7b68965
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
