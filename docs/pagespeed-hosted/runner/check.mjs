@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {allowed,routes,sample} from './measure.mjs';
+import {DefaultArtifactClient} from './artifact.mjs';
+assert.equal(typeof DefaultArtifactClient,'function');
+assert(allowed('pagespeed.schallenkammer.de:443'));
+for (const x of ['invalid.example:443','pagespeed.schallenkammer.de:80','pagespeed.schallenkammer.de.example:443','127.0.0.1:443']) assert(!allowed(x));
+const config = {'cms-index-index':'/','cms-whiteboards':'/whiteboards','catalog-product-view':'/magnetfolie-190-roh.html'};
+assert.equal(routes(config).length,3);
+for (const path of ['//invalid.example','/../p','https://invalid.example']) assert.throws(()=>routes({...config,'catalog-product-view':path}));
+const url = routes(config)[0][1];
+const lhr={categories:{performance:{score:0}},finalDisplayedUrl:url,audits:{'http-status-code':{score:1}}};
+for (const k of ['largest-contentful-paint','first-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index','server-response-time']) lhr.audits[k]={numericValue:0};
+assert.equal(sample(lhr,url).score,0);
+assert.throws(()=>sample(lhr,url+'wrong'));
+assert.throws(()=>sample({...lhr,runtimeError:{}},url));
+lhr.audits['http-status-code'].score=0;
+assert.throws(()=>sample(lhr,url));
+console.log('Offline report, URL, proxy and artifact module checks passed');
