@@ -29,3 +29,19 @@ OK
   und Secret-Namen jeweils HTTP 403 Resource not accessible by integration.
 - Kein echter Hosted-Check, keine Installation, keine Lighthouse-Messung
   und kein Server-Rollback durchgeführt. Keine Aussage zu realen Messwerten.
+
+## Fortsetzung nach cf1119a9
+
+- setup-session.sh unter Node 24.22.3 erfolgreich. Vier lokale Hilfeprüfungen
+  und Test der installierten CLI-Module mit synthetischen API-Objekten bestanden.
+- Sechs unerlaubte Einträge abgewiesen, darunter Magento-Konfigurationen,
+  Filterdatei und Symlink. Zwei lokale rsync-Vorschauen zeigten den Unterschied
+  zwischen Quelle mit und ohne abschließenden Schrägstrich. Ziel unverändert.
+- python3 -IB scripts/cloud-cli/test-setup.py mit PyYAML erfolgreich, drei
+  Tests für Variablenvergleich, Secret-Namen und inaktives Workflow-Template.
+- Abfragen von Variables und Secrets erneut HTTP 403. Keine Werte protokolliert.
+- Offizielle CLI-README HTTP 200. Die vier angegebenen developer.mittwald.de-
+  Seiten und cli.github.com waren auch beim zweiten Versuch per Proxy mit
+  HTTP 403 gesperrt. Abgleich mit Paket-README, CLI-Hilfe und Implementierung.
+- Die 76 vorherigen Tests wurden nicht wiederholt. Kein API-Login, SSH-Test,
+  Remote-Dry-Run oder Workflow-Start in dieser Fortsetzung.

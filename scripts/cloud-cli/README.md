@@ -194,3 +194,5 @@ Keine Aktivierung in der Einrichtungsphase.
 Offizielle Referenzen für [Installation](https://developer.mittwald.de/de/docs/v2/cli/usage/install/),
 [CLI](https://developer.mittwald.de/de/docs/v2/cli/usage/intro/) und
 [API-Zugriff](https://developer.mittwald.de/de/docs/api/intro/#obtaining-an-api-token).
+
+[Aktuelle Cloud-Einrichtung, CLI-Abgleich und Betreibercheck](CHECK.md)
