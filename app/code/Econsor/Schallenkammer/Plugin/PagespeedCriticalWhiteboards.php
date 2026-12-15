@@ -27,6 +27,25 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            // Decouple the gallery hero from optional critical-CSS bundle hashes.
+            if (in_array($route, ['/magnetfolie-190-roh.html', '/ampeln.html'], true)
+                && $this->request->getFullActionName() === 'catalog_product_view'
+            ) {
+                $page = (string)$response->getContent();
+                $head = stripos($page, '</head>');
+                if ($head !== false
+                    && preg_match_all('~<img\b[^>]*\bclass="gallery-placeholder__image"[^>]*>~i', $page, $images) === 1
+                    && preg_match('~\ssrc="(https://pagespeed\.schallenkammer\.de/media/catalog/product/[a-zA-Z0-9._/-]+)"~', $images[0][0], $source)
+                    && !str_contains($images[0][0], 'fetchpriority=')
+                    && !str_contains(substr($page, 0, $head), $source[1])
+                ) {
+                    $link = '<link rel="preload" as="image" fetchpriority="high" href="' . $source[1] . '">';
+                    $hero = '<img fetchpriority="high"' . substr($images[0][0], 4);
+                    $page = str_replace($images[0][0], $hero, $page);
+                    $response->setContent(substr_replace($page, $link, $head, 0));
+                }
+            }
+
             // Keep the original Page Builder image as the fallback without JavaScript.
             if ($route === '/whiteboards/glassboards'
                 && $this->request->getFullActionName() === 'catalog_category_view'
