@@ -196,3 +196,39 @@ Offizielle Referenzen für [Installation](https://developer.mittwald.de/de/docs/
 [API-Zugriff](https://developer.mittwald.de/de/docs/api/intro/#obtaining-an-api-token).
 
 [Aktuelle Cloud-Einrichtung, CLI-Abgleich und Betreibercheck](CHECK.md)
+
+## Offizielle Upload-Vorschau für die Cloud
+
+Nur bei freigegebener API-Prüfung in einem vertrauenswürdigen Setup-Checkout
+mit der installierten CLI 1.31.2 verwenden. Windows-Konfigurationen werden
+nicht automatisch in diese Cloud übernommen.
+
+1. MITTWALD_API_TOKEN durch den Cloud-Betreiber aus dem Vault zur Laufzeit
+   bereitstellen. Bevorzugt Netzwerk-Secret nur für api.mittwald.de, sofern
+   mit der CLI kompatibel. Identität auf p-btsd26 beschränken, api_read für
+   Projekt- und App-Metadaten. Keine Admin-Identität oder Setup-Datei mit Token.
+2. Nur wenn codex_pagespeed für diesen Zweck freigegeben ist, den passenden
+   privaten Schlüssel über eine geschützte kurzlebige Dateibereitstellung
+   außerhalb von Checkout und Cache einbinden. MITTWALD_SSH_IDENTITY_FILE
+   auf ihren absoluten Pfad ohne Leer- oder Shell-Sonderzeichen setzen.
+   Eigentümer ist der ausführende Benutzer, Modus 0400 oder 0600. Keine
+   Symlinks oder Hardlinks. Keine Schlüssel in Konfigurationstext kopieren.
+   Wenn keine geschützte Dateibereitstellung existiert, hier stoppen.
+3. Cloud-DNS und direkte TCP-Unterstützung für ssh.isenstedt.project.host:22
+   durch den Betreiber klären. Die HTTPS-Freigabe allein genügt nicht.
+   Hostschlüssel unabhängig bestätigen. Nur die vorgesehene Identität,
+   strikte Hostprüfung und nichtinteraktive Anmeldung verwenden. Ein reiner
+   Ereignisschlüssel mit Zwangsbefehl eignet sich nicht für rsync.
+4. Ab Repository-Wurzel bash scripts/cloud-cli/preflight.sh --prepare aufrufen.
+   Es erfolgen API-Lesezugriffe und eine temporäre lokale Kontextsetzung.
+   Die Vorlage wird nur bei übereinstimmenden Projekt- und App-IDs, Host,
+   Benutzer, App-Verzeichnis und geeigneten Dateirechten ausgegeben.
+   Die Datei wird nur per Metadaten geprüft. Keine SSH-Anmeldung.
+5. Die Vorlage jetzt nicht ausführen. Erst nach Freigabe ausschließlich ein
+   temporäres, geprüftes Verzeichnis ohne Filterdatei, Links, Konfiguration
+   oder Kundendaten als VERIFIED_SOURCE_DIRECTORY verwenden. Der abschließende
+   Schrägstrich erhält die relative Struktur. Der App-Basispfad darf genau
+   /home/p-btsd26/html/staging-2-kopie oder dessen Unterordner shop-staging
+   sein. Nur im ersten Fall wird --remote-sub-directory shop-staging ergänzt.
+   Der tatsächliche Remote-Pfad und die Authentifizierung sind unbestätigt.
+   Der Test benötigt keinen Datenbankzugriff.

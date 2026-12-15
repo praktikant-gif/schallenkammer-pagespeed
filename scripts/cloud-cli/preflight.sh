@@ -15,10 +15,4 @@ check() {
 }
 check login status
 check context set --project-id=p-btsd26
-check project get p-btsd26
-check app get a-w11wuc
-info=$(timeout 45 mw app ssh a-w11wuc --info </dev/null 2>/dev/null | tr -d "'")
-for field in 'hostname: ssh.isenstedt.project.host' 'username: ssh-uj28et@a-w11wuc' 'directory: /home/p-btsd26/html/staging-2-kopie/shop-staging'; do
-  grep -Fxq "$field" <<<"$info" || { echo 'SSH-Ziel nicht bestätigt' >&2; exit 4; }
-done
-echo 'API-Ziel bestätigt. Kein SSH-Login.'
+python3 -IB scripts/cloud-cli/prepare-upload.py "$@"
