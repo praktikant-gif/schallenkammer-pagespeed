@@ -232,3 +232,29 @@ nicht automatisch in diese Cloud übernommen.
    sein. Nur im ersten Fall wird --remote-sub-directory shop-staging ergänzt.
    Der tatsächliche Remote-Pfad und die Authentifizierung sind unbestätigt.
    Der Test benötigt keinen Datenbankzugriff.
+
+### Geschützte Cloud-Bereitstellung für die offizielle CLI
+
+Vor dem Einsatz der obigen Vorlage erforderlich:
+
+- Die Cloud muss die freigegebene Mittwald-Identität ausschließlich für
+  p-btsd26 zur Laufzeit über MITTWALD_API_TOKEN bereitstellen. Keinen
+  Hauptkonto-Token verwenden. CLI-Kontext und erfolgreicher Projektabruf
+  belegen keine ausschließliche Projektberechtigung.
+- Die Zuordnung von codex_pagespeed anhand des öffentlichen Fingerabdrucks
+  und der Rechte des separaten SSH-Benutzers unabhängig bestätigen.
+  Nur über eine geschützte kurzlebige Dateibereitstellung unter /run, /tmp
+  oder /dev/shm in einem eigenen Verzeichnis mit Modus 0700 einbinden.
+  Der absolute Pfad in MITTWALD_SSH_IDENTITY_FILE darf ausschließlich
+  Buchstaben (ASCII), Ziffern, Punkt, Schrägstrich, Unterstrich und Bindestrich
+  enthalten. Die Prüfung kontrolliert Pfad und Metadaten. Der Betreiber
+  muss die automatische Entfernung nach dem Task sicherstellen.
+- Für TCP über den verwalteten Cloud-Proxy ist eine aktive Tailscale-Anbindung
+  mit einer passenden Route zum SSH-Host nötig. Die lokale Namensauflösung
+  ist dafür kein Nachweis. Erst nach Freigabe den tatsächlichen OpenSSH-
+  und rsync-Transport über HTTP CONNECT mit Zielhostnamen prüfen.
+  Die CLI-Option --ssh-identity-file richtet kein ProxyCommand ein.
+  Weder Exitcode 0 von mw app ssh --test noch die Befehlsvorlage beweisen
+  eine erfolgreiche Anmeldung. Keine abweichenden Hostschlüssel akzeptieren.
+
+Offline-Tests ab Repository-Wurzel mit python3 -IB scripts/cloud-cli/test-prepare.py.

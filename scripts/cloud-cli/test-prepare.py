@@ -31,8 +31,35 @@ class Prepare(unittest.TestCase):
             self.assertRaises(ValueError, plan, p,a,bad)
         self.assertRaises(ValueError,plan,p,dict(a,projectId='wrong'),valid)
 
+    def test_private_directory(self):
+        with tempfile.TemporaryDirectory(dir='/tmp') as d:
+            k = Path(d)/'fixture'
+            k.write_text('synthetic')
+            k.chmod(0o400)
+            with patch.dict(os.environ, MITTWALD_SSH_IDENTITY_FILE=str(k)):
+                self.assertTrue(mod['key_ready']())
+                k.parent.chmod(0o755)
+                self.assertFalse(mod['key_ready']())
+                k.parent.chmod(0o700)
+                os.link(k, Path(d)/'alias')
+                self.assertFalse(mod['key_ready']())
+
+    def test_unsafe_paths(self):
+        with tempfile.TemporaryDirectory(dir='/tmp') as d:
+            k = Path(d)/'fixture'
+            k.write_text('synthetic')
+            k.chmod(0o600)
+            (Path(d)/'symlink').symlink_to(k)
+            for name in ['symlink', 'missing', 'bad path', 'bad;name', './fixture']:
+                if name.startswith('bad'):
+                    f = Path(d)/name
+                    f.write_text('synthetic')
+                    f.chmod(0o600)
+                with patch.dict(os.environ, MITTWALD_SSH_IDENTITY_FILE=d+'/'+name):
+                    self.assertFalse(mod['key_ready']())
+
     def test_permissions(self):
-        with tempfile.TemporaryDirectory() as d:
+        with tempfile.TemporaryDirectory(dir='/tmp') as d:
             k=Path(d)/'fixture'
             k.write_text('synthetic')
             with patch.dict(os.environ,MITTWALD_SSH_IDENTITY_FILE=str(k)):

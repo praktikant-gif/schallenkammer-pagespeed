@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
@@ -30,10 +31,20 @@ def plan(project, app, info):
 
 
 def key_ready():
-    key = Path(os.environ.get('MITTWALD_SSH_IDENTITY_FILE', ''))
-    if not key.is_absolute() or key.resolve() != key or key.is_relative_to(Path(__file__).resolve().parents[2]):
+    raw = os.environ.get('MITTWALD_SSH_IDENTITY_FILE', '')
+    # mw 1.31.2 interpolates the identity path into rsync's SSH command.
+    if not re.fullmatch(r'/(?:tmp|run|dev/shm)/[A-Za-z0-9_./-]+', raw):
         return False
-    s = key.lstat()
+    key = Path(raw)
+    try:
+        if str(key.resolve(strict=True)) != raw or key.is_relative_to(Path(__file__).resolve().parents[2]):
+            return False
+        parent = key.parent.stat()
+        if parent.st_uid != os.getuid() or stat.S_IMODE(parent.st_mode) != 0o700:
+            return False
+        s = key.lstat()
+    except (OSError, RuntimeError):
+        return False
     return (stat.S_ISREG(s.st_mode) and s.st_uid == os.getuid() and s.st_nlink == 1
             and stat.S_IMODE(s.st_mode) in (0o400, 0o600) and s.st_size > 0)
 
