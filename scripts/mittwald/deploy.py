@@ -17,6 +17,7 @@ import uuid
 
 REPO = 'praktikant-gif/schallenkammer-pagespeed'
 BRANCH = 'pagespeed-deploy'
+SSH_USER = 'ssh-uj28et@a-w11wuc'
 HOST = 'ssh.isenstedt.project.host'
 HOME = Path('/home/p-btsd26')
 ROOT = HOME / 'html/staging-2-kopie/shop-staging'
@@ -125,7 +126,9 @@ class Site:
         return sha(self.current.read_text().strip())
 
     def command(self, *args):
-        result = sp.run(args, cwd=self.root, stdin=sp.DEVNULL, stdout=sp.PIPE,
+        # Never forward arbitrary session variables to Magento or curl.
+        runtime = {k: os.environ[k] for k in ('PATH', 'HOME', 'LANG', 'LC_ALL') if k in os.environ}
+        result = sp.run(args, cwd=self.root, env=runtime, stdin=sp.DEVNULL, stdout=sp.PIPE,
                         stderr=sp.DEVNULL, timeout=900)
         check(result.returncode == 0, 'command failed: ' + ' '.join(args[:3]))
         return result.stdout
@@ -282,6 +285,7 @@ def interrupted(signum, frame):
 
 
 def worker():
+    check(sys.version_info >= (3, 10), 'remote Python 3.10+ required')
     for sig in (signal.SIGHUP, signal.SIGTERM):
         signal.signal(sig, interrupted)
     site = Site(ROOT, STATE)
@@ -298,6 +302,7 @@ def worker():
 def main():
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--preflight', action='store_true', help='read-only SSH compatibility checks')
     group.add_argument('--base')
     group.add_argument('--rollback')
     parser.add_argument('--user', required=True)
@@ -305,19 +310,26 @@ def main():
     parser.add_argument('--identity', type=Path, required=True)
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
-    check(re.fullmatch('[a-zA-Z0-9_][a-zA-Z0-9_.-]*', args.user), 'invalid SSH user')
-    if args.rollback is not None:
-        check(re.fullmatch('[0-9a-f]{32}', args.rollback), 'invalid backup ID')
-    check(args.execute, 'explicit --execute required')
-    request = package(args.base) if args.base else {'rollback': args.rollback}
-    source = Path(__file__).read_text().rsplit('# RUNNER ENTRY', 1)[0]
-    command = 'python3 -I -c ' + shlex.quote(source + '\nworker()')
+    check(args.user == SSH_USER, 'invalid SSH user')
+    if args.preflight:
+        check(not args.execute, '--preflight cannot be combined with --execute')
+        command = 'sh -s'
+        payload = Path(__file__).with_name('preflight.sh').read_bytes()
+    else:
+        check(args.execute, 'explicit --execute required')
+        if args.rollback is not None:
+            check(re.fullmatch('[0-9a-f]{32}', args.rollback), 'invalid backup ID')
+        request = package(args.base) if args.base is not None else {'rollback': args.rollback}
+        source = Path(__file__).read_text().rsplit('# RUNNER ENTRY', 1)[0]
+        command = 'python3 -IB -c ' + shlex.quote(source + '\nworker()')
+        payload = json.dumps(request).encode()
     result = sp.run(['ssh', '-F', '/dev/null', '-T', '-p', '22', '-oBatchMode=yes',
             '-oStrictHostKeyChecking=yes', '-oGlobalKnownHostsFile=/dev/null',
-            '-oIdentitiesOnly=yes', '-oConnectTimeout=15',
+            '-oIdentitiesOnly=yes', '-oIdentityAgent=none', '-oForwardAgent=no',
+            '-oClearAllForwardings=yes', '-oUpdateHostKeys=no', '-oConnectTimeout=15',
             '-oUserKnownHostsFile=' + str(args.known_hosts.resolve(strict=True)),
-            '-i', str(args.identity.resolve(strict=True)), args.user + '@' + HOST, command],
-           input=json.dumps(request).encode(), check=False)
+            '-i', str(args.identity.resolve(strict=True)), '-l', SSH_USER, HOST, command],
+           input=payload, check=False)
     if result.returncode:
         raise SystemExit(result.returncode)
 

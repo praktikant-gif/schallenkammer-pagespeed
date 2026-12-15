@@ -30,7 +30,7 @@ ACLs und erweiterte Attribute werden nicht rekonstruiert.
   Git-Historie und unverändertem Checkout des aktuellen pagespeed-deploy-Tipps.
   Skript aus geprüftem Stand verwenden. CI-Zugriff auf Secrets auf diesen
   freigegebenen Zweig beschränken. Keine Secrets in Git oder Kommandoargumenten.
-- Auf Mittwald Python ab 3.10, curl, PHP 8.2 als php im nichtinteraktiven PATH,
+- Auf Mittwald für Deployment und Rollback Python ab 3.10 (noch unbestätigt), curl, PHP 8.2 als php im nichtinteraktiven PATH,
   installierter Shop, funktionierende Magento-CLI und genügend Platz. Statische
   Inhalte müssen aus den Quellen reproduzierbar sein. OPcache muss Änderungen
   erkennen. Gültige TLS-Zertifikate und direkter HTTPS-Zugriff auf die Testdomain.
@@ -72,6 +72,72 @@ passen. current darf nicht geraten werden. Das Skript prüft keinen vollständig
 Shop-Abgleich. Der Basis-Commit muss Vorgänger des aktuellen Branch-Tipps sein.
 Ein reiner Setup-Commit ohne Shop-Differenz wird abgewiesen.
 
+## Lesende Kompatibilitätsprüfung
+
+Erst nach Freigabe der Serverprüfung aus einem geprüften Checkout aufrufen.
+Der einzige akzeptierte Benutzer ist `ssh-uj28et@a-w11wuc`. OpenSSH erhält den
+Namen vollständig über `-l` und das Ziel als eigenes Argument.
+
+```sh
+scripts/mittwald/deploy.py --preflight --user 'ssh-uj28et@a-w11wuc' \
+  --identity "$KEY_FILE" --known-hosts "$KNOWN_HOSTS_FILE"
+```
+
+Der Runner benötigt Python 3.10+. Auf dem Ziel startet der Preflight mit
+POSIX sh und prüft Python einschließlich benötigter Module, PHP-CLI ohne
+php.ini, curl mit HTTPS, physische Verzeichnisse, Berechtigungsindikatoren
+und Dateimetadaten. Er funktioniert vor dem Anlegen des privaten Verzeichnisses
+und meldet dessen Fehlen. Er liest weder env.php noch netrc aus, startet kein
+Magento, ruft keine Shop-URL auf und legt keine Sperren oder Sicherungen an.
+SSH-Anmeldung und serverseitige Systemprotokollierung gehören zur Verbindung.
+--execute ist im Preflight unzulässig.
+
+Status 1 zeigt fehlende Voraussetzungen an. Die Prüfung fährt bei fehlendem
+Python fort. Deployment und Rollback benötigen weiterhin den Python-Worker.
+Bei Python unter 3.10 bricht dieser vor dem Anlegen der Sperre ab.
+Status 0 bestätigt nur die abgefragten Eigenschaften. Warnungen zur Lesbarkeit
+von env.php müssen separat bewertet werden. Es erfolgen weder ein Schreibtest
+noch eine Prüfung der Inhalte der Identitätsdatei, der PHP-Erweiterungen oder
+der tatsächlichen Rechte anderer Prozesse.
+
+## Sicherheitsgrenzen und vertrauliche Daten
+
+**Befund:** Der Runner kann derzeit Shell-Befehle unter der SSH-Kennung
+ausführen. Eine Pfadliste, das feste Login und ein Verzeichnis mit Modus 0700
+schützen nicht vor Code unter derselben UID. Insbesondere Magento-CLI und
+installierte PHP-Dateien können auf die für den Shop verfügbaren Daten zugreifen.
+Auch ein erfolgreiches Preflight-Ergebnis bescheinigt keine Isolation.
+
+Der Client schaltet Agent- und Portweiterleitung aus und verwendet eine
+explizite Schlüsseldatei. Magento und curl erben nur PATH, HOME, LANG und
+LC_ALL aus der Sitzung. Die Tests prüfen diese Beschränkung. Der aktuelle
+Worker benötigt Zugriff auf Sicherungen und netrc. Eine getrennte
+Sicherheitsdomäne ist damit noch nicht eingerichtet.
+
+Für echte Trennung vor Freigabe mit Mittwald klären und separat umsetzen:
+
+1. Build und Freigabe trennen. Im Build keine Deployment-Schlüssel bereitstellen.
+   Ein unabhängiger, geschützter Runner prüft Commit und signiertes Artefakt.
+   Kein vom zu installierenden Branch verändertes Skript mit Secrets ausführen.
+2. SSH-Schlüssel serverseitig auf einen festen, administrativ installierten
+   Empfänger begrenzen. Keine freie Shell, kein PTY, keine Weiterleitungen.
+   Nur geprüfte Datenpakete akzeptieren. Dafür muss der aktuelle dynamische
+   Python- und Shell-Aufruf durch ein festes Protokoll ersetzt werden.
+3. Eigene Betriebssystemidentitäten für Upload, Release-Verwaltung und PHP
+   verwenden. Upload nur in ein isoliertes Eingangsverzeichnis erlauben.
+   Der Upload-Benutzer darf weder env.php und Medien noch Sicherungen,
+   HTTP-Zugangsdaten oder Datenbankdateien lesen. Eine separate Instanz
+   hält die Backups außerhalb des Schreibzugriffs der PHP-Laufzeit.
+4. HTTPS-Prüfungen mit eigener Identität und getrenntem Secret ausführen.
+   Magento nur mit separater Testdatenbank, synthetischen Daten und minimalen
+   Rechten betreiben. Selbst getrennte Unix-Konten verhindern nicht, dass
+   veröffentlichter PHP-Code die eigenen Laufzeitdaten des Shops liest.
+5. Mit Testdateien pro Identität nachweisen, dass verbotene Lese- und
+   Schreibzugriffe tatsächlich scheitern. Falls der Tarif keine getrennten
+   Identitäten zulässt, die Anwendung in einem eigenen isolierten Projekt
+   ohne vertrauliche Fremddaten betreiben. Bis zur Prüfung bleibt die
+   serverseitige Trennung offen.
+
 ## Aufruf
 
 Offline-Tests aus dem Repository-Stamm. TEST_PHP kann auf einen PHP-8.2-Wrapper zeigen.
@@ -82,10 +148,10 @@ scripts/mittwald/deploy.py --help
 ```
 
 Nur für einen später autorisierten Echtbetrieb. Die Variablen für Schlüssel und
-Hostliste enthalten Dateipfade. Ohne --execute startet kein Netzwerkzugriff.
+Hostliste enthalten Dateipfade. Deployment und Rollback erfordern --execute. Der separate Preflight öffnet eine SSH-Verbindung ohne dieses Flag.
 
 ```sh
-scripts/mittwald/deploy.py --base "$BASE_SHA" --user "$SSH_USER" \
+scripts/mittwald/deploy.py --base "$BASE_SHA" --user 'ssh-uj28et@a-w11wuc' \
   --identity "$KEY_FILE" --known-hosts "$KNOWN_HOSTS_FILE" --execute
 ```
 
@@ -111,7 +177,7 @@ beheben und die in pending vermerkte ID mit folgendem Aufruf wiederherstellen.
 Der Aufruf funktioniert auch für den zuletzt erfolgreich installierten Stand.
 
 ```sh
-scripts/mittwald/deploy.py --rollback "$BACKUP_ID" --user "$SSH_USER" \
+scripts/mittwald/deploy.py --rollback "$BACKUP_ID" --user 'ssh-uj28et@a-w11wuc' \
   --identity "$KEY_FILE" --known-hosts "$KNOWN_HOSTS_FILE" --execute
 ```
 

@@ -22,6 +22,87 @@ def change(data=NEW):
 
 
 class Tests(unittest.TestCase):
+    def invoke_preflight(self, user='ssh-uj28et@a-w11wuc', extra=()):
+        argv = ['deploy.py', '--preflight', '--user', user, '--identity', str(self.file),
+                '--known-hosts', str(self.file), *extra]
+        with patch.object(sys, 'argv', argv):
+            d.main()
+
+    def test_exact_mittwald_user_and_ssh_config(self):
+        real_run = subprocess.run
+        with patch.object(d, 'package') as package, patch.object(subprocess, 'run') as run:
+            run.return_value.returncode = 0
+            self.invoke_preflight()
+            package.assert_not_called()
+            args = run.call_args.args[0]
+            self.assertEqual(args[-4:], ['-l', 'ssh-uj28et@a-w11wuc',
+                                        'ssh.isenstedt.project.host', 'sh -s'])
+            self.assertEqual(run.call_args.kwargs['input'], Path(d.__file__).with_name('preflight.sh').read_bytes())
+        # -G only prints the parsed configuration. No connection or authentication.
+        parsed = real_run(['ssh', '-G', *args[1:-1]], capture_output=True, check=True, text=True)
+        for line in ['user ssh-uj28et@a-w11wuc', 'hostname ssh.isenstedt.project.host',
+                     'port 22', 'forwardagent no', 'identityagent none']:
+            self.assertIn(line, parsed.stdout.splitlines())
+
+    def test_reject_other_users_and_mixed_mode(self):
+        with patch.object(subprocess, 'run') as run:
+            for user in ['ssh-uj28et', 'ssh-uj28et@a-w11wuc ', 'SSH-uj28et@a-w11wuc',
+                         'ssh-uj28et@a-other', 'other@a-w11wuc', d.SSH_USER + '@other']:
+                with self.assertRaisesRegex(RuntimeError, 'invalid SSH user'):
+                    self.invoke_preflight(user)
+            with self.assertRaisesRegex(RuntimeError, 'cannot be combined'):
+                self.invoke_preflight(extra=['--execute'])
+            run.assert_not_called()
+
+    def test_read_only_probe(self):
+        import shutil
+        tools = self.state / 'probe-tools'
+        tools.mkdir()
+        (tools / 'php').symlink_to(os.environ.get('TEST_PHP') or shutil.which('php'))
+        for tool in ['curl', 'grep', 'sh']:
+            (tools / tool).symlink_to(shutil.which(tool))
+        (self.state / 'netrc').write_text('FAKE_PRIVATE_VALUE')
+        (self.root / 'app/etc/env.php').write_text('FAKE_PRIVATE_VALUE')
+        script = Path(d.__file__).with_name('preflight.sh').read_text()
+        script = script.replace(str(d.ROOT), str(self.root)).replace(str(d.STATE), str(self.state))
+
+        def snapshot():
+            return {p: (p.stat().st_mtime_ns, p.stat().st_mode,
+                        p.read_bytes() if p.is_file() and not p.is_symlink() else None)
+                    for p in self.state.parent.rglob('*')}
+
+        def probe():
+            before = snapshot()
+            result = subprocess.run(['/bin/sh', '-s'], input=script, text=True,
+                                    capture_output=True, env={'PATH': str(tools)})
+            self.assertEqual(before, snapshot())
+            self.assertNotIn('FAKE_PRIVATE_VALUE', result.stdout + result.stderr)
+            return result
+
+        missing = probe()
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn('FAIL python3', missing.stdout)
+        self.assertIn('OK physical shop root', missing.stdout)
+        (tools / 'python3').symlink_to(sys.executable)
+        ready = probe()
+        self.assertEqual(ready.returncode, 0, ready.stdout)
+        self.assertIn('WARN deployment account can read env.php', ready.stdout)
+        self.state.chmod(0o755)
+        self.assertIn('FAIL state ownership', probe().stdout)
+
+    def test_old_python_stops_before_lock(self):
+        with patch.object(sys, 'version_info', (3, 9)), patch.object(d, 'Site') as site:
+            with self.assertRaisesRegex(RuntimeError, '3.10'):
+                d.worker()
+            site.assert_not_called()
+
+    def test_child_environment(self):
+        with patch.dict(os.environ, {'CI_SECRET': 'dummy', 'SSH_AUTH_SOCK': 'fake'}):
+            data = d.Site.command(self.site, sys.executable, '-IB', '-c',
+                                  'import os;print(sorted(os.environ))')
+        self.assertNotIn(b'CI_SECRET', data)
+        self.assertNotIn(b'SSH_AUTH_SOCK', data)
+
     def test_bad_static_target(self):
         (self.root / 'pub/static').symlink_to(self.state)
         self.payload['changes'][JS] = change(b'new')
@@ -57,10 +138,10 @@ class Tests(unittest.TestCase):
 
         def local_ssh(argv, input, check):
             self.assertEqual(argv[0], 'ssh')
-            self.assertEqual(argv[-2], 'test@ssh.isenstedt.project.host')
+            self.assertEqual(argv[-4:-1], ['-l', 'ssh-uj28et@a-w11wuc', 'ssh.isenstedt.project.host'])
             self.assertIn('-oStrictHostKeyChecking=yes', argv)
             parts = shlex.split(argv[-1])
-            self.assertEqual(parts[:3], ['python3', '-I', '-c'])
+            self.assertEqual(parts[:3], ['python3', '-IB', '-c'])
             source = parts[3].replace("HOME = Path('/home/p-btsd26')",
                                       f'HOME = Path({str(self.state.parent)!r})')
             source = source.replace("ROOT = HOME / 'html/staging-2-kopie/shop-staging'",
@@ -75,7 +156,7 @@ class Tests(unittest.TestCase):
             return result
 
         def run(*args):
-            argv = ['deploy.py', '--execute', '--user', 'test', '--known-hosts', str(fake),
+            argv = ['deploy.py', '--execute', '--user', 'ssh-uj28et@a-w11wuc', '--known-hosts', str(fake),
                     '--identity', str(fake), *args]
             with patch.object(sys, 'argv', argv), patch.object(d, 'package', return_value=self.payload), \
                     patch.object(subprocess, 'run', local_ssh):
@@ -260,7 +341,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(d.package(BASE), self.payload)
 
     def test_no_execution_without_flag(self):
-        with patch.object(sys, 'argv', ['deploy.py', '--base', BASE, '--user', 'test',
+        with patch.object(sys, 'argv', ['deploy.py', '--base', BASE, '--user', 'ssh-uj28et@a-w11wuc',
                '--identity', 'none', '--known-hosts', 'none']), patch.object(subprocess, 'run') as run:
             with self.assertRaisesRegex(RuntimeError, 'execute'):
                 d.main()
