@@ -1,4 +1,4 @@
-name: Mittwald Dry-Run
+name: Mittwald – einmaliger Testdatei-Upload
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '5082d8c6eb250fbd21c968e6408183ae7b596e75' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -16,7 +16,7 @@ jobs:
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-      - name: Ziel prüfen und ausschließlich Dry-Run ausführen
+      - name: Testdatei übertragen und bytegenau prüfen
         shell: bash
         env:
           MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
@@ -57,4 +57,25 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'cd /home/p-btsd26/html/staging-2-kopie/shop-staging && test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging && test ! -e pagespeed-cli-check.txt && test ! -L pagespeed-cli-check.txt' || { echo '::error::SSH oder Zielprüfung fehlgeschlagen'; exit 1; }
-          mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory shop-staging --dry-run || { echo '::error::Mittwald Dry-Run fehlgeschlagen'; exit 1; }
+          file=pagespeed-cli-check.txt
+          target=/home/p-btsd26/html/staging-2-kopie/shop-staging
+          # Never sync the parent directory's permissions, times or ownership.
+          mkdir bin
+          cat > bin/rsync <<'RSYNC'
+          #!/bin/bash
+          set -eu
+          if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
+          [[ ${@: -2:1} == "$PWD/src/" ]]
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --ignore-existing --no-owner --no-group -- "$PWD/src/pagespeed-cli-check.txt" "${@: -1}"
+          RSYNC
+          chmod 700 bin/rsync
+          PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory shop-staging || { echo '::error::Mittwald-Upload fehlgeschlagen'; exit 1; }
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'set -e
+            cd /home/p-btsd26/html/staging-2-kopie/shop-staging
+            test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging
+            test -f pagespeed-cli-check.txt
+            test ! -L pagespeed-cli-check.txt
+            cat pagespeed-cli-check.txt' | cmp - "src/$file" || { echo '::error::Pfad oder Dateiinhalt nicht bestätigt'; exit 1; }
+          echo "::notice::p-btsd26 / a-w11wuc – $target/$file bytegenau bestätigt"
+          echo "Geprüft $(date -u -Iseconds) – p-btsd26 / a-w11wuc – $target/$file – $(wc -c < src/$file) Bytes – SHA-256 $(sha256sum src/$file | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
