@@ -47,5 +47,29 @@ for(let i=0;i<2;i++) {
     checks:['h1','main','.navigation','.price','.fotorama','.super-attribute-select','#product-addtocart-button','.prices-tier'].map(x=>document.querySelectorAll(x).length)}
   });
   console.log('::notice::'+JSON.stringify({path,profile,errors:errors.length,...stats}));
+  if(path.includes('glassboards')){
+    const slide=await page.evaluate(()=>[...document.querySelectorAll('.pagebuilder-slide-wrapper')].filter(e=>e.outerHTML.split('>')[0].includes('Glass_board_Premium_2')).map(e=>[...e.attributes].map(a=>a.name)));
+    console.log('::notice::slide '+JSON.stringify(slide));
+    await page.evaluate(()=>document.querySelector('[data-background-images*="Glass_board_Premium_2"]')?.scrollIntoView());
+    await new Promise(r=>setTimeout(r,4500));
+    console.log('::notice::scroll '+profile+' '+await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('Glass_board_Premium_2')).map(r=>r.encodedBodySize).join(',')));
+  }
+  if(path.endsWith('.html')){
+    const inspect=()=>page.evaluate(()=>({
+     price:!!document.querySelector('[data-price-type=finalPrice]'),
+     selected:document.querySelectorAll('select.super-attribute-select:enabled').length,
+     cart:!!document.querySelector('#product-addtocart-button:enabled'),
+     tier:document.querySelectorAll('.prices-tier,.tier-prices,.price-tier_price').length,
+     gallery:document.querySelectorAll('.fotorama__stage__frame').length,
+     variant:!!document.querySelector('input[name=selected_configurable_option]')?.value}));
+    const before=await inspect();
+    for(const select of await page.$$('select.super-attribute-select')){
+      const value=await select.evaluate(e=>[...e.options].find(o=>o.value&&!o.disabled)?.value);
+      if(value)await select.select(value);
+      await new Promise(r=>setTimeout(r,350));
+    }
+    await new Promise(r=>setTimeout(r,1200));
+    console.log('::notice::variant '+JSON.stringify([path,profile,before,await inspect(),errors.length]));
+  }
  }finally{await browser.close()}
 }
