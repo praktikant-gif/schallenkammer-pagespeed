@@ -1,0 +1,92 @@
+name: PageSpeed Bestandsaufnahme
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/pagespeed-inventory.yml]
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '52039b2ce99e506318c3b570eec397b441dfec4b' && github.run_attempt == '1'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          command -v rsync
+      - name: Projektstand lesen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" | tr -d '\r' > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'cd /home/p-btsd26/html/staging-2-kopie/shop-staging && test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging && php -d display_errors=0' <<'PHP'
+          <?php
+          $e=require 'app/etc/env.php';
+          $c=$e['db']['connection']['default'];
+          if ($c['dbname']!=='mysql_w6ri7r') exit(1);
+          $v=json_decode(file_get_contents('vendor/composer/installed.json'),true);
+          foreach($v['packages'] as $p) if($p['name']==='magento/product-community-edition') echo "::notice::Magento ".$p['version']." PHP-CLI ".PHP_VERSION." Mode ".($e['MAGE_MODE']??'default')." modules ".array_sum((require 'app/etc/config.php')['modules'])."\n";
+          $h=hash_file('sha256','app/design/frontend/econsor/schallenkammer/Magento_Theme/layout/cms_index_index.xml');
+          echo "::notice::Layout $h Cache ".json_encode(array_intersect_key($e['cache_types']??[],array_flip(['full_page','layout','block_html','config'])))."\n";
+          try {
+            $db=new PDO("mysql:host=".$c['host'].";dbname=mysql_w6ri7r",$c['username'],$c['password']);
+            $db->exec("START TRANSACTION READ ONLY");
+            $queries=[
+              'Kategorie'=>"SELECT request_path FROM url_rewrite WHERE entity_type='category' AND redirect_type=0 AND (request_path LIKE '%whiteboard%' OR entity_id=431 OR request_path LIKE '%magnetfolie%') ORDER BY LENGTH(request_path) LIMIT 12",
+              'Konfigurierbar'=>"SELECT u.request_path FROM url_rewrite u JOIN catalog_product_entity p ON p.entity_id=u.entity_id WHERE u.entity_type='product' AND p.type_id='configurable' AND u.redirect_type=0 ORDER BY LENGTH(u.request_path) LIMIT 5",
+              'CMS'=>"SELECT identifier FROM cms_page WHERE is_active=1 AND (identifier LIKE '%branch%' OR identifier LIKE '%industrie%' OR identifier LIKE '%kontakt%' OR identifier LIKE '%unternehmen%' OR identifier LIKE '%anwendung%') LIMIT 12",
+              'Produkt'=>"SELECT request_path FROM url_rewrite WHERE entity_type='product' AND redirect_type=0 AND request_path LIKE 'magnetfolie-190%' LIMIT 5",
+              'System'=>"SELECT CONCAT(path,'=',value) FROM core_config_data WHERE path IN ('catalog/search/engine','system/full_page_cache/caching_application','dev/js/merge_files','dev/css/merge_css_files')"];
+            foreach($queries as $k=>$q) {
+              $values=array_filter($db->query($q)->fetchAll(PDO::FETCH_COLUMN),fn($x)=>preg_match('~^[a-zA-Z0-9_=/.-]{1,140}$~D',$x));
+              echo "::notice::$k ".implode(" ",array_unique($values))."\n";
+            }
+            $db->rollBack();
+          } catch(Throwable $t){echo "::warning::URL-Inventar unvollständig\n";}
+          PHP
+      - name: Zugang zum Messziel
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASS: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: |
+          if [[ -z "$HTTP_USER" || -z "$HTTP_PASS" ]]; then
+            echo "::warning::HTTP-Secrets fehlen"
+            exit 0
+          fi
+          curl -sS -u "$HTTP_USER:$HTTP_PASS" --max-time 40 https://pagespeed.schallenkammer.de/ -o "$RUNNER_TEMP/home" -w '%{http_code}' | grep -qx 200
+          grep -q cms-index-index "$RUNNER_TEMP/home"
+          if grep -q codex-upload-notice "$RUNNER_TEMP/home"; then exit 1; fi
+          echo "::notice::Startseite ohne Testbalken bestätigt"
