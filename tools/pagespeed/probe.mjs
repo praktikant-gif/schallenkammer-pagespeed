@@ -32,6 +32,14 @@ for(let i=0;i<2;i++) {
   await new Promise(r=>setTimeout(r,6500));
   const assets=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin+'/media/')).sort((a,b)=>b.encodedBodySize-a.encodedBodySize).slice(0,7).map(x=>[new URL(x.name).pathname.slice(-115),Math.round(x.encodedBodySize/1024),Math.round(x.startTime)]));
   console.log('::notice::assets '+JSON.stringify([path,profile,assets]));
+  // Page-specific checks
+  const detail=await page.evaluate(()=>{
+    const large=performance.getEntriesByType('resource').filter(r=>r.transferSize>180000).map(r=>[r.initiatorType,new URL(r.name).pathname.split('/').pop().slice(-60),Math.round(r.transferSize/1024)]);
+    const targets=[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).backgroundImage.includes('Glass_board_Premium_2')).map(e=>[e.tagName,e.className?.toString().slice(0,60),e.dataset.contentType,e.dataset.element,Math.round(e.getBoundingClientRect().top),e.offsetWidth,e.offsetHeight]);
+    const loaded=[...document.images].filter(e=>/KVP-Dokumentation|magnetfolie-165-170/.test(e.src)).map(e=>[e.loading,e.complete,e.naturalWidth]);
+    return {large,targets,loaded,links:document.links.length,seo:!!document.querySelector('link[rel=canonical]'),nav:!!document.querySelector('.navigation'),w:document.documentElement.scrollWidth,pre:[...document.querySelectorAll('link[as=image]')].map(e=>e.href.split('/').pop().slice(-32))};
+  });
+  console.log('::notice::detail '+JSON.stringify([path,profile,detail]));
   const stats=await page.evaluate(()=>{
    const imgs=[...document.querySelectorAll('img')], resources=performance.getEntriesByType('resource');
    const info=imgs.map(x=>[x.currentSrc.split('?')[0].split('/').pop().slice(-55),Math.round(x.getBoundingClientRect().top),x.width,x.naturalWidth,x.loading,x.fetchPriority,Math.round((resources.find(r=>r.name===x.currentSrc)?.encodedBodySize||0)/1024)]);
