@@ -1,24 +1,5591 @@
 {
   "shopCommit": "52039b2ce99e506318c3b570eec397b441dfec4b",
-  "inventoryCompletedUTC": "2026-12-15T14:55:09Z",
   "origin": "https://pagespeed.schallenkammer.de",
-  "publicHttpStatus": 401,
-  "state": "blocked_http_auth",
-  "toolPlanned": "Lighthouse",
-  "toolVersion": null,
-  "profiles": ["mobile", "desktop"],
-  "runsPerProfile": 3,
-  "candidatesPendingVerification": {
-    "Startseite": ["/"],
-    "Whiteboards": ["/whiteboards/"],
-    "Magnetfolie 190": ["/magnetfolie-190-roh.html", "/magnetfolie-190-platte-l-1-000-m-b-300-mm-staerke-08-mm-roh.html"],
-    "Kategorien": ["/magnetfolien/", "/whiteboards/glassboards/"],
-    "Sondermagnete": ["/sondermagnete/"],
-    "Konfigurierbar": ["/ampeln.html", "/whiteboards.html"],
-    "CMS": ["/unternehmen", "/kontakt"],
-    "Branchenlandingpage": []
-  },
-  "discoverySeeds": ["/anwendungsbeispiele", "/magnetbaender-anwendungen"],
-  "runs": [],
-  "statistics": []
+  "measurementRuns": [
+    49570670109,
+    49572071404
+  ],
+  "toolVersion": "12.8.2",
+  "runs": [
+    {
+      "series": "B0",
+      "commit": "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+      "utc": "2026-12-15T15:09:46.305Z",
+      "path": "/magnete-fuer-lean-management",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "86",
+      "fcp_ms": "2266.658",
+      "lcp_ms": "3016.658",
+      "tbt_ms": "213",
+      "cls": "0.0001",
+      "speed_index_ms": "4017.2333",
+      "ttfb_ms": "298.171",
+      "requests": "33",
+      "transfer_bytes": "1573338",
+      "js_bytes": "395725",
+      "css_bytes": "171398",
+      "image_bytes": "362385",
+      "font_bytes": "478891",
+      "font_count": "7",
+      "main_thread_ms": "3093.6",
+      "blocking_count": "1",
+      "blocking_ms": "723",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154394",
+      "lcp_tag": "p",
+      "lcp_ttfb_ms": "1432.394",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "492.044"
+    },
+    {
+      "series": "B0",
+      "commit": "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+      "utc": "2026-12-15T15:10:03.727Z",
+      "path": "/magnete-fuer-lean-management",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "88",
+      "fcp_ms": "974.6395",
+      "lcp_ms": "1734.6395",
+      "tbt_ms": "0",
+      "cls": "0.0063",
+      "speed_index_ms": "1905.296",
+      "ttfb_ms": "803.736",
+      "requests": "31",
+      "transfer_bytes": "1505552",
+      "js_bytes": "395608",
+      "css_bytes": "171443",
+      "image_bytes": "361743",
+      "font_bytes": "411838",
+      "font_count": "6",
+      "main_thread_ms": "646.331",
+      "blocking_count": "1",
+      "blocking_ms": "145",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155173",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "1022.903",
+      "lcp_delay_ms": "993.998",
+      "lcp_load_ms": "534.359",
+      "lcp_render_ms": "62.964"
+    },
+    {
+      "series": "B0",
+      "commit": "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+      "utc": "2026-12-15T15:10:22.357Z",
+      "path": "/magnete-fuer-lean-management",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "77",
+      "fcp_ms": "2271.57",
+      "lcp_ms": "5046.57",
+      "tbt_ms": "115.5",
+      "cls": "0",
+      "speed_index_ms": "3446.2652",
+      "ttfb_ms": "312.716",
+      "requests": "33",
+      "transfer_bytes": "1573338",
+      "js_bytes": "395653",
+      "css_bytes": "171453",
+      "image_bytes": "362385",
+      "font_bytes": "478891",
+      "font_count": "7",
+      "main_thread_ms": "2372.972",
+      "blocking_count": "1",
+      "blocking_ms": "746",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "157190",
+      "lcp_tag": "p",
+      "lcp_ttfb_ms": "539.627",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "840.341"
+    },
+    {
+      "series": "B0",
+      "commit": "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+      "utc": "2026-12-15T15:10:38.374Z",
+      "path": "/magnete-fuer-lean-management",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "97",
+      "fcp_ms": "599.8705",
+      "lcp_ms": "1219.8705",
+      "tbt_ms": "0",
+      "cls": "0.0063",
+      "speed_index_ms": "987.5627",
+      "ttfb_ms": "286.603",
+      "requests": "31",
+      "transfer_bytes": "1505740",
+      "js_bytes": "395707",
+      "css_bytes": "171407",
+      "image_bytes": "361779",
+      "font_bytes": "411901",
+      "font_count": "6",
+      "main_thread_ms": "652.325",
+      "blocking_count": "1",
+      "blocking_ms": "141",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "156404",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "522.581",
+      "lcp_delay_ms": "503.572",
+      "lcp_load_ms": "274.92",
+      "lcp_render_ms": "52.473"
+    },
+    {
+      "series": "B0",
+      "commit": "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+      "utc": "2026-12-15T15:10:53.542Z",
+      "path": "/magnete-fuer-lean-management",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "90",
+      "fcp_ms": "2222.181",
+      "lcp_ms": "2897.181",
+      "tbt_ms": "162",
+      "cls": "0",
+      "speed_index_ms": "3143.0164",
+      "ttfb_ms": "284.557",
+      "requests": "33",
+      "transfer_bytes": "1573338",
+      "js_bytes": "395806",
+      "css_bytes": "171380",
+      "image_bytes": "362358",
+      "font_bytes": "478873",
+      "font_count": "7",
+      "main_thread_ms": "2467.916",
+      "blocking_count": "1",
+      "blocking_ms": "746",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "129512",
+      "lcp_tag": "p",
+      "lcp_ttfb_ms": "703.377",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "564.963"
+    },
+    {
+      "series": "B0",
+      "commit": "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+      "utc": "2026-12-15T15:11:09.278Z",
+      "path": "/magnete-fuer-lean-management",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "94",
+      "fcp_ms": "602.2735",
+      "lcp_ms": "1422.2735",
+      "tbt_ms": "0",
+      "cls": "0.0064",
+      "speed_index_ms": "1403.5134",
+      "ttfb_ms": "295.974",
+      "requests": "31",
+      "transfer_bytes": "1505665",
+      "js_bytes": "395761",
+      "css_bytes": "171389",
+      "image_bytes": "361752",
+      "font_bytes": "411811",
+      "font_count": "6",
+      "main_thread_ms": "670.655",
+      "blocking_count": "1",
+      "blocking_ms": "140",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155121",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "1223.755",
+      "lcp_delay_ms": "530.168",
+      "lcp_load_ms": "254.325",
+      "lcp_render_ms": "101.949"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:03:29.995Z",
+      "path": "/whiteboards/",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "67",
+      "fcp_ms": "2393.297",
+      "lcp_ms": "3660.297",
+      "tbt_ms": "820.5",
+      "cls": "0",
+      "speed_index_ms": "2823.7121",
+      "ttfb_ms": "323.967",
+      "requests": "250",
+      "transfer_bytes": "1163136",
+      "js_bytes": "446380",
+      "css_bytes": "171425",
+      "image_bytes": "48720",
+      "font_bytes": "320753",
+      "font_count": "6",
+      "main_thread_ms": "5855.456",
+      "blocking_count": "1",
+      "blocking_ms": "544",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "138655",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "541.621",
+      "lcp_delay_ms": "110.889",
+      "lcp_load_ms": "585.465",
+      "lcp_render_ms": "55.728"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:03:34.408Z",
+      "path": "/magnetfolie-190-roh.html",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "60",
+      "fcp_ms": "2466.126",
+      "lcp_ms": "5935.126",
+      "tbt_ms": "476",
+      "cls": "0.0152",
+      "speed_index_ms": "4634.6918",
+      "ttfb_ms": "579.097",
+      "requests": "43",
+      "transfer_bytes": "1522006",
+      "js_bytes": "510383",
+      "css_bytes": "175043",
+      "image_bytes": "183084",
+      "font_bytes": "478846",
+      "font_count": "7",
+      "main_thread_ms": "5141.788",
+      "blocking_count": "1",
+      "blocking_ms": "502",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "140714",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "793.534",
+      "lcp_delay_ms": "112.67",
+      "lcp_load_ms": "700.479",
+      "lcp_render_ms": "85.849"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:03:43.015Z",
+      "path": "/",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "72",
+      "fcp_ms": "2190.78",
+      "lcp_ms": "3315.78",
+      "tbt_ms": "615",
+      "cls": "0.0001",
+      "speed_index_ms": "4332.9423",
+      "ttfb_ms": "343.657",
+      "requests": "46",
+      "transfer_bytes": "1604451",
+      "js_bytes": "397027",
+      "css_bytes": "168588",
+      "image_bytes": "198581",
+      "font_bytes": "699041",
+      "font_count": "8",
+      "main_thread_ms": "4872.936",
+      "blocking_count": "1",
+      "blocking_ms": "645",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "151572",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "761.185",
+      "lcp_delay_ms": "123.126",
+      "lcp_load_ms": "300.139",
+      "lcp_render_ms": "488.334"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:03:55.067Z",
+      "path": "/magnetfolie-190-roh.html",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "95",
+      "fcp_ms": "668.826",
+      "lcp_ms": "1326.826",
+      "tbt_ms": "28",
+      "cls": "0.0287",
+      "speed_index_ms": "1355.8631",
+      "ttfb_ms": "273.549",
+      "requests": "41",
+      "transfer_bytes": "1454219",
+      "js_bytes": "510338",
+      "css_bytes": "175052",
+      "image_bytes": "182433",
+      "font_bytes": "411757",
+      "font_count": "6",
+      "main_thread_ms": "1125.985",
+      "blocking_count": "1",
+      "blocking_ms": "134",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154144",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "467.216",
+      "lcp_delay_ms": "54.863",
+      "lcp_load_ms": "460.912",
+      "lcp_render_ms": "94.857"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:03:56.944Z",
+      "path": "/whiteboards/",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "98",
+      "fcp_ms": "797.2325",
+      "lcp_ms": "931.7325",
+      "tbt_ms": "0",
+      "cls": "0.0068",
+      "speed_index_ms": "1191.1649",
+      "ttfb_ms": "370.22",
+      "requests": "248",
+      "transfer_bytes": "1095406",
+      "js_bytes": "446407",
+      "css_bytes": "171380",
+      "image_bytes": "48114",
+      "font_bytes": "253673",
+      "font_count": "5",
+      "main_thread_ms": "1217.652",
+      "blocking_count": "1",
+      "blocking_ms": "148",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155305",
+      "lcp_tag": "span",
+      "lcp_ttfb_ms": "580.081",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "794.364"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:04.679Z",
+      "path": "/",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "88",
+      "fcp_ms": "868.727",
+      "lcp_ms": "1445.727",
+      "tbt_ms": "7",
+      "cls": "0.04",
+      "speed_index_ms": "2675.5831",
+      "ttfb_ms": "1476.854",
+      "requests": "61",
+      "transfer_bytes": "1798933",
+      "js_bytes": "396973",
+      "css_bytes": "168561",
+      "image_bytes": "301500",
+      "font_bytes": "790659",
+      "font_count": "9",
+      "main_thread_ms": "817.942",
+      "blocking_count": "1",
+      "blocking_ms": "129",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "149749",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "1787.87",
+      "lcp_delay_ms": "41.141",
+      "lcp_load_ms": "601.321",
+      "lcp_render_ms": "1198.997"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:13.305Z",
+      "path": "/magnetfolie-190-roh.html",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "80",
+      "fcp_ms": "2311.837",
+      "lcp_ms": "3136.837",
+      "tbt_ms": "362.5",
+      "cls": "0.0148",
+      "speed_index_ms": "4185.2501",
+      "ttfb_ms": "399.646",
+      "requests": "43",
+      "transfer_bytes": "1522190",
+      "js_bytes": "510536",
+      "css_bytes": "175052",
+      "image_bytes": "183066",
+      "font_bytes": "478864",
+      "font_count": "7",
+      "main_thread_ms": "4116.816",
+      "blocking_count": "1",
+      "blocking_ms": "701",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154501",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "597.973",
+      "lcp_delay_ms": "62.816",
+      "lcp_load_ms": "407.337",
+      "lcp_render_ms": "250.138"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:26.213Z",
+      "path": "/whiteboards/",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "91",
+      "fcp_ms": "2269.561",
+      "lcp_ms": "3169.561",
+      "tbt_ms": "55.5",
+      "cls": "0",
+      "speed_index_ms": "2429.7917",
+      "ttfb_ms": "265.318",
+      "requests": "250",
+      "transfer_bytes": "1163163",
+      "js_bytes": "446372",
+      "css_bytes": "171407",
+      "image_bytes": "48747",
+      "font_bytes": "320744",
+      "font_count": "6",
+      "main_thread_ms": "4566.096",
+      "blocking_count": "1",
+      "blocking_ms": "747",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154548",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "628.685",
+      "lcp_delay_ms": "30.424",
+      "lcp_load_ms": "329.284",
+      "lcp_render_ms": "66.459"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:27.222Z",
+      "path": "/",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "62",
+      "fcp_ms": "4484.22",
+      "lcp_ms": "5411.22",
+      "tbt_ms": "213",
+      "cls": "0.0014",
+      "speed_index_ms": "6346.9631",
+      "ttfb_ms": "844.304",
+      "requests": "46",
+      "transfer_bytes": "1604626",
+      "js_bytes": "397117",
+      "css_bytes": "168579",
+      "image_bytes": "198617",
+      "font_bytes": "699077",
+      "font_count": "8",
+      "main_thread_ms": "2885.588",
+      "blocking_count": "1",
+      "blocking_ms": "750",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "147727",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "1150.567",
+      "lcp_delay_ms": "36.615",
+      "lcp_load_ms": "941.808",
+      "lcp_render_ms": "158.872"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:31.327Z",
+      "path": "/magnetfolie-190-roh.html",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "96",
+      "fcp_ms": "797.922",
+      "lcp_ms": "917.922",
+      "tbt_ms": "8",
+      "cls": "0.0287",
+      "speed_index_ms": "1739.0362",
+      "ttfb_ms": "556.277",
+      "requests": "41",
+      "transfer_bytes": "1454301",
+      "js_bytes": "510329",
+      "css_bytes": "175034",
+      "image_bytes": "182487",
+      "font_bytes": "411820",
+      "font_count": "6",
+      "main_thread_ms": "1105.586",
+      "blocking_count": "1",
+      "blocking_ms": "134",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154127",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "849.467",
+      "lcp_delay_ms": "50.038",
+      "lcp_load_ms": "508.665",
+      "lcp_render_ms": "239.847"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:47.395Z",
+      "path": "/",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "97",
+      "fcp_ms": "687.605",
+      "lcp_ms": "907.605",
+      "tbt_ms": "0",
+      "cls": "0.0418",
+      "speed_index_ms": "1352.5049",
+      "ttfb_ms": "325.982",
+      "requests": "60",
+      "transfer_bytes": "1798934",
+      "js_bytes": "396937",
+      "css_bytes": "168543",
+      "image_bytes": "301500",
+      "font_bytes": "790740",
+      "font_count": "9",
+      "main_thread_ms": "770.601",
+      "blocking_count": "1",
+      "blocking_ms": "85",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "148512",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "816.075",
+      "lcp_delay_ms": "23.82",
+      "lcp_load_ms": "530.072",
+      "lcp_render_ms": "112.218"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:49.398Z",
+      "path": "/magnetfolie-190-roh.html",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "80",
+      "fcp_ms": "2230.411",
+      "lcp_ms": "2980.411",
+      "tbt_ms": "435",
+      "cls": "0.0148",
+      "speed_index_ms": "3819.5943",
+      "ttfb_ms": "277.583",
+      "requests": "43",
+      "transfer_bytes": "1522014",
+      "js_bytes": "510383",
+      "css_bytes": "175043",
+      "image_bytes": "183057",
+      "font_bytes": "478864",
+      "font_count": "7",
+      "main_thread_ms": "4087.68",
+      "blocking_count": "1",
+      "blocking_ms": "654",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153287",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "484.271",
+      "lcp_delay_ms": "59.792",
+      "lcp_load_ms": "223.572",
+      "lcp_render_ms": "285.208"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:04:51.249Z",
+      "path": "/whiteboards/",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "99",
+      "fcp_ms": "697.925",
+      "lcp_ms": "832.425",
+      "tbt_ms": "0",
+      "cls": "0.0068",
+      "speed_index_ms": "987.0879",
+      "ttfb_ms": "303.425",
+      "requests": "248",
+      "transfer_bytes": "1095505",
+      "js_bytes": "446390",
+      "css_bytes": "171425",
+      "image_bytes": "48123",
+      "font_bytes": "253718",
+      "font_count": "5",
+      "main_thread_ms": "1099.786",
+      "blocking_count": "1",
+      "blocking_ms": "120",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "145176",
+      "lcp_tag": "span",
+      "lcp_ttfb_ms": "510.032",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "595.026"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:05:06.664Z",
+      "path": "/magnetfolie-190-roh.html",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "98",
+      "fcp_ms": "674.765",
+      "lcp_ms": "814.765",
+      "tbt_ms": "9",
+      "cls": "0.0287",
+      "speed_index_ms": "1405.6297",
+      "ttfb_ms": "311.718",
+      "requests": "41",
+      "transfer_bytes": "1454365",
+      "js_bytes": "510383",
+      "css_bytes": "175034",
+      "image_bytes": "182442",
+      "font_bytes": "411829",
+      "font_count": "6",
+      "main_thread_ms": "1065.226",
+      "blocking_count": "1",
+      "blocking_ms": "136",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154127",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "512.218",
+      "lcp_delay_ms": "54.781",
+      "lcp_load_ms": "330.833",
+      "lcp_render_ms": "252.156"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:05:07.545Z",
+      "path": "/",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "85",
+      "fcp_ms": "2231.701",
+      "lcp_ms": "3356.701",
+      "tbt_ms": "169.5",
+      "cls": "0.0026",
+      "speed_index_ms": "4662.5794",
+      "ttfb_ms": "340.988",
+      "requests": "46",
+      "transfer_bytes": "1604306",
+      "js_bytes": "396991",
+      "css_bytes": "168516",
+      "image_bytes": "198545",
+      "font_bytes": "699059",
+      "font_count": "8",
+      "main_thread_ms": "2649.476",
+      "blocking_count": "1",
+      "blocking_ms": "747",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "147514",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "648.569",
+      "lcp_delay_ms": "27.306",
+      "lcp_load_ms": "523.32",
+      "lcp_render_ms": "357.085"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:05:13.342Z",
+      "path": "/whiteboards/",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "89",
+      "fcp_ms": "2408.28",
+      "lcp_ms": "3268.28",
+      "tbt_ms": "31.5",
+      "cls": "0",
+      "speed_index_ms": "2540.6331",
+      "ttfb_ms": "293.238",
+      "requests": "250",
+      "transfer_bytes": "1163016",
+      "js_bytes": "446371",
+      "css_bytes": "171353",
+      "image_bytes": "48729",
+      "font_bytes": "320699",
+      "font_count": "6",
+      "main_thread_ms": "4465",
+      "blocking_count": "1",
+      "blocking_ms": "699",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155748",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "499.5",
+      "lcp_delay_ms": "37.967",
+      "lcp_load_ms": "479.439",
+      "lcp_render_ms": "72.006"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:05:28.780Z",
+      "path": "/",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "97",
+      "fcp_ms": "707.699",
+      "lcp_ms": "927.699",
+      "tbt_ms": "0",
+      "cls": "0.0415",
+      "speed_index_ms": "1285.4119",
+      "ttfb_ms": "345.952",
+      "requests": "60",
+      "transfer_bytes": "1799122",
+      "js_bytes": "397126",
+      "css_bytes": "168552",
+      "image_bytes": "301500",
+      "font_bytes": "790731",
+      "font_count": "9",
+      "main_thread_ms": "799.893",
+      "blocking_count": "1",
+      "blocking_ms": "88",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "148520",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "650.792",
+      "lcp_delay_ms": "43.705",
+      "lcp_load_ms": "547.95",
+      "lcp_render_ms": "141.087"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:05:43.711Z",
+      "path": "/whiteboards/",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "99",
+      "fcp_ms": "674.709",
+      "lcp_ms": "834.709",
+      "tbt_ms": "0",
+      "cls": "0.0071",
+      "speed_index_ms": "1015.8532",
+      "ttfb_ms": "268.806",
+      "requests": "248",
+      "transfer_bytes": "1095554",
+      "js_bytes": "446416",
+      "css_bytes": "171416",
+      "image_bytes": "48114",
+      "font_bytes": "253673",
+      "font_count": "5",
+      "main_thread_ms": "1107.338",
+      "blocking_count": "1",
+      "blocking_ms": "146",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "152237",
+      "lcp_tag": "span",
+      "lcp_ttfb_ms": "660.723",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "510.496"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:02.305Z",
+      "path": "/magnetfolien/",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "62",
+      "fcp_ms": "2257.92",
+      "lcp_ms": "5561.92",
+      "tbt_ms": "408.5",
+      "cls": "0",
+      "speed_index_ms": "5823.1069",
+      "ttfb_ms": "1289.939",
+      "requests": "33",
+      "transfer_bytes": "1420123",
+      "js_bytes": "474739",
+      "css_bytes": "171362",
+      "image_bytes": "123692",
+      "font_bytes": "478882",
+      "font_count": "7",
+      "main_thread_ms": "4193.456",
+      "blocking_count": "1",
+      "blocking_ms": "646",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153039",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "1608.308",
+      "lcp_delay_ms": "140.887",
+      "lcp_load_ms": "568.968",
+      "lcp_render_ms": "512.063"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:21.254Z",
+      "path": "/magnetfolien/",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "99",
+      "fcp_ms": "595.3225",
+      "lcp_ms": "755.3225",
+      "tbt_ms": "1.5",
+      "cls": "0.0021",
+      "speed_index_ms": "1259.155",
+      "ttfb_ms": "347.455",
+      "requests": "31",
+      "transfer_bytes": "1352486",
+      "js_bytes": "474613",
+      "css_bytes": "171443",
+      "image_bytes": "123113",
+      "font_bytes": "411829",
+      "font_count": "6",
+      "main_thread_ms": "649.639",
+      "blocking_count": "1",
+      "blocking_ms": "146",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153939",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "646.465",
+      "lcp_delay_ms": "61.794",
+      "lcp_load_ms": "358.453",
+      "lcp_render_ms": "244.106"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:26.517Z",
+      "path": "/whiteboards/glassboards/",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "72",
+      "fcp_ms": "2391.399",
+      "lcp_ms": "4194.899",
+      "tbt_ms": "252.5",
+      "cls": "0.0016",
+      "speed_index_ms": "6594.1479",
+      "ttfb_ms": "276.621",
+      "requests": "361",
+      "transfer_bytes": "7546611",
+      "js_bytes": "473169",
+      "css_bytes": "171407",
+      "image_bytes": "6004731",
+      "font_bytes": "478954",
+      "font_count": "7",
+      "main_thread_ms": "6233.516",
+      "blocking_count": "1",
+      "blocking_ms": "650",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "147529",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "538.772",
+      "lcp_delay_ms": "518.727",
+      "lcp_load_ms": "992.953",
+      "lcp_render_ms": "35.383"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:37.840Z",
+      "path": "/magnetfolien/",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "67",
+      "fcp_ms": "2432.086",
+      "lcp_ms": "7307.086",
+      "tbt_ms": "192",
+      "cls": "0.0001",
+      "speed_index_ms": "5039.4588",
+      "ttfb_ms": "460.397",
+      "requests": "33",
+      "transfer_bytes": "1419974",
+      "js_bytes": "474595",
+      "css_bytes": "171371",
+      "image_bytes": "123692",
+      "font_bytes": "478855",
+      "font_count": "7",
+      "main_thread_ms": "2344.164",
+      "blocking_count": "1",
+      "blocking_ms": "749",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154343",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "753.029",
+      "lcp_delay_ms": "70.553",
+      "lcp_load_ms": "1688.182",
+      "lcp_render_ms": "73.857"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:51.481Z",
+      "path": "/sondermagnete/",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "70",
+      "fcp_ms": "2269.7505",
+      "lcp_ms": "5582.2505",
+      "tbt_ms": "208.5",
+      "cls": "0",
+      "speed_index_ms": "4779.9272",
+      "ttfb_ms": "372.117",
+      "requests": "37",
+      "transfer_bytes": "1461497",
+      "js_bytes": "474694",
+      "css_bytes": "171425",
+      "image_bytes": "165147",
+      "font_bytes": "478864",
+      "font_count": "7",
+      "main_thread_ms": "2796.98",
+      "blocking_count": "1",
+      "blocking_ms": "738",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153559",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "879.691",
+      "lcp_delay_ms": "113.919",
+      "lcp_load_ms": "1060.873",
+      "lcp_render_ms": "190.586"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:55.414Z",
+      "path": "/magnetfolien/",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "98",
+      "fcp_ms": "621.796",
+      "lcp_ms": "781.796",
+      "tbt_ms": "0",
+      "cls": "0.0021",
+      "speed_index_ms": "1494.3063",
+      "ttfb_ms": "320.848",
+      "requests": "31",
+      "transfer_bytes": "1352568",
+      "js_bytes": "474829",
+      "css_bytes": "171380",
+      "image_bytes": "123068",
+      "font_bytes": "411820",
+      "font_count": "6",
+      "main_thread_ms": "590.167",
+      "blocking_count": "1",
+      "blocking_ms": "146",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153749",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "894.087",
+      "lcp_delay_ms": "70.53",
+      "lcp_load_ms": "711.268",
+      "lcp_render_ms": "87.783"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:06:58.926Z",
+      "path": "/whiteboards/glassboards/",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "93",
+      "fcp_ms": "700.562",
+      "lcp_ms": "947.062",
+      "tbt_ms": "3",
+      "cls": "0.0023",
+      "speed_index_ms": "2391.3202",
+      "ttfb_ms": "263.807",
+      "requests": "367",
+      "transfer_bytes": "7574576",
+      "js_bytes": "473215",
+      "css_bytes": "171443",
+      "image_bytes": "6099764",
+      "font_bytes": "411838",
+      "font_count": "6",
+      "main_thread_ms": "1284.4",
+      "blocking_count": "1",
+      "blocking_ms": "120",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "148144",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "458.622",
+      "lcp_delay_ms": "469.996",
+      "lcp_load_ms": "669.348",
+      "lcp_render_ms": "40.913"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:07:09.516Z",
+      "path": "/sondermagnete/",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "97",
+      "fcp_ms": "773.003",
+      "lcp_ms": "953.003",
+      "tbt_ms": "0",
+      "cls": "0.0043",
+      "speed_index_ms": "1406.9716",
+      "ttfb_ms": "441.217",
+      "requests": "38",
+      "transfer_bytes": "1485292",
+      "js_bytes": "474694",
+      "css_bytes": "171425",
+      "image_bytes": "255909",
+      "font_bytes": "411883",
+      "font_count": "6",
+      "main_thread_ms": "587.587",
+      "blocking_count": "1",
+      "blocking_ms": "138",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "152909",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "812.417",
+      "lcp_delay_ms": "42.515",
+      "lcp_load_ms": "481.224",
+      "lcp_render_ms": "438.696"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:07:12.508Z",
+      "path": "/magnetfolien/",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "85",
+      "fcp_ms": "2410.298",
+      "lcp_ms": "3085.298",
+      "tbt_ms": "198",
+      "cls": "0",
+      "speed_index_ms": "4622.8442",
+      "ttfb_ms": "689.467",
+      "requests": "33",
+      "transfer_bytes": "1420384",
+      "js_bytes": "474910",
+      "css_bytes": "171434",
+      "image_bytes": "123674",
+      "font_bytes": "478891",
+      "font_count": "7",
+      "main_thread_ms": "2656.876",
+      "blocking_count": "1",
+      "blocking_ms": "698",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155850",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "980.958",
+      "lcp_delay_ms": "61.842",
+      "lcp_load_ms": "521.291",
+      "lcp_render_ms": "183.726"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:07:27.549Z",
+      "path": "/sondermagnete/",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "87",
+      "fcp_ms": "2240.3305",
+      "lcp_ms": "3215.3305",
+      "tbt_ms": "141",
+      "cls": "0",
+      "speed_index_ms": "4195.3577",
+      "ttfb_ms": "438.993",
+      "requests": "37",
+      "transfer_bytes": "1461344",
+      "js_bytes": "474568",
+      "css_bytes": "171443",
+      "image_bytes": "165138",
+      "font_bytes": "478837",
+      "font_count": "7",
+      "main_thread_ms": "2230.648",
+      "blocking_count": "1",
+      "blocking_ms": "679",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "156381",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "798.192",
+      "lcp_delay_ms": "42.789",
+      "lcp_load_ms": "715.94",
+      "lcp_render_ms": "68.826"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:07:30.060Z",
+      "path": "/magnetfolien/",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "99",
+      "fcp_ms": "557.4915",
+      "lcp_ms": "717.4915",
+      "tbt_ms": "0",
+      "cls": "0.0021",
+      "speed_index_ms": "1217.2862",
+      "ttfb_ms": "314.957",
+      "requests": "31",
+      "transfer_bytes": "1352270",
+      "js_bytes": "474586",
+      "css_bytes": "171371",
+      "image_bytes": "123068",
+      "font_bytes": "411793",
+      "font_count": "6",
+      "main_thread_ms": "678.186",
+      "blocking_count": "1",
+      "blocking_ms": "145",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153740",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "608.014",
+      "lcp_delay_ms": "63.25",
+      "lcp_load_ms": "502.386",
+      "lcp_render_ms": "87.708"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:07:33.398Z",
+      "path": "/whiteboards/glassboards/",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "63",
+      "fcp_ms": "2381.095",
+      "lcp_ms": "10337.095",
+      "tbt_ms": "95",
+      "cls": "0.0016",
+      "speed_index_ms": "8833.7729",
+      "ttfb_ms": "272.751",
+      "requests": "366",
+      "transfer_bytes": "7546562",
+      "js_bytes": "473214",
+      "css_bytes": "171416",
+      "image_bytes": "6004677",
+      "font_bytes": "478972",
+      "font_count": "7",
+      "main_thread_ms": "5038.184",
+      "blocking_count": "1",
+      "blocking_ms": "600",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "147505",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "578.813",
+      "lcp_delay_ms": "523.728",
+      "lcp_load_ms": "849.543",
+      "lcp_render_ms": "43.435"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:07:45.081Z",
+      "path": "/sondermagnete/",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "98",
+      "fcp_ms": "650.419",
+      "lcp_ms": "830.419",
+      "tbt_ms": "0",
+      "cls": "0.0044",
+      "speed_index_ms": "1445.3799",
+      "ttfb_ms": "509.929",
+      "requests": "37",
+      "transfer_bytes": "1485117",
+      "js_bytes": "474577",
+      "css_bytes": "171443",
+      "image_bytes": "255909",
+      "font_bytes": "411865",
+      "font_count": "6",
+      "main_thread_ms": "614.85",
+      "blocking_count": "1",
+      "blocking_ms": "140",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153054",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "1090.328",
+      "lcp_delay_ms": "41.247",
+      "lcp_load_ms": "756.346",
+      "lcp_render_ms": "66.726"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:08:01.914Z",
+      "path": "/sondermagnete/",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "87",
+      "fcp_ms": "2361.429",
+      "lcp_ms": "3336.429",
+      "tbt_ms": "137",
+      "cls": "0",
+      "speed_index_ms": "3605.3454",
+      "ttfb_ms": "377.125",
+      "requests": "38",
+      "transfer_bytes": "1461470",
+      "js_bytes": "474685",
+      "css_bytes": "171416",
+      "image_bytes": "165129",
+      "font_bytes": "478927",
+      "font_count": "7",
+      "main_thread_ms": "2400.724",
+      "blocking_count": "1",
+      "blocking_ms": "748",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "150989",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "753.646",
+      "lcp_delay_ms": "46.284",
+      "lcp_load_ms": "759.345",
+      "lcp_render_ms": "24.751"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:08:03.904Z",
+      "path": "/whiteboards/glassboards/",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "90",
+      "fcp_ms": "866.168",
+      "lcp_ms": "1067.168",
+      "tbt_ms": "0",
+      "cls": "0.0023",
+      "speed_index_ms": "3135.3998",
+      "ttfb_ms": "903.924",
+      "requests": "367",
+      "transfer_bytes": "7574985",
+      "js_bytes": "473223",
+      "css_bytes": "171380",
+      "image_bytes": "6100151",
+      "font_bytes": "411883",
+      "font_count": "6",
+      "main_thread_ms": "1404.733",
+      "blocking_count": "1",
+      "blocking_ms": "120",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "148210",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "1099.089",
+      "lcp_delay_ms": "793.782",
+      "lcp_load_ms": "686.313",
+      "lcp_render_ms": "43.106"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:08:20.072Z",
+      "path": "/sondermagnete/",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "97",
+      "fcp_ms": "748.5805",
+      "lcp_ms": "928.5805",
+      "tbt_ms": "0",
+      "cls": "0.0043",
+      "speed_index_ms": "1405.8151",
+      "ttfb_ms": "350.773",
+      "requests": "37",
+      "transfer_bytes": "1485242",
+      "js_bytes": "474784",
+      "css_bytes": "171407",
+      "image_bytes": "255873",
+      "font_bytes": "411856",
+      "font_count": "6",
+      "main_thread_ms": "675.991",
+      "blocking_count": "1",
+      "blocking_ms": "138",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154128",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "717.94",
+      "lcp_delay_ms": "39.236",
+      "lcp_load_ms": "755.312",
+      "lcp_render_ms": "79.877"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:08:27.668Z",
+      "path": "/ampeln.html",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "66",
+      "fcp_ms": "2282.9075",
+      "lcp_ms": "3332.9075",
+      "tbt_ms": "893",
+      "cls": "0.0148",
+      "speed_index_ms": "4798.537",
+      "ttfb_ms": "323.833",
+      "requests": "38",
+      "transfer_bytes": "1498846",
+      "js_bytes": "510167",
+      "css_bytes": "175034",
+      "image_bytes": "159999",
+      "font_bytes": "478855",
+      "font_count": "7",
+      "main_thread_ms": "6441.188",
+      "blocking_count": "1",
+      "blocking_ms": "604",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153280",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "895.273",
+      "lcp_delay_ms": "151.882",
+      "lcp_load_ms": "441.197",
+      "lcp_render_ms": "218.343"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:08:35.783Z",
+      "path": "/whiteboards/glassboards/",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "78",
+      "fcp_ms": "2472.459",
+      "lcp_ms": "3384.459",
+      "tbt_ms": "166.5",
+      "cls": "0.0023",
+      "speed_index_ms": "9443.9413",
+      "ttfb_ms": "306.009",
+      "requests": "364",
+      "transfer_bytes": "7546511",
+      "js_bytes": "473223",
+      "css_bytes": "171389",
+      "image_bytes": "6004659",
+      "font_bytes": "478918",
+      "font_count": "7",
+      "main_thread_ms": "6029.468",
+      "blocking_count": "1",
+      "blocking_ms": "600",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "147630",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "601.252",
+      "lcp_delay_ms": "441.775",
+      "lcp_load_ms": "214.338",
+      "lcp_render_ms": "36.5"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:08:46.836Z",
+      "path": "/ampeln.html",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "86",
+      "fcp_ms": "1425.0405",
+      "lcp_ms": "1585.0405",
+      "tbt_ms": "32",
+      "cls": "0.0212",
+      "speed_index_ms": "2203.1171",
+      "ttfb_ms": "714.93",
+      "requests": "36",
+      "transfer_bytes": "1493402",
+      "js_bytes": "510464",
+      "css_bytes": "175052",
+      "image_bytes": "221217",
+      "font_bytes": "411838",
+      "font_count": "6",
+      "main_thread_ms": "1074.846",
+      "blocking_count": "1",
+      "blocking_ms": "160",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "152666",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "1036.299",
+      "lcp_delay_ms": "76.539",
+      "lcp_load_ms": "885.913",
+      "lcp_render_ms": "177.922"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:08.090Z",
+      "path": "/ampeln.html",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "81",
+      "fcp_ms": "2243.256",
+      "lcp_ms": "3068.256",
+      "tbt_ms": "352.5",
+      "cls": "0.0148",
+      "speed_index_ms": "4338.7251",
+      "ttfb_ms": "341.676",
+      "requests": "38",
+      "transfer_bytes": "1560971",
+      "js_bytes": "510545",
+      "css_bytes": "175016",
+      "image_bytes": "221787",
+      "font_bytes": "478810",
+      "font_count": "7",
+      "main_thread_ms": "3800.88",
+      "blocking_count": "1",
+      "blocking_ms": "748",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153264",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "669.018",
+      "lcp_delay_ms": "76.927",
+      "lcp_load_ms": "653.691",
+      "lcp_render_ms": "121.295"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:09.203Z",
+      "path": "/unternehmen",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "84",
+      "fcp_ms": "2207.935",
+      "lcp_ms": "3107.935",
+      "tbt_ms": "294.5",
+      "cls": "0",
+      "speed_index_ms": "3396.7609",
+      "ttfb_ms": "378.759",
+      "requests": "43",
+      "transfer_bytes": "2400705",
+      "js_bytes": "395707",
+      "css_bytes": "171434",
+      "image_bytes": "1179093",
+      "font_bytes": "482279",
+      "font_count": "8",
+      "main_thread_ms": "3962.108",
+      "blocking_count": "1",
+      "blocking_ms": "688",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153645",
+      "lcp_tag": "p",
+      "lcp_ttfb_ms": "725.467",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "749.952"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:11.823Z",
+      "path": "/whiteboards/glassboards/",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "93",
+      "fcp_ms": "899.724",
+      "lcp_ms": "1093.224",
+      "tbt_ms": "0",
+      "cls": "0.0023",
+      "speed_index_ms": "2159.2555",
+      "ttfb_ms": "302.361",
+      "requests": "366",
+      "transfer_bytes": "7574527",
+      "js_bytes": "473161",
+      "css_bytes": "171344",
+      "image_bytes": "6100070",
+      "font_bytes": "411883",
+      "font_count": "6",
+      "main_thread_ms": "1315.469",
+      "blocking_count": "1",
+      "blocking_ms": "120",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "148177",
+      "lcp_tag": "div",
+      "lcp_ttfb_ms": "502.038",
+      "lcp_delay_ms": "415.113",
+      "lcp_load_ms": "218.563",
+      "lcp_render_ms": "56.716"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:27.202Z",
+      "path": "/ampeln.html",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "97",
+      "fcp_ms": "586.69",
+      "lcp_ms": "766.69",
+      "tbt_ms": "3.5",
+      "cls": "0.0182",
+      "speed_index_ms": "1584.4261",
+      "ttfb_ms": "323.66",
+      "requests": "36",
+      "transfer_bytes": "1492979",
+      "js_bytes": "510158",
+      "css_bytes": "175025",
+      "image_bytes": "221208",
+      "font_bytes": "411775",
+      "font_count": "6",
+      "main_thread_ms": "989.496",
+      "blocking_count": "1",
+      "blocking_ms": "134",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154119",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "837.85",
+      "lcp_delay_ms": "66.156",
+      "lcp_load_ms": "550.993",
+      "lcp_render_ms": "123.349"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:28.237Z",
+      "path": "/unternehmen",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "90",
+      "fcp_ms": "629.069",
+      "lcp_ms": "1929.069",
+      "tbt_ms": "0",
+      "cls": "0.0028",
+      "speed_index_ms": "1248.2863",
+      "ttfb_ms": "357.02",
+      "requests": "41",
+      "transfer_bytes": "2333217",
+      "js_bytes": "395770",
+      "css_bytes": "171389",
+      "image_bytes": "1178505",
+      "font_bytes": "415361",
+      "font_count": "7",
+      "main_thread_ms": "886.35",
+      "blocking_count": "1",
+      "blocking_ms": "133",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154383",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "678.115",
+      "lcp_delay_ms": "659.212",
+      "lcp_load_ms": "372.633",
+      "lcp_render_ms": "156.109"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:44.880Z",
+      "path": "/ampeln.html",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "79",
+      "fcp_ms": "2242.468",
+      "lcp_ms": "3067.468",
+      "tbt_ms": "404",
+      "cls": "0.0148",
+      "speed_index_ms": "4359.8597",
+      "ttfb_ms": "320.025",
+      "requests": "38",
+      "transfer_bytes": "1560620",
+      "js_bytes": "510122",
+      "css_bytes": "175070",
+      "image_bytes": "221805",
+      "font_bytes": "478801",
+      "font_count": "7",
+      "main_thread_ms": "3842.052",
+      "blocking_count": "1",
+      "blocking_ms": "588",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "141562",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "639.127",
+      "lcp_delay_ms": "77.663",
+      "lcp_load_ms": "550.443",
+      "lcp_render_ms": "265.766"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:09:46.251Z",
+      "path": "/unternehmen",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "86",
+      "fcp_ms": "2254.5385",
+      "lcp_ms": "3154.5385",
+      "tbt_ms": "239",
+      "cls": "0",
+      "speed_index_ms": "3267.339",
+      "ttfb_ms": "333.204",
+      "requests": "43",
+      "transfer_bytes": "2400760",
+      "js_bytes": "395770",
+      "css_bytes": "171416",
+      "image_bytes": "1179075",
+      "font_bytes": "482288",
+      "font_count": "8",
+      "main_thread_ms": "3265.364",
+      "blocking_count": "1",
+      "blocking_ms": "748",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "153604",
+      "lcp_tag": "p",
+      "lcp_ttfb_ms": "655.369",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "682.722"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:02.570Z",
+      "path": "/ampeln.html",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "96",
+      "fcp_ms": "812.9065",
+      "lcp_ms": "972.9065",
+      "tbt_ms": "8",
+      "cls": "0.02",
+      "speed_index_ms": "1602.1175",
+      "ttfb_ms": "353.346",
+      "requests": "37",
+      "transfer_bytes": "1493321",
+      "js_bytes": "510365",
+      "css_bytes": "175061",
+      "image_bytes": "221226",
+      "font_bytes": "411856",
+      "font_count": "6",
+      "main_thread_ms": "977.55",
+      "blocking_count": "1",
+      "blocking_ms": "139",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154153",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "661.493",
+      "lcp_delay_ms": "65.84",
+      "lcp_load_ms": "577.886",
+      "lcp_render_ms": "128.108"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:04.017Z",
+      "path": "/unternehmen",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "85",
+      "fcp_ms": "949.808",
+      "lcp_ms": "2069.808",
+      "tbt_ms": "24",
+      "cls": "0.0028",
+      "speed_index_ms": "1946.9809",
+      "ttfb_ms": "435.789",
+      "requests": "42",
+      "transfer_bytes": "2333100",
+      "js_bytes": "395761",
+      "css_bytes": "171362",
+      "image_bytes": "1178451",
+      "font_bytes": "415298",
+      "font_count": "7",
+      "main_thread_ms": "816.164",
+      "blocking_count": "1",
+      "blocking_ms": "137",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154356",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "756.385",
+      "lcp_delay_ms": "1453.539",
+      "lcp_load_ms": "548.305",
+      "lcp_render_ms": "123.262"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:06.052Z",
+      "path": "/anwendungsbeispiele",
+      "profile": "mobile",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "64",
+      "fcp_ms": "2508.1685",
+      "lcp_ms": "7308.1685",
+      "tbt_ms": "257",
+      "cls": "0.0706",
+      "speed_index_ms": "4396.6742",
+      "ttfb_ms": "507.309",
+      "requests": "33",
+      "transfer_bytes": "1363284",
+      "js_bytes": "395644",
+      "css_bytes": "171362",
+      "image_bytes": "153139",
+      "font_bytes": "478783",
+      "font_count": "7",
+      "main_thread_ms": "3356.584",
+      "blocking_count": "1",
+      "blocking_ms": "420",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154475",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "821.269",
+      "lcp_delay_ms": "729.649",
+      "lcp_load_ms": "738.158",
+      "lcp_render_ms": "72.348"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:23.886Z",
+      "path": "/unternehmen",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "85",
+      "fcp_ms": "2251.7895",
+      "lcp_ms": "3151.7895",
+      "tbt_ms": "246.5",
+      "cls": "0",
+      "speed_index_ms": "3576.6613",
+      "ttfb_ms": "329.17",
+      "requests": "43",
+      "transfer_bytes": "2400728",
+      "js_bytes": "395698",
+      "css_bytes": "171407",
+      "image_bytes": "1179111",
+      "font_bytes": "482324",
+      "font_count": "8",
+      "main_thread_ms": "3121.792",
+      "blocking_count": "1",
+      "blocking_ms": "518",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "102066",
+      "lcp_tag": "p",
+      "lcp_ttfb_ms": "814.374",
+      "lcp_delay_ms": "",
+      "lcp_load_ms": "",
+      "lcp_render_ms": "735.807"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:23.942Z",
+      "path": "/anwendungsbeispiele",
+      "profile": "desktop",
+      "run": "1",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "96",
+      "fcp_ms": "639.103",
+      "lcp_ms": "1262.103",
+      "tbt_ms": "0",
+      "cls": "0.0419",
+      "speed_index_ms": "1168.1708",
+      "ttfb_ms": "457.308",
+      "requests": "31",
+      "transfer_bytes": "1295832",
+      "js_bytes": "395716",
+      "css_bytes": "171389",
+      "image_bytes": "152587",
+      "font_bytes": "411784",
+      "font_count": "6",
+      "main_thread_ms": "647.03",
+      "blocking_count": "1",
+      "blocking_ms": "142",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155211",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "656.751",
+      "lcp_delay_ms": "433.028",
+      "lcp_load_ms": "183.571",
+      "lcp_render_ms": "101.69"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:40.153Z",
+      "path": "/anwendungsbeispiele",
+      "profile": "mobile",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "62",
+      "fcp_ms": "2407.4175",
+      "lcp_ms": "5182.4175",
+      "tbt_ms": "487",
+      "cls": "0.0724",
+      "speed_index_ms": "4303.1549",
+      "ttfb_ms": "384.668",
+      "requests": "33",
+      "transfer_bytes": "1363586",
+      "js_bytes": "395689",
+      "css_bytes": "171443",
+      "image_bytes": "153193",
+      "font_bytes": "478936",
+      "font_count": "7",
+      "main_thread_ms": "3463.476",
+      "blocking_count": "1",
+      "blocking_ms": "677",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "156825",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "587.196",
+      "lcp_delay_ms": "1134.811",
+      "lcp_load_ms": "537.642",
+      "lcp_render_ms": "57.56"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:41.177Z",
+      "path": "/unternehmen",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "89",
+      "fcp_ms": "672.046",
+      "lcp_ms": "1992.046",
+      "tbt_ms": "0",
+      "cls": "0.0028",
+      "speed_index_ms": "1385.4251",
+      "ttfb_ms": "333.149",
+      "requests": "41",
+      "transfer_bytes": "2333277",
+      "js_bytes": "395806",
+      "css_bytes": "171380",
+      "image_bytes": "1178568",
+      "font_bytes": "415325",
+      "font_count": "7",
+      "main_thread_ms": "960.304",
+      "blocking_count": "1",
+      "blocking_ms": "133",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154374",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "645.019",
+      "lcp_delay_ms": "871.683",
+      "lcp_load_ms": "365.694",
+      "lcp_render_ms": "252.841"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:10:56.958Z",
+      "path": "/anwendungsbeispiele",
+      "profile": "desktop",
+      "run": "2",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "98",
+      "fcp_ms": "614.615",
+      "lcp_ms": "1113.115",
+      "tbt_ms": "0",
+      "cls": "0.01",
+      "speed_index_ms": "943.7577",
+      "ttfb_ms": "294.371",
+      "requests": "31",
+      "transfer_bytes": "1295842",
+      "js_bytes": "395635",
+      "css_bytes": "171416",
+      "image_bytes": "152587",
+      "font_bytes": "411820",
+      "font_count": "6",
+      "main_thread_ms": "567.434",
+      "blocking_count": "1",
+      "blocking_ms": "143",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "155236",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "493.41",
+      "lcp_delay_ms": "470.493",
+      "lcp_load_ms": "196.701",
+      "lcp_render_ms": "76.811"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:11:12.289Z",
+      "path": "/anwendungsbeispiele",
+      "profile": "mobile",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "76",
+      "fcp_ms": "2242.7515",
+      "lcp_ms": "5114.2515",
+      "tbt_ms": "158",
+      "cls": "0",
+      "speed_index_ms": "3086.1793",
+      "ttfb_ms": "325.128",
+      "requests": "33",
+      "transfer_bytes": "1363652",
+      "js_bytes": "395842",
+      "css_bytes": "171380",
+      "image_bytes": "153184",
+      "font_bytes": "478900",
+      "font_count": "7",
+      "main_thread_ms": "2435.532",
+      "blocking_count": "1",
+      "blocking_ms": "676",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "154492",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "619.837",
+      "lcp_delay_ms": "386.255",
+      "lcp_load_ms": "191.763",
+      "lcp_render_ms": "41.598"
+    },
+    {
+      "series": "B0",
+      "commit": "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+      "utc": "2026-12-15T15:11:27.592Z",
+      "path": "/anwendungsbeispiele",
+      "profile": "desktop",
+      "run": "3",
+      "tool_version": "12.8.2",
+      "chrome_version": "Chrome/158.0.8127.88",
+      "cache": "warmup-fpc-unknown",
+      "score": "96",
+      "fcp_ms": "607.5215",
+      "lcp_ms": "1351.0215",
+      "tbt_ms": "0",
+      "cls": "0.0091",
+      "speed_index_ms": "1144.773",
+      "ttfb_ms": "263.29",
+      "requests": "31",
+      "transfer_bytes": "1295823",
+      "js_bytes": "395698",
+      "css_bytes": "171380",
+      "image_bytes": "152551",
+      "font_bytes": "411829",
+      "font_count": "6",
+      "main_thread_ms": "755.468",
+      "blocking_count": "1",
+      "blocking_ms": "140",
+      "unused_js_bytes": "0",
+      "unused_css_bytes": "138974",
+      "lcp_tag": "img",
+      "lcp_ttfb_ms": "463.327",
+      "lcp_delay_ms": "579.959",
+      "lcp_load_ms": "291.491",
+      "lcp_render_ms": "102.189"
+    }
+  ],
+  "statistics": [
+    {
+      "group": [
+        "B0",
+        "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+        "/magnete-fuer-lean-management",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 77.0,
+          "maximum": 90.0,
+          "median": 86.0,
+          "mean": 84.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2222.181,
+          "maximum": 2271.57,
+          "median": 2266.658,
+          "mean": 2253.469666666667
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 2897.181,
+          "maximum": 5046.57,
+          "median": 3016.658,
+          "mean": 3653.4696666666664
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 115.5,
+          "maximum": 213.0,
+          "median": 162.0,
+          "mean": 163.5
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0001,
+          "median": 0.0,
+          "mean": 3.3333333333333335e-05
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 3143.0164,
+          "maximum": 4017.2333,
+          "median": 3446.2652,
+          "mean": 3535.5049666666664
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 284.557,
+          "maximum": 312.716,
+          "median": 298.171,
+          "mean": 298.48133333333334
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 33.0,
+          "maximum": 33.0,
+          "median": 33.0,
+          "mean": 33.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1573338.0,
+          "maximum": 1573338.0,
+          "median": 1573338.0,
+          "mean": 1573338.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 395653.0,
+          "maximum": 395806.0,
+          "median": 395725.0,
+          "mean": 395728.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171380.0,
+          "maximum": 171453.0,
+          "median": 171398.0,
+          "mean": 171410.33333333334
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 362358.0,
+          "maximum": 362385.0,
+          "median": 362385.0,
+          "mean": 362376.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478873.0,
+          "maximum": 478891.0,
+          "median": 478891.0,
+          "mean": 478885.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 2372.972,
+          "maximum": 3093.6,
+          "median": 2467.916,
+          "mean": 2644.8293333333336
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 723.0,
+          "maximum": 746.0,
+          "median": 746.0,
+          "mean": 738.3333333333334
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 129512.0,
+          "maximum": 157190.0,
+          "median": 154394.0,
+          "mean": 147032.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 539.627,
+          "maximum": 1432.394,
+          "median": 703.377,
+          "mean": 891.7993333333333
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 492.044,
+          "maximum": 840.341,
+          "median": 564.963,
+          "mean": 632.4493333333334
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "9cc54b9da9c5fc27ec3c5f83958bb17523ce2a66",
+        "/magnete-fuer-lean-management",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 88.0,
+          "maximum": 97.0,
+          "median": 94.0,
+          "mean": 93.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 599.8705,
+          "maximum": 974.6395,
+          "median": 602.2735,
+          "mean": 725.5945
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 1219.8705,
+          "maximum": 1734.6395,
+          "median": 1422.2735,
+          "mean": 1458.9278333333334
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0063,
+          "maximum": 0.0064,
+          "median": 0.0063,
+          "mean": 0.006333333333333333
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 987.5627,
+          "maximum": 1905.296,
+          "median": 1403.5134,
+          "mean": 1432.1240333333333
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 286.603,
+          "maximum": 803.736,
+          "median": 295.974,
+          "mean": 462.10433333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 31.0,
+          "maximum": 31.0,
+          "median": 31.0,
+          "mean": 31.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1505552.0,
+          "maximum": 1505740.0,
+          "median": 1505665.0,
+          "mean": 1505652.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 395608.0,
+          "maximum": 395761.0,
+          "median": 395707.0,
+          "mean": 395692.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171389.0,
+          "maximum": 171443.0,
+          "median": 171407.0,
+          "mean": 171413.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 361743.0,
+          "maximum": 361779.0,
+          "median": 361752.0,
+          "mean": 361758.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411811.0,
+          "maximum": 411901.0,
+          "median": 411838.0,
+          "mean": 411850.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 646.331,
+          "maximum": 670.655,
+          "median": 652.325,
+          "mean": 656.437
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 140.0,
+          "maximum": 145.0,
+          "median": 141.0,
+          "mean": 142.0
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 155121.0,
+          "maximum": 156404.0,
+          "median": 155173.0,
+          "mean": 155566.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 522.581,
+          "maximum": 1223.755,
+          "median": 1022.903,
+          "mean": 923.0796666666668
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 503.572,
+          "maximum": 993.998,
+          "median": 530.168,
+          "mean": 675.9126666666667
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 254.325,
+          "maximum": 534.359,
+          "median": 274.92,
+          "mean": 354.5346666666667
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 52.473,
+          "maximum": 101.949,
+          "median": 62.964,
+          "mean": 72.462
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/whiteboards/",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 67.0,
+          "maximum": 91.0,
+          "median": 89.0,
+          "mean": 82.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2269.561,
+          "maximum": 2408.28,
+          "median": 2393.297,
+          "mean": 2357.0460000000003
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3169.561,
+          "maximum": 3660.297,
+          "median": 3268.28,
+          "mean": 3366.0460000000003
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 31.5,
+          "maximum": 820.5,
+          "median": 55.5,
+          "mean": 302.5
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 2429.7917,
+          "maximum": 2823.7121,
+          "median": 2540.6331,
+          "mean": 2598.0456333333336
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 265.318,
+          "maximum": 323.967,
+          "median": 293.238,
+          "mean": 294.1743333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 250.0,
+          "maximum": 250.0,
+          "median": 250.0,
+          "mean": 250.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1163016.0,
+          "maximum": 1163163.0,
+          "median": 1163136.0,
+          "mean": 1163105.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 446371.0,
+          "maximum": 446380.0,
+          "median": 446372.0,
+          "mean": 446374.3333333333
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171353.0,
+          "maximum": 171425.0,
+          "median": 171407.0,
+          "mean": 171395.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 48720.0,
+          "maximum": 48747.0,
+          "median": 48729.0,
+          "mean": 48732.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 320699.0,
+          "maximum": 320753.0,
+          "median": 320744.0,
+          "mean": 320732.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 4465.0,
+          "maximum": 5855.456,
+          "median": 4566.096,
+          "mean": 4962.184
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 544.0,
+          "maximum": 747.0,
+          "median": 699.0,
+          "mean": 663.3333333333334
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 138655.0,
+          "maximum": 155748.0,
+          "median": 154548.0,
+          "mean": 149650.33333333334
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 499.5,
+          "maximum": 628.685,
+          "median": 541.621,
+          "mean": 556.602
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 30.424,
+          "maximum": 110.889,
+          "median": 37.967,
+          "mean": 59.76
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 329.284,
+          "maximum": 585.465,
+          "median": 479.439,
+          "mean": 464.72933333333333
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 55.728,
+          "maximum": 72.006,
+          "median": 66.459,
+          "mean": 64.731
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/magnetfolie-190-roh.html",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 60.0,
+          "maximum": 80.0,
+          "median": 80.0,
+          "mean": 73.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2230.411,
+          "maximum": 2466.126,
+          "median": 2311.837,
+          "mean": 2336.1246666666666
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 2980.411,
+          "maximum": 5935.126,
+          "median": 3136.837,
+          "mean": 4017.458
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 362.5,
+          "maximum": 476.0,
+          "median": 435.0,
+          "mean": 424.5
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0148,
+          "maximum": 0.0152,
+          "median": 0.0148,
+          "mean": 0.014933333333333333
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 3819.5943,
+          "maximum": 4634.6918,
+          "median": 4185.2501,
+          "mean": 4213.178733333333
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 277.583,
+          "maximum": 579.097,
+          "median": 399.646,
+          "mean": 418.7753333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 43.0,
+          "maximum": 43.0,
+          "median": 43.0,
+          "mean": 43.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1522006.0,
+          "maximum": 1522190.0,
+          "median": 1522014.0,
+          "mean": 1522070.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 510383.0,
+          "maximum": 510536.0,
+          "median": 510383.0,
+          "mean": 510434.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 175043.0,
+          "maximum": 175052.0,
+          "median": 175043.0,
+          "mean": 175046.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 183057.0,
+          "maximum": 183084.0,
+          "median": 183066.0,
+          "mean": 183069.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478846.0,
+          "maximum": 478864.0,
+          "median": 478864.0,
+          "mean": 478858.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 4087.68,
+          "maximum": 5141.788,
+          "median": 4116.816,
+          "mean": 4448.761333333333
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 502.0,
+          "maximum": 701.0,
+          "median": 654.0,
+          "mean": 619.0
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 140714.0,
+          "maximum": 154501.0,
+          "median": 153287.0,
+          "mean": 149500.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 484.271,
+          "maximum": 793.534,
+          "median": 597.973,
+          "mean": 625.2593333333333
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 59.792,
+          "maximum": 112.67,
+          "median": 62.816,
+          "mean": 78.426
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 223.572,
+          "maximum": 700.479,
+          "median": 407.337,
+          "mean": 443.796
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 85.849,
+          "maximum": 285.208,
+          "median": 250.138,
+          "mean": 207.065
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 62.0,
+          "maximum": 85.0,
+          "median": 72.0,
+          "mean": 73.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2190.78,
+          "maximum": 4484.22,
+          "median": 2231.701,
+          "mean": 2968.9003333333335
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3315.78,
+          "maximum": 5411.22,
+          "median": 3356.701,
+          "mean": 4027.9003333333335
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 169.5,
+          "maximum": 615.0,
+          "median": 213.0,
+          "mean": 332.5
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0001,
+          "maximum": 0.0026,
+          "median": 0.0014,
+          "mean": 0.0013666666666666666
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 4332.9423,
+          "maximum": 6346.9631,
+          "median": 4662.5794,
+          "mean": 5114.161599999999
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 340.988,
+          "maximum": 844.304,
+          "median": 343.657,
+          "mean": 509.64966666666663
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 46.0,
+          "maximum": 46.0,
+          "median": 46.0,
+          "mean": 46.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1604306.0,
+          "maximum": 1604626.0,
+          "median": 1604451.0,
+          "mean": 1604461.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 396991.0,
+          "maximum": 397117.0,
+          "median": 397027.0,
+          "mean": 397045.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 168516.0,
+          "maximum": 168588.0,
+          "median": 168579.0,
+          "mean": 168561.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 198545.0,
+          "maximum": 198617.0,
+          "median": 198581.0,
+          "mean": 198581.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 699041.0,
+          "maximum": 699077.0,
+          "median": 699059.0,
+          "mean": 699059.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 8.0,
+          "maximum": 8.0,
+          "median": 8.0,
+          "mean": 8.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 2649.476,
+          "maximum": 4872.936,
+          "median": 2885.588,
+          "mean": 3469.3333333333335
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 645.0,
+          "maximum": 750.0,
+          "median": 747.0,
+          "mean": 714.0
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 147514.0,
+          "maximum": 151572.0,
+          "median": 147727.0,
+          "mean": 148937.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 648.569,
+          "maximum": 1150.567,
+          "median": 761.185,
+          "mean": 853.4403333333333
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 27.306,
+          "maximum": 123.126,
+          "median": 36.615,
+          "mean": 62.349000000000004
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 300.139,
+          "maximum": 941.808,
+          "median": 523.32,
+          "mean": 588.4223333333333
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 158.872,
+          "maximum": 488.334,
+          "median": 357.085,
+          "mean": 334.76366666666667
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/magnetfolie-190-roh.html",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 95.0,
+          "maximum": 98.0,
+          "median": 96.0,
+          "mean": 96.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 668.826,
+          "maximum": 797.922,
+          "median": 674.765,
+          "mean": 713.8376666666667
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 814.765,
+          "maximum": 1326.826,
+          "median": 917.922,
+          "mean": 1019.8376666666667
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 8.0,
+          "maximum": 28.0,
+          "median": 9.0,
+          "mean": 15.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0287,
+          "maximum": 0.0287,
+          "median": 0.0287,
+          "mean": 0.0287
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 1355.8631,
+          "maximum": 1739.0362,
+          "median": 1405.6297,
+          "mean": 1500.1763333333333
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 273.549,
+          "maximum": 556.277,
+          "median": 311.718,
+          "mean": 380.5146666666667
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 41.0,
+          "maximum": 41.0,
+          "median": 41.0,
+          "mean": 41.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1454219.0,
+          "maximum": 1454365.0,
+          "median": 1454301.0,
+          "mean": 1454295.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 510329.0,
+          "maximum": 510383.0,
+          "median": 510338.0,
+          "mean": 510350.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 175034.0,
+          "maximum": 175052.0,
+          "median": 175034.0,
+          "mean": 175040.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 182433.0,
+          "maximum": 182487.0,
+          "median": 182442.0,
+          "mean": 182454.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411757.0,
+          "maximum": 411829.0,
+          "median": 411820.0,
+          "mean": 411802.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 1065.226,
+          "maximum": 1125.985,
+          "median": 1105.586,
+          "mean": 1098.9323333333334
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 134.0,
+          "maximum": 136.0,
+          "median": 134.0,
+          "mean": 134.66666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 154127.0,
+          "maximum": 154144.0,
+          "median": 154127.0,
+          "mean": 154132.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 467.216,
+          "maximum": 849.467,
+          "median": 512.218,
+          "mean": 609.6336666666666
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 50.038,
+          "maximum": 54.863,
+          "median": 54.781,
+          "mean": 53.227333333333334
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 330.833,
+          "maximum": 508.665,
+          "median": 460.912,
+          "mean": 433.47
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 94.857,
+          "maximum": 252.156,
+          "median": 239.847,
+          "mean": 195.62
+        }
+      },
+      "scoreThresholdMet": true
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/whiteboards/",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 98.0,
+          "maximum": 99.0,
+          "median": 99.0,
+          "mean": 98.66666666666667
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 674.709,
+          "maximum": 797.2325,
+          "median": 697.925,
+          "mean": 723.2888333333333
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 832.425,
+          "maximum": 931.7325,
+          "median": 834.709,
+          "mean": 866.2888333333333
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0068,
+          "maximum": 0.0071,
+          "median": 0.0068,
+          "mean": 0.0069
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 987.0879,
+          "maximum": 1191.1649,
+          "median": 1015.8532,
+          "mean": 1064.702
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 268.806,
+          "maximum": 370.22,
+          "median": 303.425,
+          "mean": 314.1503333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 248.0,
+          "maximum": 248.0,
+          "median": 248.0,
+          "mean": 248.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1095406.0,
+          "maximum": 1095554.0,
+          "median": 1095505.0,
+          "mean": 1095488.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 446390.0,
+          "maximum": 446416.0,
+          "median": 446407.0,
+          "mean": 446404.3333333333
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171380.0,
+          "maximum": 171425.0,
+          "median": 171416.0,
+          "mean": 171407.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 48114.0,
+          "maximum": 48123.0,
+          "median": 48114.0,
+          "mean": 48117.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 253673.0,
+          "maximum": 253718.0,
+          "median": 253673.0,
+          "mean": 253688.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 5.0,
+          "maximum": 5.0,
+          "median": 5.0,
+          "mean": 5.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 1099.786,
+          "maximum": 1217.652,
+          "median": 1107.338,
+          "mean": 1141.592
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 120.0,
+          "maximum": 148.0,
+          "median": 146.0,
+          "mean": 138.0
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 145176.0,
+          "maximum": 155305.0,
+          "median": 152237.0,
+          "mean": 150906.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 510.032,
+          "maximum": 660.723,
+          "median": 580.081,
+          "mean": 583.612
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 510.496,
+          "maximum": 794.364,
+          "median": 595.026,
+          "mean": 633.2953333333334
+        }
+      },
+      "scoreThresholdMet": true
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 88.0,
+          "maximum": 97.0,
+          "median": 97.0,
+          "mean": 94.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 687.605,
+          "maximum": 868.727,
+          "median": 707.699,
+          "mean": 754.677
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 907.605,
+          "maximum": 1445.727,
+          "median": 927.699,
+          "mean": 1093.6770000000001
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "median": 0.0,
+          "mean": 2.3333333333333335
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.04,
+          "maximum": 0.0418,
+          "median": 0.0415,
+          "mean": 0.0411
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 1285.4119,
+          "maximum": 2675.5831,
+          "median": 1352.5049,
+          "mean": 1771.1666333333333
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 325.982,
+          "maximum": 1476.854,
+          "median": 345.952,
+          "mean": 716.2626666666667
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 60.0,
+          "maximum": 61.0,
+          "median": 60.0,
+          "mean": 60.333333333333336
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1798933.0,
+          "maximum": 1799122.0,
+          "median": 1798934.0,
+          "mean": 1798996.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 396937.0,
+          "maximum": 397126.0,
+          "median": 396973.0,
+          "mean": 397012.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 168543.0,
+          "maximum": 168561.0,
+          "median": 168552.0,
+          "mean": 168552.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 301500.0,
+          "maximum": 301500.0,
+          "median": 301500.0,
+          "mean": 301500.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 790659.0,
+          "maximum": 790740.0,
+          "median": 790731.0,
+          "mean": 790710.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 9.0,
+          "maximum": 9.0,
+          "median": 9.0,
+          "mean": 9.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 770.601,
+          "maximum": 817.942,
+          "median": 799.893,
+          "mean": 796.1453333333334
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 85.0,
+          "maximum": 129.0,
+          "median": 88.0,
+          "mean": 100.66666666666667
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 148512.0,
+          "maximum": 149749.0,
+          "median": 148520.0,
+          "mean": 148927.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 650.792,
+          "maximum": 1787.87,
+          "median": 816.075,
+          "mean": 1084.9123333333332
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 23.82,
+          "maximum": 43.705,
+          "median": 41.141,
+          "mean": 36.222
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 530.072,
+          "maximum": 601.321,
+          "median": 547.95,
+          "mean": 559.7810000000001
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 112.218,
+          "maximum": 1198.997,
+          "median": 141.087,
+          "mean": 484.1006666666667
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/magnetfolien/",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 62.0,
+          "maximum": 85.0,
+          "median": 67.0,
+          "mean": 71.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2257.92,
+          "maximum": 2432.086,
+          "median": 2410.298,
+          "mean": 2366.768
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3085.298,
+          "maximum": 7307.086,
+          "median": 5561.92,
+          "mean": 5318.101333333333
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 192.0,
+          "maximum": 408.5,
+          "median": 198.0,
+          "mean": 266.1666666666667
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0001,
+          "median": 0.0,
+          "mean": 3.3333333333333335e-05
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 4622.8442,
+          "maximum": 5823.1069,
+          "median": 5039.4588,
+          "mean": 5161.8033
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 460.397,
+          "maximum": 1289.939,
+          "median": 689.467,
+          "mean": 813.2676666666666
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 33.0,
+          "maximum": 33.0,
+          "median": 33.0,
+          "mean": 33.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1419974.0,
+          "maximum": 1420384.0,
+          "median": 1420123.0,
+          "mean": 1420160.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 474595.0,
+          "maximum": 474910.0,
+          "median": 474739.0,
+          "mean": 474748.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171362.0,
+          "maximum": 171434.0,
+          "median": 171371.0,
+          "mean": 171389.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 123674.0,
+          "maximum": 123692.0,
+          "median": 123692.0,
+          "mean": 123686.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478855.0,
+          "maximum": 478891.0,
+          "median": 478882.0,
+          "mean": 478876.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 2344.164,
+          "maximum": 4193.456,
+          "median": 2656.876,
+          "mean": 3064.8320000000003
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 646.0,
+          "maximum": 749.0,
+          "median": 698.0,
+          "mean": 697.6666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 153039.0,
+          "maximum": 155850.0,
+          "median": 154343.0,
+          "mean": 154410.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 753.029,
+          "maximum": 1608.308,
+          "median": 980.958,
+          "mean": 1114.0983333333334
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 61.842,
+          "maximum": 140.887,
+          "median": 70.553,
+          "mean": 91.094
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 521.291,
+          "maximum": 1688.182,
+          "median": 568.968,
+          "mean": 926.147
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 73.857,
+          "maximum": 512.063,
+          "median": 183.726,
+          "mean": 256.5486666666667
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/magnetfolien/",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 98.0,
+          "maximum": 99.0,
+          "median": 99.0,
+          "mean": 98.66666666666667
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 557.4915,
+          "maximum": 621.796,
+          "median": 595.3225,
+          "mean": 591.5366666666666
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 717.4915,
+          "maximum": 781.796,
+          "median": 755.3225,
+          "mean": 751.5366666666666
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 1.5,
+          "median": 0.0,
+          "mean": 0.5
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0021,
+          "maximum": 0.0021,
+          "median": 0.0021,
+          "mean": 0.0021
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 1217.2862,
+          "maximum": 1494.3063,
+          "median": 1259.155,
+          "mean": 1323.5825
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 314.957,
+          "maximum": 347.455,
+          "median": 320.848,
+          "mean": 327.75333333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 31.0,
+          "maximum": 31.0,
+          "median": 31.0,
+          "mean": 31.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1352270.0,
+          "maximum": 1352568.0,
+          "median": 1352486.0,
+          "mean": 1352441.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 474586.0,
+          "maximum": 474829.0,
+          "median": 474613.0,
+          "mean": 474676.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171371.0,
+          "maximum": 171443.0,
+          "median": 171380.0,
+          "mean": 171398.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 123068.0,
+          "maximum": 123113.0,
+          "median": 123068.0,
+          "mean": 123083.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411793.0,
+          "maximum": 411829.0,
+          "median": 411820.0,
+          "mean": 411814.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 590.167,
+          "maximum": 678.186,
+          "median": 649.639,
+          "mean": 639.3306666666667
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 145.0,
+          "maximum": 146.0,
+          "median": 146.0,
+          "mean": 145.66666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 153740.0,
+          "maximum": 153939.0,
+          "median": 153749.0,
+          "mean": 153809.33333333334
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 608.014,
+          "maximum": 894.087,
+          "median": 646.465,
+          "mean": 716.1886666666667
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 61.794,
+          "maximum": 70.53,
+          "median": 63.25,
+          "mean": 65.19133333333333
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 358.453,
+          "maximum": 711.268,
+          "median": 502.386,
+          "mean": 524.0356666666667
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 87.708,
+          "maximum": 244.106,
+          "median": 87.783,
+          "mean": 139.86566666666667
+        }
+      },
+      "scoreThresholdMet": true
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/whiteboards/glassboards/",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 63.0,
+          "maximum": 78.0,
+          "median": 72.0,
+          "mean": 71.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2381.095,
+          "maximum": 2472.459,
+          "median": 2391.399,
+          "mean": 2414.9843333333333
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3384.459,
+          "maximum": 10337.095,
+          "median": 4194.899,
+          "mean": 5972.151
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 95.0,
+          "maximum": 252.5,
+          "median": 166.5,
+          "mean": 171.33333333333334
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0016,
+          "maximum": 0.0023,
+          "median": 0.0016,
+          "mean": 0.0018333333333333333
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 6594.1479,
+          "maximum": 9443.9413,
+          "median": 8833.7729,
+          "mean": 8290.6207
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 272.751,
+          "maximum": 306.009,
+          "median": 276.621,
+          "mean": 285.127
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 361.0,
+          "maximum": 366.0,
+          "median": 364.0,
+          "mean": 363.6666666666667
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 7546511.0,
+          "maximum": 7546611.0,
+          "median": 7546562.0,
+          "mean": 7546561.333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 473169.0,
+          "maximum": 473223.0,
+          "median": 473214.0,
+          "mean": 473202.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171389.0,
+          "maximum": 171416.0,
+          "median": 171407.0,
+          "mean": 171404.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 6004659.0,
+          "maximum": 6004731.0,
+          "median": 6004677.0,
+          "mean": 6004689.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478918.0,
+          "maximum": 478972.0,
+          "median": 478954.0,
+          "mean": 478948.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 5038.184,
+          "maximum": 6233.516,
+          "median": 6029.468,
+          "mean": 5767.056
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 600.0,
+          "maximum": 650.0,
+          "median": 600.0,
+          "mean": 616.6666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 147505.0,
+          "maximum": 147630.0,
+          "median": 147529.0,
+          "mean": 147554.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 538.772,
+          "maximum": 601.252,
+          "median": 578.813,
+          "mean": 572.9456666666666
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 441.775,
+          "maximum": 523.728,
+          "median": 518.727,
+          "mean": 494.7433333333333
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 214.338,
+          "maximum": 992.953,
+          "median": 849.543,
+          "mean": 685.6113333333333
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 35.383,
+          "maximum": 43.435,
+          "median": 36.5,
+          "mean": 38.43933333333334
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/sondermagnete/",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 70.0,
+          "maximum": 87.0,
+          "median": 87.0,
+          "mean": 81.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2240.3305,
+          "maximum": 2361.429,
+          "median": 2269.7505,
+          "mean": 2290.5033333333336
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3215.3305,
+          "maximum": 5582.2505,
+          "median": 3336.429,
+          "mean": 4044.67
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 137.0,
+          "maximum": 208.5,
+          "median": 141.0,
+          "mean": 162.16666666666666
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 3605.3454,
+          "maximum": 4779.9272,
+          "median": 4195.3577,
+          "mean": 4193.543433333333
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 372.117,
+          "maximum": 438.993,
+          "median": 377.125,
+          "mean": 396.0783333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 37.0,
+          "maximum": 38.0,
+          "median": 37.0,
+          "mean": 37.333333333333336
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1461344.0,
+          "maximum": 1461497.0,
+          "median": 1461470.0,
+          "mean": 1461437.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 474568.0,
+          "maximum": 474694.0,
+          "median": 474685.0,
+          "mean": 474649.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171416.0,
+          "maximum": 171443.0,
+          "median": 171425.0,
+          "mean": 171428.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 165129.0,
+          "maximum": 165147.0,
+          "median": 165138.0,
+          "mean": 165138.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478837.0,
+          "maximum": 478927.0,
+          "median": 478864.0,
+          "mean": 478876.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 2230.648,
+          "maximum": 2796.98,
+          "median": 2400.724,
+          "mean": 2476.1173333333336
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 679.0,
+          "maximum": 748.0,
+          "median": 738.0,
+          "mean": 721.6666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 150989.0,
+          "maximum": 156381.0,
+          "median": 153559.0,
+          "mean": 153643.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 753.646,
+          "maximum": 879.691,
+          "median": 798.192,
+          "mean": 810.5096666666667
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 42.789,
+          "maximum": 113.919,
+          "median": 46.284,
+          "mean": 67.664
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 715.94,
+          "maximum": 1060.873,
+          "median": 759.345,
+          "mean": 845.3860000000001
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 24.751,
+          "maximum": 190.586,
+          "median": 68.826,
+          "mean": 94.721
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/whiteboards/glassboards/",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 90.0,
+          "maximum": 93.0,
+          "median": 93.0,
+          "mean": 92.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 700.562,
+          "maximum": 899.724,
+          "median": 866.168,
+          "mean": 822.1513333333334
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 947.062,
+          "maximum": 1093.224,
+          "median": 1067.168,
+          "mean": 1035.818
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "median": 0.0,
+          "mean": 1.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0023,
+          "maximum": 0.0023,
+          "median": 0.0023,
+          "mean": 0.0023
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 2159.2555,
+          "maximum": 3135.3998,
+          "median": 2391.3202,
+          "mean": 2561.9918333333335
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 263.807,
+          "maximum": 903.924,
+          "median": 302.361,
+          "mean": 490.03066666666666
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 366.0,
+          "maximum": 367.0,
+          "median": 367.0,
+          "mean": 366.6666666666667
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 7574527.0,
+          "maximum": 7574985.0,
+          "median": 7574576.0,
+          "mean": 7574696.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 473161.0,
+          "maximum": 473223.0,
+          "median": 473215.0,
+          "mean": 473199.6666666667
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171344.0,
+          "maximum": 171443.0,
+          "median": 171380.0,
+          "mean": 171389.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 6099764.0,
+          "maximum": 6100151.0,
+          "median": 6100070.0,
+          "mean": 6099995.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411838.0,
+          "maximum": 411883.0,
+          "median": 411883.0,
+          "mean": 411868.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 1284.4,
+          "maximum": 1404.733,
+          "median": 1315.469,
+          "mean": 1334.8673333333334
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 120.0,
+          "maximum": 120.0,
+          "median": 120.0,
+          "mean": 120.0
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 148144.0,
+          "maximum": 148210.0,
+          "median": 148177.0,
+          "mean": 148177.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 458.622,
+          "maximum": 1099.089,
+          "median": 502.038,
+          "mean": 686.583
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 415.113,
+          "maximum": 793.782,
+          "median": 469.996,
+          "mean": 559.6303333333333
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 218.563,
+          "maximum": 686.313,
+          "median": 669.348,
+          "mean": 524.7413333333333
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 40.913,
+          "maximum": 56.716,
+          "median": 43.106,
+          "mean": 46.91166666666667
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/sondermagnete/",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 97.0,
+          "maximum": 98.0,
+          "median": 97.0,
+          "mean": 97.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 650.419,
+          "maximum": 773.003,
+          "median": 748.5805,
+          "mean": 724.0008333333334
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 830.419,
+          "maximum": 953.003,
+          "median": 928.5805,
+          "mean": 904.0008333333334
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0043,
+          "maximum": 0.0044,
+          "median": 0.0043,
+          "mean": 0.004333333333333333
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 1405.8151,
+          "maximum": 1445.3799,
+          "median": 1406.9716,
+          "mean": 1419.3888666666667
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 350.773,
+          "maximum": 509.929,
+          "median": 441.217,
+          "mean": 433.973
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 37.0,
+          "maximum": 38.0,
+          "median": 37.0,
+          "mean": 37.333333333333336
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1485117.0,
+          "maximum": 1485292.0,
+          "median": 1485242.0,
+          "mean": 1485217.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 474577.0,
+          "maximum": 474784.0,
+          "median": 474694.0,
+          "mean": 474685.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171407.0,
+          "maximum": 171443.0,
+          "median": 171425.0,
+          "mean": 171425.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 255873.0,
+          "maximum": 255909.0,
+          "median": 255909.0,
+          "mean": 255897.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411856.0,
+          "maximum": 411883.0,
+          "median": 411865.0,
+          "mean": 411868.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 587.587,
+          "maximum": 675.991,
+          "median": 614.85,
+          "mean": 626.1426666666666
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 138.0,
+          "maximum": 140.0,
+          "median": 138.0,
+          "mean": 138.66666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 152909.0,
+          "maximum": 154128.0,
+          "median": 153054.0,
+          "mean": 153363.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 717.94,
+          "maximum": 1090.328,
+          "median": 812.417,
+          "mean": 873.5616666666667
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 39.236,
+          "maximum": 42.515,
+          "median": 41.247,
+          "mean": 40.99933333333333
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 481.224,
+          "maximum": 756.346,
+          "median": 755.312,
+          "mean": 664.294
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 66.726,
+          "maximum": 438.696,
+          "median": 79.877,
+          "mean": 195.09966666666668
+        }
+      },
+      "scoreThresholdMet": true
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/ampeln.html",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 66.0,
+          "maximum": 81.0,
+          "median": 79.0,
+          "mean": 75.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2242.468,
+          "maximum": 2282.9075,
+          "median": 2243.256,
+          "mean": 2256.2104999999997
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3067.468,
+          "maximum": 3332.9075,
+          "median": 3068.256,
+          "mean": 3156.2104999999997
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 352.5,
+          "maximum": 893.0,
+          "median": 404.0,
+          "mean": 549.8333333333334
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0148,
+          "maximum": 0.0148,
+          "median": 0.0148,
+          "mean": 0.0148
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 4338.7251,
+          "maximum": 4798.537,
+          "median": 4359.8597,
+          "mean": 4499.0406
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 320.025,
+          "maximum": 341.676,
+          "median": 323.833,
+          "mean": 328.5113333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 38.0,
+          "maximum": 38.0,
+          "median": 38.0,
+          "mean": 38.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1498846.0,
+          "maximum": 1560971.0,
+          "median": 1560620.0,
+          "mean": 1540145.6666666667
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 510122.0,
+          "maximum": 510545.0,
+          "median": 510167.0,
+          "mean": 510278.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 175016.0,
+          "maximum": 175070.0,
+          "median": 175034.0,
+          "mean": 175040.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 159999.0,
+          "maximum": 221805.0,
+          "median": 221787.0,
+          "mean": 201197.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478801.0,
+          "maximum": 478855.0,
+          "median": 478810.0,
+          "mean": 478822.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 3800.88,
+          "maximum": 6441.188,
+          "median": 3842.052,
+          "mean": 4694.706666666667
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 588.0,
+          "maximum": 748.0,
+          "median": 604.0,
+          "mean": 646.6666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 141562.0,
+          "maximum": 153280.0,
+          "median": 153264.0,
+          "mean": 149368.66666666666
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 639.127,
+          "maximum": 895.273,
+          "median": 669.018,
+          "mean": 734.4726666666667
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 76.927,
+          "maximum": 151.882,
+          "median": 77.663,
+          "mean": 102.15733333333334
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 441.197,
+          "maximum": 653.691,
+          "median": 550.443,
+          "mean": 548.4436666666667
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 121.295,
+          "maximum": 265.766,
+          "median": 218.343,
+          "mean": 201.80133333333333
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/ampeln.html",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 86.0,
+          "maximum": 97.0,
+          "median": 96.0,
+          "mean": 93.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 586.69,
+          "maximum": 1425.0405,
+          "median": 812.9065,
+          "mean": 941.5456666666668
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 766.69,
+          "maximum": 1585.0405,
+          "median": 972.9065,
+          "mean": 1108.2123333333334
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 3.5,
+          "maximum": 32.0,
+          "median": 8.0,
+          "mean": 14.5
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0182,
+          "maximum": 0.0212,
+          "median": 0.02,
+          "mean": 0.0198
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 1584.4261,
+          "maximum": 2203.1171,
+          "median": 1602.1175,
+          "mean": 1796.5535666666667
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 323.66,
+          "maximum": 714.93,
+          "median": 353.346,
+          "mean": 463.97866666666664
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 36.0,
+          "maximum": 37.0,
+          "median": 36.0,
+          "mean": 36.333333333333336
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1492979.0,
+          "maximum": 1493402.0,
+          "median": 1493321.0,
+          "mean": 1493234.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 510158.0,
+          "maximum": 510464.0,
+          "median": 510365.0,
+          "mean": 510329.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 175025.0,
+          "maximum": 175061.0,
+          "median": 175052.0,
+          "mean": 175046.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 221208.0,
+          "maximum": 221226.0,
+          "median": 221217.0,
+          "mean": 221217.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411775.0,
+          "maximum": 411856.0,
+          "median": 411838.0,
+          "mean": 411823.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 977.55,
+          "maximum": 1074.846,
+          "median": 989.496,
+          "mean": 1013.9639999999999
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 134.0,
+          "maximum": 160.0,
+          "median": 139.0,
+          "mean": 144.33333333333334
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 152666.0,
+          "maximum": 154153.0,
+          "median": 154119.0,
+          "mean": 153646.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 661.493,
+          "maximum": 1036.299,
+          "median": 837.85,
+          "mean": 845.214
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 65.84,
+          "maximum": 76.539,
+          "median": 66.156,
+          "mean": 69.51166666666667
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 550.993,
+          "maximum": 885.913,
+          "median": 577.886,
+          "mean": 671.5973333333334
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 123.349,
+          "maximum": 177.922,
+          "median": 128.108,
+          "mean": 143.12633333333332
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/unternehmen",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 84.0,
+          "maximum": 86.0,
+          "median": 85.0,
+          "mean": 85.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2207.935,
+          "maximum": 2254.5385,
+          "median": 2251.7895,
+          "mean": 2238.087666666667
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 3107.935,
+          "maximum": 3154.5385,
+          "median": 3151.7895,
+          "mean": 3138.087666666667
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 239.0,
+          "maximum": 294.5,
+          "median": 246.5,
+          "mean": 260.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 3267.339,
+          "maximum": 3576.6613,
+          "median": 3396.7609,
+          "mean": 3413.587066666667
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 329.17,
+          "maximum": 378.759,
+          "median": 333.204,
+          "mean": 347.0443333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 43.0,
+          "maximum": 43.0,
+          "median": 43.0,
+          "mean": 43.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 2400705.0,
+          "maximum": 2400760.0,
+          "median": 2400728.0,
+          "mean": 2400731.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 395698.0,
+          "maximum": 395770.0,
+          "median": 395707.0,
+          "mean": 395725.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171407.0,
+          "maximum": 171434.0,
+          "median": 171416.0,
+          "mean": 171419.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 1179075.0,
+          "maximum": 1179111.0,
+          "median": 1179093.0,
+          "mean": 1179093.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 482279.0,
+          "maximum": 482324.0,
+          "median": 482288.0,
+          "mean": 482297.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 8.0,
+          "maximum": 8.0,
+          "median": 8.0,
+          "mean": 8.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 3121.792,
+          "maximum": 3962.108,
+          "median": 3265.364,
+          "mean": 3449.7546666666667
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 518.0,
+          "maximum": 748.0,
+          "median": 688.0,
+          "mean": 651.3333333333334
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 102066.0,
+          "maximum": 153645.0,
+          "median": 153604.0,
+          "mean": 136438.33333333334
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 655.369,
+          "maximum": 814.374,
+          "median": 725.467,
+          "mean": 731.7366666666667
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 682.722,
+          "maximum": 749.952,
+          "median": 735.807,
+          "mean": 722.827
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/unternehmen",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 85.0,
+          "maximum": 90.0,
+          "median": 89.0,
+          "mean": 88.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 629.069,
+          "maximum": 949.808,
+          "median": 672.046,
+          "mean": 750.3076666666667
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 1929.069,
+          "maximum": 2069.808,
+          "median": 1992.046,
+          "mean": 1996.9743333333333
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 24.0,
+          "median": 0.0,
+          "mean": 8.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0028,
+          "maximum": 0.0028,
+          "median": 0.0028,
+          "mean": 0.0028
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 1248.2863,
+          "maximum": 1946.9809,
+          "median": 1385.4251,
+          "mean": 1526.8974333333333
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 333.149,
+          "maximum": 435.789,
+          "median": 357.02,
+          "mean": 375.3193333333333
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 41.0,
+          "maximum": 42.0,
+          "median": 41.0,
+          "mean": 41.333333333333336
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 2333100.0,
+          "maximum": 2333277.0,
+          "median": 2333217.0,
+          "mean": 2333198.0
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 395761.0,
+          "maximum": 395806.0,
+          "median": 395770.0,
+          "mean": 395779.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171362.0,
+          "maximum": 171389.0,
+          "median": 171380.0,
+          "mean": 171377.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 1178451.0,
+          "maximum": 1178568.0,
+          "median": 1178505.0,
+          "mean": 1178508.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 415298.0,
+          "maximum": 415361.0,
+          "median": 415325.0,
+          "mean": 415328.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 816.164,
+          "maximum": 960.304,
+          "median": 886.35,
+          "mean": 887.606
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 133.0,
+          "maximum": 137.0,
+          "median": 133.0,
+          "mean": 134.33333333333334
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 154356.0,
+          "maximum": 154383.0,
+          "median": 154374.0,
+          "mean": 154371.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 645.019,
+          "maximum": 756.385,
+          "median": 678.115,
+          "mean": 693.173
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 659.212,
+          "maximum": 1453.539,
+          "median": 871.683,
+          "mean": 994.8113333333333
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 365.694,
+          "maximum": 548.305,
+          "median": 372.633,
+          "mean": 428.8773333333333
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 123.262,
+          "maximum": 252.841,
+          "median": 156.109,
+          "mean": 177.404
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/anwendungsbeispiele",
+        "mobile",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 62.0,
+          "maximum": 76.0,
+          "median": 64.0,
+          "mean": 67.33333333333333
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 2242.7515,
+          "maximum": 2508.1685,
+          "median": 2407.4175,
+          "mean": 2386.1125
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 5114.2515,
+          "maximum": 7308.1685,
+          "median": 5182.4175,
+          "mean": 5868.279166666666
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 158.0,
+          "maximum": 487.0,
+          "median": 257.0,
+          "mean": 300.6666666666667
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0724,
+          "median": 0.0706,
+          "mean": 0.04766666666666667
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 3086.1793,
+          "maximum": 4396.6742,
+          "median": 4303.1549,
+          "mean": 3928.6694666666667
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 325.128,
+          "maximum": 507.309,
+          "median": 384.668,
+          "mean": 405.70166666666665
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 33.0,
+          "maximum": 33.0,
+          "median": 33.0,
+          "mean": 33.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1363284.0,
+          "maximum": 1363652.0,
+          "median": 1363586.0,
+          "mean": 1363507.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 395644.0,
+          "maximum": 395842.0,
+          "median": 395689.0,
+          "mean": 395725.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171362.0,
+          "maximum": 171443.0,
+          "median": 171380.0,
+          "mean": 171395.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 153139.0,
+          "maximum": 153193.0,
+          "median": 153184.0,
+          "mean": 153172.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 478783.0,
+          "maximum": 478936.0,
+          "median": 478900.0,
+          "mean": 478873.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 7.0,
+          "maximum": 7.0,
+          "median": 7.0,
+          "mean": 7.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 2435.532,
+          "maximum": 3463.476,
+          "median": 3356.584,
+          "mean": 3085.1973333333335
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 420.0,
+          "maximum": 677.0,
+          "median": 676.0,
+          "mean": 591.0
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 154475.0,
+          "maximum": 156825.0,
+          "median": 154492.0,
+          "mean": 155264.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 587.196,
+          "maximum": 821.269,
+          "median": 619.837,
+          "mean": 676.1006666666667
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 386.255,
+          "maximum": 1134.811,
+          "median": 729.649,
+          "mean": 750.2383333333333
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 191.763,
+          "maximum": 738.158,
+          "median": 537.642,
+          "mean": 489.1876666666667
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 41.598,
+          "maximum": 72.348,
+          "median": 57.56,
+          "mean": 57.16866666666667
+        }
+      },
+      "scoreThresholdMet": false
+    },
+    {
+      "group": [
+        "B0",
+        "a5d40147b9f019a44a29ccdc7bd768c4fa3c1d8a",
+        "/anwendungsbeispiele",
+        "desktop",
+        "12.8.2",
+        "Chrome/158.0.8127.88",
+        "warmup-fpc-unknown"
+      ],
+      "n": 3,
+      "metrics": {
+        "score": {
+          "n": 3,
+          "minimum": 96.0,
+          "maximum": 98.0,
+          "median": 96.0,
+          "mean": 96.66666666666667
+        },
+        "fcp_ms": {
+          "n": 3,
+          "minimum": 607.5215,
+          "maximum": 639.103,
+          "median": 614.615,
+          "mean": 620.4131666666666
+        },
+        "lcp_ms": {
+          "n": 3,
+          "minimum": 1113.115,
+          "maximum": 1351.0215,
+          "median": 1262.103,
+          "mean": 1242.0798333333335
+        },
+        "tbt_ms": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "cls": {
+          "n": 3,
+          "minimum": 0.0091,
+          "maximum": 0.0419,
+          "median": 0.01,
+          "mean": 0.020333333333333335
+        },
+        "speed_index_ms": {
+          "n": 3,
+          "minimum": 943.7577,
+          "maximum": 1168.1708,
+          "median": 1144.773,
+          "mean": 1085.5671666666667
+        },
+        "ttfb_ms": {
+          "n": 3,
+          "minimum": 263.29,
+          "maximum": 457.308,
+          "median": 294.371,
+          "mean": 338.323
+        },
+        "requests": {
+          "n": 3,
+          "minimum": 31.0,
+          "maximum": 31.0,
+          "median": 31.0,
+          "mean": 31.0
+        },
+        "transfer_bytes": {
+          "n": 3,
+          "minimum": 1295823.0,
+          "maximum": 1295842.0,
+          "median": 1295832.0,
+          "mean": 1295832.3333333333
+        },
+        "js_bytes": {
+          "n": 3,
+          "minimum": 395635.0,
+          "maximum": 395716.0,
+          "median": 395698.0,
+          "mean": 395683.0
+        },
+        "css_bytes": {
+          "n": 3,
+          "minimum": 171380.0,
+          "maximum": 171416.0,
+          "median": 171389.0,
+          "mean": 171395.0
+        },
+        "image_bytes": {
+          "n": 3,
+          "minimum": 152551.0,
+          "maximum": 152587.0,
+          "median": 152587.0,
+          "mean": 152575.0
+        },
+        "font_bytes": {
+          "n": 3,
+          "minimum": 411784.0,
+          "maximum": 411829.0,
+          "median": 411820.0,
+          "mean": 411811.0
+        },
+        "font_count": {
+          "n": 3,
+          "minimum": 6.0,
+          "maximum": 6.0,
+          "median": 6.0,
+          "mean": 6.0
+        },
+        "main_thread_ms": {
+          "n": 3,
+          "minimum": 567.434,
+          "maximum": 755.468,
+          "median": 647.03,
+          "mean": 656.644
+        },
+        "blocking_count": {
+          "n": 3,
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "median": 1.0,
+          "mean": 1.0
+        },
+        "blocking_ms": {
+          "n": 3,
+          "minimum": 140.0,
+          "maximum": 143.0,
+          "median": 142.0,
+          "mean": 141.66666666666666
+        },
+        "unused_js_bytes": {
+          "n": 3,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "unused_css_bytes": {
+          "n": 3,
+          "minimum": 138974.0,
+          "maximum": 155236.0,
+          "median": 155211.0,
+          "mean": 149807.0
+        },
+        "lcp_ttfb_ms": {
+          "n": 3,
+          "minimum": 463.327,
+          "maximum": 656.751,
+          "median": 493.41,
+          "mean": 537.8293333333334
+        },
+        "lcp_delay_ms": {
+          "n": 3,
+          "minimum": 433.028,
+          "maximum": 579.959,
+          "median": 470.493,
+          "mean": 494.49333333333334
+        },
+        "lcp_load_ms": {
+          "n": 3,
+          "minimum": 183.571,
+          "maximum": 291.491,
+          "median": 196.701,
+          "mean": 223.921
+        },
+        "lcp_render_ms": {
+          "n": 3,
+          "minimum": 76.811,
+          "maximum": 102.189,
+          "median": 101.69,
+          "mean": 93.56333333333333
+        }
+      },
+      "scoreThresholdMet": true
+    }
+  ]
 }

@@ -1,14 +1,14 @@
 # Arbeitsstand und Aufwand
 
-Bestandsaufnahme am 15.12.2026 laut GitHub von 14:54:18 bis 14:55:09 UTC, 51 Sekunden Joblaufzeit inklusive CLI-Vorbereitung. Keine gültige Lighthouse-Messzeit. Menschliche Arbeitszeit ist daraus nicht ableitbar.
+Bestandsaufnahme am 15.12.2026 laut GitHub von 14:54:18 bis 14:55:09 UTC, 51 Sekunden Joblaufzeit inklusive CLI-Vorbereitung. Lighthouse B0 lief am selben Tag von ca. 15:03 bis 15:12 UTC einschließlich paralleler Jobs. Menschliche Arbeitszeit ist daraus nicht ableitbar.
 
 Vorläufiger Planungskorridor in Personenstunden für eine erste vollständige Runde mit acht Seitentypen und einer begrenzten Zahl isolierter Eingriffe. Die messwertbasierte Gesamtschätzung folgt nach B0. Weitere Iterationen und Wartezeiten sind offen.
 
 |Phase|Stunden|Stand|
 |---|---:|---|
-|Ausgangsanalyse|5–9|Inventar vorhanden, HTTP-Zugang offen|
+|Ausgangsanalyse|5–9|Inventar und 60 Messungen vorhanden|
 |Technische Ursachenanalyse|6–12|Quellcodeprüfung begonnen|
-|Kurzfristige Optimierungen|3–6|gesperrt bis B0|
+|Kurzfristige Optimierungen|3–6|Ursachenprüfung läuft|
 |JavaScript|8–20|offen|
 |CSS|6–14|offen|
 |Server und Magento|6–18|offen|

@@ -1,6 +1,6 @@
 # Funktionstests
 
-Der Dateivergleich der Startseite ist bestanden. Der HTTP-Abruf erreicht nur den Verzeichnisschutz. Sämtliche nachstehenden Browserprüfungen stehen aus. Jeweils DE und EN, mobil und Desktop vor und nach Eingriffen vergleichen.
+Der Dateivergleich der Startseite ist bestanden. Anonym HTTP 401, authentifiziert HTTP 200. Der Testbalken fehlt im Startseiten-HTML. Variantenkonfiguration auf Ampeln bestätigt. [Seitentypen](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49570405932) und [Navigation](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49571944843) wurden lesend geprüft. Sämtliche nachstehenden Browserprüfungen stehen aus. Jeweils DE und EN, mobil und Desktop vor und nach Eingriffen vergleichen.
 
 |Bereich|Prüfkriterium|
 |---|---|

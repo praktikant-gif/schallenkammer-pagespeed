@@ -11,3 +11,10 @@ Die Prioritäten beziehen sich auf die Untersuchung. Der Nutzen ist eine Hypothe
 |Strukturell P5|FPC-Misses, Plugin-Ketten, Such- und Datenbankzeiten abgrenzen|Weniger TTFB bei nachgewiesenem Serverengpass|hoch / hoch|Vergleichbarer Cachezustand und isolierte Diagnose. Keine globalen Eingriffe ohne gesicherten Rückweg|
 
 Bei dominanter Serverzeit P5 vorziehen. Pro Iteration nur eine Ursache ändern. Neben der Zielseite eine unveränderte Kontrollseite messen. Bei Defekt sofort zurücksetzen. Einsparungen innerhalb der Ausgangsstreuung bleiben unbewertet.
+
+## Reihenfolge nach B0
+
+1. Anwendungsbeispiele und Magnetfolien zuerst auf verspätete LCP-Erkennung, Bildpriorität und Serverzeit untersuchen. Mobile LCP-Mediane 5,18 und 5,56 Sekunden. Die hohe Streuung verlangt Kontrollläufe vor einem Eingriff.
+2. Glassboards mit über 6 MB Bilddaten in einem Desktop-Lauf auf unterhalb des Sichtbereichs sofort geladene Bilder prüfen. Nur bestätigte Nicht-LCP-Bilder für Lazy Loading auswählen. Galerie und Scrollverhalten kontrollieren.
+3. Magnetfolie 190 und Ampeln mit 435 bzw. 404 ms mobiler medianer TBT auf lange Tasks bei Galerie und Variantenauswahl prüfen. Keine Verzögerung von Preisen oder Varianten ohne Funktionstests.
+4. Unternehmen erreicht auch am Desktop nur 89 im Median. Zuerst Bildentdeckung und Rendering messen. Globale CSS- oder JS-Eingriffe erst nach diesen isolierten Prüfungen.

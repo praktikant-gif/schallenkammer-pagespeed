@@ -1,7 +1,7 @@
 # SCHALLENKAMMER® | PageSpeed-Projektbericht
 
 ## 1. Management-Zusammenfassung
-Die Originalvorlage ist auf dem Testserver bestätigt. Der HTTP-Verzeichnisschutz verhindert derzeit einen gültigen öffentlichen Leistungstest. Bis zur authentifizierten Messung bleibt der Shop unverändert.
+Die Originalvorlage ist auf dem Testserver bestätigt. Die authentifizierte Labormessung ist in BASELINE.md dokumentiert. Das mobile Ziel ist offen.
 
 ## 2. Projektziel
 Pro Seitentyp über 91 Punkte auf Mobilgeräten und Desktop in allen Wiederholungen, ohne Nachteile für Design, Funktion, Bedienbarkeit oder SEO.
@@ -10,7 +10,7 @@ Pro Seitentyp über 91 Punkte auf Mobilgeräten und Desktop in allen Wiederholun
 [Systemstand, Rückkehrpunkt und Zugriff](BASELINE.md) · [Zeit und Fortschritt](PROGRESS.md)
 
 ## 4. Ausgangsmessungen
-[Messplan und Status](measurements/baseline.json) · [Einzelwerte](measurements/results.csv). Keine gültigen Performance-Läufe. Fehlende Werte sind keine Nullwerte.
+[Messplan und Status](measurements/baseline.json) · [Einzelwerte](measurements/results.csv). Lighthouse 12.8.2 mit HTTP-Authentifizierung. Fehlende Werte sind keine Nullwerte.
 
 ## 5. Identifizierte Performance-Probleme
 [Codebefunde](BASELINE.md#prüfhinweise) zeigen mögliche Ursachen. Die tatsächliche Laufzeitwirkung ist offen.
@@ -31,13 +31,13 @@ Keine Bewertung ohne vollständigen Vorher-Nachher-Vergleich.
 Der frühere Testbalken wurde vor Projektbeginn entfernt. Er war ein Übertragungstest und zählt nicht als Optimierung.
 
 ## 11. Technische Schwierigkeiten und Ursachen
-HTTP 401 vor Magento. Die SSH- und API-Zugänge ersetzen den HTTP-Login nicht. Der Zugangsschutz bleibt aktiv.
+HTTP 401 ohne Anmeldung ist beabsichtigt. Der Messbrowser meldet sich temporär an. Der Zugangsschutz bleibt aktiv.
 
 ## 12. Vorher-Nachher-Vergleiche
 Je URL und Profil absolute Differenz und relative Änderung der Mediane ausweisen. Bei einem Ausgangswert von null entfällt die relative Änderung. Zusätzlich Streuung und Einzelwerte vergleichen.
 
 ## 13. Entwicklung der Performance-Werte
-Noch keine Zeitreihe. [Änderungsprotokoll](CHANGELOG.md)
+B0 ist der erste Messpunkt. [Änderungsprotokoll](CHANGELOG.md)
 
 ## 14. Funktionstestergebnisse
 [Testmatrix](FUNCTIONAL-TESTS.md)
@@ -46,7 +46,7 @@ Noch keine Zeitreihe. [Änderungsprotokoll](CHANGELOG.md)
 [Aufwand nach Phase](PROGRESS.md)
 
 ## 16. Noch offene Maßnahmen
-HTTP-Zugang, Sichtprüfung, URL-Bestätigung, Messungen, Ursachenanalyse und zunächst eine isolierte Änderung.
+Erweiterte Sichtprüfung, Ursachenanalyse und zunächst eine isolierte Änderung.
 
 ## 17. Risiken und technische Einschränkungen
 Abweichende Cache-Treffer, wechselnde Runner und gesperrte Fremdressourcen können Messwerte verzerren. Messungen mit unterschiedlichen Bedingungen getrennt halten.
