@@ -22,6 +22,11 @@ for(let i=0;i<2;i++) {
    return req.continue({headers:{...req.headers(),authorization}});
   });
   await page.setViewport({width:i?1350:412,height:i?850:823,isMobile:!i,deviceScaleFactor:i?1:1.75});
+  const client=await page.createCDPSession();
+  if(!i && path.endsWith('.html')){
+    await client.send('Emulation.setCPUThrottlingRate',{rate:4});
+    await client.send('Profiler.enable');await client.send('Profiler.start');
+  }
   await page.evaluateOnNewDocument(()=>{
    window.long=[];window.lcp=[];
    new PerformanceObserver(l=>l.getEntries().forEach(x=>long.push(Math.round(x.duration)))).observe({type:'longtask',buffered:true});
@@ -30,6 +35,16 @@ for(let i=0;i<2;i++) {
   const errors=[];page.on('pageerror',()=>errors.push(1));
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
   await new Promise(r=>setTimeout(r,6500));
+  if(!i && path.endsWith('.html')){
+    const {profile:cpu}=await client.send('Profiler.stop');
+    const counts={};
+    for(const n of cpu.nodes){
+      const f=n.callFrame.functionName;
+      if(/^[a-zA-Z_$][a-zA-Z_$0-9.]{2,44}$/.test(f))counts[f]=(counts[f]||0)+(n.hitCount||0);
+    }
+    console.log('::notice::cpu '+JSON.stringify([path,Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,14)]));
+    await client.send('Emulation.setCPUThrottlingRate',{rate:1});
+  }
   const assets=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin+'/media/')).sort((a,b)=>b.encodedBodySize-a.encodedBodySize).slice(0,7).map(x=>[new URL(x.name).pathname.slice(-115),Math.round(x.encodedBodySize/1024),Math.round(x.startTime)]));
   console.log('::notice::assets '+JSON.stringify([path,profile,assets]));
   // Page-specific checks
@@ -56,20 +71,26 @@ for(let i=0;i<2;i++) {
   }
   if(path.endsWith('.html')){
     const inspect=()=>page.evaluate(()=>({
-     price:!!document.querySelector('[data-price-type=finalPrice]'),
-     selected:document.querySelectorAll('select.super-attribute-select:enabled').length,
-     cart:!!document.querySelector('#product-addtocart-button:enabled'),
-     tier:document.querySelectorAll('.prices-tier,.tier-prices,.price-tier_price').length,
-     gallery:document.querySelectorAll('.fotorama__stage__frame').length,
-     variant:!!document.querySelector('input[name=selected_configurable_option]')?.value}));
+      choices:[...document.querySelectorAll('.swatch-attribute')].map(e=>[e.querySelectorAll('.swatch-option').length,!!e.querySelector('.selected')]),
+      inputs:[...document.querySelectorAll('.super-attribute-select')].map(e=>[e.tagName,e.disabled,!!e.value]),
+      qty:!!document.querySelector('input[name=qty]'),
+      prices:document.querySelectorAll('.price-box,[data-price-amount],.price,.prices-tier').length,
+      eur:document.querySelector('.product-info-main')?.innerText.includes('€'),
+      cart:!!document.querySelector('#product-addtocart-button:enabled')
+    }));
     const before=await inspect();
-    for(const select of await page.$$('select.super-attribute-select')){
-      const value=await select.evaluate(e=>[...e.options].find(o=>o.value&&!o.disabled)?.value);
-      if(value)await select.select(value);
-      await new Promise(r=>setTimeout(r,350));
+    for(const attr of await page.$$('.swatch-attribute')){
+      const option=await attr.$('.swatch-option:not(.disabled):not(.selected)');
+      if(option) await option.evaluate(el=>el.click());
+      const select=await attr.$('select');
+      if(select){
+        const value=await select.evaluate(e=>[...e.options].find(o=>o.value&&!o.disabled)?.value);
+        if(value)await select.select(value);
+      }
+      await new Promise(r=>setTimeout(r,500));
     }
-    await new Promise(r=>setTimeout(r,1200));
-    console.log('::notice::variant '+JSON.stringify([path,profile,before,await inspect(),errors.length]));
+    await new Promise(r=>setTimeout(r,1700));
+    console.log('::notice::interaction '+JSON.stringify([path,profile,before,await inspect(),errors.length]));
   }
  }finally{await browser.close()}
 }
