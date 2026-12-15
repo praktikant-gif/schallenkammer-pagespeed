@@ -289,3 +289,65 @@ nur während des freigegebenen Schritts in einem privaten temporären
 Verzeichnis bereitstellen und danach entfernen. Vorher den verifizierten
 Server-Hostschlüssel, die Beschränkung auf den vorgesehenen SSH-Benutzer
 und die Zulässigkeit von rsync prüfen. Bestehende Zwangsbefehle beibehalten.
+
+### Passphrasegeschütztes codex_pagespeed in GitHub Actions
+
+Der frühere dateibasierte Test preflight.sh --prepare erwartet einen ohne
+Passphrase lesbaren Schlüssel. Für codex_pagespeed den Schutz beibehalten.
+agent-check.sh prüft separat die Entsperrung mit OpenSSH. Er wird von keinem
+Workflow aufgerufen. Er akzeptiert keine Folgekommandos und beendet den Agenten
+beim Verlassen des Schritts. Keine SSH-Verbindung oder Übertragung.
+
+**Vor dem Hinterlegen der beiden neuen Secrets** muss der Betreiber anhand der
+Mittwald-Benutzerzuordnung und Rechte oder einer Bestätigung durch Mittwald
+feststellen, dass ssh-uj28et@a-w11wuc ausschließlich den freigegebenen
+Testzugriff in p-btsd26 hat. Den Schlüssel-Fingerabdruck diesem Zugang zuordnen,
+weitere Berechtigungen desselben Schlüssels ausschließen und die wirksame
+Schreibgrenze des SSH-Zugangs prüfen. Ein Startverzeichnis oder ein erfolgreicher
+Login belegt keine Zugriffsbeschränkung. Keine fremden Verzeichnisse testen.
+Bei unklarer Isolation, unzulässigem rsync oder Konflikt mit einer bestehenden
+Befehlssperre keine Bereitstellung. Kein Wechsel auf einen weiter berechtigten
+Benutzer. MITTWALD_KNOWN_HOSTS muss unabhängig bestätigte Hostschlüssel für
+ssh.isenstedt.project.host enthalten.
+
+Ausschließlich im geschützten Environment pagespeed-staging für pagespeed-deploy
+MITTWALD_SSH_PRIVATE_KEY (vollständige verschlüsselte OpenSSH-Datei, mehrzeilig)
+und MITTWALD_SSH_PASSPHRASE (Passphrase unverändert) getrennt hinterlegen.
+Nur zusammen für den geprüften Schritt auf einem frischen GitHub-hosted
+Ubuntu-Runner zulassen. Wer einen solchen Schritt ändern darf, könnte beide
+Geheimnisse verwenden. Deshalb Freigabe und Kontrolle des Workflow-Codes
+vorher sicherstellen. Keine PR-Ausführung, fremden Actions, Shop-Skripte,
+Debug-Ausgaben, Artefakte oder Caches mit Secrets. Der reine Agententest
+benötigt nur diese beiden Secrets und MITTWALD_KNOWN_HOSTS. MITTWALD_API_TOKEN
+erst bei den offiziellen mw-Befehlen verwenden.
+
+Nach gesonderter Freigabe den geprüften Skriptstand aus setup/cloud-cli per
+vollständiger Commit-ID referenzieren. Job an pagespeed-staging binden.
+RUNNER_ENVIRONMENT aus runner.environment setzen. GITHUB_REPOSITORY,
+GITHUB_REF und GITHUB_EVENT_NAME kommen vom Runner. Der Check erwartet push
+auf pagespeed-deploy. Die lokalen Prüfungen ersetzen keinen GitHub-Schutz.
+
+OpenSSH lädt die verschlüsselte Datei über einmaliges SSH_ASKPASS und ssh-add
+in einen leeren Agenten mit 300 Sekunden Schlüssellebensdauer. ssh-add -H/-h
+bindet die Nutzung an den verifizierten Zielhost. OpenSSH ab 8.9 mit
+Unterstützung für Zielbeschränkungen erforderlich. Kein unbeschränkter Fallback.
+Diese Bindung begrenzt keine Serverpfade. Nach dem Laden wird der Fingerabdruck
+der einzigen Agentenidentität geprüft. Die Passphrase steht weder im Hilfsskript
+noch in der Kommandozeile. Das temporäre Verzeichnis wird beim regulären Ende
+und bei behandelten Signalen gelöscht. Der Runner muss kurzlebig sein.
+
+Mittwald CLI 1.31.2 übergibt die Identität an OpenSSH und startet rsync mit
+geerbter Umgebung. Die Agentenverwaltung ist OpenSSH-Funktionalität, kein
+mw-Unterbefehl. Für eine spätere separat freigegebene Nutzung müsste mw
+innerhalb derselben Agentenlaufzeit mit SSH_AUTH_SOCK, MITTWALD_SSH_USER=ssh-uj28et
+und MITTWALD_SSH_IDENTITY_FILE auf die verschlüsselte Datei laufen. Dabei
+strikte Hostprüfung mit dem verifizierten known_hosts, BatchMode,
+IdentitiesOnly und deaktivierte Agentenweiterleitung sicherstellen.
+Das bisherige --prepare prüft keinen Agenten. Ein Folgeschritt kann den
+beendeten Agenten nicht übernehmen. Für das echte Ziel ist noch kein
+Authentifizierungsnachweis erbracht.
+
+Offline-Test mit bash scripts/cloud-cli/test-agent.sh ohne Laufzeit-Secrets.
+Sechs synthetische Fälle lokal bestanden, darunter falscher Fingerabdruck,
+falsche Passphrase, unverschlüsselter Schlüssel, falscher Hosteintrag,
+falscher Branch und der erfolgreiche verschlüsselte Testfall.
