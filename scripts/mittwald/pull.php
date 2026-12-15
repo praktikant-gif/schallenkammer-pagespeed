@@ -9,22 +9,20 @@ const CACHE = STATE.'/source.git';
 const REF = 'refs/heads/pagespeed-deploy';
 const APPROVAL = STATE.'/install.sha';
 const SSH_SOURCE = 'git@github.com:praktikant-gif/schallenkammer-pagespeed.git';
-const HTTPS_SOURCE = 'https://github.com/praktikant-gif/schallenkammer-pagespeed.git';
+
 
 function gitCommand(string ...$args): string {
     return command(['git', '--git-dir='.CACHE, '-c', 'core.hooksPath=/dev/null',
         '-c', 'fetch.fsckObjects=true', '-c', 'protocol.allow=never',
-        '-c', 'protocol.ssh.allow=always', '-c', 'protocol.https.allow=always',
+        '-c', 'protocol.ssh.allow=always', '-c', 'protocol.https.allow=never',
         '-c', 'http.followRedirects=false', '-c', 'gc.auto=0', ...$args]);
 }
 
 function fetchHead(): string {
     $transport = existsAt(STATE.'/transport') ? trim(readFileSafe(STATE.'/transport')) : 'ssh';
-    $url = match ($transport) {
-        'ssh' => SSH_SOURCE,
-        'https' => HTTPS_SOURCE,
-        default => throw new RuntimeException('invalid transport'),
-    };
+    ensure($transport === 'ssh', 'invalid transport');
+    $url = SSH_SOURCE;
+    githubSSH(); // Validate both files before creating any Git cache.
     if (!existsAt(CACHE)) {
         ensure(mkdir(CACHE, 0700), 'cache creation failed');
         command(['git', 'init', '--quiet', '--bare', '--template=', '--initial-branch=pagespeed-deploy', CACHE]);
@@ -71,10 +69,13 @@ function pull(array $args): void {
         restore($args[1]);
         return;
     }
-    ensure(in_array($mode, ['--fetch', '--install'], true) && count($args) <= 1,
-        'usage: pull.sh [--fetch | --install | --rollback BACKUP_ID]');
-    if ($mode === '--install') {
+    ensure(in_array($mode, ['--fetch', '--install', '--auto-install'], true) && count($args) <= 1,
+        'usage: pull.sh [--fetch | --install | --auto-install | --rollback BACKUP_ID]');
+    if ($mode !== '--fetch') {
+        requireIsolation();
         ensure(!existsAt(PENDING), 'pending recovery');
+    }
+    if ($mode === '--install') {
         ensure(existsAt(APPROVAL), 'installation disabled');
         regular(APPROVAL);
         ensure(fileowner(APPROVAL) === (int)$GLOBALS['argv'][1] && (fileperms(APPROVAL) & 0077) === 0,
@@ -100,12 +101,24 @@ function pull(array $args): void {
         echo 'UPDATE AVAILABLE ', $base, ' -> ', $head, PHP_EOL;
         return;
     }
+    if ($mode === '--auto-install') {
+        ensure(RELEASE_PIN !== ISOLATION_PIN && !existsAt(APPROVAL), 'ambiguous approval');
+        ensure(!existsAt(STATE.'/attempt-'.$head), 'release already attempted');
+        attestation('release', RELEASE_PIN, ['checks-passed', $base, $head], 3600);
+    }
     $changes = changesBetween($base, $head);
     ensure($changes !== [], 'no deployable changes');
     validate();
     ensure(!existsAt(FLAG), 'maintenance active');
     // Consume this exact release once. Neither retries nor rollback re-arm it.
-    ensure(trim(readFileSafe(APPROVAL)) === $head && unlink(APPROVAL), 'approval changed');
+    requireIsolation();
+    if ($mode === '--auto-install') {
+        attestation('release', RELEASE_PIN, ['checks-passed', $base, $head], 3600);
+        $attempt = fopen(STATE.'/attempt-'.$head, 'xb');
+        ensure($attempt !== false && fclose($attempt), 'release already attempted');
+    } else {
+        ensure(trim(readFileSafe(APPROVAL)) === $head && unlink(APPROVAL), 'approval changed');
+    }
     deploy(compact('base', 'head', 'changes'));
 }
 

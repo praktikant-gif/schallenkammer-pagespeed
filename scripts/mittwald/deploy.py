@@ -12,6 +12,7 @@ import sys
 
 REPO = 'praktikant-gif/schallenkammer-pagespeed'
 BRANCH = 'pagespeed-deploy'
+PUSH_INSTALL_ENABLED = False
 SSH_USER = 'ssh-uj28et@a-w11wuc'
 HOST = 'ssh.isenstedt.project.host'
 HOME = Path('/home/p-btsd26')
@@ -109,6 +110,7 @@ def main():
         payload = Path(__file__).with_name('preflight.sh').read_bytes()
     else:
         check(args.execute, 'explicit --execute required')
+        check(args.base is None or PUSH_INSTALL_ENABLED, 'push installation disabled')
         if args.rollback is not None:
             check(re.fullmatch('[0-9a-f]{32}', args.rollback), 'invalid backup ID')
         request = package(args.base) if args.base is not None else {'rollback': args.rollback}

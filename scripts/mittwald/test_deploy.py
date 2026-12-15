@@ -21,6 +21,33 @@ def change(data=NEW):
     return [d.digest(OLD), base64.b64encode(data).decode()]
 
 
+def sign_test_record(case, kind, expected, *, age=0, lifetime=900, signer=None):
+    """Ephemeral test-only keys. Never serialize private keys to a file."""
+    import time
+    import shutil
+    issued = int(time.time()) - age
+    expires = issued + lifetime
+    values = ['mittwald-v1', kind, *d.IDENTITY[:2], str(case.root), *d.IDENTITY[3:],
+              *expected, str(issued), str(expires)]
+    php = os.environ.get('TEST_PHP') or shutil.which('php')
+    result = subprocess.check_output([php, '-r', """
+        [$seed, $msg] = json_decode(stream_get_contents(STDIN), true);
+        $pair = sodium_crypto_sign_seed_keypair(hex2bin($seed));
+        echo json_encode([bin2hex(sodium_crypto_sign_publickey($pair)),
+            base64_encode(sodium_crypto_sign_detached($msg, sodium_crypto_sign_secretkey($pair)))]);
+    """], input=json.dumps([case.seeds[signer or kind], '\n'.join(values)]).encode())
+    pin, sig = json.loads(result)
+    record = case.state / (kind + '.json')
+    record.write_text(json.dumps(dict(issued=issued, expires=expires, signature=sig)))
+    record.chmod(0o600)
+    return pin
+
+
+def test_pins(case, source):
+    return source.replace("const ISOLATION_PIN = '';", f"const ISOLATION_PIN = '{case.isolation_pin}';").replace(
+        "const RELEASE_PIN = '';", f"const RELEASE_PIN = '{case.release_pin}';")
+
+
 class Tests(unittest.TestCase):
     def invoke_preflight(self, user='ssh-uj28et@a-w11wuc', extra=()):
         argv = ['deploy.py', '--preflight', '--user', user, '--identity', str(self.file),
@@ -149,11 +176,20 @@ https://pagespeed.schallenkammer.de/product) echo -n catalog-product-view200;;
 """.replace('[ -e failure ]', '[ -e failure ] && [ ! -e failed ]'))
         fake.chmod(0o700)
         self.local_run = subprocess.run
+        self.seeds = {kind: os.urandom(32).hex() for kind in ['isolation', 'release']}
+        self.isolation_pin = sign_test_record(self, 'isolation', ['isolation-verified'])
+        self.release_pin = sign_test_record(self, 'release', ['checks-passed', BASE, HEAD])
+        (self.state / 'release.json').unlink()
 
     def execute(self, payload=None, *, command=None, edit=None, success=True):
         raw = command or d.worker_command()
         self.assertNotIn('python', raw.lower())
         raw = raw.replace(str(d.ROOT), str(self.root)).replace(str(d.STATE), str(self.state))
+        if getattr(self, 'trusted_fixture', True):
+            import shlex
+            parsed = shlex.split(raw)
+            parsed[-1] = test_pins(self, parsed[-1])
+            raw = shlex.join(parsed)
         if edit:
             import shlex
             args = shlex.split(raw)
@@ -193,7 +229,7 @@ https://pagespeed.schallenkammer.de/product) echo -n catalog-product-view200;;
         def run(*args):
             argv = ['deploy.py', '--execute', '--user', 'ssh-uj28et@a-w11wuc', '--known-hosts', str(fake),
                     '--identity', str(fake), *args]
-            with patch.object(sys, 'argv', argv), patch.object(d, 'package', return_value=self.payload), \
+            with patch.object(d, 'PUSH_INSTALL_ENABLED', True), patch.object(sys, 'argv', argv), patch.object(d, 'package', return_value=self.payload), \
                     patch.object(subprocess, 'run', local_ssh):
                 d.main()
 
@@ -379,6 +415,11 @@ https://pagespeed.schallenkammer.de/product) echo -n catalog-product-view200;;
         self.assertIn(b'invalid backup ID', self.execute({'rollback': '../bad'}, success=False).stderr)
         self.original()
 
+    def test_unconfigured_push_worker_blocks_installation(self):
+        self.trusted_fixture = False
+        self.assertIn(b'installation disabled', self.execute(success=False).stderr)
+        self.original()
+
     def test_git_guards(self):
         with patch.object(d, 'git', return_value=b'wrong'):
             with self.assertRaisesRegex(RuntimeError, 'repository'):
@@ -390,6 +431,14 @@ https://pagespeed.schallenkammer.de/product) echo -n catalog-product-view200;;
         with patch.object(d, 'git', side_effect=[origin, HEAD.encode(), HEAD.encode(), b'', b'',
                 NAME.encode() + b'\0', b'100644 blob x', OLD, b'100644 blob y', NEW]):
             self.assertEqual(d.package(BASE), self.payload)
+
+    def test_push_locked_before_git_or_ssh(self):
+        argv = ['deploy.py', '--base', BASE, '--user', d.SSH_USER, '--identity', 'none',
+                '--known-hosts', 'none', '--execute']
+        with patch.object(sys, 'argv', argv), patch.object(subprocess, 'run') as run:
+            with self.assertRaisesRegex(RuntimeError, 'push installation disabled'):
+                d.main()
+            run.assert_not_called()
 
     def test_no_execution_without_flag(self):
         with patch.object(sys, 'argv', ['deploy.py', '--base', BASE, '--user', 'ssh-uj28et@a-w11wuc',

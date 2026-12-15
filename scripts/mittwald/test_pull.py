@@ -29,6 +29,10 @@ class PullTests(unittest.TestCase):
         self.base = self.commit(NAME, OLD)
         self.current.write_text(self.base)
         self.head = self.commit(NAME, NEW)
+        for auth in ('github_readonly', 'github_known_hosts'):
+            path = self.state / auth
+            path.write_text('synthetic fixture only')
+            path.chmod(0o600)
         for name in ['worker.php', 'pull.php', 'pull.sh']:
             code = Path(__file__).with_name(name).read_text()
             code = code.replace(str(fixtures.d.ROOT), str(self.root)).replace(
@@ -36,7 +40,7 @@ class PullTests(unittest.TestCase):
             code = code.replace('git@github.com:praktikant-gif/schallenkammer-pagespeed.git',
                                 self.source.as_uri())
             code = code.replace('protocol.ssh.allow=always', 'protocol.file.allow=always')
-            code = code.replace('protocol.https.allow=always', 'protocol.https.allow=never')
+            code = fixtures.test_pins(self, code)
             (self.admin / name).write_text(code)
             (self.admin / name).chmod(0o700)
 
@@ -215,3 +219,125 @@ class PullTests(unittest.TestCase):
         self.assertIn('pending recovery', self.run_pull('--install', ok=False))
         self.assertTrue(self.approval.exists())
         self.assertFalse(self.log.exists())
+
+    def sign_release(self, **kwargs):
+        fixtures.sign_test_record(self, 'release', ['checks-passed', self.base, self.head], **kwargs)
+
+    def test_pinned_git_ssh_config(self):
+        import shlex
+        git = self.tools / 'git'
+        git.unlink()
+        git.write_text("""#!/bin/sh
+[ -z "${SSH_AUTH_SOCK-}${SSH_AGENT_PID-}${SSH_ASKPASS-}" ] || exit 99
+[ "$GIT_TERMINAL_PROMPT" = 0 ] && [ "$SSH_ASKPASS_REQUIRE" = never ] || exit 98
+printf '%s' "$GIT_SSH_COMMAND" > "$HOME/ssh-argv"
+exec """ + shlex.quote(shutil.which('git')) + ' "$@"\n')
+        git.chmod(0o700)
+        self.env.update(SSH_AUTH_SOCK='untrusted', SSH_AGENT_PID='999', SSH_ASKPASS='untrusted',
+                        GIT_SSH_COMMAND='exit 88', GIT_SSH='untrusted')
+        self.run_pull()
+        argv = shlex.split((self.state.parent / 'ssh-argv').read_text())
+        self.assertEqual(argv[:3], ['ssh', '-F', '/dev/null'])
+        # Parse configuration without connecting to any host.
+        parsed = subprocess.check_output(['ssh', '-G', *argv[1:], 'git@github.com'], text=True)
+        lines = parsed.splitlines()
+        self.assertEqual([x for x in lines if x.startswith('identityfile ')],
+                         ['identityfile ' + str(self.state / 'github_readonly')])
+        for setting in ['identityagent none', 'identitiesonly yes', 'batchmode yes',
+                        'passwordauthentication no', 'kbdinteractiveauthentication no',
+                        'preferredauthentications publickey', 'stricthostkeychecking true',
+                        'globalknownhostsfile /dev/null', 'updatehostkeys false',
+                        'userknownhostsfile ' + str(self.state / 'github_known_hosts')]:
+            self.assertIn(setting, lines)
+        self.untouched()
+
+    def test_missing_auth_files_no_fallback(self):
+        for name in ['github_readonly', 'github_known_hosts']:
+            path = self.state / name
+            saved = path.with_suffix('.saved')
+            path.rename(saved)
+            self.run_pull(ok=False)
+            path.symlink_to(saved)
+            self.run_pull(ok=False)
+            path.unlink()
+            saved.rename(path)
+        self.assertFalse(self.cache.exists())
+        self.assertIn("FETCH OK", self.run_pull())
+        self.untouched()
+
+    def test_insecure_auth_permissions(self):
+        for name, mode in [('github_readonly', 0o644), ('github_known_hosts', 0o666)]:
+            path = self.state / name
+            path.chmod(mode)
+            self.assertIn('unsafe GitHub', self.run_pull(ok=False))
+            path.chmod(0o600)
+        self.untouched()
+
+    def test_https_fallback_disabled(self):
+        (self.state / 'transport').write_text('https')
+        self.assertIn('invalid transport', self.run_pull(ok=False))
+        self.untouched()
+
+    def test_shipped_policy_locked_even_with_local_approvals(self):
+        worker = self.admin / 'worker.php'
+        worker.write_text(worker.read_text().replace(self.isolation_pin, '').replace(self.release_pin, ''))
+        self.approve()
+        self.sign_release()
+        for mode in ['--install', '--auto-install']:
+            self.assertIn('installation disabled', self.run_pull(mode, ok=False))
+        self.assertFalse(self.cache.exists())
+        self.assertIn('FETCH OK', self.run_pull())
+        self.untouched()
+
+    def test_isolation_missing_expired_or_wrong_signer(self):
+        self.approve()
+        (self.state / 'isolation.json').unlink()
+        self.run_pull('--install', ok=False)
+        fixtures.sign_test_record(self, 'isolation', ['isolation-verified'], age=1200)
+        self.assertIn('lifetime', self.run_pull('--install', ok=False))
+        fixtures.sign_test_record(self, 'isolation', ['isolation-verified'], signer='release')
+        self.assertIn('signature', self.run_pull('--auto-install', ok=False))
+        self.untouched()
+
+    def test_auto_rejects_missing_expired_and_forged_release(self):
+        self.run_pull('--auto-install', ok=False)
+        self.sign_release(age=1200)
+        self.assertIn('lifetime', self.run_pull('--auto-install', ok=False))
+        self.sign_release(signer='isolation')
+        self.assertIn('signature', self.run_pull('--auto-install', ok=False))
+        self.untouched()
+
+    def test_auto_binds_both_git_versions(self):
+        fixtures.sign_test_record(self, 'release', ['checks-passed', 'a' * 40, self.head])
+        self.assertIn('signature', self.run_pull('--auto-install', ok=False))
+        self.sign_release()
+        self.commit(NAME, b'<?php echo 10;')
+        self.assertIn('signature', self.run_pull('--auto-install', ok=False))
+        self.untouched()
+
+    def test_automatic_two_releases_without_manual_sha(self):
+        self.sign_release()
+        self.assertIn('DEPLOY OK', self.run_pull('--auto-install'))
+        self.assertEqual(self.current.read_text(), self.head)
+        self.base = self.head
+        self.head = self.commit(NAME, b'<?php echo 12;')
+        self.sign_release()
+        self.assertIn('DEPLOY OK', self.run_pull('--auto-install'))
+        self.assertEqual(self.current.read_text(), self.head)
+        self.assertFalse(self.approval.exists())
+
+    def test_no_auto_replay_after_failure(self):
+        self.sign_release()
+        (self.root / 'failure').write_text('error500\n')
+        self.assertIn('AUTO-ROLLBACK OK', self.run_pull('--auto-install', ok=False))
+        self.assertIn('already attempted', self.run_pull('--auto-install', ok=False))
+        self.assertEqual(self.file.read_bytes(), OLD)
+
+    def test_rollback_without_isolation_or_github_credentials(self):
+        self.sign_release()
+        self.run_pull('--auto-install')
+        token = next(self.state.glob('*/manifest.json')).parent.name
+        for name in ['isolation.json', 'release.json', 'github_readonly', 'github_known_hosts']:
+            (self.state / name).unlink()
+        self.assertIn('ROLLBACK OK', self.run_pull('--rollback', token))
+        self.assertEqual(self.file.read_bytes(), OLD)

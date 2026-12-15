@@ -95,6 +95,49 @@ function atomic(string $path, string $bytes, int $mode = 0600): void {
     }
 }
 
+// Empty pins are a hard lock. Only a separately reviewed management release
+// after an independent isolation audit may supply trusted Ed25519 public keys.
+const ISOLATION_PIN = '';
+const RELEASE_PIN = '';
+
+function attestation(string $kind, string $pin, array $expected, int $maxAge): void {
+    ensure(function_exists('sodium_crypto_sign_verify_detached') && strlen($pin) === 64 &&
+        preg_match('/^[0-9a-f]+$/D', $pin) === 1, 'installation disabled: no trusted verifier');
+    $path = STATE.'/'.$kind.'.json';
+    regular($path);
+    ensure(filesize($path) <= 8192 && !(fileperms($path) & 0022), 'unsafe attestation');
+    $record = readJson($path);
+    $signature = base64_decode($record['signature'] ?? '', true);
+    $issued = $record['issued'] ?? null;
+    $expires = $record['expires'] ?? null;
+    ensure(is_int($issued) && is_int($expires) && $issued <= time() &&
+        $expires > time() && $expires - $issued <= $maxAge, 'invalid attestation lifetime');
+    $message = implode("\n", ['mittwald-v1', $kind, ...IDENTITY, ...$expected, $issued, $expires]);
+    ensure(is_string($signature) && strlen($signature) === 64 &&
+        sodium_crypto_sign_verify_detached($signature, $message, hex2bin($pin)),
+        'invalid attestation signature');
+}
+
+function requireIsolation(): void {
+    attestation('isolation', ISOLATION_PIN, ['isolation-verified'], 2592000);
+}
+
+function githubSSH(): string {
+    $key = STATE.'/github_readonly';
+    $hosts = STATE.'/github_known_hosts';
+    foreach ([$key, $hosts] as $path) {
+        regular($path);
+        ensure(fileowner($path) === (int)$GLOBALS['argv'][1] && is_readable($path) &&
+            filesize($path) > 0 && !(fileperms($path) & ($path === $key ? 0077 : 0022)),
+            'unsafe GitHub authentication file');
+    }
+    return 'ssh -F /dev/null -T -oBatchMode=yes -oIdentitiesOnly=yes -oIdentityAgent=none '.
+        '-oPreferredAuthentications=publickey -oPasswordAuthentication=no -oKbdInteractiveAuthentication=no '.
+        '-oCertificateFile=none -oStrictHostKeyChecking=yes -oGlobalKnownHostsFile=/dev/null '.
+        '-oUpdateHostKeys=no -oForwardAgent=no -oClearAllForwardings=yes -oConnectTimeout=15 '.
+        '-oIdentityFile='.escapeshellarg($key).' -oUserKnownHostsFile='.escapeshellarg($hosts);
+}
+
 // Use argv directly, suppress child diagnostics and drain output without blocking.
 function command(array $args): string {
     $env = array_intersect_key(getenv(), array_flip(['PATH', 'HOME', 'LANG', 'LC_ALL']));
@@ -103,7 +146,11 @@ function command(array $args): string {
     if ($git) {
         $env['GIT_TERMINAL_PROMPT'] = '0';
         $env['GIT_NO_REPLACE_OBJECTS'] = '1';
-        $env['GIT_SSH_COMMAND'] = 'ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -oForwardAgent=no -oClearAllForwardings=yes';
+        $env['GIT_CONFIG_GLOBAL'] = '/dev/null';
+        $env['GIT_CONFIG_NOSYSTEM'] = '1';
+        $env['GIT_SSH_VARIANT'] = 'ssh';
+        $env['SSH_ASKPASS_REQUIRE'] = 'never';
+        $env['GIT_SSH_COMMAND'] = githubSSH();
     }
     $spec = [['file', '/dev/null', 'r'], ['pipe', 'w'], ['file', '/dev/null', 'w']];
     $process = proc_open($args, $spec, $pipes, $git ? STATE : ROOT, $env);
@@ -250,6 +297,7 @@ function restore(string $token, bool $automatic = false): void {
 }
 
 function deploy(array $request): void {
+    requireIsolation();
     $base = sha($request['base']);
     $head = sha($request['head']);
     ensure($base !== $head && validate() === $base, 'baseline mismatch');

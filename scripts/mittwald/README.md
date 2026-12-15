@@ -19,8 +19,7 @@ in das Verzeichnis admin. Die hier aufgeführten Befehle sind Beispiele für
 einen später freigegebenen Betrieb.
 
 Das private Verwaltungsverzeichnis mit Modus 0700 enthält die weiter unten
-beschriebene identity.json. Diese beiden Voraussetzungen genügen für den
-ersten Abruf. Die Shop-Konfiguration, current, netrc und routes.json werden
+beschriebene identity.json. Für den ersten Abruf sind zusätzlich die beiden SSH-Dateien erforderlich. Die Shop-Konfiguration, current, netrc und routes.json werden
 zur Installation benötigt. Eine fehlende current-Datei wird niemals automatisch
 mit dem neuesten Commit befüllt. Der installierte Ausgangsstand muss bekannt sein.
 
@@ -34,14 +33,21 @@ mit dem neuesten Commit befüllt. Der installierte Ausgangsstand muss bekannt se
 | pending | Sicherungs-ID einer laufenden oder unterbrochenen Installation |
 | Verzeichnis mit 32 Hex-Zeichen | Originaldateien und manifest.json |
 
-Git verwendet standardmäßig SSH zum fest hinterlegten Repository
-`git@github.com:praktikant-gif/schallenkammer-pagespeed.git`. Für den bereits
-eingerichteten HTTPS-Zugang kann die Datei `transport` den Wert `https` enthalten.
-Nur diese beiden Transportarten sind zulässig. Keine URL und keine Zugangsdaten
-in diese Datei eintragen. Das Konto braucht nichtinteraktiven Lesezugriff mit
-geprüftem Hostschlüssel bzw. HTTPS-Zugang über einen vertrauenswürdigen
-Credential-Helper. Es werden weder SSH-Agent noch beliebige Umgebungsvariablen
-weitergereicht. Git-URL-Umschreibungen und HTTP-Weiterleitungen werden abgelehnt.
+Git verwendet ausschließlich SSH zum fest hinterlegten Repository
+`git@github.com:praktikant-gif/schallenkammer-pagespeed.git`. Eine vorhandene
+Datei `transport` darf nur `ssh` enthalten. HTTPS ist ausgeschlossen.
+
+| Fest vorgegebene Datei | Anforderung |
+|---|---|
+| `/home/p-btsd26/.pagespeed-a-w11wuc/github_readonly` | Privater Leseschlüssel, Modus 0600 oder 0400 |
+| `/home/p-btsd26/.pagespeed-a-w11wuc/github_known_hosts` | Verifizierte Hostschlüssel, kein Schreibzugriff für Gruppe oder andere |
+
+Beide Dateien müssen regulär, lesbar, nicht leer, ohne weitere Hardlinks
+und Eigentum des Verwaltungskontos sein. SSH verwendet nur diese Identität
+und diese Hostliste. Persönliche und globale SSH-Konfiguration, SSH-Agent,
+Passwort, interaktive Rückfragen, Hostschlüsselaktualisierung und andere
+Identitäten sind ausgeschlossen. Fehlende oder unsichere Dateien verhindern
+den Git-Abruf. Keine Geheimnisse im Repository ablegen.
 
 ### Abruf ohne Installation
 
@@ -60,7 +66,69 @@ gemeinsame, vorwärts laufende Historie. Bei abweichender Historie, Abruffehler
 oder unerwarteter Quelle endet der Lauf mit Fehler. Kein Rückgriff auf einen
 veralteten Cache. Ein erfolgreiches Fetch prüft noch keine Dateidifferenzen.
 
-### Einmalige Freigabe und Installation
+### Installationssperre und spätere automatische Freigabe
+
+**Dieser Stand sperrt Installationen.** Die öffentlichen Prüfschlüssel
+`ISOLATION_PIN` und `RELEASE_PIN` in worker.php sind leer. Weder install.sha,
+eine Umgebungsvariable noch --execute kann diese Sperre aufheben. Der
+SSH-Runner weist --base zudem vor jedem Netzwerkzugriff ab. Der lesende
+Preflight, Fetch und die Rücksicherung bleiben verfügbar.
+
+Erst nach unabhängig nachgewiesener Trennung von Verwaltungs- und PHP-Rechten
+darf eine separat geprüfte Verwaltungsversion die öffentlichen Prüfschlüssel
+enthalten. Vorher ist unter beiden Kennungen mit synthetischen Testdateien
+nachzuweisen, dass insbesondere Schlüssel, Sicherungen und Verwaltung für
+die Shop-Laufzeit unzugänglich sind und dass der Upload-Benutzer keine
+vertraulichen Anwendungsdaten lesen kann. Auch die ausführbaren PHP-Dateien
+brauchen eine isolierte Testumgebung. Die Signatur bestätigt eine externe
+Prüfung. Das Skript kann die Isolation nicht selbst nachweisen.
+
+Der vorbereitete Modus `--auto-install` erfordert zwei getrennte externe
+Ed25519-Signaturen. Die privaten Signierschlüssel bleiben außerhalb von
+Mittwald, Git und der zu testenden Anwendung. Der GitHub-Leseschlüssel
+dient ausschließlich dem Abruf. Die Verifikation benötigt PHP Sodium.
+
+1. Eine unabhängige Prüfstelle bestätigt die Isolation des Ziels für maximal
+   30 Tage mit `isolation.json`. Auch die manuelle Pull-Installation und
+   der gemeinsame Worker prüfen diesen Nachweis.
+2. Ein geschützter Prüfprozess stellt erst nach erfolgreichen Release-Tests
+   für die genaue Kombination aus Ausgangs- und Zielcommit eine höchstens
+   eine Stunde gültige `release.json` aus. Die aktuelle Branch-Spitze wird
+   frisch abgerufen. Ein abweichender Stand oder eine gleichzeitige manuelle
+   Freigabe führt zum Abbruch. Ein bereits installierter Stand bleibt unverändert.
+3. Beide Dateien liegen direkt im Verwaltungsverzeichnis, außerhalb von
+   source.git. Eine vertrauenswürdige Stelle muss sie atomar bereitstellen.
+   Der Prüfprozess und der Transport der Nachweise sind nicht eingerichtet.
+   Vor der Installation wird `attempt-<Ziel-SHA>` exklusiv angelegt. Auch
+   nach einem Fehler oder Rollback darf diese SHA nicht automatisch erneut
+   installiert werden. Eine Korrektur erfordert einen neuen Commit.
+
+Beide Nachweise sind JSON-Objekte mit den Ganzzahlen `issued` und `expires`
+(Unix-Sekunden) sowie `signature` (Standard-Base64 der 64-Byte-Signatur).
+Die öffentlichen Schlüssel sind jeweils 64 kleingeschriebene Hexzeichen.
+Die signierten UTF-8-Felder werden mit LF ohne abschließendes LF verbunden.
+
+```text
+mittwald-v1
+<isolation oder release>
+p-btsd26
+a-w11wuc
+/home/p-btsd26/html/staging-2-kopie/shop-staging
+praktikant-gif/schallenkammer-pagespeed
+pagespeed-deploy
+<Prüffelder>
+<issued>
+<expires>
+```
+
+Die Prüffelder sind für die Isolation die einzelne Zeile `isolation-verified`.
+Für ein Release folgen drei Zeilen mit `checks-passed`, der aktuell installierten
+SHA und der geprüften Ziel-SHA. Die Zuordnung prüft der Worker gegen seine
+festen Zielwerte und den lokal ermittelten Git-Stand.
+
+### Manuelle Freigabe nach erfolgreicher Isolation
+
+
 
 **Standardmäßig ist die Pull-Installation deaktiviert.** Nur ein separater
 Freigabeprozess darf nach Prüfung des Commits eine reguläre, private
@@ -104,8 +172,7 @@ der Verwaltung über die Dateiauswahl. Sie trennt keine Unix-Rechte. Unter
 derselben UID ausgeführter PHP-Code könnte die Verwaltung und Freigaben
 ändern. Deshalb ausschließlich geprüfte Änderungen freigeben. Die weiter
 unten beschriebenen organisatorischen und technischen Grenzen gelten auch
-für den Pull-Betrieb. Die bisherige SSH-Ausführung hat ihren eigenen
---execute-Schalter und ist unabhängig von install.sha.
+für den Pull-Betrieb. Die SSH-Installation bleibt zusätzlich im Runner gesperrt.
 
 ## Grenzen
 
