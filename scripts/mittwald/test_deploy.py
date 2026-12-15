@@ -59,7 +59,7 @@ class Tests(unittest.TestCase):
         tools = self.state / 'probe-tools'
         tools.mkdir()
         (tools / 'php').symlink_to(os.environ.get('TEST_PHP') or shutil.which('php'))
-        for tool in ['curl', 'grep', 'sh']:
+        for tool in ['curl', 'grep', 'sh', 'bash']:
             (tools / tool).symlink_to(shutil.which(tool))
         (self.state / 'netrc').write_text('FAKE_PRIVATE_VALUE')
         (self.root / 'app/etc/env.php').write_text('FAKE_PRIVATE_VALUE')
@@ -79,108 +79,33 @@ class Tests(unittest.TestCase):
             self.assertNotIn('FAKE_PRIVATE_VALUE', result.stdout + result.stderr)
             return result
 
-        missing = probe()
-        self.assertEqual(missing.returncode, 1)
-        self.assertIn('FAIL python3', missing.stdout)
-        self.assertIn('OK physical shop root', missing.stdout)
-        (tools / 'python3').symlink_to(sys.executable)
         ready = probe()
         self.assertEqual(ready.returncode, 0, ready.stdout)
         self.assertIn('WARN deployment account can read env.php', ready.stdout)
         self.state.chmod(0o755)
         self.assertIn('FAIL state ownership', probe().stdout)
-
-    def test_old_python_stops_before_lock(self):
-        with patch.object(sys, 'version_info', (3, 9)), patch.object(d, 'Site') as site:
-            with self.assertRaisesRegex(RuntimeError, '3.10'):
-                d.worker()
-            site.assert_not_called()
-
-    def test_child_environment(self):
-        with patch.dict(os.environ, {'CI_SECRET': 'dummy', 'SSH_AUTH_SOCK': 'fake'}):
-            data = d.Site.command(self.site, sys.executable, '-IB', '-c',
-                                  'import os;print(sorted(os.environ))')
-        self.assertNotIn(b'CI_SECRET', data)
-        self.assertNotIn(b'SSH_AUTH_SOCK', data)
-
-    def test_bad_static_target(self):
-        (self.root / 'pub/static').symlink_to(self.state)
-        self.payload['changes'][JS] = change(b'new')
-        with self.assertRaisesRegex(RuntimeError, 'static path'):
-            self.site.apply(self.payload)
-        self.original()
-
-    def test_baseline_mismatch(self):
-        self.payload['base'] = 'c' * 40
-        with self.assertRaisesRegex(RuntimeError, 'baseline'):
-            self.site.apply(self.payload)
-        self.original()
-
-    def test_runner_and_worker_offline(self):
-        import shlex
-        import fcntl
-        import shutil
-        tools = self.state / 'tools'
-        tools.mkdir()
-        php = os.environ.get('TEST_PHP') or shutil.which('php')
-        (tools / 'php').symlink_to(php)
-        (self.root / 'bin/magento').write_text('<?php exit($argv[1] === "cache:status" || '
-                                               '$argv[1] === "cache:clean" ? 0 : 1);')
-        # A local executable receives the curl arguments. It cannot issue HTTP requests.
-        fake = tools / 'curl'
-        fake.write_text('#!/bin/sh\nfor url do :; done\ncase "$url" in\n'
-                        'https://pagespeed.schallenkammer.de/) echo -n cms-index-index200;;\n'
-                        'https://pagespeed.schallenkammer.de/category) echo -n catalog-category-view200;;\n'
-                        'https://pagespeed.schallenkammer.de/product) echo -n catalog-product-view200;;\n'
-                        '*) exit 1;; esac\n')
-        fake.chmod(0o700)
-        real_run = subprocess.run
-
-        def local_ssh(argv, input, check):
-            self.assertEqual(argv[0], 'ssh')
-            self.assertEqual(argv[-4:-1], ['-l', 'ssh-uj28et@a-w11wuc', 'ssh.isenstedt.project.host'])
-            self.assertIn('-oStrictHostKeyChecking=yes', argv)
-            parts = shlex.split(argv[-1])
-            self.assertEqual(parts[:3], ['python3', '-IB', '-c'])
-            source = parts[3].replace("HOME = Path('/home/p-btsd26')",
-                                      f'HOME = Path({str(self.state.parent)!r})')
-            source = source.replace("ROOT = HOME / 'html/staging-2-kopie/shop-staging'",
-                                    "ROOT = HOME / 'shop'").replace(
-                                    "STATE = HOME / '.pagespeed-a-w11wuc'", "STATE = HOME / 'private'")
-            (self.state / 'identity.json').write_text(json.dumps(
-                [*d.IDENTITY[:2], str(self.root), *d.IDENTITY[3:]]))
-            result = real_run([sys.executable, '-I', '-c', source], input=input,
-                              env={'PATH': str(tools)}, capture_output=True)
-            if result.returncode:
-                self.assertIn(b'BlockingIOError', result.stderr, result.stderr[-500:])
-            return result
-
-        def run(*args):
-            argv = ['deploy.py', '--execute', '--user', 'ssh-uj28et@a-w11wuc', '--known-hosts', str(fake),
-                    '--identity', str(fake), *args]
-            with patch.object(sys, 'argv', argv), patch.object(d, 'package', return_value=self.payload), \
-                    patch.object(subprocess, 'run', local_ssh):
-                d.main()
-
-        with (self.state / 'lock').open('w') as stream:
-            fcntl.flock(stream, fcntl.LOCK_EX)
-            with self.assertRaises(SystemExit):
-                run('--base', BASE)
-        self.original()
-        run('--base', BASE)
-        self.assertEqual(self.file.read_bytes(), NEW)
-        run('--rollback', self.token())
-        self.original()
+        php = tools / 'php'
+        php.rename(tools / 'real-php')
+        php.write_text('#!/bin/sh\nexec real-php -d disable_functions=proc_open "$@"\n')
+        php.chmod(0o700)
+        self.assertIn('FAIL PHP 8.2', probe().stdout)
+        php.unlink()
+        self.assertIn('FAIL PHP 8.2', probe().stdout)
 
     def setUp(self):
+        import shutil
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         home = Path(tmp.name).resolve()
-        self.root, self.state = home / 'shop', home / 'private'
+        self.root, self.state, self.tools = home / 'shop', home / 'private', home / 'tools'
+        self.tools.mkdir()
         self.state.mkdir(mode=0o700)
-        self.site = d.Site(self.root, self.state)
-        self.site.current.write_text(BASE)
-        (self.state / 'identity.json').write_text(json.dumps(d.IDENTITY))
+        self.current = self.state / 'current'
+        self.current.write_text(BASE)
+        self.pending = self.state / 'pending'
+        self.flag = self.root / 'var/.maintenance.flag'
+        (self.state / 'identity.json').write_text(json.dumps(
+            [*d.IDENTITY[:2], str(self.root), *d.IDENTITY[3:]]))
         (self.state / 'routes.json').write_text(json.dumps({
             'cms-index-index': '/', 'catalog-category-view': '/category',
             'catalog-product-view': '/product'}))
@@ -193,107 +118,177 @@ class Tests(unittest.TestCase):
             path.write_bytes(OLD)
         self.file = self.root / NAME
         self.payload = dict(base=BASE, head=HEAD, changes={NAME: change()})
-        self.commands = []
-        self.failure = None
-        self.site.command = self.simulate
+        self.log = self.root / 'commands'
+        (self.tools / 'bash').symlink_to(shutil.which('bash'))
+        (self.tools / 'php').symlink_to(os.environ.get('TEST_PHP') or shutil.which('php'))
+        (self.root / 'bin/magento').write_text("""<?php
+if (getenv('CI_SECRET') || getenv('SSH_AUTH_SOCK')) exit(12);
+file_put_contents('commands', implode(' ', $argv)."\\n", FILE_APPEND);
+if ($argv[1] === 'setup:static-content:deploy' && file_exists('fail-build')) {
+    unlink('fail-build');
+    exit(4);
+}
+exit(in_array($argv[1], ['cache:clean','cache:status','setup:static-content:deploy']) ? 0 : 1);
+""")
+        fake = self.tools / 'curl'
+        fake.write_text("""#!/bin/sh
+for url do :; done
+echo "$url" >> commands
+if [ -e down ] && [ -f ../private/pending ]; then echo -n error500; exit 0; fi
+if [ -e failure ] && [ -f ../private/pending ]; then
+    read -r reply < failure
+    echo -n "$reply"
+    : > failed
+    exit 0
+fi
+case "$url" in
+https://pagespeed.schallenkammer.de/) echo -n cms-index-index200;;
+https://pagespeed.schallenkammer.de/category) echo -n catalog-category-view200;;
+https://pagespeed.schallenkammer.de/product) echo -n catalog-product-view200;;
+*) exit 1;; esac
+""".replace('[ -e failure ]', '[ -e failure ] && [ ! -e failed ]'))
+        fake.chmod(0o700)
+        self.local_run = subprocess.run
 
-    def simulate(self, *args):
-        self.commands.append(args)
-        if args[0] == 'curl':
-            if self.file.read_bytes() == NEW and self.failure:
-                return self.failure
-            return {'': b'cms-index-index200', 'category': b'catalog-category-view200',
-                    'product': b'catalog-product-view200'}[args[-1].split('/')[-1]]
-        if args[1] in ('-l', '-r'):
-            php = os.environ.get('TEST_PHP', 'php')
-            return d.Site.command(self.site, php, *args[1:])
-        if 'setup:static-content:deploy' in args and self.failure == b'build':
-            self.failure = None
-            raise RuntimeError('simulated build failure')
-        return b''
+    def execute(self, payload=None, *, command=None, edit=None, success=True):
+        raw = command or d.worker_command()
+        self.assertNotIn('python', raw.lower())
+        raw = raw.replace(str(d.ROOT), str(self.root)).replace(str(d.STATE), str(self.state))
+        if edit:
+            import shlex
+            args = shlex.split(raw)
+            self.assertIn(edit[0], args[-1])
+            args[-1] = args[-1].replace(*edit)
+            raw = shlex.join(args)
+        result = self.local_run(['/bin/sh', '-c', raw],
+            input=payload if isinstance(payload, bytes) else json.dumps(payload or self.payload).encode(),
+            env={'PATH': str(self.tools), 'CI_SECRET': 'dummy', 'SSH_AUTH_SOCK': 'fake'},
+            capture_output=True, timeout=15)
+        self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+        return result
 
     def token(self):
         return next(self.state.glob('*/manifest.json')).parent.name
 
     def original(self):
         self.assertEqual(self.file.read_bytes(), OLD)
-        self.assertEqual(self.site.current.read_text(), BASE)
+        self.assertEqual(self.current.read_text(), BASE)
         self.assertEqual((self.root / 'app/etc/env.php').read_bytes(), OLD)
-        self.assertFalse(self.site.flag.exists())
-        self.assertFalse(self.site.pending.exists())
+        self.assertFalse(self.flag.exists())
+        self.assertFalse(self.pending.exists())
+
+    def test_runner_and_worker_offline(self):
+        import fcntl
+        fake = self.tools / 'curl'
+        locked = True
+
+        def local_ssh(argv, input, check):
+            self.assertEqual(argv[0], 'ssh')
+            self.assertEqual(argv[-4:-1], ['-l', 'ssh-uj28et@a-w11wuc', 'ssh.isenstedt.project.host'])
+            self.assertIn('-oStrictHostKeyChecking=yes', argv)
+            result = self.execute(input, command=argv[-1], success=not locked)
+            if locked:
+                self.assertIn(b'deployment locked', result.stderr)
+            return result
+        def run(*args):
+            argv = ['deploy.py', '--execute', '--user', 'ssh-uj28et@a-w11wuc', '--known-hosts', str(fake),
+                    '--identity', str(fake), *args]
+            with patch.object(sys, 'argv', argv), patch.object(d, 'package', return_value=self.payload), \
+                    patch.object(subprocess, 'run', local_ssh):
+                d.main()
+
+        with (self.state / 'lock').open('w') as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            with self.assertRaises(SystemExit):
+                run('--base', BASE)
+        self.original()
+        locked = False
+        run('--base', BASE)
+        self.assertEqual(self.file.read_bytes(), NEW)
+        run('--rollback', self.token())
+        self.original()
+
+    def test_incompatible_php_stops_before_lock(self):
+        # Replaces the old remote Python version guard.
+        result = self.execute(edit=('PHP_VERSION_ID >= 80200', 'PHP_VERSION_ID >= 99999'), success=False)
+        self.assertIn(b'PHP 8.2 required', result.stderr)
+        self.assertFalse((self.state / 'lock').exists())
+        self.original()
+
+    def test_child_environment(self):
+        self.execute()
+        self.assertIn('cache:clean', self.log.read_text())
+
+    def test_bad_static_target(self):
+        (self.root / 'pub/static').symlink_to(self.state)
+        self.payload['changes'][JS] = change(b'new')
+        self.assertIn(b'unsafe directory', self.execute(success=False).stderr)
+        self.original()
+
+    def test_baseline_mismatch(self):
+        self.payload['base'] = 'c' * 40
+        self.assertIn(b'baseline mismatch', self.execute(success=False).stderr)
+        self.original()
 
     def test_release_and_manual_restore(self):
         self.file.chmod(0o644)
-        self.site.apply(self.payload)
+        self.execute()
         self.assertEqual(self.file.read_bytes(), NEW)
-        self.assertEqual(self.site.current.read_text(), HEAD)
+        self.assertEqual(self.current.read_text(), HEAD)
         self.assertEqual((self.state / self.token() / NAME).read_bytes(), OLD)
-        self.assertEqual(sum(cmd[0] == 'curl' for cmd in self.commands), 6)
-        self.site.restore(self.token())
+        self.assertEqual(self.log.read_text().count('https://'), 6)
+        self.execute({'rollback': self.token()})
         self.assertEqual(self.file.stat().st_mode & 0o777, 0o644)
         self.original()
-        with self.assertRaises(RuntimeError):
-            self.site.restore(self.token())
+        self.assertIn(b'stale backup', self.execute({'rollback': self.token()}, success=False).stderr)
 
     def test_http_failure_and_wrong_page(self):
-        for result in [b'cms-index-index401', b'cms-index-index302', b'error200']:
-            self.failure = result
-            with self.assertRaisesRegex(RuntimeError, 'storefront'):
-                self.site.apply(self.payload)
+        for result in ['cms-index-index401', 'cms-index-index302', 'error200']:
+            (self.root / 'failure').write_text(result + '\n')
+            (self.root / 'failed').unlink(missing_ok=True)
+            attempt = self.execute(success=False)
+            self.assertIn(b'storefront', attempt.stderr)
+            self.assertIn(b'AUTO-ROLLBACK OK', attempt.stdout)
             self.original()
 
     def test_build_failure(self):
-        self.payload['changes'][JS] = change(b'alert(1)')
-        self.failure = b'build'
-        with self.assertRaisesRegex(RuntimeError, 'build failure'):
-            self.site.apply(self.payload)
+        self.payload['changes'][JS] = change(b'new')
+        (self.root / 'fail-build').touch()
+        self.assertIn(b'AUTO-ROLLBACK OK', self.execute(success=False).stdout)
         self.assertEqual((self.root / JS).read_bytes(), OLD)
-        self.assertEqual(sum('setup:static-content:deploy' in c for c in self.commands), 2)
+        self.assertEqual(self.log.read_text().count('setup:static-content:deploy -f de_DE'), 2)
         self.original()
 
     def test_partial_write(self):
         self.payload['changes'][JS] = change(b'new')
-        atomic = d.atomic
-
-        def inject(path, data, *args):
-            if path == self.root / JS and data == b'new':
-                self.assertEqual(self.file.read_bytes(), NEW)
-                raise OSError('injected')
-            atomic(path, data, *args)
-
-        with patch.object(d, 'atomic', inject), self.assertRaises(OSError):
-            self.site.apply(self.payload)
+        line = 'atomic($dst, base64_decode($changes[$name][1], true), $mode);'
+        injection = """if (str_ends_with($name, '.js') && readFileSafe(ROOT.'/%s') === '<?php echo 2;')
+            throw new RuntimeException('partial write injected');
+        """ % NAME
+        result = self.execute(edit=(line, injection + line), success=False)
+        self.assertIn(b'partial write injected', result.stderr)
+        self.assertIn(b'AUTO-ROLLBACK OK', result.stdout)
         self.original()
 
     def test_failed_rollback_then_resume(self):
-        self.failure = b'error500'
-        simulate = self.simulate
-
-        def down(*args):
-            if args[0] == 'curl' and self.site.pending.exists():
-                return b'error500'
-            return simulate(*args)
-
-        self.site.command = down
-        with self.assertRaises(RuntimeError):
-            self.site.apply(self.payload)
-        self.assertTrue(self.site.flag.exists())
-        self.assertTrue(self.site.pending.exists())
-        self.site.command = simulate
-        self.site.restore(self.token())
+        (self.root / 'down').touch()
+        self.execute(success=False)
+        self.assertTrue(self.flag.exists())
+        self.assertTrue(self.pending.exists())
+        (self.root / 'down').unlink()
+        self.execute({'rollback': self.token()})
         self.original()
 
     def test_corrupt_backup(self):
-        self.site.apply(self.payload)
+        self.execute()
         (self.state / self.token() / NAME).write_bytes(b'corrupt')
-        with self.assertRaises(RuntimeError):
-            self.site.restore(self.token())
+        self.assertIn(b'backup or target mismatch',
+                      self.execute({'rollback': self.token()}, success=False).stderr)
         self.assertEqual(self.file.read_bytes(), NEW)
 
     def test_invalid_php(self):
         self.payload['changes'][NAME] = change(b'<?php if (')
-        with self.assertRaisesRegex(RuntimeError, 'command failed'):
-            self.site.apply(self.payload)
+        self.assertIn(b'command failed', self.execute(success=False).stderr)
         self.original()
 
     def test_paths(self):
@@ -302,31 +297,87 @@ class Tests(unittest.TestCase):
                      'pub/media/a.jpg', '.github/workflows/test.yml', 'vendor/test.php']:
             with self.assertRaises(RuntimeError):
                 d.allowed(path)
+            self.execute(dict(self.payload, changes={path: change()}), success=False)
+        self.original()
 
     def test_symlink(self):
         self.file.unlink()
         self.file.symlink_to(self.root / 'app/etc/env.php')
-        with self.assertRaises(RuntimeError):
-            self.site.apply(self.payload)
+        self.assertIn(b'unsafe file', self.execute(success=False).stderr)
         self.original()
 
     def test_wrong_identity(self):
         (self.state / 'identity.json').write_text('[]')
-        with self.assertRaises(RuntimeError):
-            self.site.apply(self.payload)
-        self.assertEqual(self.commands, [])
+        self.assertIn(b'wrong project', self.execute(success=False).stderr)
+        self.assertFalse(self.log.exists())
 
     def test_drift(self):
         self.file.write_bytes(b'local')
-        with self.assertRaisesRegex(RuntimeError, 'drift'):
-            self.site.apply(self.payload)
+        self.assertIn(b'server drift', self.execute(success=False).stderr)
         self.assertEqual(self.file.read_bytes(), b'local')
 
     def test_existing_maintenance(self):
-        self.site.flag.write_text('other')
-        with self.assertRaises(RuntimeError):
-            self.site.apply(self.payload)
-        self.assertEqual(self.site.flag.read_text(), 'other')
+        self.flag.write_text('other')
+        self.assertIn(b'maintenance', self.execute(success=False).stderr)
+        self.assertEqual(self.flag.read_text(), 'other')
+
+    def test_legacy_recovery_without_python(self):
+        token = '1' * 32
+        folder = self.state / token
+        (folder / NAME).parent.mkdir(parents=True)
+        (folder / NAME).write_bytes(OLD)
+        (folder / 'manifest.json').write_text(json.dumps(dict(base=BASE, head=HEAD,
+            files={NAME: [d.digest(OLD), d.digest(NEW), 0o640]})))
+        self.file.write_bytes(NEW)
+        self.pending.write_text(token)
+        self.flag.write_text(token)
+        self.execute({'rollback': token})
+        self.original()
+        self.assertEqual(self.file.stat().st_mode & 0o777, 0o640)
+
+    def test_php_static_release_and_restore(self):
+        self.payload['changes'][JS] = change(b'new')
+        self.execute()
+        self.assertEqual((self.root / JS).read_bytes(), b'new')
+        self.execute({'rollback': self.token()})
+        self.assertEqual((self.root / JS).read_bytes(), OLD)
+        self.original()
+
+    def test_unsafe_route(self):
+        path = self.state / 'routes.json'
+        routes = json.loads(path.read_text())
+        routes['cms-index-index'] = '//invalid.example/'
+        path.write_text(json.dumps(routes))
+        self.assertIn(b'unsafe route', self.execute(success=False).stderr)
+        self.assertNotIn('https://', self.log.read_text())
+        self.original()
+
+    def test_no_optional_signal_extension(self):
+        cmd = d.worker_command().replace('exec php ', 'exec php -d disable_functions=pcntl_signal,pcntl_async_signals ')
+        self.execute(command=cmd)
+        self.execute({'rollback': self.token()}, command=cmd)
+        self.original()
+
+    def test_disabled_proc_open(self):
+        cmd = d.worker_command().replace('exec php ', 'exec php -d disable_functions=proc_open ')
+        result = self.execute(command=cmd, success=False)
+        self.assertIn(b'missing PHP function proc_open', result.stderr)
+        self.assertFalse((self.state / 'lock').exists())
+        self.original()
+
+    def test_php_missing_process_support(self):
+        self.assertIn(b'missing PHP function', self.execute(
+            edit=("'proc_open',", "'nonexistent_worker_function',"), success=False).stderr)
+        self.assertFalse((self.state / 'lock').exists())
+
+    def test_hardlinked_target(self):
+        os.link(self.file, self.root / 'other')
+        self.assertIn(b'unsafe file', self.execute(success=False).stderr)
+        self.original()
+
+    def test_invalid_recovery_id(self):
+        self.assertIn(b'invalid backup ID', self.execute({'rollback': '../bad'}, success=False).stderr)
+        self.original()
 
     def test_git_guards(self):
         with patch.object(d, 'git', return_value=b'wrong'):

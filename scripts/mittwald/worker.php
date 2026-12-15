@@ -1,0 +1,336 @@
+<?php
+declare(strict_types=1);
+
+// Sent as a fixed php -r program. Only the JSON request comes from stdin.
+const ROOT = '/home/p-btsd26/html/staging-2-kopie/shop-staging';
+const STATE = '/home/p-btsd26/.pagespeed-a-w11wuc';
+const IDENTITY = ['p-btsd26', 'a-w11wuc', ROOT, 'praktikant-gif/schallenkammer-pagespeed', 'pagespeed-deploy'];
+const FLAG = ROOT . '/var/.maintenance.flag';
+const PENDING = STATE . '/pending';
+const CURRENT = STATE . '/current';
+const LIMIT = 33554432;
+
+function ensure(bool $ok, string $reason): void {
+    if (!$ok) {
+        throw new RuntimeException($reason);
+    }
+}
+
+function existsAt(string $path): bool {
+    clearstatcache(true);
+    return is_link($path) || file_exists($path);
+}
+
+function physical(string $path): void {
+    clearstatcache(true);
+    ensure(realpath($path) === $path && is_dir($path), 'unsafe directory');
+}
+
+function regular(string $path): void {
+    clearstatcache(true);
+    ensure(realpath($path) === $path && is_file($path) && stat($path)['nlink'] === 1,
+        'unsafe file');
+}
+
+function readFileSafe(string $path): string {
+    regular($path);
+    $bytes = file_get_contents($path);
+    ensure($bytes !== false, 'read failed');
+    return $bytes;
+}
+
+function readJson(string $path): array {
+    return json_decode(readFileSafe($path), true, 32, JSON_THROW_ON_ERROR);
+}
+
+function sha(string $id): string {
+    ensure(preg_match('/^[0-9a-f]{40}$/D', $id) === 1, 'invalid commit');
+    return $id;
+}
+
+function allowed(string $name): void {
+    ensure(preg_match('~^app/(code|design/frontend)/[A-Za-z0-9_./@-]+$~D', $name) === 1,
+        'unsafe path');
+    foreach (explode('/', $name) as $part) {
+        ensure($part !== '' && $part[0] !== '.' && !in_array($part, ['Setup', 'etc'], true),
+            'unsafe component');
+    }
+    ensure(basename($name) !== 'registration.php' &&
+        (preg_match('~\.(php|phtml|less|css|js|html|svg|woff2?|png|webp|jpg)$~D', $name) === 1 ||
+        (str_contains($name, '/layout/') && str_ends_with($name, '.xml'))), 'unsupported change');
+}
+
+function validate(): string {
+    foreach ([ROOT, STATE, ROOT.'/var', ROOT.'/pub'] as $dir) {
+        physical($dir);
+    }
+    ensure(fileowner(STATE) === (int)$GLOBALS['argv'][1] && (fileperms(STATE) & 0077) === 0,
+        'private state directory required');
+    foreach (['bin/magento', 'app/etc/env.php', 'pub/index.php'] as $file) {
+        regular(ROOT.'/'.$file);
+    }
+    ensure(readJson(STATE.'/identity.json') === IDENTITY, 'wrong project, app or path');
+    return sha(trim(readFileSafe(CURRENT)));
+}
+
+function atomic(string $path, string $bytes, int $mode = 0600): void {
+    physical(dirname($path));
+    $tmp = dirname($path).'/.release-'.bin2hex(random_bytes(16));
+    $fp = fopen($tmp, 'xb');
+    ensure($fp !== false, 'temporary file failed');
+    try {
+        ensure(chmod($tmp, 0600) && fwrite($fp, $bytes) === strlen($bytes) &&
+            fflush($fp) && chmod($tmp, $mode) && fsync($fp), 'write failed');
+        ensure(rename($tmp, $path), 'replace failed');
+    } finally {
+        fclose($fp);
+        if (existsAt($tmp)) {
+            unlink($tmp);
+        }
+    }
+}
+
+// Use argv directly, suppress child diagnostics and drain output without blocking.
+function command(array $args): string {
+    $env = array_intersect_key(getenv(), array_flip(['PATH', 'HOME', 'LANG', 'LC_ALL']));
+    $spec = [['file', '/dev/null', 'r'], ['pipe', 'w'], ['file', '/dev/null', 'w']];
+    $process = proc_open($args, $spec, $pipes, ROOT, $env);
+    ensure(is_resource($process), 'cannot start command');
+    $output = '';
+    $deadline = hrtime(true) + 900000000000;
+    try {
+        ensure(stream_set_blocking($pipes[1], false), 'pipe configuration failed');
+        do {
+            $chunk = fread($pipes[1], 65536);
+            ensure($chunk !== false && hrtime(true) < $deadline, 'command timeout or pipe error');
+            if ($args[0] === 'curl') {
+                $output .= $chunk;
+                ensure(strlen($output) <= LIMIT, 'response too large');
+            }
+            if ($chunk === '') {
+                usleep(10000);
+            }
+            $status = proc_get_status($process);
+        } while ($status['running']);
+        if ($args[0] === 'curl') {
+            $output .= stream_get_contents($pipes[1]);
+        }
+        ensure($status['exitcode'] === 0, 'command failed: '.($args[2] ?? $args[0]));
+    } finally {
+        if ($status['running'] ?? true) {
+            proc_terminate($process, 9);
+        }
+        fclose($pipes[1]);
+        proc_close($process);
+    }
+    return $output;
+}
+
+function smoke(): void {
+    command(['php', 'bin/magento', 'cache:status']);
+    $auth = STATE.'/netrc';
+    regular($auth);
+    ensure((fileperms($auth) & 0077) === 0, 'netrc permissions');
+    $pages = readJson(STATE.'/routes.json');
+    ensure(count($pages) === 3, 'three routes required');
+    foreach (['cms-index-index', 'catalog-category-view', 'catalog-product-view'] as $marker) {
+        $route = $pages[$marker] ?? '';
+        ensure(preg_match('~^/[a-zA-Z0-9_./-]*$~D', $route) === 1 &&
+            !str_contains($route, '//') && !str_contains($route, '..'), 'unsafe route');
+        $data = command(['curl', '-q', '--silent', '--fail', '--noproxy', '*',
+            '--proto', '=https', '--max-time', '30', '--netrc-file', $auth, '-w', '%{http_code}',
+            'https://pagespeed.schallenkammer.de'.$route]);
+        ensure(str_ends_with($data, '200') && str_contains(substr($data, 0, -3), $marker),
+            'storefront check failed: '.$marker);
+    }
+}
+
+function locales(array $files): array {
+    foreach (array_keys($files) as $name) {
+        if (!preg_match('/\.(php|phtml|xml)$/D', $name)) {
+            foreach (['pub/static', 'var/view_preprocessed'] as $dir) {
+                if (existsAt(ROOT.'/'.$dir)) {
+                    physical(ROOT.'/'.$dir);
+                }
+            }
+            $langs = readJson(STATE.'/locales.json');
+            ensure(array_is_list($langs) && $langs !== [], 'missing locales');
+            foreach ($langs as $lang) {
+                ensure(preg_match('/^[a-z]{2}_[A-Z]{2}$/D', $lang) === 1, 'invalid locale');
+            }
+            return $langs;
+        }
+    }
+    return [];
+}
+
+function rebuild(array $files): void {
+    $langs = locales($files);
+    if ($langs) {
+        command(['php', 'bin/magento', 'setup:static-content:deploy', '-f', ...$langs]);
+    }
+    command(['php', 'bin/magento', 'cache:clean']);
+}
+
+function maintain(string $token): void {
+    if (!existsAt(FLAG)) {
+        $fp = fopen(FLAG, 'xb');
+        ensure($fp !== false && fwrite($fp, $token) === strlen($token) && fclose($fp),
+            'maintenance activation failed');
+    }
+    ensure(readFileSafe(FLAG) === $token, 'foreign maintenance flag');
+}
+
+function releaseFlag(string $token): void {
+    ensure(readFileSafe(FLAG) === $token && unlink(FLAG), 'maintenance ownership lost');
+}
+
+function checksum(string $path): string {
+    regular($path);
+    return hash_file('sha256', $path);
+}
+
+function restore(string $token, bool $automatic = false): void {
+    ensure(preg_match('/^[a-f0-9]{32}$/D', $token) === 1, 'invalid backup ID');
+    $folder = STATE.'/'.$token;
+    $manifest = readJson($folder.'/manifest.json');
+    $base = sha($manifest['base']);
+    $head = sha($manifest['head']);
+    $active = validate();
+    $recovering = existsAt(PENDING);
+    if ($recovering) {
+        ensure(readFileSafe(PENDING) === $token && in_array($active, [$base, $head], true),
+            'wrong recovery');
+    } else {
+        ensure($active === $head && !existsAt(FLAG), 'stale backup or maintenance');
+    }
+    $files = $manifest['files'];
+    ensure(is_array($files) && $files !== [], 'empty manifest');
+    foreach ($files as $name => [$old, $new, $mode]) {
+        allowed($name);
+        ensure(checksum($folder.'/'.$name) === $old &&
+            in_array(checksum(ROOT.'/'.$name), $recovering ? [$old, $new] : [$new], true) &&
+            is_int($mode) && $mode >= 0 && $mode <= 0777, 'backup or target mismatch');
+    }
+    if (!$recovering) {
+        atomic(PENDING, $token);
+    }
+    maintain($token);
+    foreach ($files as $name => [$old, , $mode]) {
+        $dst = ROOT.'/'.$name;
+        $backup = readFileSafe($folder.'/'.$name);
+        ensure(hash('sha256', $backup) === $old, 'backup changed');
+        atomic($dst, $backup, $mode);
+        ensure(checksum($dst) === $old, 'restore verification failed');
+    }
+    rebuild($files);
+    releaseFlag($token);
+    try {
+        smoke();
+    } catch (Throwable $e) {
+        maintain($token);
+        throw $e;
+    }
+    atomic(CURRENT, $base);
+    ensure(unlink(PENDING), 'pending cleanup failed');
+    echo ($automatic ? 'AUTO-ROLLBACK OK ' : 'ROLLBACK OK '), $token, PHP_EOL;
+}
+
+function deploy(array $request): void {
+    $base = sha($request['base']);
+    $head = sha($request['head']);
+    ensure($base !== $head && validate() === $base, 'baseline mismatch');
+    ensure(!existsAt(PENDING) && !existsAt(FLAG), 'pending recovery or maintenance');
+    $changes = $request['changes'];
+    ensure(is_array($changes) && $changes !== [], 'empty release');
+    foreach (array_keys($changes) as $name) {
+        allowed($name);
+    }
+    locales($changes);
+    smoke();
+    $token = bin2hex(random_bytes(16));
+    $folder = STATE.'/'.$token;
+    ensure(mkdir($folder, 0700), 'backup directory failed');
+    $files = [];
+    $size = 0;
+    foreach ($changes as $name => [$expected, $encoded]) {
+        $dst = ROOT.'/'.$name;
+        ensure(checksum($dst) === $expected, 'server drift');
+        $data = base64_decode($encoded, true);
+        ensure($data !== false && ($size += strlen($data)) <= LIMIT, 'invalid release data');
+        $backup = $folder.'/'.$name;
+        if (!is_dir(dirname($backup))) {
+            ensure(mkdir(dirname($backup), 0700, true), 'backup path failed');
+        }
+        atomic($backup, readFileSafe($dst));
+        ensure(checksum($backup) === $expected, 'backup verification failed');
+        if (preg_match('/\.(php|phtml)$/D', $name)) {
+            $tmp = $folder.'/.lint';
+            atomic($tmp, $data);
+            try {
+                command(['php', '-l', $tmp]);
+            } finally {
+                unlink($tmp);
+            }
+        }
+        $files[$name] = [$expected, hash('sha256', $data), fileperms($dst) & 0777];
+    }
+    atomic($folder.'/manifest.json', json_encode(compact('base', 'head', 'files'), JSON_THROW_ON_ERROR));
+    echo 'BACKUP ', $token, PHP_EOL;
+    atomic(PENDING, $token);
+    try {
+        maintain($token);
+        foreach ($files as $name => [$old, $new, $mode]) {
+            $dst = ROOT.'/'.$name;
+            ensure(checksum($dst) === $old, 'late drift');
+            atomic($dst, base64_decode($changes[$name][1], true), $mode);
+            ensure(checksum($dst) === $new, 'write verification failed');
+        }
+        rebuild($files);
+        releaseFlag($token);
+        smoke();
+        atomic(CURRENT, $head);
+        ensure(unlink(PENDING), 'pending cleanup failed');
+    } catch (Throwable $e) {
+        restore($token, true);
+        throw $e;
+    }
+    echo 'DEPLOY OK ', $head, PHP_EOL;
+}
+
+function worker(): void {
+    ensure(PHP_SAPI === 'cli', 'CLI required');
+    ensure(PHP_VERSION_ID >= 80200 && PHP_VERSION_ID < 80300, 'PHP 8.2 required');
+    ensure(preg_match('/^[0-9]+$/D', $GLOBALS['argv'][1] ?? '') === 1, 'missing account ID');
+    foreach (['proc_open', 'proc_get_status', 'proc_terminate', 'proc_close', 'fsync', 'flock'] as $fn) {
+        ensure(function_exists($fn), 'missing PHP function '.$fn);
+    }
+    if (function_exists('pcntl_async_signals') && function_exists('pcntl_signal')) {
+        pcntl_async_signals(true);
+        foreach ([SIGHUP, SIGTERM, SIGINT] as $signal) {
+            pcntl_signal($signal, static function () {
+                throw new RuntimeException('worker interrupted');
+            });
+        }
+    }
+    validate();
+    $path = STATE.'/lock';
+    if (existsAt($path)) {
+        regular($path);
+    }
+    $lock = fopen($path, 'c');
+    ensure($lock !== false && flock($lock, LOCK_EX | LOCK_NB), 'deployment locked');
+    $request = json_decode(stream_get_contents(STDIN, 2 * LIMIT + 1), true, 32, JSON_THROW_ON_ERROR);
+    if (isset($request['rollback'])) {
+        restore($request['rollback']);
+    } else {
+        deploy($request);
+    }
+}
+
+try {
+    worker();
+} catch (Throwable $error) {
+    fwrite(STDERR, ($error instanceof RuntimeException ? $error->getMessage() : 'invalid request or runtime error').PHP_EOL);
+    exit(1);
+}

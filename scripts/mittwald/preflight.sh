@@ -20,9 +20,11 @@ physical() {
 plain() {
     [ -f "$1" ] && [ ! -L "$1" ]
 }
-probe 'python3 >= 3.10 and worker modules' python3 -IB -c \
-    'import argparse,base64,fcntl,hashlib,json,os,pathlib,re,shlex,signal,subprocess,sys,tempfile,uuid;sys.exit(sys.version_info < (3,10))'
-probe 'PHP 8.2 CLI (no php.ini)' php -n -r 'exit(PHP_VERSION_ID < 80200 || PHP_VERSION_ID >= 80300);'
+probe 'Bash with effective UID' bash -c '[[ $EUID =~ ^[0-9]+$ ]]'
+probe 'PHP 8.2 CLI and worker functions' php -r '
+if (PHP_VERSION_ID < 80200 || PHP_VERSION_ID >= 80300) exit(1);
+foreach (["proc_open","proc_get_status","proc_terminate","proc_close","fsync","flock"] as $fn)
+    if (!function_exists($fn)) exit(1);'
 probe 'curl with HTTPS' sh -c 'curl -q --version | grep -Eq "^Protocols:.*[[:space:]]https([[:space:]]|$)"'
 probe 'physical shop root' physical "$root"
 if physical "$root"; then
@@ -51,9 +53,9 @@ if physical "$state"; then
         probe "state metadata $part" plain "$state/$part"
     done
     probe 'no pending recovery' test ! -e "$state/pending"
-    probe 'state ownership and privacy' python3 -IB -c '
-import os,sys
-s=os.stat(sys.argv[1])
-sys.exit(int(s.st_uid != os.geteuid() or bool(s.st_mode & 0o077)))' "$state"
+    uid=$(bash -c 'printf "%s" "$EUID"')
+    probe 'state ownership and privacy' php -d register_argc_argv=1 -r '
+        exit((int) (!is_numeric($argv[2]) || fileowner($argv[1]) !== (int)$argv[2] ||
+            (fileperms($argv[1]) & 0077) !== 0));' -- "$state" "$uid"
 fi
 exit "$status"

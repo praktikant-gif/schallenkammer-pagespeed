@@ -30,7 +30,7 @@ ACLs und erweiterte Attribute werden nicht rekonstruiert.
   Git-Historie und unverändertem Checkout des aktuellen pagespeed-deploy-Tipps.
   Skript aus geprüftem Stand verwenden. CI-Zugriff auf Secrets auf diesen
   freigegebenen Zweig beschränken. Keine Secrets in Git oder Kommandoargumenten.
-- Auf Mittwald für Deployment und Rollback Python ab 3.10 (noch unbestätigt), curl, PHP 8.2 als php im nichtinteraktiven PATH,
+- Auf Mittwald Bash, curl und PHP 8.2 als php im nichtinteraktiven PATH,
   installierter Shop, funktionierende Magento-CLI und genügend Platz. Statische
   Inhalte müssen aus den Quellen reproduzierbar sein. OPcache muss Änderungen
   erkennen. Gültige TLS-Zertifikate und direkter HTTPS-Zugriff auf die Testdomain.
@@ -84,17 +84,27 @@ scripts/mittwald/deploy.py --preflight --user 'ssh-uj28et@a-w11wuc' \
 ```
 
 Der Runner benötigt Python 3.10+. Auf dem Ziel startet der Preflight mit
-POSIX sh und prüft Python einschließlich benötigter Module, PHP-CLI ohne
-php.ini, curl mit HTTPS, physische Verzeichnisse, Berechtigungsindikatoren
+POSIX sh und prüft Bash, PHP-CLI mit aktiver Konfiguration, curl mit HTTPS, physische Verzeichnisse, Berechtigungsindikatoren
 und Dateimetadaten. Er funktioniert vor dem Anlegen des privaten Verzeichnisses
 und meldet dessen Fehlen. Er liest weder env.php noch netrc aus, startet kein
 Magento, ruft keine Shop-URL auf und legt keine Sperren oder Sicherungen an.
 SSH-Anmeldung und serverseitige Systemprotokollierung gehören zur Verbindung.
 --execute ist im Preflight unzulässig.
 
-Status 1 zeigt fehlende Voraussetzungen an. Die Prüfung fährt bei fehlendem
-Python fort. Deployment und Rollback benötigen weiterhin den Python-Worker.
-Bei Python unter 3.10 bricht dieser vor dem Anlegen der Sperre ab.
+Status 1 zeigt fehlende Voraussetzungen an. Auf dem Ziel wird kein Python
+benötigt. Der Runner übermittelt worker.php als festes Argument an Bash und
+die JSON-Daten über die Standardeingabe. Bash liefert die effektive UID.
+Der PHP-Worker prüft vor der Sperre die CLI-Version und die Verfügbarkeit von
+proc_open, proc_get_status, proc_terminate, proc_close, fsync und flock.
+Die PHP-Sperre verwendet dieselbe lock-Datei wie die frühere Version.
+Es gibt keine zusätzliche Abhängigkeit von rsync oder einem Git-Checkout auf
+Mittwald. Sicherungen, manifest.json, current und pending bleiben kompatibel.
+
+Bei verfügbaren pcntl-Signalfunktionen behandelt der Worker SIGHUP, SIGTERM
+und SIGINT als Fehler. Bei hartem Prozessabbruch oder fehlender Signalunterstützung
+kann ein manueller Wiederanlauf über die Sicherungs-ID in pending nötig sein.
+Das gilt auch bei Verbindungsverlust. Vor einem erneuten Aufruf den Zustand prüfen.
+
 Status 0 bestätigt nur die abgefragten Eigenschaften. Warnungen zur Lesbarkeit
 von env.php müssen separat bewertet werden. Es erfolgen weder ein Schreibtest
 noch eine Prüfung der Inhalte der Identitätsdatei, der PHP-Erweiterungen oder
@@ -122,7 +132,7 @@ Für echte Trennung vor Freigabe mit Mittwald klären und separat umsetzen:
 2. SSH-Schlüssel serverseitig auf einen festen, administrativ installierten
    Empfänger begrenzen. Keine freie Shell, kein PTY, keine Weiterleitungen.
    Nur geprüfte Datenpakete akzeptieren. Dafür muss der aktuelle dynamische
-   Python- und Shell-Aufruf durch ein festes Protokoll ersetzt werden.
+   PHP- und Shell-Aufruf durch ein festes Protokoll ersetzt werden.
 3. Eigene Betriebssystemidentitäten für Upload, Release-Verwaltung und PHP
    verwenden. Upload nur in ein isoliertes Eingangsverzeichnis erlauben.
    Der Upload-Benutzer darf weder env.php und Medien noch Sicherungen,
