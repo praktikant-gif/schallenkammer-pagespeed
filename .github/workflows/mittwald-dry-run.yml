@@ -1,0 +1,60 @@
+name: Mittwald Dry-Run
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/mittwald-dry-run.yml]
+permissions: {}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          command -v rsync
+      - name: Ziel prüfen und ausschließlich Dry-Run ausführen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          mkdir src
+          # Original aus 5e4d149317fc0bc72cba7782121e08d976ab1ee0
+          echo U0NIQUxMRU5LQU1NRVIgQ29kZXggTWl0dHdhbGQgVmVyYmluZHVuZ3N0ZXN0 | base64 -d > src/pagespeed-cli-check.txt
+          echo '0be6aa1d6dfbff51d13c825d8e12105f9f65cc588f21a1611849d1cf01173c72  src/pagespeed-cli-check.txt' | sha256sum -c
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"'
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"'
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'cd /home/p-btsd26/html/staging-2-kopie/shop-staging && test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging && test ! -e pagespeed-cli-check.txt && test ! -L pagespeed-cli-check.txt'
+          mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory shop-staging --dry-run
