@@ -1,0 +1,21 @@
+# Arbeitsstand und Aufwand
+
+Bestandsaufnahme am 15.12.2026 laut GitHub von 14:54:18 bis 14:55:09 UTC, 51 Sekunden Joblaufzeit inklusive CLI-Vorbereitung. Keine gültige Lighthouse-Messzeit. Menschliche Arbeitszeit ist daraus nicht ableitbar.
+
+Vorläufiger Planungskorridor in Personenstunden für eine erste vollständige Runde mit acht Seitentypen und einer begrenzten Zahl isolierter Eingriffe. Die messwertbasierte Gesamtschätzung folgt nach B0. Weitere Iterationen und Wartezeiten sind offen.
+
+|Phase|Stunden|Stand|
+|---|---:|---|
+|Ausgangsanalyse|5–9|Inventar vorhanden, HTTP-Zugang offen|
+|Technische Ursachenanalyse|6–12|Quellcodeprüfung begonnen|
+|Kurzfristige Optimierungen|3–6|gesperrt bis B0|
+|JavaScript|8–20|offen|
+|CSS|6–14|offen|
+|Server und Magento|6–18|offen|
+|Bilder und Schriften|5–12|offen|
+|Funktionstests|8–16|offen|
+|Abschlussmessungen|3–7|offen|
+|Dokumentation|4–8|begonnen|
+|Gesamt|54–122|vorläufig|
+
+Mindestens 48 gültige Einzelläufe pro vollständiger Runde. Für jeden weiteren Pfad sechs zusätzliche Läufe. Nach der ersten Serie tatsächliche Laufdauer, Wiederholungsbedarf und betroffene Templates für die Neuschätzung verwenden.

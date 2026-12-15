@@ -1,0 +1,1 @@
+series,commit,utc,path,profile,run,tool_version,chrome_version,cache,score,fcp_ms,lcp_ms,tbt_ms,cls,speed_index_ms,ttfb_ms,requests,transfer_bytes,js_bytes,css_bytes,image_bytes,font_bytes,font_count,main_thread_ms,blocking_count,blocking_ms,unused_js_bytes,unused_css_bytes,lcp_tag,lcp_ttfb_ms,lcp_delay_ms,lcp_load_ms,lcp_render_ms

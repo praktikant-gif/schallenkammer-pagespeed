@@ -1,0 +1,24 @@
+{
+  "shopCommit": "52039b2ce99e506318c3b570eec397b441dfec4b",
+  "inventoryCompletedUTC": "2026-12-15T14:55:09Z",
+  "origin": "https://pagespeed.schallenkammer.de",
+  "publicHttpStatus": 401,
+  "state": "blocked_http_auth",
+  "toolPlanned": "Lighthouse",
+  "toolVersion": null,
+  "profiles": ["mobile", "desktop"],
+  "runsPerProfile": 3,
+  "candidatesPendingVerification": {
+    "Startseite": ["/"],
+    "Whiteboards": ["/whiteboards/"],
+    "Magnetfolie 190": ["/magnetfolie-190-roh.html", "/magnetfolie-190-platte-l-1-000-m-b-300-mm-staerke-08-mm-roh.html"],
+    "Kategorien": ["/magnetfolien/", "/whiteboards/glassboards/"],
+    "Sondermagnete": ["/sondermagnete/"],
+    "Konfigurierbar": ["/ampeln.html", "/whiteboards.html"],
+    "CMS": ["/unternehmen", "/kontakt"],
+    "Branchenlandingpage": []
+  },
+  "discoverySeeds": ["/anwendungsbeispiele", "/magnetbaender-anwendungen"],
+  "runs": [],
+  "statistics": []
+}
