@@ -27,6 +27,42 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            // Keep the original Page Builder image as the fallback without JavaScript.
+            if ($route === '/whiteboards/glassboards'
+                && $this->request->getFullActionName() === 'catalog_category_view'
+            ) {
+                $page = (string)$response->getContent();
+                $head = stripos($page, '</head>');
+                if ($head !== false && str_contains($page, '14800.xxx_Glass_board_Premium_2')) {
+                    $defer = <<<'HTML'
+<script>
+(function () {
+    if (!window.IntersectionObserver) return;
+    const target = '.pagebuilder-slide-wrapper[data-background-images*="14800.xxx_Glass_board_Premium_2"]';
+    const style = document.createElement('style');
+    style.textContent = 'body#html-body main ' + target + '{background-image:none!important}';
+    const restore = function () {
+        style.remove();
+        observer.disconnect();
+        window.removeEventListener('beforeprint', restore);
+    };
+    const observer = new IntersectionObserver(function (entries) {
+        if (entries.some(function (item) { return item.isIntersecting; })) restore();
+    }, {rootMargin:'1600px 0px'});
+    document.addEventListener('DOMContentLoaded', function () {
+        const slide = document.querySelector(target);
+        if (!slide) return restore();
+        observer.observe(slide.closest('[data-content-type="slider"]') || slide);
+    }, {once:true});
+    window.addEventListener('beforeprint', restore);
+    document.head.appendChild(style);
+})();
+</script>
+HTML;
+                    $response->setContent(substr_replace($page, $defer, $head, 0));
+                }
+            }
+
             $heroes = [
                 '/magnetfolien' => '/media/iopt/uploads/2018/02/magnetfolie-165-170.webp',
                 '/anwendungsbeispiele' => '/media/iopt/wysiwyg/KVP-Dokumentation-Magnetfolie-beschreibbar-1107601001-01-web-1_1.webp',
