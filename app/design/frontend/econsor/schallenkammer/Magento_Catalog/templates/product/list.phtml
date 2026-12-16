@@ -32,13 +32,15 @@ if($category!==null && $category->getName()=='Alle Produkte')
         <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
     </div>
 <?php else:
-    $simpleProductIds = [];
+    $parentByProduct = [];
     foreach ($_productCollection as $listedProduct) {
         if ($listedProduct->getTypeId() === 'simple') {
-            $simpleProductIds[] = (int) $listedProduct->getId();
+            $parentId = $productHelper->getParentIdsByProductId($listedProduct->getId());
+            if ($parentId) {
+                $parentByProduct[$listedProduct->getId()] = $parentId;
+            }
         }
     }
-    $parentByProduct = $productHelper->getParentIdsForProductList($simpleProductIds);
     $parentUrls = $productHelper->getParentProductUrls(array_values($parentByProduct));
 ?>
     <?= $block->getToolbarHtml() ?>
