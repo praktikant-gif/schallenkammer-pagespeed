@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '9286344745d0a86240c43e53ada27f07d89a97bc' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '22204e6f3147ed718aaa8d1d03c3a3287d0c427c' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -70,7 +70,7 @@ jobs:
             LEFT JOIN catalog_category_entity_int st ON st.entity_id=u.entity_id AND st.attribute_id=act.attribute_id AND st.store_id=u.store_id
             LEFT JOIN catalog_category_entity_int at ON at.entity_id=u.entity_id AND at.attribute_id=act.attribute_id AND at.store_id=0
             WHERE u.entity_type='category' AND u.redirect_type=0 AND u.store_id IN (1,2)
-            AND (u.request_path LIKE 'whiteboards%' OR u.request_path LIKE '%passungstoleranz%')");
+            AND (u.request_path IN ('magnetgummi/','magnetsysteme/magnete-mit-bohrung/','magnetsysteme/profilmagnete/','neodym-magnete/'))");
           foreach(array_chunk($q->fetchAll(PDO::FETCH_NUM),12) as $chunk)
               echo '::notice::mode '.json_encode($chunk,JSON_UNESCAPED_SLASHES)."\n";
           PHP

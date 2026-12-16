@@ -1,0 +1,5 @@
+cycle,path,profile,runs,minimum_score,median_score,maximum_score,median_lcp_ms,median_image_bytes,delta_score_b1,delta_image_bytes_b1
+B1,/whiteboards/glassboards/,mobile,3,73,74,80,3369.7,6004533,0,0
+B1,/whiteboards/glassboards/,desktop,3,89,90,94,950.7,6099782,0,0
+G2,/whiteboards/glassboards/,mobile,3,62,63,68,4449.5,6004515,-11,-18
+G2,/whiteboards/glassboards/,desktop,3,84,91,92,1096.4,6099656,1,-126
