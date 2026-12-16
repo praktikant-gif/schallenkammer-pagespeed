@@ -1,0 +1,49 @@
+name: V4 Produktlisten DE und EN
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/v4-coverage.yml, tools/pagespeed/catalog-paths.json]
+permissions: {contents: read}
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    environment: pagespeed-staging
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/catalog-paths.json?ref=$GITHUB_SHA" > paths.json
+      - shell: python
+        env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: |
+          import os,re,json,http.client,base64,concurrent.futures,urllib.parse
+          host='pagespeed.schallenkammer.de'
+          auth='Basic '+base64.b64encode((os.environ['U']+':'+os.environ['P']).encode()).decode()
+          def check(item):
+              path,expected=item
+              c=http.client.HTTPSConnection(host,timeout=22)
+              try:
+                  for _ in range(3):
+                      c.request('GET',path,headers={'Authorization':auth})
+                      r=c.getresponse()
+                      if r.status not in (301,302,307,308):break
+                      u=urllib.parse.urlsplit(urllib.parse.urljoin('https://'+host+path,r.getheader('Location','')))
+                      r.read()
+                      if u.scheme!='https' or u.netloc!=host:return [item[0],expected,r.status,0]
+                      path=u.path+('?' + u.query if u.query else '')
+                  html=r.read().decode(errors='replace')
+                  return [item[0],expected,r.status,len(re.findall(r'id="product-item-info_\d+"',html))]
+              except (OSError,http.client.HTTPException):
+                  return [item[0],expected,0,0]
+              finally:c.close()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              rows=list(pool.map(check,json.load(open('paths.json')).items()))
+          issues=[r for r in rows if r[2]!=200 or r[3]==0]
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+              print(f'{len(rows)-len(issues)}/{len(rows)} Produktlisten mit Karten',file=report)
+              for row in rows: print('| '+' | '.join(map(str,row))+' |',file=report)
+          print(f'::notice::coverage {len(rows)-len(issues)}/{len(rows)}')
+          for i in range(0,len(issues),12):
+              print('::warning::review '+json.dumps(issues[i:i+12]))
