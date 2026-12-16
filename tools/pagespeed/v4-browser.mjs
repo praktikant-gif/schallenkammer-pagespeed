@@ -29,6 +29,9 @@ for(let i=0;i<2;i++) {
   if(!path.endsWith('.html')){
     const count=()=>page.$$eval('.products.list .product-item-info',items=>items.length);
     const start=await count();
+    const hrefs=await page.$$eval('.products.list .product-item-info .product-item-photo',items=>items.map(a=>a.getAttribute('href')));
+    const {createHash}=await import('node:crypto');
+    console.log('::notice::card-links '+JSON.stringify([path,profile,hrefs.length,createHash('sha256').update(JSON.stringify(hrefs)).digest('hex')]));
     if(!start)throw Error('Empty product list');
     const filters=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',a=>a.map(e=>e.href));
     const filter=filters.find(s=>new URL(s).origin===origin&&new URL(s).search);
