@@ -32,10 +32,6 @@ if($category!==null && $category->getName()=='Alle Produkte')
         <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
     </div>
 <?php else:
-    $categoryIdsPreloaded = $_productCollection instanceof \Magento\Catalog\Model\ResourceModel\Product\Collection;
-    if ($categoryIdsPreloaded) {
-        $_productCollection->addCategoryIds();
-    }
     $parentByProduct = [];
     foreach ($_productCollection as $listedProduct) {
         if ($listedProduct->getTypeId() === 'simple') {
@@ -116,13 +112,7 @@ if($category!==null && $category->getName()=='Alle Produkte')
                             <?php endif; ?>
 
                         </strong>
-                        <span class="product-item-category"><?php
-                            if ($categoryIdsPreloaded) {
-                                $categoryHelper->renderDeepestCategory($_product->getCategoryIds());
-                            } else {
-                                $categoryHelper->getProductLastCategory($_product->getId());
-                            }
-                        ?></span>
+                        <span class="product-item-category"><?php $categoryHelper->getProductLastCategory($_product->getId())?></span>
                         <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
                         <?= /* @noEscape */ $block->getProductPrice($_product) ?>
 
