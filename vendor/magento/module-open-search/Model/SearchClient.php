@@ -279,6 +279,14 @@ class SearchClient implements ClientInterface
     public function existsAlias(string $alias, string $index = ''): bool
     {
         $params = ['name' => $alias];
+
+        if (!$index
+            && BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
+            && str_starts_with($alias, 'staging2_pagespeed_')
+        ) {
+            $index = 'staging2_pagespeed_*';
+        }
+
         if ($index) {
             $params['index'] = $index;
         }
@@ -294,7 +302,15 @@ class SearchClient implements ClientInterface
      */
     public function getAlias(string $alias): array
     {
-        return $this->getOpenSearchClient()->indices()->getAlias(['name' => $alias]);
+        $params = ['name' => $alias];
+
+        if (BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
+            && str_starts_with($alias, 'staging2_pagespeed_')
+        ) {
+            $params['index'] = 'staging2_pagespeed_*';
+        }
+
+        return $this->getOpenSearchClient()->indices()->getAlias($params);
     }
 
     /**
