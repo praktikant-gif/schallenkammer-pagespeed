@@ -29,3 +29,9 @@ Der erneute Browserlauf bestätigte identische Prüfsummen aller Kartenlinks bei
 SQL bestätigte fünf verknüpfte und vorrätige Varianten, vier mit Gast-Staffelpreisdatensätzen und keine mit positivem Endpreis im Gastpreisindex. Alle fünf im Browser durchgespielten Varianten pro Profil zeigten eine Anfrageliste, keine sichtbaren Preise und keinen Kaufbutton. Der Theme-Code zeigt den Kaufbutton erst bei einer gerenderten Staffelpreiszeile. Die Kombination ist mit einer Anfragekonfiguration vereinbar. Für eine Preis- oder Kaufbarkeitsänderung fehlt der Nachweis eines technischen Fehlers.
 
 [Konfigurationsprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49817698127) · [Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49817968056)
+
+## Glassboards G5
+
+Die Browserprüfung bestätigte dasselbe Banner als LCP und einen erfolgreichen Abruf per Link-Preload. Start im Browserprofil bei 888 statt 1.537 ms in der vorherigen Stichprobe. Übertragung 21.370 Byte in beiden Prüfungen. Die kontrollierten Lighthouse-Läufe bestätigten weiterhin rund 3,56 MB mobile Bilddaten. Ein mobiler Score von 50 wurde zusammen mit über drei Sekunden TBT beobachtet und bleibt im Datensatz.
+
+[Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49818423502)

@@ -29,3 +29,5 @@ Die aktuelle Arbeit umfasst den Lighthouse-Vergleich für das kleinere Glassboar
 P02 ist nach der Nachmessung abgeschlossen und vorläufig beibehalten. 18 vergleichbare Einzelmessungen liegen vor. Die Kaufbarkeitsregel von Magnetfolie 190 und stabile 92 Punkte mobil stehen offen. Die nächste isolierte Maßnahme benötigt ein CPU-Profil für die Listen und einen Reproduktionstest unter gleichen Bedingungen.
 
 RequireJS-Kandidat getestet und mangels konsistentem Nutzen zurückgestellt. Variante Magnetfolie 190 in DE vollständig für das sichtbare Anfrageverhalten geprüft. Glassboards-Mobiloptimierung G5 befindet sich im Deployment- und Messzyklus.
+
+G5 ist erfolgreich übertragen und bestätigt. Die direkte Folgeprüfung zeigt bei Glassboards bessere Mobilwerte gegenüber G4, der Zielwert 92 bleibt offen. Die drei direkten TTFB-Paare pro Kategorie sind unter measurements/category-cache-pairs.csv gesichert.
