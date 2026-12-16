@@ -29,6 +29,19 @@ for(let i=0;i<2;i++) {
   });
   const result=await read();
   console.log('::notice::view '+JSON.stringify([profile,response.status(),result,js,ajax]));
+  if(response.status()!==200||!result[2])throw Error('Missing product list');
+  if(process.argv[2]==='0'){
+    const links=await page.$$eval('#narrow-by-list a[href]',a=>a.map(x=>x.href).filter(x=>new URL(x).search));
+    const filter=links.find(x=>new URL(x).origin===origin);
+    if(filter){
+      await page.goto(filter,{waitUntil:'domcontentloaded'});
+      console.log('::notice::filter '+JSON.stringify(await read()));
+      await page.goto(url,{waitUntil:'domcontentloaded'});
+    }
+    await page.goto(url+'?product_list_order=name',{waitUntil:'domcontentloaded'});
+    console.log('::notice::sort '+JSON.stringify(await read()));
+    await page.goto(url,{waitUntil:'domcontentloaded'});
+  }
   const area=await page.$('main .message.empty,main .products.list, main .toolbar-products');
   if(area)await area.evaluate(x=>x.scrollIntoView({block:'center'}));
   await new Promise(r=>setTimeout(r,900));

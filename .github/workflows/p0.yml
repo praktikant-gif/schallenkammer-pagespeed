@@ -78,9 +78,13 @@ jobs:
           if(!file_put_contents($backup,json_encode(['engine'=>'opensearch','prefix'=>'staging2_pagespeed','search1'=>os('1/_count'),'search2'=>os('2/_count'),'state'=>q("SELECT * FROM indexer_state WHERE indexer_id='catalogsearch_fulltext'")])))exit(5);
           note('backup',$backup);
           $db->rollBack();
-          passthru('php bin/magento indexer:reindex catalogsearch_fulltext',$status);
-          if($status)exit($status);
-          foreach([1,2] as $i){$result=os("$i/_count");note("repaired$i",$result);if($result[1]!==200||!is_int($result[2])||$result[2]<1)exit(6);}
-          passthru('php bin/magento cache:clean block_html full_page',$status);
-          exit($status);
           PHP
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'set -e
+            cd /home/p-btsd26/html/staging-2-kopie/shop-staging
+            test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging
+            php bin/magento indexer:reindex catalogsearch_fulltext
+            php bin/magento cache:clean block_html full_page' > "$RUNNER_TEMP/reindex" 2>&1 || {
+             grep -oiE 'no alive nodes|index_not_found_exception|read-only|permission denied|could not validate|SQLSTATE|command not found|fatal error|disabled|already locked|memory size|could not open input file' "$RUNNER_TEMP/reindex" | sort -u
+             exit 1
+          }
+          grep -oiE 'successfully|full.page|block.html' "$RUNNER_TEMP/reindex" | sort -u
