@@ -24,10 +24,29 @@ for(let i=0;i<1;i++) {
   await page.setViewport({width:i?1350:412,height:i?850:823,isMobile:!i,deviceScaleFactor:i?1:1.75});
   const cdp=await page.createCDPSession();
   await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+  await page.evaluateOnNewDocument(()=>{
+    const keys=new Set(['all','used']);
+    const stats={reads:0,writes:0,ms:0,chars:0};
+    window.pagespeedBundleStats=stats;
+    for(const method of ['getItem','setItem']){
+      const original=Storage.prototype[method];
+      Storage.prototype[method]=function(key,...args){
+        if(!keys.has(key))return original.call(this,key,...args);
+        const t=performance.now();
+        try{return original.call(this,key,...args)}
+        finally{
+          stats.ms+=performance.now()-t;
+          if(method==='getItem')stats.reads++;
+          else{stats.writes++;stats.chars+=String(args[0]).length;}
+        }
+      };
+    }
+  });
   await cdp.send('Profiler.enable');
   await cdp.send('Profiler.start');
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await new Promise(resolve=>setTimeout(resolve,6500));
+  console.log('::notice::storage '+JSON.stringify([path,await page.evaluate(()=>window.pagespeedBundleStats)]));
   const {profile:cpu}=await cdp.send('Profiler.stop');
   const bundles=new Map(),frames=new Map();
   for(const entry of cpu.nodes){
