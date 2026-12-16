@@ -1,0 +1,39 @@
+name: V4 wiederholte TTFB-Cache-Paare
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/v4-cache-pairs.yml]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: pagespeed-staging
+    steps:
+      - shell: python
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASS: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: |
+          import os,base64,http.client,time,json
+          origin='pagespeed.schallenkammer.de'
+          auth='Basic '+base64.b64encode((os.environ['HTTP_USER']+':'+os.environ['HTTP_PASS']).encode()).decode()
+          for path in ['/magnetfolien/','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/']:
+              conn=http.client.HTTPSConnection(origin,timeout=30)
+              rows=[]
+              try:
+                  for pair in range(3):
+                      target=f"{path}?pagespeed_probe={os.environ['GITHUB_RUN_ID']}-{pair}"
+                      for repeat in range(2):
+                          t=time.monotonic()
+                          conn.request('GET',target,headers={'Authorization':auth})
+                          response=conn.getresponse()
+                          ms=round((time.monotonic()-t)*1000)
+                          cache=response.getheader('X-Magento-Cache-Debug','').upper()
+                          age=response.getheader('Age','')
+                          body=response.read()
+                          if response.status!=200 or b'product-item-info' not in body:
+                              raise RuntimeError(f'Unexpected category response {response.status}')
+                          rows.append([pair,repeat,ms,cache if cache in ('HIT','MISS') else None,int(age) if age.isdigit() else None])
+              finally:conn.close()
+              print('::notice::pairs '+json.dumps([path,rows]))
