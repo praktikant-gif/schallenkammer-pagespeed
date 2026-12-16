@@ -32,11 +32,14 @@ class PagespeedCriticalWhiteboards
             ) {
                 $optimized = '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2-pagespeed-1600.webp';
                 if (is_file(BP . '/pub' . $optimized)) {
-                    $original = '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2.webp';
                     $page = (string) $response->getContent();
                     $updated = preg_replace_callback(
-                        '~\bdata-background-images="[^"]*"~i',
-                        static fn (array $match): string => str_replace($original, $optimized, $match[0]),
+                        '~\bdata-background-images=(?:"[^"]*"|\x27[^\x27]*\x27)~i',
+                        static fn (array $match): string => str_replace(
+                            '14800.xxx_Glass_board_Premium_2.webp',
+                            '14800.xxx_Glass_board_Premium_2-pagespeed-1600.webp',
+                            $match[0]
+                        ),
                         $page
                     );
                     if ($updated !== null && $updated !== $page) {
