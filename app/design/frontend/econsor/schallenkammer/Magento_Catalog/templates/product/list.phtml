@@ -32,7 +32,16 @@ if($category!==null && $category->getName()=='Alle Produkte')
         <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
     </div>
 <?php else:
-    $parentProducts = $productHelper->getAllParentProducts();
+    $parentByProduct = [];
+    foreach ($_productCollection as $listedProduct) {
+        if ($listedProduct->getTypeId() === 'simple') {
+            $parentId = $productHelper->getParentIdsByProductId($listedProduct->getId());
+            if ($parentId) {
+                $parentByProduct[$listedProduct->getId()] = $parentId;
+            }
+        }
+    }
+    $parentUrls = $productHelper->getParentProductUrls(array_values($parentByProduct));
 ?>
     <?= $block->getToolbarHtml() ?>
     <?= $block->getAdditionalHtml() ?>
@@ -78,11 +87,9 @@ if($category!==null && $category->getName()=='Alle Produkte')
                     <?php // Product Image ?>
                     <?php
                     $url = $_product->getProductUrl();
-                    $parentProductId = $_product->getTypeId() == 'simple'
-                        ? $productHelper->getParentIdsByProductId($_product->getId())
-                        : null;
-                    if ($parentProductId) {
-                        $url = json_decode($parentProducts, true)[$parentProductId] . '?auswahl=' . $_product->getSku();
+                    $parentProductId = $parentByProduct[$_product->getId()] ?? null;
+                    if ($parentProductId && isset($parentUrls[$parentProductId])) {
+                        $url = $parentUrls[$parentProductId] . '?auswahl=' . $_product->getSku();
                     }
                     ?>
                     <a href="<?= $escaper->escapeUrl($url) ?>"

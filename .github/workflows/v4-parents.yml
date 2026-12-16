@@ -1,0 +1,126 @@
+name: V4 gezielte Kategorie-URL-Auflösung
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/v4-parents.yml]
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'dc437da54117e8a491148c4aa264ca9dacb29f24' && github.run_attempt == '1'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Exakte PHP-Dateien aus dem Commit laden
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in app/code/Econsor/Schallenkammer/Helper/ProductHelper.php app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_SHA" > "$RUNNER_TEMP/${file##*/}"
+            php -l "$RUNNER_TEMP/${file##*/}"
+          done
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          command -v rsync
+          php -v | head -1
+      - name: Plugin sichern, übertragen und prüfen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" | tr -d '\r' > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
+          path0=app/code/Econsor/Schallenkammer/Helper/ProductHelper.php
+          old0=91bb3ed5712fd14309d806129a8ef144ce2d6f6f41246f17d7780dd1a995ba83
+          new0=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
+          path1=app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml
+          old1=3439de209a64ba07f1444a1b62b4da5585463e8724987fd3b477a4f786926f67
+          new1=f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7
+          root=/home/p-btsd26/html/staging-2-kopie/shop-staging
+          backup="var/v4-parent-urls-$GITHUB_RUN_ID"
+          remote() {
+            ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" "$backup" "$path0" "$old0" "$new0" "$path1" "$old1" "$new1"
+          }
+          remote <<'PRE'
+          cd "$1"
+          test "$(pwd -P)" = "$1"
+          test "$(realpath var)" = "$1/var"
+          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
+          test "$(realpath "$3")" = "$1/$3"
+          test "$(realpath "$6")" = "$1/$6"
+          printf '%s  %s\n' "$4" "$3" "$7" "$6" | sha256sum -c
+          mkdir -m 700 "$2"
+          cp -p "$3" "$2/helper"
+          cp -p "$6" "$2/template"
+          PRE
+          mkdir -p bin src
+          cat > bin/rsync <<'RSYNC'
+          #!/bin/bash
+          set -eu
+          if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
+          [[ ${@: -2:1} == "$PWD/src/" ]]
+          [[ ${@: -1} == "ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/$EXPECTED_DIR/" ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/$EXPECTED_FILE" "${@: -1}"
+          RSYNC
+          chmod 700 bin/rsync
+          upload() {
+            local pathname=$1
+            local base=${pathname##*/}
+            cp "$RUNNER_TEMP/$base" "src/$base"
+            EXPECTED_DIR="${pathname%/*}" EXPECTED_FILE="$base" PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/${pathname%/*}"
+            rm "src/$base"
+          }
+          restore_on_error() {
+            remote <<'ROLLBACK'
+          cd "$1"
+          for pair in template helper; do
+            if [[ "$pair" == template ]]; then file=$6; old=$7; new=$8; else file=$3; old=$4; new=$5; fi
+            current=$(sha256sum "$file" | cut -d' ' -f1)
+            if [[ "$current" == "$new" ]]; then cp -p "$2/$pair" "$file"; else test "$current" = "$old"; fi
+          done
+          php bin/magento cache:clean block_html full_page
+          ROLLBACK
+          }
+          verify() {
+            remote <<'POST'
+          cd "$1"
+          printf '%s  %s\n' "$5" "$3" "$8" "$6" | sha256sum -c
+          php bin/magento cache:clean block_html full_page
+          echo "::notice::Both files verified. Backup $2"
+          POST
+          }
+          if ! (set -e; upload "$path0" && upload "$path1" && verify); then
+            restore_on_error
+            exit 1
+          fi
