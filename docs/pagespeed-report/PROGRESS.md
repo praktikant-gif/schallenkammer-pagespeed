@@ -19,3 +19,9 @@ Vorläufiger Planungskorridor in Personenstunden für eine erste vollständige R
 |Gesamt|54–122|vorläufig|
 
 Mindestens 48 gültige Einzelläufe pro vollständiger Runde. Für jeden weiteren Pfad sechs zusätzliche Läufe. Nach der ersten Serie tatsächliche Laufdauer, Wiederholungsbedarf und betroffene Templates für die Neuschätzung verwenden.
+
+## V4 · 16. Dezember
+
+78 B1-Läufe auf 13 URLs abgeschlossen. Kein mobiler B1-Median erreicht 92. 153 Kategoriepfade geprüft und gemäß Magento-Anzeigemodus und Aktivstatus eingeordnet. Gastwarenkorb und Checkout-Einstieg auf beiden Profilen bestätigt. Neuaufbauten wenden den OpenSearch-Patch über Composer-Skripte an.
+
+Die aktuelle Arbeit umfasst den Lighthouse-Vergleich für das kleinere Glassboards-Hintergrundbild, den Linkabgleich für den nächsten Backend-Versuch und die offene Sollregel für Magnetfolie 190.
