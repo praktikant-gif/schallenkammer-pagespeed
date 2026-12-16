@@ -1,7 +1,5 @@
-import lighthouse from 'lighthouse';
-import desktop from 'lighthouse/core/config/desktop-config.js';
 import puppeteer from 'puppeteer-core';
-const paths=['/magnetsysteme/topfmagnete/','/catalogsearch/result/?q=Magnet'];
+const paths=['/magnetsysteme/topfmagnete/','/catalogsearch/result/?q=Magnet','/en/magnetsysteme/topfmagnete/'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -34,6 +32,7 @@ for(let i=0;i<2;i++) {
   const area=await page.$('main .message.empty,main .products.list, main .toolbar-products');
   if(area)await area.evaluate(x=>x.scrollIntoView({block:'center'}));
   await new Promise(r=>setTimeout(r,900));
-  await page.screenshot({path:'p0-'+profile+'.png'});
+  const image=await page.screenshot({type:"jpeg",quality:58});
+  if(!process.argv[2].localeCompare("0")){const fs=await import("node:fs");fs.writeFileSync("p0-"+profile+".jpg",image);}
  }finally{await browser.close()}
 }
