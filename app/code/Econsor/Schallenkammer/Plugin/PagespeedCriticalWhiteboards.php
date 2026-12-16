@@ -42,6 +42,17 @@ class PagespeedCriticalWhiteboards
                         ),
                         $page
                     );
+                    if ($updated !== null) {
+                        $updated = preg_replace_callback(
+                            '~<style\b[^>]*>.*?</style>~is',
+                            static fn (array $match): string => str_replace(
+                                '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2.webp',
+                                '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2-pagespeed-1600.webp',
+                                $match[0]
+                            ),
+                            $updated
+                        );
+                    }
                     if ($updated !== null && $updated !== $page) {
                         $response->setContent($updated);
                     }

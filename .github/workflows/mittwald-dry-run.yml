@@ -1,4 +1,4 @@
-name: Deploy G3
+name: Deploy G4
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '10cdcf4b101e4dd17e1fdc2d349c9337aacd176c' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '17c3b18868dbd9b4c84b77e9acaf0c6f3e5429c7' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -61,8 +61,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=61bf95285f3b34ff8c3bfd8fb83164d2cba8aa8ff3f20c136fc0639189286440
-          new=6b64215af25e3af4c2385789e7e3e986d4fc270a6901e5b32bf3820f83f6fe22
+          old=6b64215af25e3af4c2385789e7e3e986d4fc270a6901e5b32bf3820f83f6fe22
+          new=a1586c5567666fc7543e66eddff34dd4ef75076737738eb131339d35634f0803
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
