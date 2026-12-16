@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '75708f5a5a9d9ae36a348f349394436dbee9dac3' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'eae90ee3caa23ee03bc3f154a815b0675366bb6b' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -59,18 +59,30 @@ jobs:
           if ($c['dbname']!=='mysql_w6ri7r') exit(1);
           $db=new PDO("mysql:host=".$c['host'].";dbname=mysql_w6ri7r",$c['username'],$c['password']);
           $db->exec("START TRANSACTION READ ONLY");
-          function q($s){global $db;return $db->query($s)->fetchAll(PDO::FETCH_NUM);}
+          function q($s){global $db;try{return $db->query($s)->fetchAll(PDO::FETCH_NUM);}catch(Throwable $x){return [["SQL",$x->getCode()]];}}
           function note($k,$v){echo "::notice::$k ".json_encode($v,JSON_UNESCAPED_SLASHES)."\n";}
-          note('stores',q('SELECT store_id,code,website_id,group_id,is_active FROM store'));
-          note('engine',q("SELECT scope,scope_id,path,CASE WHEN path LIKE '%hostname' THEN IF(value LIKE '%p-btsd26%','project',IF(value IN ('localhost','127.0.0.1'),'local','other')) ELSE value END FROM core_config_data WHERE path IN ('catalog/search/engine','catalog/search/opensearch_server_hostname','catalog/search/opensearch_server_port','catalog/search/opensearch_index_prefix','cataloginventory/options/show_out_of_stock')"));
-          note('index',q("SELECT indexer_id,status,updated FROM indexer_state WHERE indexer_id REGEXP 'catalog|stock|inventory|wyomind'"));
-          note('counts',q("SELECT (SELECT count(*) FROM catalog_product_entity),(SELECT count(*) FROM catalog_category_product),(SELECT count(*) FROM catalog_category_product_index_store1),(SELECT count(*) FROM catalog_product_index_price WHERE customer_group_id=0),(SELECT count(*) FROM inventory_stock_1 WHERE is_salable=1)"));
           note('cat',q("SELECT entity_id,store_id,request_path,(SELECT count(*) FROM catalog_category_product WHERE category_id=u.entity_id),(SELECT count(*) FROM catalog_category_product_index_store1 WHERE category_id=u.entity_id AND visibility IN(2,4)) FROM url_rewrite u WHERE entity_type='category' AND redirect_type=0 AND (request_path LIKE '%topfmagnet%' OR request_path LIKE '%flachgreifer%' OR request_path IN('magnetfolien/','whiteboards/')) LIMIT 14"));
           note('modules',array_filter((require 'app/etc/config.php')['modules'],fn($k)=>preg_match('/Wyomind|Mirasvit_.*(Search|Layer|Optimi)|OpenSearch|CatalogSearch|Elasticsearch|CatalogPermissions/i',$k),ARRAY_FILTER_USE_KEY));
           foreach(['exception','system'] as $log){
-           $lines=shell_exec("tail -n 3000 var/log/$log.log 2>/dev/null")??'';
+           $lines="";$file="var/log/$log.log";if(is_readable($file))$lines=file_get_contents($file,false,null,max(0,filesize($file)-500000));
            preg_match_all('/no such index|index_not_found_exception|no alive nodes|connection refused|Wyomind|Mirasvit|opensearch|elasticsearch|No mapping found|mapper_parsing_exception|SQLSTATE|search_phase_execution_exception/i',$lines,$m);
            note($log,array_count_values($m[0]));
           }
           note('rewrites',q("SELECT store_id,count(*) FROM url_rewrite WHERE entity_type='category' AND redirect_type=0 GROUP BY store_id"));
+          $n=[];
+          foreach(['catalog_product_entity','catalog_category_product','catalog_category_product_index_store1','catalog_category_product_index_store2','catalog_product_index_price','cataloginventory_stock_status','inventory_stock_1','catalog_product_website'] as $table)$n[$table]=q("SELECT count(*) FROM $table")[0];
+          note('tables',$n);
+          note('roots',q('SELECT group_id,root_category_id FROM store_group'));
+          note('status',q('SELECT website_id,stock_status,count(*) FROM cataloginventory_stock_status GROUP BY website_id,stock_status'));
+          $cfg=array_column(q("SELECT path,value FROM core_config_data WHERE path LIKE 'catalog/search/opensearch%' AND scope_id=0"),1,0);
+          $h=$cfg['catalog/search/opensearch_server_hostname'];
+          note('cfg',[parse_url(str_contains($h,'://')?$h:'http://'.$h,PHP_URL_HOST),$cfg['catalog/search/opensearch_enable_auth']??0,q("SELECT scope_id, path,IF(value LIKE '%pagespeed.schallenkammer.de/%','ok','other') FROM core_config_data WHERE path LIKE 'web/%/base_url'")]);
+          if(in_array($h,['opensearch','c-j030hx','http://opensearch','http://c-j030hx'],true)&&$cfg['catalog/search/opensearch_index_prefix']==='staging2_pagespeed'){
+          foreach([1,2] as $i){
+           $curl=curl_init('http://'.preg_replace('~^http://~','',$h).":9200/staging2_pagespeed_product_$i/_count");
+           curl_setopt_array($curl,[CURLOPT_TIMEOUT=>5,CURLOPT_RETURNTRANSFER=>true]);
+           if(!empty($cfg['catalog/search/opensearch_enable_auth']))curl_setopt($curl,CURLOPT_USERPWD,$cfg['catalog/search/opensearch_username'].':'.$cfg['catalog/search/opensearch_password']);
+           $r=json_decode(curl_exec($curl),true);
+           note("search$i",[curl_errno($curl),curl_getinfo($curl,CURLINFO_HTTP_CODE),$r['count']??$r['error']['type']??null]);
+          }}
           PHP
