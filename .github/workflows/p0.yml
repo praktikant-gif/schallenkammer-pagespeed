@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '86acc090eed6076a457dbcae993fd19a80da641b' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '73be28ad5693499c22afc688eb3677dac0a2e1a6' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -84,7 +84,7 @@ jobs:
             test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging
             php bin/magento indexer:reindex catalogsearch_fulltext
             php bin/magento cache:clean block_html full_page' > "$RUNNER_TEMP/reindex" 2>&1 || {
-             grep -oiE 'no alive nodes|index_not_found_exception|read-only|permission denied|could not validate|SQLSTATE|command not found|fatal error|disabled|already locked|memory size|could not open input file' "$RUNNER_TEMP/reindex" | sort -u
+             python3 -c 'import sys,re; s=open(sys.argv[1]).read(); print("::error::"+re.sub(r"https?://[^ \n]+|[^ \n]+:[^ \n]+@", "[redacted]", s)[:950].replace(chr(10)," "))' "$RUNNER_TEMP/reindex"
              exit 1
           }
           grep -oiE 'successfully|full.page|block.html' "$RUNNER_TEMP/reindex" | sort -u
