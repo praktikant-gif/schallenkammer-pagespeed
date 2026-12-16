@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '8380f1dbc1d6b8f21f218595269b30fd3b0f68f8' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'ed5fef48a033023d93ee6e90a7becc78fc8e6da5' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -72,10 +72,6 @@ jobs:
            return [curl_errno($curl),curl_getinfo($curl,CURLINFO_HTTP_CODE),$r['count']??$r['error']['type']??array_keys($r??[])];
           }
           foreach([1,2] as $i)note("search$i",os("$i/_count"));
-          foreach([1,2] as $i){
-           $rows=q("SELECT u.request_path,count(*) FROM url_rewrite u INNER JOIN catalog_category_product_index_store$i t ON t.category_id=u.entity_id AND t.visibility IN(2,4) WHERE u.store_id=$i AND u.entity_type='category' AND u.redirect_type=0 GROUP BY u.request_path");
-           foreach(array_chunk($rows,20) as $chunk)note("paths$i",$chunk);
-          }
           foreach(['/_cluster/health','/_cat/allocation?format=json','/_plugins/_security/authinfo','/_cluster/settings','/_cat/indices/staging2_pagespeed*?format=json'] as $path){
            $ch=curl_init('http://opensearch.st-gg99nv:9200'.$path);
            curl_setopt_array($ch,[CURLOPT_TIMEOUT=>6,CURLOPT_RETURNTRANSFER=>true,CURLOPT_USERPWD=>$cfg['catalog/search/opensearch_username'].':'.$cfg['catalog/search/opensearch_password']]);
