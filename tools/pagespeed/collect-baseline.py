@@ -32,7 +32,7 @@ for job in jobs:
             raise ValueError("Unexpected audit schema")
         rows.append(["B1", run["head_sha"], utc, path, profile, number,
                      tool, chrome, "warmup-fpc-unknown", *metrics])
-header = Path("docs/pagespeed-report/measurements/results.csv").read_text().splitlines()[0].split(",")
+header = subprocess.check_output(["git", "show", f"{run['head_sha']}:docs/pagespeed-report/measurements/results.csv"], text=True).splitlines()[0].split(",")
 with open(sys.argv[2], "w", newline="", encoding="utf-8") as output:
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(header)
