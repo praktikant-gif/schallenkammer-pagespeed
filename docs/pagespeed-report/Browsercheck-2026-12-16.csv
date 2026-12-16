@@ -1,0 +1,13 @@
+path,profile,status,main,page,badge,nav,broken,overflow,jsErrors
+/,desktop,200,True,True,False,True,0,False,0
+/,mobile,200,True,True,False,True,0,False,0
+/ampeln.html,desktop,200,True,True,False,True,0,False,0
+/ampeln.html,mobile,200,True,True,False,True,0,False,0
+/anwendungsbeispiele,desktop,200,True,True,False,True,0,False,0
+/anwendungsbeispiele,mobile,200,True,True,False,True,0,False,0
+/magnetfolie-190-roh.html,desktop,200,True,True,False,True,0,False,0
+/magnetfolie-190-roh.html,mobile,200,True,True,False,True,0,False,0
+/magnetfolien/,desktop,200,True,True,False,True,0,False,0
+/magnetfolien/,mobile,200,True,True,False,True,0,False,0
+/whiteboards/glassboards/,desktop,200,True,True,False,True,0,False,0
+/whiteboards/glassboards/,mobile,200,True,True,False,True,0,False,0

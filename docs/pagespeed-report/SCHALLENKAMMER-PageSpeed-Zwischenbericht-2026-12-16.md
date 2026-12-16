@@ -1,10 +1,10 @@
 # SCHALLENKAMMER® · Nachtbericht 15./16.12.2026
 
-16.12.2026 06:38 UTC
+16.12.2026 06:42 UTC
 
 ## Stand der Optimierung
 
-Die LCP-Änderung bleibt vorläufig aktiv. Die mobilen Mediane stiegen bei Magnetfolien von 67 auf 84 und bei Anwendungsbeispiele von 64 auf 85. Zwei weitere Versuche wurden zurückgenommen. Die Abnahme über 91 Punkte steht aus.
+Nach der Unterbrechung sind die mobilen Mediane für Magnetfolien von 67 auf 84 und für Anwendungsbeispiele von 64 auf 90 gestiegen. Die zwei anderen Versuche wurden zurückgenommen. Alle zwölf Browserprüfungen zeigten den Hauptinhalt. Das Ziel über 91 ist offen.
 
 
 - Startseite · B0 mobil 72 / Desktop 97
@@ -104,6 +104,62 @@ Commit e07d6026dd1d0b64ccf349419ae83bcacd376fba · Actions 49578441496
 Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
 
 Sicherung var/codex-49578441496-ps.bak. Prüfsumme nach dem Upload bestätigt.
+
+## R1   /   Nach der Rücknahme
+
+Erfolgreich
+
+G1 und P1 verfehlten die Ziele. Das geprüfte L1-Plugin wurde wiederhergestellt und der Full Page Cache bereinigt.
+
+Die Serverprüfsumme entspricht L1. Die Unterschiede zu B0 auf diesen drei unveränderten Seiten zeigen die Messstreuung.
+
+- Glassboards Mobil 72 → 78    +6 P. (+8.3 %) · LCP ms 4195 → 3319   ·   TBT ms 166 → 176   ·   Bild KiB 5864 → 5864
+
+- Glassboards Desktop 93 → 94    +1 P. (+1.1 %) · LCP ms 1067 → 1011   ·   TBT ms 0 → 4   ·   Bild KiB 5957 → 5957
+
+- Magnetfolie 190 Mobil 80 → 88    +8 P. (+10.0 %) · LCP ms 3137 → 3045   ·   TBT ms 435 → 148   ·   Bild KiB 179 → 179
+
+- Magnetfolie 190 Desktop 96 → 92    -4 P. (-4.2 %) · LCP ms 918 → 1295   ·   TBT ms 9 → 2   ·   Bild KiB 178 → 178
+
+- Ampeln Mobil 79 → 69    -10 P. (-12.7 %) · LCP ms 3068 → 3386   ·   TBT ms 404 → 257   ·   Bild KiB 217 → 217
+
+- Ampeln Desktop 96 → 98    +2 P. (+2.1 %) · LCP ms 973 → 796   ·   TBT ms 8 → 0   ·   Bild KiB 216 → 216
+
+Keine zusätzlichen Performancegewinne aus der Rücknahme abgeleitet. Bild- und Preislogik entsprechen hier wieder dem Ausgangsstand.
+
+Glassboards nach Scrollen sichtbar. Bei Ampeln drei Preiszeilen und Warenkorbknopf. Bei Magnetfolie 190 fünf Auswahlen ohne Kaufbutton. Browserlauf 49736618033.
+
+Commit 95d085896d404a0f03526e5a53f5e6a0814110b4 · Actions 49736462865
+
+Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
+
+Backup var/codex-49736462865-ps.bak. Der Rückweg zu L1 ist geprüft.
+
+## L2   /   Morgenkontrolle LCP
+
+Weitere Untersuchung notwendig
+
+Wiederholung auf dem Stand L1 am 16.12.2026 nach der Unterbrechung. Identische Profile wie bei B0. UTC-Zeiten und einzelne Messwerte stehen in der CSV-Datei.
+
+Keine neue Shopänderung. Frühere Bildanforderung bleibt auf den zwei freigegebenen Pfaden aktiv.
+
+- Magnetfolien Mobil 67 → 84    +17 P. (+25.4 %) · LCP ms 5562 → 3195   ·   TBT ms 198 → 280   ·   Bild KiB 121 → 121
+
+- Magnetfolien Desktop 99 → 99    +0 P. (+0.0 %) · LCP ms 755 → 777   ·   TBT ms 0 → 0   ·   Bild KiB 120 → 120
+
+- Anwendungen Mobil 64 → 90    +26 P. (+40.6 %) · LCP ms 5182 → 3078   ·   TBT ms 257 → 108   ·   Bild KiB 150 → 150
+
+- Anwendungen Desktop 96 → 98    +2 P. (+2.1 %) · LCP ms 1262 → 856   ·   TBT ms 0 → 0   ·   Bild KiB 149 → 149
+
+Die Reihe ist eine unabhängige Kontrolle. Änderungen der Serverantwortzeit und parallel laufende Prüfungen können die Scores beeinflussen.
+
+Je Seite zwei Browserprofile. HTTP 200, sichtbarer Hauptinhalt, Navigation und keine defekten sichtbaren Bilder erkannt. Kein pixelgenauer Vergleich.
+
+Commit ae17dc0bec7ae0a9da6a2d8cd28117b5334c5351 · Actions 49736707145
+
+Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
+
+Messstand R1, ursprüngliches Plugin vor L1 in var/codex-49576581046-ps.bak.
 
 ## Entscheidungen und nächste Schritte
 
