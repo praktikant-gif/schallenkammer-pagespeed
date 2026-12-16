@@ -25,3 +25,5 @@ Mindestens 48 gültige Einzelläufe pro vollständiger Runde. Für jeden weitere
 78 B1-Läufe auf 13 URLs abgeschlossen. Kein mobiler B1-Median erreicht 92. 153 Kategoriepfade geprüft und gemäß Magento-Anzeigemodus und Aktivstatus eingeordnet. Gastwarenkorb und Checkout-Einstieg auf beiden Profilen bestätigt. Neuaufbauten wenden den OpenSearch-Patch über Composer-Skripte an.
 
 Die aktuelle Arbeit umfasst den Lighthouse-Vergleich für das kleinere Glassboards-Hintergrundbild, den Linkabgleich für den nächsten Backend-Versuch und die offene Sollregel für Magnetfolie 190.
+
+P02 ist nach der Nachmessung abgeschlossen und vorläufig beibehalten. 18 vergleichbare Einzelmessungen liegen vor. Die Kaufbarkeitsregel von Magnetfolie 190 und stabile 92 Punkte mobil stehen offen. Die nächste isolierte Maßnahme benötigt ein CPU-Profil für die Listen und einen Reproduktionstest unter gleichen Bedingungen.

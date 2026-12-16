@@ -17,3 +17,9 @@ Der automatisierte Scan prüfte 153 Pfade aus den Kategorieindizes. 127 Pfade li
 Der Abgleich ist vollständig. Die 14 HTTP-404-Pfade gehören zu deaktivierten Kategorien. Die zwölf Seiten ohne Produktkarten verwenden den Magento-Anzeigemodus PAGE und liefern den CMS-Inhalt. Damit ist für alle 153 gescannten Pfade entweder die Produktausgabe oder das konfigurierte Verhalten bestätigt. Die Abdeckung betrifft die SQL-Inventur mit sichtbaren Kategorieindexeinträgen.
 
 [Anzeigemodus Whiteboards und Passungstoleranz](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49775033588) · [Übrige acht Pfade](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49775342450)
+
+## Produktlistenoptimierung nach Deployment
+
+Der erneute Browserlauf bestätigte identische Prüfsummen aller Kartenlinks bei Topfmagnete DE und EN sowie in der deutschen Suche, jeweils mobil und Desktop. Anzahl, Suchfilter und Rücksetzen blieben bei 21, 21 und 36 → 20 → 36 Karten. Der Gastkaufpfad für Ampeln erreichte erneut das Checkout-Formular. Magnetfolie 190 blieb bei den geprüften Auswahlen ohne Preisstaffeln und kaufbaren Button.
+
+[Browserlauf nach Deployment](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49776656293)
