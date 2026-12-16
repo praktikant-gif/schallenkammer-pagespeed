@@ -1,0 +1,31 @@
+name: RequireJS Browservergleich
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-requirejs-ab.yml, tools/pagespeed/requirejs-ab.mjs, tools/pagespeed/statistician-candidate.js]
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    environment: pagespeed-staging
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        store: [0,1]
+        profile: [mobile,desktop]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in requirejs-ab.mjs statistician-candidate.js; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/$f?ref=$GITHUB_SHA" > "$f"
+          done
+          npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0 acorn@8.15.0 acorn-walk@8.3.4
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node requirejs-ab.mjs ${{ matrix.store }} ${{ matrix.profile }}
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
