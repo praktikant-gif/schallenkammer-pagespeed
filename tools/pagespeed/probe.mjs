@@ -34,7 +34,7 @@ for(let i=0;i<2;i++) {
   });
   const errors=[];page.on('pageerror',()=>errors.push(1));
   const blocked=[];page.on("request",r=>{if(r.method()==="POST"&&new URL(r.url()).origin===origin)blocked.push(new URL(r.url()).pathname.split("/").slice(1,3).join("/").replace(/[^a-z_\/]/gi,"").slice(0,40))});
-  await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
+  const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
   await new Promise(r=>setTimeout(r,6500));
   if(!i && path.endsWith('.html')){
     const {profile:cpu}=await client.send('Profiler.stop');
@@ -45,6 +45,18 @@ for(let i=0;i<2;i++) {
     }
     await client.send('Emulation.setCPUThrottlingRate',{rate:1});
   }
+  const visible=await page.evaluate(()=>({
+    main:!!document.querySelector('main')?.getClientRects().length,
+    page:!!document.querySelector('.page-wrapper')?.getClientRects().length,
+    badge:!!document.querySelector('#codex-upload-notice'),
+    nav:!!document.querySelector('.navigation'),
+    broken:[...document.images].filter(el=>el.currentSrc&&el.complete&&!el.naturalWidth&&el.getBoundingClientRect().width>0&&el.getBoundingClientRect().top<innerHeight).length,
+    overflow:document.documentElement.scrollWidth>innerWidth+2,
+    jsErrors:0
+  }));
+  visible.jsErrors=errors.length;
+  console.log('::notice::web '+JSON.stringify([path,profile,response.status(),visible]));
+  if(response.status()!==200||page.url()!==url||!visible.main||!visible.page||visible.badge) throw Error('Page check');
   const assets=await page.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin+'/media/')).sort((a,b)=>b.encodedBodySize-a.encodedBodySize).slice(0,7).map(x=>[new URL(x.name).pathname.slice(-115),Math.round(x.encodedBodySize/1024),Math.round(x.startTime)]));
   // Page-specific checks
   const detail=await page.evaluate(()=>{
@@ -63,7 +75,7 @@ for(let i=0;i<2;i++) {
   console.log('::notice::'+JSON.stringify({path,profile,errors:errors.length,...stats}));
   if(path.includes('glassboards')){
     const slide=await page.evaluate(()=>[...document.querySelectorAll('.pagebuilder-slide-wrapper')].filter(e=>e.outerHTML.split('>')[0].includes('Glass_board_Premium_2')).map(e=>[...e.attributes].map(a=>a.name)));
-    console.log('::notice::slide '+JSON.stringify(slide));
+  
     await page.evaluate(()=>document.querySelector('[data-background-images*="Glass_board_Premium_2"]')?.scrollIntoView());
     await new Promise(r=>setTimeout(r,4500));
     console.log('::notice::scroll '+profile+' '+await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('Glass_board_Premium_2')).map(r=>r.encodedBodySize).join(',')));
