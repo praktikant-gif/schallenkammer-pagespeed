@@ -32,7 +32,14 @@ for(let i=0;i<2;i++) {
   const area=await page.$('main .message.empty,main .products.list, main .toolbar-products');
   if(area)await area.evaluate(x=>x.scrollIntoView({block:'center'}));
   await new Promise(r=>setTimeout(r,900));
-  const image=await page.screenshot({type:"jpeg",quality:58});
-  if(!process.argv[2].localeCompare("0")){const fs=await import("node:fs");fs.writeFileSync("p0-"+profile+".jpg",image);}
+  if(process.argv[2]==='0'){
+    const root=await page.$('main');
+    if(root){
+      await root.evaluate(el=>el.scrollIntoView());
+      await new Promise(r=>setTimeout(r,1200));
+      const image=await page.screenshot({type:'webp',quality:42,encoding:'base64',clip:{x:0,y:await page.evaluate(()=>window.scrollY),width:i?1050:400,height:520}});
+      if(image.length<60000)console.log('::notice::preview-'+profile+' '+image);
+    }
+  }
  }finally{await browser.close()}
 }
