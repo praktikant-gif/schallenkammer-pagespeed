@@ -47,6 +47,10 @@
     "gene/bluefoot": "*"
   },
   "description": "Econsor E-Mage",
+  "scripts": {
+    "post-install-cmd": "bash tools/pagespeed/apply-opensearch-patch.sh",
+    "post-update-cmd": "bash tools/pagespeed/apply-opensearch-patch.sh"
+  },
   "extra": {
     "magento-force": "override"
   },
