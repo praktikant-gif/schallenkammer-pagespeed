@@ -31,7 +31,14 @@ for(let i=0;i<2;i++) {
     const start=await count();
     const hrefs=await page.$$eval('.products.list .product-item-info .product-item-photo',items=>items.map(a=>a.getAttribute('href')));
     const {createHash}=await import('node:crypto');
-    console.log('::notice::card-links '+JSON.stringify([path,profile,hrefs.length,createHash('sha256').update(JSON.stringify(hrefs)).digest('hex')]));
+    const expected = {
+      '/en/magnetsysteme/topfmagnete/': '5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e',
+      '/magnetsysteme/topfmagnete/': 'ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a',
+      '/catalogsearch/result/?q=Magnet': '8b1ac5ed6821fbc95a5576cec99f189b47f80d9ec7a0dda0a029ed144fd75caf',
+    };
+    const digest=createHash('sha256').update(JSON.stringify(hrefs)).digest('hex');
+    console.log('::notice::card-links '+JSON.stringify([path,profile,hrefs.length,digest]));
+    if(expected[path] && expected[path]!==digest)throw Error('Product card links differ from baseline');
     if(!start)throw Error('Empty product list');
     const filters=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',a=>a.map(e=>e.href));
     const filter=filters.find(s=>new URL(s).origin===origin&&new URL(s).search);
