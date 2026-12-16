@@ -1,0 +1,35 @@
+name: V4 Antwortzeiten bei wiederholten Abrufen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/v4-ttfb.yml]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: pagespeed-staging
+    steps:
+      - shell: python
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASS: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: |
+          import os,base64,http.client,time,json
+          origin='pagespeed.schallenkammer.de'
+          auth='Basic '+base64.b64encode((os.environ['HTTP_USER']+':'+os.environ['HTTP_PASS']).encode()).decode()
+          for path in ['/magnetfolien/','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/']:
+              conn=http.client.HTTPSConnection(origin, timeout=30)
+              rows=[]
+              try:
+                  for run in range(5):
+                      t=time.monotonic()
+                      conn.request('GET',path,headers={'Authorization':auth})
+                      response=conn.getresponse()
+                      elapsed=round((time.monotonic()-t)*1000)
+                      debug=response.getheader('X-Magento-Cache-Debug','').upper()
+                      age=response.getheader('Age','')
+                      rows.append([response.status,elapsed,debug if debug in ('HIT','MISS') else None,int(age) if age.isdigit() else None])
+                      response.read()
+              finally:conn.close()
+              print('::notice::TTFB '+json.dumps([path,rows]))
