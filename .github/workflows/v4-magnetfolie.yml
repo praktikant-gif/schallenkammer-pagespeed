@@ -1,0 +1,76 @@
+name: Magnetfolie 190 Variantenkonfiguration
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/v4-magnetfolie.yml]
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'ff253b152b1a4e1611ddb09bf7a9026bae6aad3f' && github.run_attempt == '1'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          command -v rsync
+      - name: Projektstand lesen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" | tr -d '\r' > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'cd /home/p-btsd26/html/staging-2-kopie/shop-staging && test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging && php -d display_errors=0' <<'PHP'
+          <?php
+          $e=require 'app/etc/env.php';
+          $c=$e['db']['connection']['default'];
+          if ($c['dbname']!=='mysql_w6ri7r') exit(1);
+          $db=new PDO("mysql:host=".$c['host'].";dbname=mysql_w6ri7r",$c['username'],$c['password']);
+          $db->exec('START TRANSACTION READ ONLY');
+          $id=(int)$db->query("SELECT entity_id FROM url_rewrite WHERE store_id=1 AND request_path='magnetfolie-190-roh.html' AND entity_type='product' AND redirect_type=0")->fetchColumn();
+          if(!$id)exit(4);
+          $query=$db->prepare("SELECT COUNT(DISTINCT p.entity_id),
+            COUNT(DISTINCT IF(s.stock_status=1,p.entity_id,NULL)),
+            COUNT(DISTINCT IF(i.final_price>0,p.entity_id,NULL)),
+            COUNT(DISTINCT IF(t.value_id IS NOT NULL,p.entity_id,NULL))
+            FROM catalog_product_super_link l
+            JOIN catalog_product_entity p ON p.entity_id=l.product_id
+            LEFT JOIN cataloginventory_stock_status s ON s.product_id=p.entity_id
+            LEFT JOIN catalog_product_index_price i ON i.entity_id=p.entity_id AND i.website_id=1 AND i.customer_group_id=0
+            LEFT JOIN catalog_product_entity_tier_price t ON t.entity_id=p.entity_id AND t.website_id IN(0,1) AND (t.all_groups=1 OR t.customer_group_id=0)
+            WHERE l.parent_id=?");
+          $query->execute([$id]);
+          echo '::notice::children stock positive_guest_price guest_tier '.json_encode($query->fetch(PDO::FETCH_NUM))."\n";
+          PHP
