@@ -26,8 +26,15 @@ jobs:
                       target=f"{path}?pagespeed_probe={os.environ['GITHUB_RUN_ID']}-{pair}"
                       for repeat in range(2):
                           t=time.monotonic()
-                          conn.request('GET',target,headers={'Authorization':auth})
-                          response=conn.getresponse()
+                          conn.close()
+                          for attempt in range(2):
+                              try:
+                                  conn.request('GET',target,headers={'Authorization':auth,'Connection':'close'})
+                                  response=conn.getresponse()
+                                  break
+                              except (OSError,http.client.HTTPException):
+                                  conn.close()
+                                  if attempt: raise
                           ms=round((time.monotonic()-t)*1000)
                           cache=response.getheader('X-Magento-Cache-Debug','').upper()
                           age=response.getheader('Age','')

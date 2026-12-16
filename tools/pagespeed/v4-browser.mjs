@@ -39,6 +39,7 @@ for(let i=0;i<2;i++) {
     const digest=createHash('sha256').update(JSON.stringify(hrefs)).digest('hex');
     console.log('::notice::card-links '+JSON.stringify([path,profile,hrefs.length,digest]));
     if(expected[path] && expected[path]!==digest)throw Error('Product card links differ from baseline');
+    console.log('::notice::P02b card-link baseline matched '+path);
     if(!start)throw Error('Empty product list');
     const filters=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',a=>a.map(e=>e.href));
     const filter=filters.find(s=>new URL(s).origin===origin&&new URL(s).search);
