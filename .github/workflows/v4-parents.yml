@@ -1,4 +1,4 @@
-name: V4 gezielte Kategorie-URL-Auflösung
+name: V4 gebündelte Kategorie-Parent-Abfragen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'dc437da54117e8a491148c4aa264ca9dacb29f24' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '5773e40868521ffdbeb64b0e5dc9bd01df1bd5f2' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -62,11 +62,11 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           path0=app/code/Econsor/Schallenkammer/Helper/ProductHelper.php
-          old0=91bb3ed5712fd14309d806129a8ef144ce2d6f6f41246f17d7780dd1a995ba83
-          new0=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
+          old0=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
+          new0=3548da86287e52b3be600d0d6880d7d1e31c2365ae2cbf093a986902033316c0
           path1=app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml
-          old1=3439de209a64ba07f1444a1b62b4da5585463e8724987fd3b477a4f786926f67
-          new1=f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7
+          old1=f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7
+          new1=f52f8026888b7b168ea292c0551221282d99685f659b42806a6d1e6710745b30
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           backup="var/v4-parent-urls-$GITHUB_RUN_ID"
           remote() {

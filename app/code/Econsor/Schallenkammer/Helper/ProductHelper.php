@@ -68,6 +68,38 @@ class ProductHelper extends \Magento\Framework\App\Helper\AbstractHelper
         return $urls;
     }
 
+    public function getParentIdsForProductList(array $productIds): array
+    {
+        if (!$productIds) {
+            return [];
+        }
+
+        $resource = $this->_productCollectionFactory->create()->getResource();
+        $connection = $resource->getConnection();
+        $parentField = $connection->quoteIdentifier('parent.' . $resource->getLinkField());
+        $query = $connection->select()
+            ->from(['relation' => $resource->getTable('catalog_product_super_link')], ['product_id'])
+            ->join(
+                ['parent' => $resource->getTable('catalog_product_entity')],
+                $parentField . ' = relation.parent_id',
+                ['entity_id']
+            )
+            ->where('relation.product_id IN (?)', array_unique($productIds));
+
+        $parents = [];
+        foreach ($connection->fetchAll($query) as $row) {
+            $parents[$row['product_id']][] = (int) $row['entity_id'];
+        }
+
+        $selected = [];
+        foreach ($parents as $childId => $ids) {
+            // Keep the existing Magento lookup when a child has several parents.
+            $selected[$childId] = count($ids) === 1 ? $ids[0] : $this->getParentIdsByProductId($childId);
+        }
+
+        return array_filter($selected);
+    }
+
     public function getParentIdsByProductId($productId)
     {
         $product = $this->configurable->getParentIdsByChild($productId);
