@@ -1,10 +1,10 @@
 # SCHALLENKAMMER® · Nachtbericht 15./16.12.2026
 
-15.12.2026 15:39 UTC
+16.12.2026 06:38 UTC
 
 ## Stand der Optimierung
 
-Zwei Seiten erreichen bessere mobile Mediane. Magnetfolien steigt von 67 auf 84, Anwendungsbeispiele von 64 auf 85 Punkte. Keine der beiden Seiten erreicht mobil stabil das Ziel. Die Folgetests laufen.
+Die LCP-Änderung bleibt vorläufig aktiv. Die mobilen Mediane stiegen bei Magnetfolien von 67 auf 84 und bei Anwendungsbeispiele von 64 auf 85. Zwei weitere Versuche wurden zurückgenommen. Die Abnahme über 91 Punkte steht aus.
 
 
 - Startseite · B0 mobil 72 / Desktop 97
@@ -59,7 +59,7 @@ Gesichert in var/codex-49576581046-ps.bak. Hash geprüft, Full Page Cache berein
 
 ## G1   /   Glassboards im Scrolltest
 
-Keine messbare Verbesserung
+Zurückgesetzt
 
 Das Page-Builder-Hintergrundbild liegt 4.407 Pixel unter dem mobilen Seitenanfang. Die Datei enthält 2.575.700 Bytes. Lazy Loading der normalen Bild-Tags greift hier nicht.
 
@@ -69,7 +69,7 @@ Ein IntersectionObserver blendet das CSS-Bild zunächst aus und entfernt diese R
 
 - Glassboards Desktop 93 → 93    +0 P. (+0.0 %) · LCP ms 1067 → 1058   ·   TBT ms 0 → 8   ·   Bild KiB 5957 → 5957
 
-Lighthouse überträgt mobil weiterhin rund 5.864 KiB Bilder. Der Median fällt um fünf Punkte. Die CSS-Regel verhindert den frühen Download nicht verlässlich. Rücknahme vorgesehen.
+Lighthouse überträgt mobil weiterhin rund 5.864 KiB Bilder. Der Median fällt um fünf Punkte. Die CSS-Regel verhindert den frühen Download nicht verlässlich. Mit R1 zurückgenommen.
 
 Im mobilen Browser zunächst kein großer Download, am Desktop bereits beim Einstieg. Nach Scrollen beide Male die Originalgröße bestätigt. Keine sichtbare Qualitätsreduktion durch Neukodierung, da keine Bilddatei geändert wurde.
 
@@ -79,11 +79,37 @@ Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
 
 Sicherung var/codex-49577531495-ps.bak. Hash und Full Page Cache bestätigt.
 
+## P1   /   Galeriebilder der Produkte
+
+Zurückgesetzt
+
+Die Bildpriorisierung war an ein älteres CSS-Muster gebunden. Das erste Galeriebild wurde mit normaler Priorität geladen. In der CPU-Stichprobe dominierte require.load unter den benannten Funktionen.
+
+Das erste Galeriebild wurde auf zwei Pfaden unabhängig vom CSS-Hash vorab angefordert. Keine Änderungen an Preisen oder Auswahl.
+
+- Magnetfolie 190 Mobil 80 → 78    -2 P. (-2.5 %) · LCP ms 3137 → 3324   ·   TBT ms 435 → 364   ·   Bild KiB 179 → 179
+
+- Magnetfolie 190 Desktop 96 → 96    +0 P. (+0.0 %) · LCP ms 918 → 1018   ·   TBT ms 9 → 12   ·   Bild KiB 178 → 178
+
+- Ampeln Mobil 79 → 63    -16 P. (-20.3 %) · LCP ms 3068 → 5874   ·   TBT ms 404 → 455   ·   Bild KiB 217 → 217
+
+- Ampeln Desktop 96 → 94    -2 P. (-2.1 %) · LCP ms 973 → 1257   ·   TBT ms 8 → 14   ·   Bild KiB 216 → 216
+
+Mobil fiel Ampeln auf 63 Punkte und Magnetfolie 190 auf 78. Kein belastbarer Vorteil. Die zusätzliche Priorisierung wurde mit R1 entfernt.
+
+Variantenwahl und Galerie geprüft. Ampeln zeigte drei Preiszeilen und die Warenkorbschaltfläche. Auf Magnetfolie 190 fehlten diese bereits vorher. Kein Kaufabschluss, keine Prüfung der Preisarithmetik.
+
+Commit e07d6026dd1d0b64ccf349419ae83bcacd376fba · Actions 49578441496
+
+Datei app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php
+
+Sicherung var/codex-49578441496-ps.bak. Prüfsumme nach dem Upload bestätigt.
+
 ## Entscheidungen und nächste Schritte
 
-### Erfolgreich und teilweise erfolgreich
+### Status und Unterbrechung
 
-Nachweise und Medianvergleiche stehen je Versuch auf der vorigen Seite. Das Abnahmeziel ist noch offen. Visuelle Gleichheit kann aus dem Score allein nicht abgeleitet werden.
+Die Ausführung endete am 15.12. am Nutzungslimit. Laufende GitHub-Jobs liefen zu Ende. Die Rücknahme und der Abschlussbericht folgten nach Wiederaufnahme am 16.12. nach 07:30 MEZ. Keine durchgehende Nachtarbeit.
 
 ### Fehler und Rückweg
 
@@ -91,15 +117,15 @@ Der PHP-Syntaxcheck stoppte 5488292 vor dem Upload. Korrektur 363fb59. Je Upload
 
 ### Produktseiten
 
-Galerie und Variantenfelder sind auf beiden Produkten vorhanden. Die mobile Stichprobe fand 352 bzw. 381 geladene RequireJS-Module. Ein einzelner ungedrosselter Lauf erklärt die mobile TBT noch nicht. Preise, Staffelpreise und Warenkorb sind getrennt zu validieren.
+Das CPU-Profil mit vierfacher Verlangsamung zeigt require.load als häufigste benannte Funktion. 352 bzw. 381 geladene RequireJS-Module. Die Galerie lud. Die Warenkorbfunktion bis zur tatsächlichen Übernahme wurde nicht getestet.
 
-### Prioritäten
+### Prioritäten für den Arbeitstag
 
-1. LCP unter vergleichbarer Serverantwortzeit wiederholen. 2. Die große CSS-Grafik bei Glassboards erst vor der Sichtbarkeit laden. 3. Lange JS-Aufgaben mit gedrosselter CPU zuordnen. Danach erst globale Schriften und Critical CSS prüfen.
+1. Bei Magnetfolie 190 klären, für welche Varianten Anfrage statt Kauf vorgesehen ist. 2. Glassboards mit passender Bildgröße für 372 bzw. 545 CSS-Pixel testen. Das Original hat 6.272 × 5.397 Pixel. 3. LCP-Änderung mit kontrollierten Serverzeiten bestätigen.
 
-### Zeit und Ausblick
+### Zeit und Aufwand
 
-Beginn 15.12.2026 15:26 UTC. Berichtsstand in der Fußzeile. Laufzeiten umfassen Wartezeit und parallele Jobs. Gesamtplanung 60–130 Personenstunden statt 54–122 wegen zusätzlicher Streuungs- und Interaktionstests. Kein garantierter Termin.
+Erste Arbeitsphase 15.12. ca. 15:26 bis 15:41 UTC. Wiederaufnahme am 16.12. ca. 06:37 UTC. Die Unterbrechung zählt nicht als Arbeitszeit. Planungsrahmen 60–130 Personenstunden statt 54–122 wegen Streuung und zusätzlicher Funktionstests.
 
 ### Grenzen
 

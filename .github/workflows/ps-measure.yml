@@ -1,4 +1,4 @@
-name: Lighthouse B0
+name: Lighthouse L1 Kontrolllauf
 on:
   push:
     branches: [pagespeed-deploy]
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        page: [9]
+        page: [3,8]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
