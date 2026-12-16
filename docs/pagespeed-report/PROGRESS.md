@@ -31,3 +31,5 @@ P02 ist nach der Nachmessung abgeschlossen und vorläufig beibehalten. 18 vergle
 RequireJS-Kandidat getestet und mangels konsistentem Nutzen zurückgestellt. Variante Magnetfolie 190 in DE vollständig für das sichtbare Anfrageverhalten geprüft. Glassboards-Mobiloptimierung G5 befindet sich im Deployment- und Messzyklus.
 
 G5 ist erfolgreich übertragen und bestätigt. Die direkte Folgeprüfung zeigt bei Glassboards bessere Mobilwerte gegenüber G4, der Zielwert 92 bleibt offen. Die drei direkten TTFB-Paare pro Kategorie sind unter measurements/category-cache-pairs.csv gesichert.
+
+P02b und P03 sind vollständig gemessen und wegen uneinheitlicher bzw. schwächerer Mobilwerte zur Rücknahme entschieden. Je 18 Vergleichsläufe samt CSV. Full Page Cache und Block-Cache sind in Magento aktiviert. Die Cache-Paare belegen schnellere Wiederholungsabrufe, der individuelle Cache-Treffer bleibt ohne Debug-Header offen.

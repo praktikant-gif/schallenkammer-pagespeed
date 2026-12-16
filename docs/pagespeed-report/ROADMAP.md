@@ -24,3 +24,7 @@ Bei dominanter Serverzeit P5 vorziehen. Pro Iteration nur eine Ursache ändern. 
 1. Glassboards-Banner kontrolliert nachmessen. G4 bei weiterhin verschlechtertem mobilem LCP zurücknehmen.
 2. JavaScript-Optimierung auf tatsächliche Bundle-Größe und die Initialisierung einzelner Komponenten ausrichten. Der Statistik-Patch allein reicht als Hebel nicht aus.
 3. Wiederholte Storefront-Antwortzeiten nach Seitentyp untersuchen. Ohne Cache-Status gilt der ermittelte TTFB nur als Browser- und HTTP-Befund.
+
+## Entscheidungsstand nach dem Backend-Vergleich
+
+P02 bleibt als letzter akzeptierter Backend-Stand. P02b und P03 werden wegen der gemessenen Mobilwerte verworfen. Für die nächste Maßnahme eine konkrete JavaScript-Aufgabe oder Ressource isolieren. Bei Cache-Analysen Erstabrufe, Wiederholungen und die Version getrennt ausweisen und während der Zeitmessung keine weiteren Lasttests starten.

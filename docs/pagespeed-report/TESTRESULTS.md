@@ -35,3 +35,7 @@ SQL bestätigte fünf verknüpfte und vorrätige Varianten, vier mit Gast-Staffe
 Die Browserprüfung bestätigte dasselbe Banner als LCP und einen erfolgreichen Abruf per Link-Preload. Start im Browserprofil bei 888 statt 1.537 ms in der vorherigen Stichprobe. Übertragung 21.370 Byte in beiden Prüfungen. Die kontrollierten Lighthouse-Läufe bestätigten weiterhin rund 3,56 MB mobile Bilddaten. Ein mobiler Score von 50 wurde zusammen mit über drei Sekunden TBT beobachtet und bleibt im Datensatz.
 
 [Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49818423502)
+
+## Backend-Versuche P02b und P03
+
+Die Browserläufe bestätigten 21 Karten auf beiden Topfmagnete-Routen, 36 Karten in der Suche, 20 nach Filter und erneut 36 nach Rücksetzen. Links waren bytegenau gleich. Bei P03 stimmten zusätzlich alle getesteten Kategoriebezeichnungen. Ampeln erreichte mobil und Desktop den Gast-Checkout. Die Rücknahmen erfolgten aufgrund der Lighthouse-Abnahme und nicht aufgrund eines festgestellten Funktionsfehlers.
