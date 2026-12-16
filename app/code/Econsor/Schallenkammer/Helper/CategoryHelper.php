@@ -26,7 +26,11 @@ class CategoryHelper extends \Magento\Framework\App\Helper\AbstractHelper
     public function getProductLastCategory($productID)
     {
         $product = $this->productRepository->getById($productID);
-        $categoryIDs = $product->getCategoryIds();
+        $this->renderDeepestCategory($product->getCategoryIds());
+    }
+
+    public function renderDeepestCategory(array $categoryIDs): void
+    {
         $currentLevel = -1;
         $cat = null;
 

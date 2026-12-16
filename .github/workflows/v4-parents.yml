@@ -1,4 +1,4 @@
-name: V4 Rücknahme der gebündelten Parent-Abfragen
+name: V4 Kategoriebezeichnungen aus vorgeladenen Produktzuordnungen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '31d8d78a23f0206d1696f402c8f71ddb7cc4658e' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'c0881d6ff9481b32377bcf54466d4a21dc749334' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -15,7 +15,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in app/code/Econsor/Schallenkammer/Helper/ProductHelper.php app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml; do
+          for file in app/code/Econsor/Schallenkammer/Helper/CategoryHelper.php app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml; do
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_SHA" > "$RUNNER_TEMP/${file##*/}"
             php -l "$RUNNER_TEMP/${file##*/}"
           done
@@ -61,12 +61,12 @@ jobs:
           export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
-          path0=app/code/Econsor/Schallenkammer/Helper/ProductHelper.php
-          old0=3548da86287e52b3be600d0d6880d7d1e31c2365ae2cbf093a986902033316c0
-          new0=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
+          path0=app/code/Econsor/Schallenkammer/Helper/CategoryHelper.php
+          old0=c2e7ff41c8762c9f24ee9611d9cdea8c10e55e09568f5c26ac041e07eb745d35
+          new0=cd073abeb05e3d950ca712e8c01efdf44e47e18555f8be36f8db6f78a33bfad6
           path1=app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml
-          old1=f52f8026888b7b168ea292c0551221282d99685f659b42806a6d1e6710745b30
-          new1=f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7
+          old1=f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7
+          new1=e7e28ef3fbf0bf7b4184dd2b9bde2812d39916b5d0e5e131178a8f5e7c7cc750
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           backup="var/v4-parent-urls-$GITHUB_RUN_ID"
           remote() {
