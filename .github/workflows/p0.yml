@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'eae90ee3caa23ee03bc3f154a815b0675366bb6b' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '0009ee4183eb60e927d63ced5baef220fe89647b' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -61,28 +61,23 @@ jobs:
           $db->exec("START TRANSACTION READ ONLY");
           function q($s){global $db;try{return $db->query($s)->fetchAll(PDO::FETCH_NUM);}catch(Throwable $x){return [["SQL",$x->getCode()]];}}
           function note($k,$v){echo "::notice::$k ".json_encode($v,JSON_UNESCAPED_SLASHES)."\n";}
-          note('cat',q("SELECT entity_id,store_id,request_path,(SELECT count(*) FROM catalog_category_product WHERE category_id=u.entity_id),(SELECT count(*) FROM catalog_category_product_index_store1 WHERE category_id=u.entity_id AND visibility IN(2,4)) FROM url_rewrite u WHERE entity_type='category' AND redirect_type=0 AND (request_path LIKE '%topfmagnet%' OR request_path LIKE '%flachgreifer%' OR request_path IN('magnetfolien/','whiteboards/')) LIMIT 14"));
-          note('modules',array_filter((require 'app/etc/config.php')['modules'],fn($k)=>preg_match('/Wyomind|Mirasvit_.*(Search|Layer|Optimi)|OpenSearch|CatalogSearch|Elasticsearch|CatalogPermissions/i',$k),ARRAY_FILTER_USE_KEY));
-          foreach(['exception','system'] as $log){
-           $lines="";$file="var/log/$log.log";if(is_readable($file))$lines=file_get_contents($file,false,null,max(0,filesize($file)-500000));
-           preg_match_all('/no such index|index_not_found_exception|no alive nodes|connection refused|Wyomind|Mirasvit|opensearch|elasticsearch|No mapping found|mapper_parsing_exception|SQLSTATE|search_phase_execution_exception/i',$lines,$m);
-           note($log,array_count_values($m[0]));
-          }
-          note('rewrites',q("SELECT store_id,count(*) FROM url_rewrite WHERE entity_type='category' AND redirect_type=0 GROUP BY store_id"));
-          $n=[];
-          foreach(['catalog_product_entity','catalog_category_product','catalog_category_product_index_store1','catalog_category_product_index_store2','catalog_product_index_price','cataloginventory_stock_status','inventory_stock_1','catalog_product_website'] as $table)$n[$table]=q("SELECT count(*) FROM $table")[0];
-          note('tables',$n);
-          note('roots',q('SELECT group_id,root_category_id FROM store_group'));
-          note('status',q('SELECT website_id,stock_status,count(*) FROM cataloginventory_stock_status GROUP BY website_id,stock_status'));
-          $cfg=array_column(q("SELECT path,value FROM core_config_data WHERE path LIKE 'catalog/search/opensearch%' AND scope_id=0"),1,0);
+          $cfg=array_column(q("SELECT path,value FROM core_config_data WHERE path LIKE 'catalog/search/%' AND scope_id=0"),1,0);
           $h=$cfg['catalog/search/opensearch_server_hostname'];
-          note('cfg',[parse_url(str_contains($h,'://')?$h:'http://'.$h,PHP_URL_HOST),$cfg['catalog/search/opensearch_enable_auth']??0,q("SELECT scope_id, path,IF(value LIKE '%pagespeed.schallenkammer.de/%','ok','other') FROM core_config_data WHERE path LIKE 'web/%/base_url'")]);
-          if(in_array($h,['opensearch','c-j030hx','http://opensearch','http://c-j030hx'],true)&&$cfg['catalog/search/opensearch_index_prefix']==='staging2_pagespeed'){
-          foreach([1,2] as $i){
-           $curl=curl_init('http://'.preg_replace('~^http://~','',$h).":9200/staging2_pagespeed_product_$i/_count");
-           curl_setopt_array($curl,[CURLOPT_TIMEOUT=>5,CURLOPT_RETURNTRANSFER=>true]);
-           if(!empty($cfg['catalog/search/opensearch_enable_auth']))curl_setopt($curl,CURLOPT_USERPWD,$cfg['catalog/search/opensearch_username'].':'.$cfg['catalog/search/opensearch_password']);
+          if(!in_array($h,['http://opensearch.st-gg99nv','opensearch.st-gg99nv'],true)||$cfg['catalog/search/opensearch_index_prefix']!=='staging2_pagespeed'||$cfg['catalog/search/engine']!=='opensearch'||$cfg['catalog/search/opensearch_server_port']!='9200')exit(3);
+          function os($suffix){
+           global $cfg;
+           $curl=curl_init('http://opensearch.st-gg99nv:9200/staging2_pagespeed_product_'.$suffix);
+           curl_setopt_array($curl,[CURLOPT_TIMEOUT=>8,CURLOPT_RETURNTRANSFER=>true,CURLOPT_USERPWD=>$cfg['catalog/search/opensearch_username'].':'.$cfg['catalog/search/opensearch_password']]);
            $r=json_decode(curl_exec($curl),true);
-           note("search$i",[curl_errno($curl),curl_getinfo($curl,CURLINFO_HTTP_CODE),$r['count']??$r['error']['type']??null]);
-          }}
+           return [curl_errno($curl),curl_getinfo($curl,CURLINFO_HTTP_CODE),$r['count']??$r['error']['type']??array_keys($r??[])];
+          }
+          foreach([1,2] as $i)note("search$i",os("$i/_count"));
+          note('aliases',os('*/_alias'));
+          note('stores',q("SELECT scope,scope_id,path,CASE WHEN path LIKE '%url' THEN IF(value LIKE '%pagespeed.schallenkammer.de/%','ok','other') ELSE value END FROM core_config_data WHERE path IN ('web/url/use_store','web/secure/base_url','web/unsecure/base_url')"));
+          note('index',q("SELECT view_id,mode,status,version_id FROM mview_state WHERE view_id LIKE 'catalog%'"));
+          note('inventory',count(array_filter((require 'app/etc/config.php')['modules'],fn($v,$k)=>str_contains($k,'Magento_Inventory')&&$v,ARRAY_FILTER_USE_BOTH)));
+          foreach([1,2] as $i){
+           note("eligible$i",q("SELECT i.category_id,count(*),count(w.product_id),sum(s.stock_status=1),count(p.entity_id),sum(coalesce(b.value,a.value)=1) FROM catalog_category_product_index_store$i i LEFT JOIN catalog_product_website w ON w.product_id=i.product_id AND w.website_id=1 LEFT JOIN cataloginventory_stock_status s ON s.product_id=i.product_id LEFT JOIN catalog_product_index_price p ON p.entity_id=i.product_id AND p.website_id=1 AND p.customer_group_id=0 LEFT JOIN catalog_product_entity_int a ON a.entity_id=i.product_id AND a.attribute_id=(SELECT attribute_id FROM eav_attribute WHERE entity_type_id=4 AND attribute_code='status') AND a.store_id=0 LEFT JOIN catalog_product_entity_int b ON b.entity_id=i.product_id AND b.attribute_id=a.attribute_id AND b.store_id=$i WHERE i.visibility IN (2,4) AND i.category_id IN(18,33,424,431) GROUP BY i.category_id"));
+          }
+          note('en',q("SELECT request_path FROM url_rewrite WHERE store_id=2 AND entity_type='category' AND redirect_type=0 LIMIT 8"));
           PHP
