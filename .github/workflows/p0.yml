@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '0009ee4183eb60e927d63ced5baef220fe89647b' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '129a1ced28e1ea6c5230bb1f0bd0b29c953da368' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -72,12 +72,15 @@ jobs:
            return [curl_errno($curl),curl_getinfo($curl,CURLINFO_HTTP_CODE),$r['count']??$r['error']['type']??array_keys($r??[])];
           }
           foreach([1,2] as $i)note("search$i",os("$i/_count"));
-          note('aliases',os('*/_alias'));
-          note('stores',q("SELECT scope,scope_id,path,CASE WHEN path LIKE '%url' THEN IF(value LIKE '%pagespeed.schallenkammer.de/%','ok','other') ELSE value END FROM core_config_data WHERE path IN ('web/url/use_store','web/secure/base_url','web/unsecure/base_url')"));
-          note('index',q("SELECT view_id,mode,status,version_id FROM mview_state WHERE view_id LIKE 'catalog%'"));
-          note('inventory',count(array_filter((require 'app/etc/config.php')['modules'],fn($v,$k)=>str_contains($k,'Magento_Inventory')&&$v,ARRAY_FILTER_USE_BOTH)));
-          foreach([1,2] as $i){
-           note("eligible$i",q("SELECT i.category_id,count(*),count(w.product_id),sum(s.stock_status=1),count(p.entity_id),sum(coalesce(b.value,a.value)=1) FROM catalog_category_product_index_store$i i LEFT JOIN catalog_product_website w ON w.product_id=i.product_id AND w.website_id=1 LEFT JOIN cataloginventory_stock_status s ON s.product_id=i.product_id LEFT JOIN catalog_product_index_price p ON p.entity_id=i.product_id AND p.website_id=1 AND p.customer_group_id=0 LEFT JOIN catalog_product_entity_int a ON a.entity_id=i.product_id AND a.attribute_id=(SELECT attribute_id FROM eav_attribute WHERE entity_type_id=4 AND attribute_code='status') AND a.store_id=0 LEFT JOIN catalog_product_entity_int b ON b.entity_id=i.product_id AND b.attribute_id=a.attribute_id AND b.store_id=$i WHERE i.visibility IN (2,4) AND i.category_id IN(18,33,424,431) GROUP BY i.category_id"));
-          }
-          note('en',q("SELECT request_path FROM url_rewrite WHERE store_id=2 AND entity_type='category' AND redirect_type=0 LIMIT 8"));
+          foreach([1,2] as $i)if(os("$i/_count")[1]!==404)exit(4);
+          umask(0077);
+          $backup='var/p0-search-before-'.gmdate('Ymd-His').'.json';
+          if(!file_put_contents($backup,json_encode(['engine'=>'opensearch','prefix'=>'staging2_pagespeed','search1'=>os('1/_count'),'search2'=>os('2/_count'),'state'=>q("SELECT * FROM indexer_state WHERE indexer_id='catalogsearch_fulltext'")])))exit(5);
+          note('backup',$backup);
+          $db->rollBack();
+          passthru('php bin/magento indexer:reindex catalogsearch_fulltext',$status);
+          if($status)exit($status);
+          foreach([1,2] as $i){$result=os("$i/_count");note("repaired$i",$result);if($result[1]!==200||!is_int($result[2])||$result[2]<1)exit(6);}
+          passthru('php bin/magento cache:clean block_html full_page',$status);
+          exit($status);
           PHP
