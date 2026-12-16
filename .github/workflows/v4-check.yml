@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '7242c831d16f3cbd5248baf7b316b5634ce32735' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '382e8c2858cd6e0c904068f4a04370c9b8743962' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -75,6 +75,6 @@ jobs:
           foreach([1,2] as $i){$r=os("$i/_count");if($r[1]!==200||!is_int($r[2])||$r[2]<=0)exit(6);}
           $path='vendor/magento/module-open-search/Model/SearchClient.php';
           note('hash',hash_file('sha256',$path));
-          foreach(file($path) as $i=>$line)if(preg_match('/function (getAlias|existsAlias)|getAlias\(|existsAlias\(|staging2_pagespeed/', $line))note('code',[$i+1,trim($line)]);
+          foreach(str_split(base64_encode(file_get_contents($path)),2800) as $i=>$chunk)note("file",[$i,$chunk]);
           foreach([1,2] as $i)note("inventory$i",q("SELECT count(DISTINCT u.request_path),count(DISTINCT t.product_id) FROM url_rewrite u LEFT JOIN catalog_category_product_index_store$i t ON t.category_id=u.entity_id AND t.visibility IN(2,4) WHERE u.store_id=$i AND u.entity_type='category' AND u.redirect_type=0"));
           PHP
