@@ -53,6 +53,17 @@ class PagespeedCriticalWhiteboards
                             $updated
                         );
                     }
+                    $banner = '/media/iopt/wysiwyg/glassboard/banner-glassboard.webp';
+                    if ($updated !== null && is_file(BP . '/pub' . $banner)) {
+                        $head = stripos($updated, '</head>');
+                        if ($head !== false && str_contains($updated, $banner)
+                            && !str_contains(substr($updated, 0, $head), 'codex-glassboards-lcp')
+                        ) {
+                            $preload = '<link id="codex-glassboards-lcp" rel="preload" as="image"'
+                                . ' media="(max-width: 768px)" fetchpriority="high" href="' . $banner . '">';
+                            $updated = substr_replace($updated, $preload, $head, 0);
+                        }
+                    }
                     if ($updated !== null && $updated !== $page) {
                         $response->setContent($updated);
                     }
