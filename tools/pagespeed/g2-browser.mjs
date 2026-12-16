@@ -8,6 +8,7 @@ const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toStri
 delete process.env.U; delete process.env.P;
 const url=origin+path;
 const warm=await fetch(url,{headers:{authorization},redirect:'error'});
+console.log('::notice::page media '+JSON.stringify([warm.status,...(await warm.clone().text()).matchAll(/Glass_board_Premium_2(?:-pagespeed-1600)?\.webp/g)].map((v,i)=>i?v[0]:v).slice(0,20)));
 if(warm.status!==200||!(await warm.text()).includes('page-wrapper')) throw Error('Preflight');
 for(let i=0;i<2;i++) {
  const profile=i%2?'desktop':'mobile';
@@ -25,6 +26,7 @@ for(let i=0;i<2;i++) {
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const selector='[data-background-images*="Glass_board_Premium_2"]';
   await page.waitForSelector(selector,{timeout:15000});
+  console.log('::notice::background '+await page.$eval(selector,el=>getComputedStyle(el).backgroundImage.match(/Glass_board_Premium_2[a-z0-9.-]*\.webp/i)?.[0]??'none'));
   await page.$eval(selector,el=>el.scrollIntoView());
   const state=await page.waitForFunction(sel=>{
     const el=document.querySelector(sel);
