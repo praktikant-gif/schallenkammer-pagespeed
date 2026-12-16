@@ -41,6 +41,8 @@ for(let i=0;i<2;i++) {
     if(expected[path] && expected[path]!==digest)throw Error('Product card links differ from baseline');
     console.log('::notice::P02b card-link baseline matched '+path);
     const labels=await page.$$eval('.products.list .product-item-category',items=>items.map(a=>a.textContent));
+    const expectedLabels={"/magnetsysteme/topfmagnete/": "3f4d37cbd59f9135ef7cf56f1ff4f3b662a76b607f44c54a3f4e82b6d9bc7c97", "/en/magnetsysteme/topfmagnete/": "f77d5d12e4f264f922b3320c030a8e9cdcacfb329bfcd4479d013c7aa24bdde2", "/catalogsearch/result/?q=Magnet": "703a89be6d5e02d6804307f3627c74330ccfdadd7de78db465b22fd96fd614d5"};
+    if(expectedLabels[path]!==createHash('sha256').update(JSON.stringify(labels)).digest('hex'))throw Error('Category labels differ from baseline');
     console.log('::notice::category-labels '+JSON.stringify([path,profile,labels.length,createHash('sha256').update(JSON.stringify(labels)).digest('hex')]));
     if(!start)throw Error('Empty product list');
     const filters=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',a=>a.map(e=>e.href));
