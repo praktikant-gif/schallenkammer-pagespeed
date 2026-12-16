@@ -51,7 +51,7 @@ for(let i=0;i<2;i++) {
       await root.evaluate(el=>el.scrollIntoView());
       await new Promise(r=>setTimeout(r,1200));
       const image=await page.screenshot({type:'webp',quality:42,encoding:'base64',clip:{x:0,y:await page.evaluate(()=>window.scrollY),width:i?1050:400,height:520}});
-      if(image.length<60000)console.log('::notice::preview-'+profile+' '+image);
+      for(let j=0;j<image.length;j+=2800)console.log('::notice::preview-'+profile+' '+j+' '+image.slice(j,j+2800));
     }
   }
  }finally{await browser.close()}
