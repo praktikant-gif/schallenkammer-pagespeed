@@ -38,7 +38,7 @@ path,store,sql_visible_entries,http,result
 /en/magnetfolien/folienrollen-und-platten/magnetfolie-200/,en,1,200,cards-rendered
 /en/magnetfolien/magnetfolie-farbig/,en,2,200,cards-rendered
 /en/magnetfolien/magnetfolie-selbstklebend/,en,4,200,cards-rendered
-/en/magnetgummi/,en,3,200,review
+/en/magnetgummi/,en,3,200,cms-only
 /en/magnetgummi/magnetgummi-150-und-180/,en,3,200,cards-rendered
 /en/magnethaftflachen/,en,13,200,cards-rendered
 /en/magnethaftflachen/ferropadr-haftflache-fur-magnete/,en,8,200,cards-rendered
@@ -50,7 +50,7 @@ path,store,sql_visible_entries,http,result
 /en/magnetsysteme/graviflexr-magnetsysteme-fur-kabelbinder/,en,1,200,cards-rendered
 /en/magnetsysteme/graviflexr-magnetsysteme-mit-gummiummantelung/,en,15,200,cards-rendered
 /en/magnetsysteme/lasthebemagnete/,en,2,200,cards-rendered
-/en/magnetsysteme/magnete-mit-bohrung/,en,11,404,review
+/en/magnetsysteme/magnete-mit-bohrung/,en,11,404,inactive-category
 /en/magnetsysteme/magnetsystem-va-mit-gewinde/,en,3,200,cards-rendered
 /en/magnetsysteme/magnetsysteme-flache-ausfuhrung/,en,20,200,cards-rendered
 /en/magnetsysteme/magnetsysteme-mit-durchgangsbohrung-und-90-senkung/,en,7,200,cards-rendered
@@ -65,12 +65,12 @@ path,store,sql_visible_entries,http,result
 /en/magnetsysteme/magnetsysteme-zylindrisch-ohne-passungstoleranz-mit-innengewinde/,en,2,404,inactive-category
 /en/magnetsysteme/magnetsysteme-zylindrisch-ohne-passungstoleranz/,en,2,404,inactive-category
 /en/magnetsysteme/profilmagnete-und-magnetische-werkzeughalter/,en,3,200,cards-rendered
-/en/magnetsysteme/profilmagnete/,en,2,404,review
+/en/magnetsysteme/profilmagnete/,en,2,404,inactive-category
 /en/magnetsysteme/schrauben-mit-magnethaftung/,en,2,200,cards-rendered
 /en/magnetsysteme/stabgreifer-magnet/,en,10,200,cards-rendered
 /en/magnetsysteme/topfmagnete/,en,21,200,cards-rendered
 /en/magnetsysteme/zubehor-fur-magnetsysteme/,en,4,200,cards-rendered
-/en/neodym-magnete/,en,1,404,review
+/en/neodym-magnete/,en,1,404,inactive-category
 /en/whiteboards/,en,10,200,cms-only
 /en/whiteboards/classic-boards/,en,2,200,cms-only
 /en/whiteboards/glassboards/,en,2,200,cms-only
@@ -114,7 +114,7 @@ path,store,sql_visible_entries,http,result
 /magnetfolien/magnetfolie-165-und-170/,de,2,200,cards-rendered
 /magnetfolien/magnetfolie-farbig/,de,2,200,cards-rendered
 /magnetfolien/magnetfolie-selbstklebend/,de,4,200,cards-rendered
-/magnetgummi/,de,3,200,review
+/magnetgummi/,de,3,200,cms-only
 /magnetgummi/magnetgummi-150-und-180/,de,3,200,cards-rendered
 /magnethaftflachen/,de,13,200,cards-rendered
 /magnethaftflachen/ferropadr-haftflache-fur-magnete/,de,8,200,cards-rendered
@@ -126,7 +126,7 @@ path,store,sql_visible_entries,http,result
 /magnetsysteme/graviflexr-magnetsysteme-fur-kabelbinder/,de,1,200,cards-rendered
 /magnetsysteme/graviflexr-magnetsysteme-mit-gummiummantelung/,de,15,200,cards-rendered
 /magnetsysteme/lasthebemagnete/,de,2,200,cards-rendered
-/magnetsysteme/magnete-mit-bohrung/,de,11,404,review
+/magnetsysteme/magnete-mit-bohrung/,de,11,404,inactive-category
 /magnetsysteme/magnetsystem-va-mit-gewinde/,de,3,200,cards-rendered
 /magnetsysteme/magnetsysteme-flache-ausfuhrung/,de,20,200,cards-rendered
 /magnetsysteme/magnetsysteme-mit-durchgangsbohrung-und-90-senkung/,de,7,200,cards-rendered
@@ -141,12 +141,12 @@ path,store,sql_visible_entries,http,result
 /magnetsysteme/magnetsysteme-zylindrisch-ohne-passungstoleranz-mit-innengewinde/,de,2,404,inactive-category
 /magnetsysteme/magnetsysteme-zylindrisch-ohne-passungstoleranz/,de,2,404,inactive-category
 /magnetsysteme/profilmagnete-und-magnetische-werkzeughalter/,de,3,200,cards-rendered
-/magnetsysteme/profilmagnete/,de,2,404,review
+/magnetsysteme/profilmagnete/,de,2,404,inactive-category
 /magnetsysteme/schrauben-mit-magnethaftung/,de,2,200,cards-rendered
 /magnetsysteme/stabgreifer-magnet/,de,10,200,cards-rendered
 /magnetsysteme/topfmagnete/,de,21,200,cards-rendered
 /magnetsysteme/zubehor-fur-magnetsysteme/,de,4,200,cards-rendered
-/neodym-magnete/,de,1,404,review
+/neodym-magnete/,de,1,404,inactive-category
 /whiteboards/,de,10,200,cms-only
 /whiteboards/classic-boards/,de,2,200,cms-only
 /whiteboards/die-dunne/,de,1,200,cms-only

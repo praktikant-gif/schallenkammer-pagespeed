@@ -13,3 +13,7 @@
 Der automatisierte Scan prüfte 153 Pfade aus den Kategorieindizes. 127 Pfade lieferten Produktkarten. Je Sprache lieferten sieben Pfade HTTP 404. Je Sprache gab es sechs HTTP-200-Seiten ohne Karten. Darunter sind redaktionelle Whiteboard-Landingpages. Bei diesen Fällen sind Magento-Anzeigemodus, Rewrite und Sollinhalt einzeln zu prüfen. Aus dem Vorhandensein eines SQL-Eintrags folgt keine Pflicht zur Ausgabe eines Rasters auf einer Landingpage.
 
 [Scan und Einzelbefunde](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49774034880) · [URL-Abdeckung](URL-COVERAGE.csv)
+
+Der Abgleich ist vollständig. Die 14 HTTP-404-Pfade gehören zu deaktivierten Kategorien. Die zwölf Seiten ohne Produktkarten verwenden den Magento-Anzeigemodus PAGE und liefern den CMS-Inhalt. Damit ist für alle 153 gescannten Pfade entweder die Produktausgabe oder das konfigurierte Verhalten bestätigt. Die Abdeckung betrifft die SQL-Inventur mit sichtbaren Kategorieindexeinträgen.
+
+[Anzeigemodus Whiteboards und Passungstoleranz](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49775033588) · [Übrige acht Pfade](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49775342450)
