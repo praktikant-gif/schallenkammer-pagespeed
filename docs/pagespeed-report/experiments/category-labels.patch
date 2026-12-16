@@ -1,0 +1,34 @@
+--- a/app/code/Econsor/Schallenkammer/Helper/CategoryHelper.php
++++ b/app/code/Econsor/Schallenkammer/Helper/CategoryHelper.php
+@@ -26,7 +26,11 @@
+     public function getProductLastCategory($productID)
+     {
+         $product = $this->productRepository->getById($productID);
+-        $categoryIDs = $product->getCategoryIds();
++        $this->renderDeepestCategory($product->getCategoryIds());
++    }
++
++    public function renderDeepestCategory(array $categoryIDs): void
++    {
+         $currentLevel = -1;
+         $cat = null;
+ 
+--- a/app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml
++++ b/app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml
+@@ -32,6 +32,7 @@
+         <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
+     </div>
+ <?php else:
++    $_productCollection->addCategoryIds();
+     $simpleProductIds = [];
+     foreach ($_productCollection as $listedProduct) {
+         if ($listedProduct->getTypeId() === 'simple') {
+@@ -110,7 +111,7 @@
+                             <?php endif; ?>
+ 
+                         </strong>
+-                        <span class="product-item-category"><?php $categoryHelper->getProductLastCategory($_product->getId())?></span>
++                        <span class="product-item-category"><?php $categoryHelper->renderDeepestCategory($_product->getCategoryIds())?></span>
+                         <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
+                         <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+ 

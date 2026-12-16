@@ -40,6 +40,8 @@ for(let i=0;i<2;i++) {
     console.log('::notice::card-links '+JSON.stringify([path,profile,hrefs.length,digest]));
     if(expected[path] && expected[path]!==digest)throw Error('Product card links differ from baseline');
     console.log('::notice::P02b card-link baseline matched '+path);
+    const labels=await page.$$eval('.products.list .product-item-category',items=>items.map(a=>a.textContent));
+    console.log('::notice::category-labels '+JSON.stringify([path,profile,labels.length,createHash('sha256').update(JSON.stringify(labels)).digest('hex')]));
     if(!start)throw Error('Empty product list');
     const filters=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',a=>a.map(e=>e.href));
     const filter=filters.find(s=>new URL(s).origin===origin&&new URL(s).search);
