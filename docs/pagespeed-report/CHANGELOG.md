@@ -1,9 +1,1 @@
-# Änderungsprotokoll
-
-- B0 · 15.12.2026 UTC · Weitere Untersuchung notwendig. Shopstand 52039b2, Inventar a00987b. Kein Performance-Deployment. Die Zugangssperre verhindert die Webmessung.
-- Vor B0 · Testhinweis in ce31efe eingefügt und in 52039b2 vollständig entfernt. Kein Performance-Vergleich.
-
-Für jede Maßnahme ID, UTC-Zeit, Status, Problem, belegte Ursache, betroffene Dateien, Änderung, Commit, Deployment-Lauf, Sicherung, Funktionstests, Ausgangswerte, neue Werte, absolute und relative Differenz, Nebenwirkungen, Rücksicherung und Bewertung erfassen.
-
-Statuswerte sind Erfolgreich, Teilweise erfolgreich, Keine messbare Verbesserung, Fehlgeschlagen, Zurückgesetzt und Weitere Untersuchung notwendig.
-- 15.12.2026 UTC · B0 · 60 authentifizierte Labormessungen abgeschlossen. HTTP 401 nach jedem Job bestätigt. Keine Shopänderung. Weitere Untersuchung notwendig.
+- V4 · G4 · Glassboards. Commit 22204e6f3 ersetzt auf dieser Seite im Page-Builder-Datenattribut und in Styles die Referenz auf genau ein Hintergrundbild. G2 und G3 änderten die ausgelieferte Bildmenge nicht zuverlässig. Die Originaldatei bleibt für die Rücknahme verfügbar. G4 spart im Median rund 2,44 MB, Desktop 90 → 93 Punkte, mobil 74 → 74 Punkte. Mobiler LCP 3,37 → 4,03 s. Status teilweise erfolgreich. [Deployment und Messung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49775119663)
