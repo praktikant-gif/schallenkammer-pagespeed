@@ -18,3 +18,9 @@ Bei dominanter Serverzeit P5 vorziehen. Pro Iteration nur eine Ursache ändern. 
 2. Glassboards mit über 6 MB Bilddaten in einem Desktop-Lauf auf unterhalb des Sichtbereichs sofort geladene Bilder prüfen. Nur bestätigte Nicht-LCP-Bilder für Lazy Loading auswählen. Galerie und Scrollverhalten kontrollieren.
 3. Magnetfolie 190 und Ampeln mit 435 bzw. 404 ms mobiler medianer TBT auf lange Tasks bei Galerie und Variantenauswahl prüfen. Keine Verzögerung von Preisen oder Varianten ohne Funktionstests.
 4. Unternehmen erreicht auch am Desktop nur 89 im Median. Zuerst Bildentdeckung und Rendering messen. Globale CSS- oder JS-Eingriffe erst nach diesen isolierten Prüfungen.
+
+## Fortsetzung nach RequireJS-A/B
+
+1. Glassboards-Banner kontrolliert nachmessen. G4 bei weiterhin verschlechtertem mobilem LCP zurücknehmen.
+2. JavaScript-Optimierung auf tatsächliche Bundle-Größe und die Initialisierung einzelner Komponenten ausrichten. Der Statistik-Patch allein reicht als Hebel nicht aus.
+3. Wiederholte Storefront-Antwortzeiten nach Seitentyp untersuchen. Ohne Cache-Status gilt der ermittelte TTFB nur als Browser- und HTTP-Befund.

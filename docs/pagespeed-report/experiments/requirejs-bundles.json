@@ -1,0 +1,18 @@
+[
+  {
+    "route": "/en/magnetsysteme/topfmagnete/",
+    "asset": "/static/_cache/merged/ab0de198c0b87c452dce091cd425c29b.min.js",
+    "bundle_sha256": "67807661343431ce38fa92e1331b02ac26373e45f24db53a646441e2c11036bc",
+    "statistician_sha256": "cd71c2b581cda14f18e30439e608abd547f920747a542b2ac7a619cbb3867950",
+    "candidate_sha256": "d9dad067bab7dfd10f4d7116187015d734898924013f4d9361aff6d0e0dd145d",
+    "original_characters": 2204460
+  },
+  {
+    "route": "/magnetsysteme/topfmagnete/",
+    "asset": "/static/_cache/merged/9714acf302896ba8ed0e2749e06abbfb.min.js",
+    "bundle_sha256": "ed6ecd191ddfc96e7e7f028ad4de75bd308386fbb9fa04a9c43f8787b97e2591",
+    "statistician_sha256": "cd71c2b581cda14f18e30439e608abd547f920747a542b2ac7a619cbb3867950",
+    "candidate_sha256": "16071eedc4949c8990949ce9282233b0e09160b9aad521bff0add26ffdb207f9",
+    "original_characters": 2222545
+  }
+]

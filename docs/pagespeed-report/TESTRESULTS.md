@@ -23,3 +23,9 @@ Der Abgleich ist vollständig. Die 14 HTTP-404-Pfade gehören zu deaktivierten K
 Der erneute Browserlauf bestätigte identische Prüfsummen aller Kartenlinks bei Topfmagnete DE und EN sowie in der deutschen Suche, jeweils mobil und Desktop. Anzahl, Suchfilter und Rücksetzen blieben bei 21, 21 und 36 → 20 → 36 Karten. Der Gastkaufpfad für Ampeln erreichte erneut das Checkout-Formular. Magnetfolie 190 blieb bei den geprüften Auswahlen ohne Preisstaffeln und kaufbaren Button.
 
 [Browserlauf nach Deployment](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49776656293)
+
+## Magnetfolie 190
+
+SQL bestätigte fünf verknüpfte und vorrätige Varianten, vier mit Gast-Staffelpreisdatensätzen und keine mit positivem Endpreis im Gastpreisindex. Alle fünf im Browser durchgespielten Varianten pro Profil zeigten eine Anfrageliste, keine sichtbaren Preise und keinen Kaufbutton. Der Theme-Code zeigt den Kaufbutton erst bei einer gerenderten Staffelpreiszeile. Die Kombination ist mit einer Anfragekonfiguration vereinbar. Für eine Preis- oder Kaufbarkeitsänderung fehlt der Nachweis eines technischen Fehlers.
+
+[Konfigurationsprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49817698127) · [Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49817968056)

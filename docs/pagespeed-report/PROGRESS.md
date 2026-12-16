@@ -27,3 +27,5 @@ Mindestens 48 gültige Einzelläufe pro vollständiger Runde. Für jeden weitere
 Die aktuelle Arbeit umfasst den Lighthouse-Vergleich für das kleinere Glassboards-Hintergrundbild, den Linkabgleich für den nächsten Backend-Versuch und die offene Sollregel für Magnetfolie 190.
 
 P02 ist nach der Nachmessung abgeschlossen und vorläufig beibehalten. 18 vergleichbare Einzelmessungen liegen vor. Die Kaufbarkeitsregel von Magnetfolie 190 und stabile 92 Punkte mobil stehen offen. Die nächste isolierte Maßnahme benötigt ein CPU-Profil für die Listen und einen Reproduktionstest unter gleichen Bedingungen.
+
+RequireJS-Kandidat getestet und mangels konsistentem Nutzen zurückgestellt. Variante Magnetfolie 190 in DE vollständig für das sichtbare Anfrageverhalten geprüft. Glassboards-Mobiloptimierung G5 befindet sich im Deployment- und Messzyklus.
