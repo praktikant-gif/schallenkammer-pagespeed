@@ -1,4 +1,4 @@
-name: Deploy R1
+name: Deploy G2
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'bc5780dff516a81c1f62cc9356939d97b6c869d5' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '8d51bb3f7a8e9d518f10387bbc3e8e45bd6d39f5' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -61,8 +61,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=c4eadce7ef0b3b1282b524e099732b003c6215f20fff058c6c0ba0832e442795
-          new=59b52b30ca889a69f63c5d1578f4e434be8cd8029680dd8a1a4108cbf7b68965
+          old=59b52b30ca889a69f63c5d1578f4e434be8cd8029680dd8a1a4108cbf7b68965
+          new=61bf95285f3b34ff8c3bfd8fb83164d2cba8aa8ff3f20c136fc0639189286440
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -82,6 +82,30 @@ jobs:
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
+          php -d memory_limit=384M <<'PHP'
+          <?php
+          $base='pub/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2';
+          $source=$base.'.webp';
+          $target=$base.'-pagespeed-1600.webp';
+          if(!function_exists('imagecreatefromwebp') || !function_exists('imagewebp') || is_link($source) || is_link($target))exit(1);
+          $image=imagecreatefromwebp($source);
+          if(!$image || imagesx($image)!==6272 || imagesy($image)!==5397)exit(2);
+          $scaled=imagescale($image,1600,-1,IMG_BICUBIC_FIXED);
+          $tmp=tempnam(dirname($target),'ps-img-');
+          if(!$scaled || !$tmp)exit(3);
+          try {
+              if(!imagewebp($scaled,$tmp,88) || filesize($tmp)>=filesize($source) || !getimagesize($tmp))exit(4);
+              if(is_file($target)){
+                  if(hash_file('sha256',$tmp)!==hash_file('sha256',$target))exit(5);
+              }else{
+                  chmod($tmp,0644);
+                  if(!link($tmp,$target))exit(6);
+              }
+              echo "::notice::Glassboards WebP ".filesize($source)." -> ".filesize($target)." bytes\n";
+          } finally {
+              if(is_file($tmp))unlink($tmp);
+          }
+          PHP
           PRE
           cat > bin/rsync <<'RSYNC'
           #!/bin/bash
@@ -109,7 +133,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        page: [4,2,6]
+        page: [4]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}

@@ -27,6 +27,24 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if ($route === '/whiteboards/glassboards'
+                && $this->request->getFullActionName() === 'catalog_category_view'
+            ) {
+                $optimized = '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2-pagespeed-1600.webp';
+                if (is_file(BP . '/pub' . $optimized)) {
+                    $original = '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2.webp';
+                    $page = (string) $response->getContent();
+                    $updated = preg_replace_callback(
+                        '~\bdata-background-images="[^"]*"~i',
+                        static fn (array $match): string => str_replace($original, $optimized, $match[0]),
+                        $page
+                    );
+                    if ($updated !== null && $updated !== $page) {
+                        $response->setContent($updated);
+                    }
+                }
+            }
+
             $heroes = [
                 '/magnetfolien' => '/media/iopt/uploads/2018/02/magnetfolie-165-170.webp',
                 '/anwendungsbeispiele' => '/media/iopt/wysiwyg/KVP-Dokumentation-Magnetfolie-beschreibbar-1107601001-01-web-1_1.webp',
