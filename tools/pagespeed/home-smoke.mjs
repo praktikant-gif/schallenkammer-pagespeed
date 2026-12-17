@@ -41,8 +41,10 @@ for (const profile of ['mobile', 'desktop']) {
     async function visit(path) {
       const target = origin + path;
       const response = await page.goto(target, {waitUntil: 'domcontentloaded'});
-      assert.equal(response?.status(), 200);
-      assert.equal(page.url(), target);
+      assert.equal(response?.status(), 200, 'Unexpected HTTP status for ' + path);
+      const actual = new URL(page.url());
+      assert.equal(actual.origin, origin, 'Unexpected origin');
+      assert.equal(actual.pathname + actual.search, path, 'Unexpected route');
       assert.equal(await page.$eval('html', element => element.lang.toLowerCase().split('-')[0]), store);
     }
 
@@ -65,10 +67,15 @@ for (const profile of ['mobile', 'desktop']) {
       }, reject);
     }));
     assert.ok(changed, 'Homepage slider did not advance');
+    console.log('::notice::Homepage slider verified ' + store + ' ' + profile);
 
     await visit(prefix + '/catalogsearch/result/?q=Magnet');
     await page.waitForSelector('.product-item-info .product-item-link', {visible: true});
-    console.log('::notice::Homepage slider and search verified ' + store + ' ' + profile);
+    console.log('::notice::Search verified ' + store + ' ' + profile);
+  } catch (error) {
+    const detail = error.message.replace(/[^a-zA-Z0-9 /?_=.-]/g, ' ').slice(0, 140);
+    console.log('::error::Homepage smoke ' + store + ' ' + profile + ' ' + error.name + ' ' + detail);
+    process.exitCode = 1;
   } finally {
     await browser.close();
   }
