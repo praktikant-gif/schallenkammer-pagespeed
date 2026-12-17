@@ -46,11 +46,16 @@ try {
     await trigger.click();
     await page.waitForSelector('.modal-popup._show #contact-popup-modal', {visible: true, timeout: 8000});
     const before = await state();
-    if (action === 'button') {
-      const close = await page.$('.modal-popup._show:has(#contact-popup-modal) .action-close');
-      if (close && await close.isVisible()) await close.click();
-    } else {
-      await page.keyboard.press('Escape');
+    let inputError = null;
+    try {
+      if (action === 'button') {
+        const close = await page.$('.modal-popup._show:has(#contact-popup-modal) .action-close');
+        if (close && await close.isVisible()) await close.click();
+      } else {
+        await page.keyboard.press('Escape');
+      }
+    } catch (error) {
+      inputError = ['TimeoutError', 'ProtocolError', 'Error'].includes(error.name) ? error.name : 'unknown';
     }
     try {
       await page.waitForSelector('.modal-popup._show #contact-popup-modal', {hidden: true, timeout: 4000});
@@ -58,7 +63,7 @@ try {
       if (error.name !== 'TimeoutError') throw error;
     }
     const after = await state();
-    sequence.push({action, before, after});
+    sequence.push({action, before, after, inputError});
     if (after.open) break;
   }
   console.log('::notice::Product modal native '+JSON.stringify({route,sequence}));
