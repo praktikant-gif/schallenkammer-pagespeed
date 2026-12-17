@@ -1,0 +1,9 @@
+url_path,profile,runs,min,max,mean,median,baseline_mean,mean_delta,points_to_92_from_min,score_acceptance,median_lcp_ms,median_fcp_ms,median_tbt_ms,median_cls,median_ttfb_ms
+/catalogsearch/result/?q=Magnet,desktop,5,94,97,95.2,95.0,91.67,3.53,0,pass,1484.7415,673.401,15.0,0.0234,273.82
+/catalogsearch/result/?q=Magnet,mobile,5,51,63,58.0,61.0,59.67,-1.67,41,fail,7971.048,2470.771,432.5,0.0008,284.528
+/en/catalogsearch/result/?q=Magnet,desktop,5,93,97,94.8,95.0,94.67,0.13,0,pass,1449.458,635.126,4.5,0.0222,314.801
+/en/catalogsearch/result/?q=Magnet,mobile,5,61,64,63.2,64.0,61.0,2.2,31,fail,7748.139,2262.771,364.0,0.0002,325.171
+/en/magnete-fuer-lean-management,desktop,5,90,97,94.0,94.0,92.0,2.0,2,fail,1460.489,627.3175,0.0,0.0003,331.978
+/en/magnete-fuer-lean-management,mobile,5,74,87,83.6,86.0,89.0,-5.4,18,fail,2927.4445,2244.088,282.5,0.0,327.79
+/magnete-fuer-lean-management,desktop,5,93,96,94.2,94.0,91.67,2.53,0,pass,1479.0535,678.038,0.0,0.0064,328.131
+/magnete-fuer-lean-management,mobile,5,67,88,83.0,87.0,79.0,4.0,25,fail,2895.4575,2220.4575,233.5,0.0,339.168
