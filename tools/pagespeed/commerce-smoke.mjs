@@ -13,6 +13,8 @@ const browser=await puppeteer.launch({
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
 });
 let part='initialization', allowCart=false;
+let allowFilter=false;
+const filterEndpoint=/^\/(?:en\/|default\/)?elasticsearch\/result\/index\/?$/;
 try{
   const page=await browser.newPage();
   await page.setViewport({width:mobile?412:1350,height:823,deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile});
@@ -22,7 +24,8 @@ try{
     if(['about:','blob:','data:'].includes(url.protocol))return req.continue();
     if(url.origin!==origin)return req.abort();
     const cart=allowCart&&req.method()==='POST'&&/^\/(?:en\/|default\/)?checkout\/cart\/add\//.test(url.pathname);
-    if(!['GET','HEAD'].includes(req.method())&&!cart)return req.abort();
+    const filter=allowFilter&&req.method()==='POST'&&filterEndpoint.test(url.pathname);
+    if(!['GET','HEAD'].includes(req.method())&&!cart&&!filter)return req.abort();
     return req.continue({headers:{...req.headers(),authorization}});
   });
   async function visit(path){
@@ -62,6 +65,35 @@ try{
   }
   console.log('::notice::Commerce category '+JSON.stringify([store,profile,initial,!!filter]));
 
+  part='Wyomind product filter and reset';
+  const optionSelector='.eln-filter-option[option-id]:not(.disabled):not([attribute-code="categories_ids"])';
+  let option=await page.$(optionSelector);
+  if(!option){
+    await visit(prefix+'/alle-produkte/');
+    await page.waitForSelector(cardSelector);
+    option=await page.waitForSelector(optionSelector,{timeout:10000});
+  }
+  const linkSignature=()=>page.$$eval(cardSelector,cards=>cards.map(card=>card.querySelector('.product-item-link')?.href??'').join(' '));
+  const signature=await linkSignature();
+  assert.ok(signature.length>0);
+  const eventTarget=await option.$('.title, .swatch-option, input, label');
+  allowFilter=true;
+  const filtered=page.waitForResponse(resp=>new URL(resp.url()).origin===origin&&
+    filterEndpoint.test(new URL(resp.url()).pathname)&&resp.request().method()==='POST',{timeout:15000});
+  await (eventTarget??option).evaluate(element=>element.click());
+  assert.ok((await filtered).ok(),'Filter response failed');
+  await page.waitForFunction((selector,baseline)=>[...document.querySelectorAll(selector)]
+    .map(card=>card.querySelector('.product-item-link')?.href??'').join(' ')!==baseline,
+  {timeout:15000},cardSelector,signature);
+  const clear=await page.waitForSelector('.eln-layer-clear-all:not(.hidden), .filter-actions .filter-clear',{timeout:12000});
+  await clear.evaluate(element=>element.click());
+  await page.waitForFunction((selector,baseline)=>[...document.querySelectorAll(selector)]
+    .map(card=>card.querySelector('.product-item-link')?.href??'').join(' ')===baseline,
+  {timeout:15000},cardSelector,signature);
+  allowFilter=false;
+  console.log('::notice::Commerce AJAX filter and reset verified '+store+' '+profile);
+
+
   part='magnetic foil variants';
   await visit(en?'/en/magnetic-foil-190.html':'/magnetfolie-190-roh.html');
   await chooseVariant();
@@ -69,7 +101,7 @@ try{
     selected:document.querySelectorAll('.swatch-option.selected').length,
     visiblePrice:[...document.querySelectorAll('.price-box .price')].some(e=>e.getClientRects().length&&e.textContent.trim()),
     cart:!!document.querySelector('#product-addtocart-button')?.getClientRects().length,
-    quote:[...document.querySelectorAll('main button,main a')].some(e=>e.getClientRects().length&&/anfrageliste|request list|quote list/i.test(e.innerText)),
+    quote:[...document.querySelectorAll('main button,main a')].some(e=>e.getClientRects().length&&/anfrageliste|request list|quote list|wish\s*list/i.test(e.innerText)),
   }));
   assert.ok(foil.selected>0);
   console.log('::notice::Commerce foil '+JSON.stringify([store,profile,foil]));
