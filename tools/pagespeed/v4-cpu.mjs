@@ -1,7 +1,7 @@
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 import puppeteer from 'puppeteer-core';
-const paths=['/magnetfolien/','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/'];
+const paths=['/','/en/','/en/magnetfolien/','/ampeln.html','/en/magnetic-foil-190.html'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -28,6 +28,10 @@ for(let i=0;i<1;i++) {
     const keys=new Set(['all','used']);
     const stats={reads:0,writes:0,ms:0,chars:0};
     window.pagespeedBundleStats=stats;
+    window.pagespeedLongTasks=[];
+    new PerformanceObserver(list=>{
+      window.pagespeedLongTasks.push(...list.getEntries().map(task=>[task.startTime,task.duration]));
+    }).observe({type:'longtask',buffered:true});
     for(const method of ['getItem','setItem']){
       const original=Storage.prototype[method];
       Storage.prototype[method]=function(key,...args){
@@ -42,12 +46,37 @@ for(let i=0;i<1;i++) {
       };
     }
   });
+  await cdp.send('Performance.enable');
   await cdp.send('Profiler.enable');
   await cdp.send('Profiler.start');
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await new Promise(resolve=>setTimeout(resolve,6500));
   console.log('::notice::storage '+JSON.stringify([path,await page.evaluate(()=>window.pagespeedBundleStats)]));
   const {profile:cpu}=await cdp.send('Profiler.stop');
+  const {metrics}=await cdp.send('Performance.getMetrics');
+  const navigationMicros=metrics.find(metric=>metric.name==='NavigationStart')?.value*1e6;
+  const longTasks=await page.evaluate(()=>window.pagespeedLongTasks.slice().sort((a,b)=>a[0]-b[0]));
+  const framesById=new Map(cpu.nodes.map(node=>[node.id,node.callFrame]));
+  const samplesByTask=longTasks.map(()=>new Map());
+  if(Number.isFinite(navigationMicros)){
+    let sampleTime=cpu.startTime;
+    for(const [index,sample] of (cpu.samples??[]).entries()){
+      sampleTime+=cpu.timeDeltas?.[index]??0;
+      const navigationTime=(sampleTime-navigationMicros)/1000;
+      const task=longTasks.findIndex(([start,duration])=>navigationTime>=start&&navigationTime<start+duration);
+      if(task<0)continue;
+      const frame=framesById.get(sample);
+      const bundle=frame?.url.match(/\/static\/[^?#]+\/([^/?#]+\.js)$/)?.[1];
+      if(!bundle)continue;
+      const fn=/^[\w.$<> -]{1,60}$/.test(frame.functionName)?frame.functionName:'anonymous';
+      const key=bundle+' '+fn;
+      samplesByTask[task].set(key,(samplesByTask[task].get(key)||0)+1);
+    }
+  }
+  const taskSummary=longTasks.map(([start,duration],index)=>[
+    Math.round(start),Math.round(duration),[...samplesByTask[index]].sort((a,b)=>b[1]-a[1]).slice(0,4)
+  ]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  console.log('::notice::CPU long tasks '+JSON.stringify([path,taskSummary]));
   const bundles=new Map(),frames=new Map();
   for(const entry of cpu.nodes){
     const frame=entry.callFrame;
