@@ -29,6 +29,26 @@ for(let i=0;i<1;i++) {
     const stats={reads:0,writes:0,ms:0,chars:0};
     window.pagespeedBundleStats=stats;
     window.pagespeedLongTasks=[];
+    window.pagespeedLongFrames=[];
+    if (PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')) {
+      new PerformanceObserver(list=>{
+        for (const frame of list.getEntries()) {
+          const rendering=frame.renderStart ? frame.startTime+frame.duration-frame.renderStart : 0;
+          const style=frame.styleAndLayoutStart ? frame.startTime+frame.duration-frame.styleAndLayoutStart : 0;
+          const scripts=frame.scripts.filter(script=>script.sourceURL.startsWith(location.origin+'/static/'))
+            .sort((a,b)=>b.duration-a.duration).slice(0,4)
+            .map(script=>[
+              new URL(script.sourceURL).pathname.split('/').pop(),
+              /^[\w.$<> -]{1,60}$/.test(script.sourceFunctionName)?script.sourceFunctionName:'anonymous',
+              Math.round(script.duration),Math.round(script.forcedStyleAndLayoutDuration),
+            ]);
+          window.pagespeedLongFrames.push([
+            Math.round(frame.startTime),Math.round(frame.duration),Math.round(frame.blockingDuration),
+            Math.round(rendering),Math.round(style),scripts,
+          ]);
+        }
+      }).observe({type:'long-animation-frame',buffered:true});
+    }
     new PerformanceObserver(list=>{
       window.pagespeedLongTasks.push(...list.getEntries().map(task=>[task.startTime,task.duration]));
     }).observe({type:'longtask',buffered:true});
@@ -54,6 +74,13 @@ for(let i=0;i<1;i++) {
   console.log('::notice::storage '+JSON.stringify([path,await page.evaluate(()=>window.pagespeedBundleStats)]));
   const {profile:cpu}=await cdp.send('Profiler.stop');
   const {metrics}=await cdp.send('Performance.getMetrics');
+  const counters=Object.fromEntries(metrics.filter(metric=>[
+    'LayoutCount','RecalcStyleCount','LayoutDuration','RecalcStyleDuration','ScriptDuration','TaskDuration',
+  ].includes(metric.name)).map(metric=>[metric.name,Number(metric.value.toFixed(5))]));
+  console.log('::notice::CPU page counters '+JSON.stringify([path,counters]));
+  const framesByBlocking=await page.evaluate(()=>window.pagespeedLongFrames
+    .slice().sort((a,b)=>b[2]-a[2]).slice(0,6));
+  console.log('::notice::CPU long frames '+JSON.stringify([path,framesByBlocking]));
   const navigationMicros=metrics.find(metric=>metric.name==='NavigationStart')?.value*1e6;
   const longTasks=await page.evaluate(()=>window.pagespeedLongTasks.slice().sort((a,b)=>a[0]-b[0]));
   const framesById=new Map(cpu.nodes.map(node=>[node.id,node.callFrame]));
