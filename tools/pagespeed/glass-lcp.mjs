@@ -55,7 +55,31 @@ for(let i=0;i<1;i++) {
   });
   const cdp=await page.createCDPSession();
   await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+  const sheets=new Map();
+  await cdp.send('DOM.enable');
+  cdp.on('CSS.styleSheetAdded',({header})=>{
+   const url=new URL(header.sourceURL,origin);
+   if(url.origin===origin&&url.pathname.endsWith('.css'))sheets.set(header.styleSheetId,url.pathname);
+  });
+  cdp.on('CSS.styleSheetRemoved',({styleSheetId})=>sheets.delete(styleSheetId));
+  await cdp.send('CSS.enable');
+  await cdp.send('CSS.startRuleUsageTracking');
   await page.goto(url,{waitUntil:'load',timeout:60000});
+  const {coverage:first}=await cdp.send('CSS.takeCoverageDelta');
+  console.log('::notice::css-coverage '+path+' '+JSON.stringify(
+   await Promise.all([...sheets].map(async ([styleSheetId,name])=>{
+    const {text:css}=await cdp.send('CSS.getStyleSheetText',{styleSheetId});
+    const ranges=first.filter(rule=>rule.styleSheetId===styleSheetId&&rule.used)
+      .map(rule=>[rule.startOffset,rule.endOffset]).sort((a,b)=>a[0]-b[0]);
+    let cursor=0,covered=0;
+    for(const [start,end] of ranges){
+      covered+=Math.max(0,end-Math.max(start,cursor));
+      cursor=Math.max(cursor,end);
+    }
+    return [name,css.length,covered,ranges.length];
+   })).then(rows=>rows.sort((a,b)=>b[1]-a[1]).slice(0,8))
+  ));
+  await cdp.send('CSS.stopRuleUsageTracking');
   await new Promise(resolve=>setTimeout(resolve,4500));
   const result=await page.evaluate(()=>{
     const resources=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin));
