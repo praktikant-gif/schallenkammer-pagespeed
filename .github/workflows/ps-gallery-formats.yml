@@ -1,0 +1,26 @@
+name: PageSpeed Produktbildformate prüfen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-gallery-formats.yml, tools/pagespeed/gallery-formats.py, tools/pagespeed/gallery-images.json]
+permissions: {contents: read}
+jobs:
+  compare:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in gallery-formats.py gallery-images.json; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/$f?ref=$GITHUB_SHA" > "$f"
+          done
+          python -m pip install --target "$RUNNER_TEMP/image-tools" Pillow==11.3.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: PYTHONPATH="$RUNNER_TEMP/image-tools" python gallery-formats.py
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
