@@ -1,0 +1,9 @@
+url_path,blocked_external_requests,declared_external_resources,first_party_script_requests,first_party_script_transfer_bytes
+/,image:img.youtube.com=1 script:cdn-cookieyes.com=1,iframe:www.youtube.com=1 script:cdn-cookieyes.com=1,1,396388
+/ampeln.html,script:cdn-cookieyes.com=1,script:cdn-cookieyes.com=1,1,509510
+/catalogsearch/result/?q=Magnet,script:cdn-cookieyes.com=1 script:js.hcaptcha.com=1,script:js.hcaptcha.com=1 script:cdn-cookieyes.com=1,1,453977
+/en/,image:img.youtube.com=1 script:cdn-cookieyes.com=1 script:js.hcaptcha.com=1,iframe:www.youtube.com=1 script:js.hcaptcha.com=1 script:cdn-cookieyes.com=1,1,393345
+/en/catalogsearch/result/?q=Magnet,script:cdn-cookieyes.com=1 script:js.hcaptcha.com=1,script:js.hcaptcha.com=1 script:cdn-cookieyes.com=1,2,452978
+/en/traffic-lights.html,script:cdn-cookieyes.com=1 script:js.hcaptcha.com=1,script:js.hcaptcha.com=1 script:cdn-cookieyes.com=1,1,508556
+/en/whiteboards/glassboards/,script:cdn-cookieyes.com=1,script:cdn-cookieyes.com=1,203,408606
+/magnetfolien/,script:cdn-cookieyes.com=1 script:js.hcaptcha.com=1,script:js.hcaptcha.com=1 script:cdn-cookieyes.com=1,1,473965
