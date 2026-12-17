@@ -2,7 +2,7 @@ name: PT Sans Produktseiten Browservergleich
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-pdp-font-ab.yml, tools/pagespeed/pdp-font-ab.mjs, tools/pagespeed/PTSans-Regular.woff2 PTSans-Bold.woff2]
+    paths: [.github/workflows/ps-pdp-font-ab.yml, tools/pagespeed/pdp-font-ab.mjs, tools/pagespeed/PTSans-Regular.woff2, tools/pagespeed/PTSans-Bold.woff2]
 permissions: {contents: read}
 jobs:
   compare:
@@ -19,8 +19,9 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for f in pdp-font-ab.mjs PTSans-Regular.woff2 PTSans-Bold.woff2; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/$f?ref=$GITHUB_SHA" > "$f"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/pdp-font-ab.mjs?ref=$GITHUB_SHA" > pdp-font-ab.mjs
+          for f in PTSans-Regular.woff2 PTSans-Bold.woff2; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/$f?ref=$GITHUB_SHA" --jq '.content' | base64 -d > "$f"
           done
           npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
       - env:
