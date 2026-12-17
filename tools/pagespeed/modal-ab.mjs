@@ -30,6 +30,7 @@ const bodies = {control: html, candidate: html.replace(triggerConfig, '')};
 for(let i=0;i<6;i++){
  const variant=(i%2===0)===(Number(process.argv[2])===0)?'control':'candidate';
  const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
+ let stage = 'browser';
  try{
   const page=await browser.newPage();
   let served=0,errors=0;
@@ -59,9 +60,11 @@ for(let i=0;i<6;i++){
    }
    return req.continue({headers:{...req.headers(),authorization}});
   });
+  stage = 'lighthouse';
   const result=await lighthouse(url,{onlyCategories:['performance'],logLevel:'silent',port:Number(new URL(browser.wsEndpoint()).port)},profile==='desktop'?desktop:undefined,page);
   const l=result.lhr,a=l.audits;
-  await page.waitForSelector('#individual-Request');
+  stage = 'individual request locator';
+  await page.waitForSelector('#individual-Request', {timeout: 8000});
   const dialogBefore = await page.$('#contact-popup-modal');
   const wrappedBefore = dialogBefore && await dialogBefore.evaluate(dialog => Boolean(dialog.closest('.modal-popup')));
   const validAudit=Boolean(!l.runtimeError&&l.finalDisplayedUrl===url&&l.categories.performance.score!=null);
@@ -69,13 +72,20 @@ for(let i=0;i<6;i++){
    console.log('::error::Modal AB validation '+JSON.stringify([path,profile,variant,i+1,{served,errors,validAudit,wrappedBefore,errorKinds:[...errorKinds]}]));
    throw Error('Invalid audit or unexpected dialog state');
   }
+  stage = 'contact dialogue smoke';
   for (let attempt = 0; attempt < 2; attempt++) {
    await page.click('#individual-Request');
-   await page.waitForSelector('.modal-popup._show #contact-popup-modal', {visible: true});
+   await page.waitForSelector('.modal-popup._show #contact-popup-modal', {visible: true, timeout: 8000});
    await page.click('.modal-popup._show:has(#contact-popup-modal) .action-close');
-   await page.waitForSelector('.modal-popup._show #contact-popup-modal', {hidden: true});
+   await page.waitForSelector('.modal-popup._show #contact-popup-modal', {hidden: true, timeout: 8000});
   }
   if (errors) throw Error('An error occurred opening or closing the dialog');
   console.log('::notice::Modal AB '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,Math.round(l.categories.performance.score*100),...['total-blocking-time','largest-contentful-paint','server-response-time'].map(k=>Math.round(a[k].numericValue))]));
- }finally{await browser.close()}
+ } catch (error) {
+  const errorType = ['TimeoutError', 'ProtocolError', 'Error'].includes(error.name) ? error.name : 'unknown';
+  console.log('::error::Modal AB interrupted '+JSON.stringify({path, profile, variant, stage, errorType}));
+  throw error;
+ } finally {
+  await browser.close();
+ }
 }
