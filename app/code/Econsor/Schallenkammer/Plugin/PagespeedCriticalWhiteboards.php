@@ -27,14 +27,6 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
-            if ($route === '/en/whiteboards' && $this->request->getFullActionName() === 'catalog_category_view') {
-                $page = (string) $response->getContent();
-                $updated = $this->prioritizeEnglishWhiteboardsCss($page);
-                if ($updated !== $page) {
-                    $response->setContent($updated);
-                }
-            }
-
             if (in_array($route, ['/whiteboards/glassboards', '/en/whiteboards/glassboards'], true)
                 && $this->request->getFullActionName() === 'catalog_category_view'
             ) {
@@ -456,44 +448,5 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
-    }
-
-
-    private function prioritizeEnglishWhiteboardsCss(string $html): string
-    {
-        $full = '/static/_cache/merged/6a3758f8f5509371b1f6c11fea3ae852.min.css';
-        $critical = '/static/_cache/merged/whiteboards-en-critical-9eea2cf9ff27.min.css';
-        $headEnd = stripos($html, '</head>');
-        if ($headEnd === false || !preg_match('~<html\b[^>]*\blang=["\x27]en(?:-[a-z]{2})?["\x27]~i', $html)) {
-            return $html;
-        }
-
-        $head = substr($html, 0, $headEnd);
-        $pattern = '~<link\b(?=[^>]*\brel=["\x27]stylesheet["\x27])'
-            . '(?=[^>]*\bhref=["\x27](?:https://pagespeed\.schallenkammer\.de)?'
-            . preg_quote($full, '~') . '["\x27])[^>]*>~i';
-        if (str_contains($head, $critical) || preg_match_all($pattern, $head, $links) !== 1) {
-            return $html;
-        }
-
-        $original = $links[0][0];
-        if (preg_match('~\b(onload|integrity)\s*=|\bmedia=["\x27](?!all["\x27])~i', $original)
-            || !is_readable(BP . '/pub' . $full)
-            || !is_readable(BP . '/pub' . $critical)
-            || hash_file('sha256', BP . '/pub' . $full) !== 'a1da331af7fa3e746137bd964adfb11d222a4882debf7b5e9bdb1c8d61777de1'
-            || hash_file('sha256', BP . '/pub' . $critical) !== '9eea2cf9ff2769bd3373e7d2013a94e5ea7ce69ba293a8cbd65fc6c6a4f310ea'
-        ) {
-            return $html;
-        }
-
-        $tag = preg_replace('~\s+media=["\x27]all["\x27]~i', '', $original);
-        $tag = rtrim($tag, '/> ');
-        $mobile = '(max-width: 767px)';
-        $replace = '<link rel="stylesheet" media="' . $mobile . '" href="' . $critical . '">'
-            . $tag . ' media="(width > 767px)">'
-            . $tag . ' media="print" onload="this.onload=null;this.media=&quot;' . $mobile . '&quot;;">'
-            . '<noscript>' . $tag . ' media="' . $mobile . '"></noscript>';
-
-        return str_replace($original, $replace, $head) . substr($html, $headEnd);
     }
 }

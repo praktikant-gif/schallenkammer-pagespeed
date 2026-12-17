@@ -1,4 +1,4 @@
-name: PageSpeed Whiteboards Critical CSS Englisch
+name: PageSpeed Whiteboards Critical CSS zurücknehmen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'eff57e59d2834b45b2bce9fb7adc9cd4bda2a29e' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '7881415c8de9f875bb40251490022a98a340b1b8' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -16,18 +16,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
-      - name: Geprüftes CSS aus ausgelieferter Quelldatei erzeugen
-        env:
-          GH_TOKEN: ${{ github.token }}
-          U: ${{ secrets.PAGESPEED_HTTP_USER }}
-          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: |
-          cd "$RUNNER_TEMP"
-          for file in critical-build.mjs critical-deploy.mjs critical-manifest.json; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/$file?ref=$GITHUB_SHA" > "$file"
-          done
-          npm install --ignore-scripts --no-audit --no-fund postcss@8.5.6
-          node critical-deploy.mjs
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
@@ -73,46 +61,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=8894525b2c9555fd1358887fc80744d1c60d867344665c81409550abf405fcf8
-          new=30f4a72211a00f1b2423a605af14ab6b0d348c08eb2fbbb7dde155e396a63d08
-          mkdir css-src css-bin
-          cp "$RUNNER_TEMP/whiteboards-en-critical-9eea2cf9ff27.min.css" css-src/
-          chmod 644 css-src/whiteboards-en-critical-9eea2cf9ff27.min.css
-          echo "9eea2cf9ff2769bd3373e7d2013a94e5ea7ce69ba293a8cbd65fc6c6a4f310ea  css-src/whiteboards-en-critical-9eea2cf9ff27.min.css" | sha256sum -c
-          css_remote() { ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" pub/static/_cache/merged whiteboards-en-critical-9eea2cf9ff27.min.css; }
-          css_remote <<'CSS_PRE'
-          cd "$1"
-          test "$(pwd -P)" = "$1"
-          test "$(realpath "$2")" = "$1/$2"
-          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
-          echo 'a1da331af7fa3e746137bd964adfb11d222a4882debf7b5e9bdb1c8d61777de1  pub/static/_cache/merged/6a3758f8f5509371b1f6c11fea3ae852.min.css' | sha256sum -c
-          test ! -L "$2/$3"
-          if test -e "$2/$3"; then
-            test -f "$2/$3"
-            echo "9eea2cf9ff2769bd3373e7d2013a94e5ea7ce69ba293a8cbd65fc6c6a4f310ea  $2/$3" | sha256sum -c
-          fi
-          CSS_PRE
-          cat > css-bin/rsync <<'CSS_RSYNC'
-          #!/bin/bash
-          set -eu
-          if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
-          [[ ${@: -2:1} == "$PWD/css-src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/pub/static/_cache/merged/' ]]
-          for option in "${@:1:$#-2}"; do
-            [[ "$option" != --delete* && "$option" != --remove-source-files ]]
-          done
-          exec /usr/bin/rsync "${@:1:$#-2}" --ignore-existing --no-owner --no-group --no-perms -- "$PWD/css-src/whiteboards-en-critical-9eea2cf9ff27.min.css" "${@: -1}"
-          CSS_RSYNC
-          chmod 700 css-bin/rsync
-          PATH="$PWD/css-bin:$PATH" mw app upload a-w11wuc --source "$PWD/css-src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory shop-staging/pub/static/_cache/merged
-          css_remote <<'CSS_POST'
-          cd "$1"
-          test "$(pwd -P)" = "$1"
-          test "$(realpath "$2")" = "$1/$2"
-          test -f "$2/$3"
-          test ! -L "$2/$3"
-          echo "9eea2cf9ff2769bd3373e7d2013a94e5ea7ce69ba293a8cbd65fc6c6a4f310ea  $2/$3" | sha256sum -c
-          CSS_POST
+          old=30f4a72211a00f1b2423a605af14ab6b0d348c08eb2fbbb7dde155e396a63d08
+          new=8894525b2c9555fd1358887fc80744d1c60d867344665c81409550abf405fcf8
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -184,15 +134,6 @@ jobs:
             *) exit 1 ;;
           esac
           node glass-lcp.mjs "$trace"
-      - name: Vollständiges CSS und Whiteboards-Navigation prüfen
-        if: matrix.page == 3
-        env:
-          GH_TOKEN: ${{ github.token }}
-          U: ${{ secrets.PAGESPEED_HTTP_USER }}
-          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/critical-check.mjs?ref=$GITHUB_SHA" > critical-check.mjs
-          node critical-check.mjs
       - if: always()
         run: |
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
