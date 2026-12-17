@@ -1,0 +1,75 @@
+name: DE und EN Messrouten zuordnen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-route-pairs.yml]
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'a6e50f7458493d7d0615039f281e6452df227e6d' && github.run_attempt == '1'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          command -v rsync
+      - name: Projektstand lesen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" | tr -d '\r' > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'cd /home/p-btsd26/html/staging-2-kopie/shop-staging && test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging && php -d display_errors=0' <<'PHP'
+          <?php
+          $e=require 'app/etc/env.php';
+          $c=$e['db']['connection']['default'];
+          if ($c['dbname']!=='mysql_w6ri7r') exit(1);
+          $db=new PDO("mysql:host=".$c['host'].";dbname=mysql_w6ri7r",$c['username'],$c['password']);
+          $db->exec('START TRANSACTION READ ONLY');
+          $q=$db->query("SELECT de.entity_type,de.request_path,en.request_path FROM url_rewrite de
+             LEFT JOIN url_rewrite en ON en.entity_type=de.entity_type AND en.entity_id=de.entity_id AND en.store_id=2 AND en.redirect_type=0
+             WHERE de.store_id=1 AND de.redirect_type=0 AND de.request_path IN
+             ('whiteboards/','whiteboards/glassboards/','magnetfolien/','magnetfolie-190-roh.html','ampeln.html','anwendungsbeispiele','magnete-fuer-lean-management')");
+          echo '::notice::pairs '.json_encode($q->fetchAll(PDO::FETCH_NUM),JSON_UNESCAPED_SLASHES)."\n";
+          $q=$db->query("SELECT de.request_path,en.request_path FROM url_rewrite de
+             JOIN catalog_category_product_index_store1 i ON i.product_id=de.entity_id AND i.category_id=18 AND i.visibility IN(2,4)
+             JOIN url_rewrite en ON en.entity_type=de.entity_type AND en.entity_id=de.entity_id AND en.store_id=2 AND en.redirect_type=0 AND en.metadata IS NULL
+             WHERE de.entity_type='product' AND de.store_id=1 AND de.redirect_type=0 AND de.metadata IS NULL LIMIT 4");
+          echo '::notice::products '.json_encode($q->fetchAll(PDO::FETCH_NUM),JSON_UNESCAPED_SLASHES)."\n";
+          $q=$db->query("SELECT p.identifier,s.store_id FROM cms_page p JOIN cms_page_store s ON p.page_id=s.page_id
+             WHERE p.is_active=1 AND p.identifier REGEXP 'application|anwendungsbeispiele|lean-management'");
+          echo '::notice::cms '.json_encode($q->fetchAll(PDO::FETCH_NUM),JSON_UNESCAPED_SLASHES)."\n";
+          PHP
