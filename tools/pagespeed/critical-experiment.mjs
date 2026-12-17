@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
 import {criticalStylesheet} from './critical-build.mjs';
 
@@ -57,6 +58,14 @@ async function train() {
 }
 
 const styles=await train();
+await mkdir('critical-output',{recursive:true});
+await writeFile('critical-output/whiteboards-en-critical.min.css',styles.critical);
+await writeFile('critical-output/manifest.json',JSON.stringify({
+  source:new URL(styleAddress).pathname,
+  sourceSha256:hash(styles.css),
+  criticalSha256:hash(styles.critical),
+  criticalBytes:Buffer.byteLength(styles.critical),
+},null,2)+'\n');
 let linksHash;
 for(let repeat=1;repeat<=3;repeat++){
   for(const candidate of [false,true]){
