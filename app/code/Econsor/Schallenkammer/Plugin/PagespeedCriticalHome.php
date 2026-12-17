@@ -43,8 +43,7 @@ class PagespeedCriticalHome
         $route = parse_url($this->request->getRequestUri(), PHP_URL_PATH);
         if (in_array($route, ['/en', '/en/'], true)) {
             if (preg_match('~<html\b[^>]*\blang=["\x27]en(?:-[a-z]{2})?["\x27]~i', $html)) {
-                $html = $this->prioritizeEnglishMobileHero($html);
-                $response->setContent($this->preferCompressedFonts($html));
+                $response->setContent($this->prioritizeEnglishMobileHero($html));
             }
             return $result;
         }
@@ -211,32 +210,5 @@ class PagespeedCriticalHome
         $mobile = '<link rel="preload" as="image" fetchpriority="high" media="(max-width: 768px)" href="'
             . $hero . '">';
         return str_replace($original, $desktop . $mobile, $head) . substr($html, $headEnd);
-    }
-
-    private function preferCompressedFonts(string $html): string
-    {
-        $headEnd = stripos($html, '</head>');
-        if ($headEnd === false || str_contains($html, 'id="pagespeed-home-fonts"')) {
-            return $html;
-        }
-
-        $faces = [
-            ['Glober', 400, 'Glober-Regular'],
-            ['Glober', 600, 'Glober-SemiBold'],
-            ['Glober', 700, 'Glober-Bold'],
-            ['PTSans', 400, 'PTSans-Regular'],
-            ['PTSans', 700, 'PTSans-Bold'],
-        ];
-        $css = '';
-        foreach ($faces as [$family, $weight, $name]) {
-            $asset = '/media/pagespeed-fonts/' . $name . '-pagespeed.woff2';
-            if (!is_readable(BP . '/pub' . $asset)) {
-                return $html;
-            }
-            $css .= '@font-face{font-family:"' . $family . '";font-style:normal;font-weight:' . $weight
-                . ';font-display:swap;src:url("' . $asset . '") format("woff2")}';
-        }
-
-        return substr_replace($html, '<style id="pagespeed-home-fonts">' . $css . '</style>', $headEnd, 0);
     }
 }

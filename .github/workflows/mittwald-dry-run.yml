@@ -1,4 +1,4 @@
-name: PageSpeed englische Startseitenschriften
+name: PageSpeed WOFF2-Aktivierung zurücknehmen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '2d7694315e0849726004432ecbb203c2f5e662c1' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '40fbee36f39077d2d5050cb82841aad6c6359932' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -16,57 +16,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalHome.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalHome.php"
-          set -o pipefail
-          mkdir "$RUNNER_TEMP/woff2"
-          for name in Glober-Bold-pagespeed.woff2 Glober-Regular-pagespeed.woff2 Glober-SemiBold-pagespeed.woff2 PTSans-Bold-pagespeed.woff2 PTSans-Regular-pagespeed.woff2; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/pub/media/pagespeed-fonts/$name?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > "$RUNNER_TEMP/woff2/$name"
-          done
-      - name: WOFF2 gegen aktuell ausgelieferte Glyphen prüfen
-        env:
-          U: ${{ secrets.PAGESPEED_HTTP_USER }}
-          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: |
-          python -m pip install --target "$RUNNER_TEMP/font-tools" fonttools==4.59.0 brotli==1.1.0
-          PYTHONPATH="$RUNNER_TEMP/font-tools" python - <<'PYTHON'
-          import base64
-          import io
-          import os
-          import urllib.request
-          from pathlib import Path
-          from fontTools.ttLib import TTFont
-
-          class RejectRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs):
-                  raise RuntimeError("Unexpected font redirect")
-
-          origin = "https://pagespeed.schallenkammer.de"
-          token = base64.b64encode((os.environ.pop("U") + ":" + os.environ.pop("P")).encode()).decode()
-          client = urllib.request.build_opener(RejectRedirect)
-          for asset in sorted((Path(os.environ["RUNNER_TEMP"]) / "woff2").glob("*.woff2")):
-              name = asset.name.removesuffix("-pagespeed.woff2")
-              path = (f"/media/pagespeed-fonts/{name}.woff" if name.startswith("PTSans") else
-                      f"/static/frontend/econsor/schallenkammer/en_US/fonts/glober/{name}.ttf")
-              request = urllib.request.Request(origin + path, headers={"Authorization": "Basic " + token})
-              with client.open(request, timeout=20) as response:
-                  data = response.read(500001)
-              if len(data) > 500000:
-                  raise RuntimeError("Unexpected font size")
-              with TTFont(io.BytesIO(data)) as original, TTFont(asset) as candidate:
-                  cmap = candidate.getBestCmap()
-                  for size in ("unitsPerEm",):
-                      if getattr(original["head"], size) != getattr(candidate["head"], size):
-                          raise RuntimeError("Font scale differs")
-                  for metric in ("ascent", "descent", "lineGap"):
-                      if getattr(original["hhea"], metric) != getattr(candidate["hhea"], metric):
-                          raise RuntimeError("Line metrics differ")
-                  for code, old in original.getBestCmap().items():
-                      new = cmap[code]
-                      if (original["hmtx"].metrics[old] != candidate["hmtx"].metrics[new] or
-                          original["glyf"][old].getCoordinates(original["glyf"]) !=
-                          candidate["glyf"][new].getCoordinates(candidate["glyf"])):
-                          raise RuntimeError(f"Different glyph for {name} U+{code:04X}")
-              print(f"::notice::Glyphen und Metriken stimmen ueberein: {name}")
-          PYTHON
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
@@ -112,62 +61,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalHome.php
-          old=d8e50a2bde3893ab917eeb5bbc20b7da1ce2fc6b636df15b575180c51751a488
-          new=4091a3278a8a0a93575a2a35a1c34312107e99c385df274bdfe1dda7301c3856
-          mkdir font-src font-bin
-          cp "$RUNNER_TEMP/woff2/"*.woff2 font-src/
-          chmod 644 font-src/*.woff2
-          cat > fonts.sha256 <<'FONT_SUMS'
-          e838d55b42267f4ff1665458ff790a27679c6e5e340cbe4ddc7e3f61153acc73  Glober-Bold-pagespeed.woff2
-          69cb98f766d09eea3f2424483feeb76c3f0e9751ff05a8d82d51ff18813dc9c8  Glober-Regular-pagespeed.woff2
-          3cbffb4ada1a7b9f0e638628594b96944c2b030c803e33201acdf12004da5bb7  Glober-SemiBold-pagespeed.woff2
-          fb6e60a1493cf118022dff441699617d4b0d838f557aa3c6f1291f512bc7630d  PTSans-Bold-pagespeed.woff2
-          1a69c7770fa76a69242a5b45bcb6dd39e818a2fc1007d5bd8b2e1b832765057b  PTSans-Regular-pagespeed.woff2
-          FONT_SUMS
-          (cd font-src && sha256sum -c ../fonts.sha256)
-          check_font_dir() {
-            ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" pub/media/pagespeed-fonts "$1"
-          }
-          check_font_dir pre <<'FONT_PRE'
-          cd "$1"
-          test "$(pwd -P)" = "$1"
-          test "$(realpath "$2")" = "$1/$2"
-          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
-          cd "$2"
-          for name in Glober-Bold-pagespeed.woff2 Glober-Regular-pagespeed.woff2 Glober-SemiBold-pagespeed.woff2 PTSans-Bold-pagespeed.woff2 PTSans-Regular-pagespeed.woff2; do
-            test ! -L "$name"
-            if test -e "$name"; then test -f "$name"; fi
-          done
-          FONT_PRE
-          cat > font-bin/rsync <<'FONT_RSYNC'
-          #!/bin/bash
-          set -eu
-          if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
-          [[ ${@: -2:1} == "$PWD/font-src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/pub/media/pagespeed-fonts/' ]]
-          for option in "${@:1:$#-2}"; do
-            [[ "$option" != --delete* && "$option" != --remove-source-files ]]
-          done
-          fonts=()
-          for name in Glober-Bold-pagespeed.woff2 Glober-Regular-pagespeed.woff2 Glober-SemiBold-pagespeed.woff2 PTSans-Bold-pagespeed.woff2 PTSans-Regular-pagespeed.woff2; do fonts+=("$PWD/font-src/$name"); done
-          exec /usr/bin/rsync "${@:1:$#-2}" --ignore-existing --no-owner --no-group --no-perms -- "${fonts[@]}" "${@: -1}"
-          FONT_RSYNC
-          chmod 700 font-bin/rsync
-          PATH="$PWD/font-bin:$PATH" mw app upload a-w11wuc --source "$PWD/font-src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory shop-staging/pub/media/pagespeed-fonts
-          check_font_dir post <<'FONT_POST'
-          cd "$1"
-          test "$(pwd -P)" = "$1"
-          test "$(realpath "$2")" = "$1/$2"
-          cd "$2"
-          for name in Glober-Bold-pagespeed.woff2 Glober-Regular-pagespeed.woff2 Glober-SemiBold-pagespeed.woff2 PTSans-Bold-pagespeed.woff2 PTSans-Regular-pagespeed.woff2; do test -f "$name" && test ! -L "$name"; done
-          sha256sum -c <<'EXPECTED'
-          e838d55b42267f4ff1665458ff790a27679c6e5e340cbe4ddc7e3f61153acc73  Glober-Bold-pagespeed.woff2
-          69cb98f766d09eea3f2424483feeb76c3f0e9751ff05a8d82d51ff18813dc9c8  Glober-Regular-pagespeed.woff2
-          3cbffb4ada1a7b9f0e638628594b96944c2b030c803e33201acdf12004da5bb7  Glober-SemiBold-pagespeed.woff2
-          fb6e60a1493cf118022dff441699617d4b0d838f557aa3c6f1291f512bc7630d  PTSans-Bold-pagespeed.woff2
-          1a69c7770fa76a69242a5b45bcb6dd39e818a2fc1007d5bd8b2e1b832765057b  PTSans-Regular-pagespeed.woff2
-          EXPECTED
-          FONT_POST
+          old=4091a3278a8a0a93575a2a35a1c34312107e99c385df274bdfe1dda7301c3856
+          new=d8e50a2bde3893ab917eeb5bbc20b7da1ce2fc6b636df15b575180c51751a488
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
