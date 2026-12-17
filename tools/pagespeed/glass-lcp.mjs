@@ -1,5 +1,5 @@
 import puppeteer from 'puppeteer-core';
-const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/'];
+const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -41,7 +41,21 @@ for(let i=0;i<1;i++) {
   const result=await page.evaluate(()=>{
     const resources=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin));
     const timing=({name,startTime,responseEnd,transferSize,initiatorType})=>[new URL(name).pathname,Math.round(startTime),Math.round(responseEnd),transferSize,initiatorType];
-    return {language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+    const iconGlyphs = new Map();
+    for (const element of document.querySelectorAll('body *')) {
+      for (const pseudo of ['::before', '::after']) {
+        const style = getComputedStyle(element, pseudo);
+        if (!/font\s*awesome/i.test(style.fontFamily) || style.content === 'none' || style.display === 'none') continue;
+        const codepoints = [...style.content].map(character => character.codePointAt(0))
+          .filter(code => code >= 0xe000 && code <= 0xf8ff);
+        if (!codepoints.length) continue;
+        const key = style.fontFamily + ':' + style.fontWeight;
+        if (!iconGlyphs.has(key)) iconGlyphs.set(key, new Set());
+        codepoints.forEach(code => iconGlyphs.get(key).add(code));
+      }
+    }
+    const icons = [...iconGlyphs].map(([key, codes]) => [key, [...codes].sort((a,b) => a-b)]);
+    return {icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
       fonts:resources.filter(r=>/\.(?:woff2?|ttf|otf)(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).map(timing),
       fontFaces:[...document.fonts].filter(font=>font.status==='loaded').map(font=>[font.family,font.weight,font.style]),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
