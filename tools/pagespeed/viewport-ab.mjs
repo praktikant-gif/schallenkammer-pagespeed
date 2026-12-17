@@ -50,6 +50,10 @@ for (let run = 0; run < 6; run++) {
           window.viewportSamples.push({
             time:Math.round(entry.startTime),
             width:innerWidth,
+            screen:screen.width,
+            clientWidth:document.documentElement.clientWidth,
+            visualWidth:Math.round(visualViewport?.width??0),
+            viewportMeta:document.querySelector('meta[name="viewport"]')?.content?.slice(0,100)??null,
             media:matchMedia('(max-width:767px)').matches,
             visibility:selectors.map(selector=>{
               const element=document.querySelector(selector);
@@ -73,6 +77,7 @@ for (let run = 0; run < 6; run++) {
     },variant==='candidate'?treatment:'',rows.map(row=>row.selector));
     const result = await lighthouse(url,{
       onlyCategories:['performance'], logLevel:'silent', port:Number(new URL(browser.wsEndpoint()).port),
+      screenEmulation:{mobile:true,width:412,height:823,deviceScaleFactor:1.75,disabled:true},
     },undefined,page);
     const lhr=result.lhr;
     assert.equal(lhr.finalDisplayedUrl,url);
