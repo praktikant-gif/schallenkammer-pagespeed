@@ -42,6 +42,8 @@ for(let i=0;i<1;i++) {
     const resources=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin));
     const timing=({name,startTime,responseEnd,transferSize,initiatorType})=>[new URL(name).pathname,Math.round(startTime),Math.round(responseEnd),transferSize,initiatorType];
     return {language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+      fonts:resources.filter(r=>/\.(?:woff2?|ttf|otf)(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).map(timing),
+      fontFaces:[...document.fonts].filter(font=>font.status==='loaded').map(font=>[font.family,font.weight,font.style]),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
