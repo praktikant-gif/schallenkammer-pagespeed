@@ -21,13 +21,13 @@ class PagespeedCriticalWhiteboards
         Layout $result,
         ResponseInterface $response
     ) {
-        // Prioritize only the verified images on the two German entry pages.
+        // Prioritize the verified images on these German and English pages.
         if (BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
             && strtolower((string)$this->request->getServer('HTTP_HOST')) === 'pagespeed.schallenkammer.de'
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
-            if ($route === '/whiteboards/glassboards'
+            if (in_array($route, ['/whiteboards/glassboards', '/en/whiteboards/glassboards'], true)
                 && $this->request->getFullActionName() === 'catalog_category_view'
             ) {
                 $optimized = '/media/iopt/wysiwyg/14800.xxx_Glass_board_Premium_2-pagespeed-1600.webp';
@@ -73,6 +73,8 @@ class PagespeedCriticalWhiteboards
             $heroes = [
                 '/magnetfolien' => '/media/iopt/uploads/2018/02/magnetfolie-165-170.webp',
                 '/anwendungsbeispiele' => '/media/iopt/wysiwyg/KVP-Dokumentation-Magnetfolie-beschreibbar-1107601001-01-web-1_1.webp',
+                '/en/magnetfolien' => '/media/iopt/uploads/2018/02/magnetfolie-165-170.webp',
+                '/en/anwendungsbeispiele' => '/media/iopt/wysiwyg/KVP-Dokumentation-Magnetfolie-beschreibbar-1107601001-01-web-1_1.webp',
             ];
             if (isset($heroes[$route])) {
                 $image = $heroes[$route];
