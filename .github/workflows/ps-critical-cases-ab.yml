@@ -1,0 +1,26 @@
+name: PageSpeed Anwendungsbeispiele Critical-CSS-Vergleich
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-critical-cases-ab.yml, tools/pagespeed/critical-cases-ab.mjs]
+permissions: {contents: read}
+jobs:
+  compare:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in critical-build.mjs critical-cases-ab.mjs; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/$f?ref=$GITHUB_SHA" > "$f"
+          done
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0 postcss@8.5.6
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node critical-cases-ab.mjs
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
