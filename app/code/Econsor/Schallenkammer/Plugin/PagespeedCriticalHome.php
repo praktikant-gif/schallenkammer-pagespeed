@@ -26,7 +26,7 @@ class PagespeedCriticalHome
             strtolower((string) $this->request->getServer('HTTP_HOST'))
                 !== 'pagespeed.schallenkammer.de' ||
             $this->request->getFullActionName() !== 'cms_index_index' ||
-            !in_array($this->request->getPathInfo(), ['', '/'], true)
+            !in_array($this->request->getPathInfo(), ['', '/', '/en', '/en/'], true)
         ) {
             return $result;
         }
@@ -39,6 +39,14 @@ class PagespeedCriticalHome
         }
 
         $html = (string) $response->getContent();
+
+        $route = parse_url($this->request->getRequestUri(), PHP_URL_PATH);
+        if (in_array($route, ['/en', '/en/'], true)) {
+            if (preg_match('~<html\b[^>]*\blang=["\x27]en(?:-[a-z]{2})?["\x27]~i', $html)) {
+                $response->setContent($this->prioritizeEnglishMobileHero($html));
+            }
+            return $result;
+        }
 
         if (
             !preg_match('~<html\b[^>]*\blang=["\x27]de(?:-DE)?["\x27]~i', $html) ||
@@ -176,5 +184,31 @@ class PagespeedCriticalHome
         $response->setContent($newHead . substr($html, $headEnd));
 
         return $result;
+    }
+
+    private function prioritizeEnglishMobileHero(string $html): string
+    {
+        $hero = '/media/iopt/wysiwyg/Slider/AdobeStock_650489825_bearbeitet_Kopie_1.webp';
+        $headEnd = stripos($html, '</head>');
+        if ($headEnd === false || !str_contains($html, $hero) || !is_readable(BP . '/pub' . $hero)) {
+            return $html;
+        }
+
+        $head = substr($html, 0, $headEnd);
+        $legacy = '~<link\b(?=[^>]*\brel=["\x27]preload["\x27])'
+            . '(?=[^>]*\bas=["\x27]image["\x27])'
+            . '(?=[^>]*\bhref=["\x27](?:https://pagespeed\.schallenkammer\.de)?'
+            . '/media/wysiwyg/Slider_Messe_2_1-pagespeed\.webp["\x27])[^>]*>~i';
+        if (str_contains($head, $hero) || preg_match_all($legacy, $head, $matches) !== 1
+            || preg_match('~\bmedia\s*=~i', $matches[0][0])
+        ) {
+            return $html;
+        }
+
+        $original = $matches[0][0];
+        $desktop = preg_replace('~\s*/?>$~', ' media="(width > 768px)">', $original);
+        $mobile = '<link rel="preload" as="image" fetchpriority="high" media="(max-width: 768px)" href="'
+            . $hero . '">';
+        return str_replace($original, $desktop . $mobile, $head) . substr($html, $headEnd);
     }
 }
