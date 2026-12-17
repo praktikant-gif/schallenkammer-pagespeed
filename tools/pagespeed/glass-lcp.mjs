@@ -1,7 +1,5 @@
-import lighthouse from 'lighthouse';
-import desktop from 'lighthouse/core/config/desktop-config.js';
 import puppeteer from 'puppeteer-core';
-const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management'];
+const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -24,6 +22,10 @@ for(let i=0;i<1;i++) {
   await page.setViewport({width:i?1350:412,height:i?850:823,isMobile:!i,deviceScaleFactor:i?1:1.75});
   await page.evaluateOnNewDocument(()=>{
    window.pagePerf=[];
+   window.longTasks=[];
+   new PerformanceObserver(list=>{
+    window.longTasks.push(...list.getEntries().map(e=>[Math.round(e.startTime),Math.round(e.duration)]));
+   }).observe({type:'longtask',buffered:true});
    new PerformanceObserver(list=>{
     for(const entry of list.getEntries()){
      const el=entry.element;
@@ -39,10 +41,10 @@ for(let i=0;i<1;i++) {
   const result=await page.evaluate(()=>{
     const resources=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin));
     const timing=({name,startTime,responseEnd,transferSize,initiatorType})=>[new URL(name).pathname,Math.round(startTime),Math.round(responseEnd),transferSize,initiatorType];
-    return {lcp:window.pagePerf,images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+    return {language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
-  console.log('::notice::glass '+JSON.stringify(result));
+  console.log('::notice::mobile-trace '+path+' '+JSON.stringify(result));
  }finally{await browser.close()}
 }
