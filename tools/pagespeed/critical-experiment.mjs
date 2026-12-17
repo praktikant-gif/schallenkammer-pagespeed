@@ -85,10 +85,12 @@ for(let repeat=1;repeat<=3;repeat++){
             requestAnimationFrame(()=>{
               const partial=[...document.querySelectorAll('link[rel=stylesheet]')].find(link=>link.href===initial);
               if(!partial)return;
+              window.criticalExperiment.scheduled=true;
               const complete=document.createElement('link');
               complete.rel='stylesheet';
               complete.href=full;
               complete.addEventListener('load',()=>{partial.remove();window.criticalExperiment.full=true;},{once:true});
+              complete.addEventListener('error',()=>{window.criticalExperiment.failed=true;},{once:true});
               partial.after(complete);
             });
           },{once:true});
@@ -121,7 +123,18 @@ for(let repeat=1;repeat<=3;repeat++){
         return {fcp,lcp,tbt,cls,width:innerWidth,full:!!exp.full,logo:!!logo?.naturalWidth};
       });
       assert.ok(result.width<=767&&result.logo&&result.fcp!==null&&result.lcp!==null,'Invalid browser measurement');
-      if(candidate) assert.ok(result.full,'Complete stylesheet did not activate');
+      if(candidate){
+        try {
+          await page.waitForFunction(()=>window.criticalExperiment.full,{timeout:15000});
+        } catch(error) {
+          const state=await page.evaluate(()=>{
+            const {scheduled,full,failed}=window.criticalExperiment;
+            return {scheduled:!!scheduled,full:!!full,failed:!!failed,state:document.readyState};
+          });
+          console.log('::error::Complete CSS state '+JSON.stringify(state));
+          throw error;
+        }
+      }
       const items=await page.$$eval('main a[href]', links=>links.filter(a=>!a.closest('.slick-cloned'))
         .filter(a=>!new URL(a.href).pathname.includes('/customer/account/'))
         .map(a=>JSON.stringify([a.href,a.textContent.replace(/\s+/g,' ').trim()])));
