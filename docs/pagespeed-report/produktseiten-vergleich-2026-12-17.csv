@@ -1,0 +1,9 @@
+url_path,profile,runs,min,max,mean,median,baseline_mean,mean_delta,points_to_92_from_min,score_acceptance,median_lcp_ms,median_fcp_ms,median_tbt_ms,median_cls,median_ttfb_ms
+/ampeln.html,desktop,5,86,99,95.4,98.0,97.0,-1.6,6,fail,794.2595,593.273,0.0,0.0182,309.662
+/ampeln.html,mobile,5,87,90,88.8,89.0,73.33,15.47,5,fail,3112.528,2212.528,117.5,0.0148,297.764
+/en/magnetic-foil-190.html,desktop,5,95,98,97.0,98.0,95.0,2.0,0,pass,761.233,621.233,8.0,0.0286,281.32
+/en/magnetic-foil-190.html,mobile,5,68,82,78.6,81.0,73.67,4.93,24,fail,3134.095,2269.088,348.0,0.0148,280.482
+/en/traffic-lights.html,desktop,5,97,99,97.8,98.0,94.67,3.13,0,pass,778.061,618.061,0.0,0.0199,323.133
+/en/traffic-lights.html,mobile,5,42,86,76.8,86.0,86.67,-9.87,50,fail,3177.657,2238.061,224.5,0.0148,335.729
+/magnetfolie-190-roh.html,desktop,5,95,99,97.6,98.0,96.67,0.93,0,pass,743.307,603.307,0.0,0.0287,291.1
+/magnetfolie-190-roh.html,mobile,5,75,84,81.2,83.0,81.0,0.2,17,fail,3056.062,2260.586,320.5,0.0148,303.618
