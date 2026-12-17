@@ -67,7 +67,9 @@ for (let run = 0; run < 6; run++) {
             if (target?.closest('.product-item-info')) pending.set(target, modules[moduleId]);
           }
           window.require(['mage/apply/main'], engine => {
+            const narrow = matchMedia('(max-width: 639px)');
             const activateVisible = () => {
+              if (narrow.matches) return;
               for (const [target, config] of pending) {
                 if (getComputedStyle(target).display === 'none') continue;
                 engine.applyFor(target, config, moduleId);
@@ -76,8 +78,12 @@ for (let run = 0; run < 6; run++) {
               }
               if (!pending.size) window.removeEventListener('resize', activateVisible);
             };
-            activateVisible();
-            if (pending.size) window.addEventListener('resize', activateVisible);
+            const afterStyles = () => {
+              activateVisible();
+              if (pending.size) window.addEventListener('resize', activateVisible);
+            };
+            if (document.readyState === 'complete') afterStyles();
+            else window.addEventListener('load', afterStyles, {once: true});
           });
         }, {once: true});
       }, component);
@@ -108,6 +114,8 @@ for (let run = 0; run < 6; run++) {
       const cards = [...document.querySelectorAll('.product-item-info')];
       const options = [...document.querySelectorAll('.product-item-info .swatch-option')];
       return {
+        width: innerWidth,
+        narrow: matchMedia('(max-width: 639px)').matches,
         cards: cards.length,
         options: options.length,
         visible: options.filter(shown).length,
@@ -122,7 +130,7 @@ for (let run = 0; run < 6; run++) {
         !served || hud.cards !== 36 ||
         (variant === 'candidate' && (!hud.deferred || hud.deferred.expected !== seen ||
           (profile === 'mobile' && (hud.deferred.activated !== 0 || hud.options !== 0))))) {
-      console.log('::error::Swatch hidden AB invalid '+JSON.stringify([route,profile,variant,hud.cards,hud.options,hud.visible,hud.deferred]));
+      console.log('::error::Swatch hidden AB invalid '+JSON.stringify([route,profile,variant,hud.width,hud.narrow,hud.cards,hud.options,hud.visible,hud.deferred]));
       throw Error('Unexpected swatch or search state');
     }
     const signature = hash(JSON.stringify(hud.view));
@@ -137,7 +145,7 @@ for (let run = 0; run < 6; run++) {
       route, profile, variant, pair: key + 1,
       score: Math.round(audit.categories.performance.score * 100),
       lcp: metric('largest-contentful-paint'), tbt: metric('total-blocking-time'),
-      cls:audit.audits['cumulative-layout-shift'].numericValue, options:hud.options,visible:hud.visible,
+      cls:audit.audits['cumulative-layout-shift'].numericValue, width:hud.width,options:hud.options,visible:hud.visible,
     }));
   } catch (error) {
     const kind = ['TimeoutError','TypeError','ProtocolError','Error'].includes(error.name) ? error.name : 'unknown';
