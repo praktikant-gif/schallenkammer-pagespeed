@@ -24,7 +24,7 @@ assert.equal(warm.status, 200);
 await warm.arrayBuffer();
 
 let reference;
-for (let run = 0; run < 6; run++) {
+for (let run = 0; run < 10; run++) {
   const variant = run % 2 ? 'candidate' : 'control';
   const browser = await puppeteer.launch({
     executablePath:'/usr/bin/google-chrome',
@@ -46,22 +46,22 @@ for (let run = 0; run < 6; run++) {
       if (window !== window.top) return;
       window.viewportPolicy = [];
       window.viewportSamples=[];
+      const sample=(phase,time)=>{
+        window.viewportSamples.push({
+          phase,time:Math.round(time),width:innerWidth,screen:screen.width,
+          clientWidth:document.documentElement.clientWidth,
+          visualWidth:Math.round(visualViewport?.width??0),
+          viewportMeta:document.querySelector('meta[name="viewport"]')?.content?.slice(0,100)??null,
+          media:matchMedia('(max-width:767px)').matches,
+          visibility:selectors.map(selector=>{
+            const element=document.querySelector(selector);
+            return element ? getComputedStyle(element).contentVisibility : null;
+          }),
+        });
+      };
+      document.addEventListener('DOMContentLoaded',()=>sample('dom',performance.now()),{once:true});
       new PerformanceObserver(entries=>{
-        for (const entry of entries.getEntries()) {
-          window.viewportSamples.push({
-            time:Math.round(entry.startTime),
-            width:innerWidth,
-            screen:screen.width,
-            clientWidth:document.documentElement.clientWidth,
-            visualWidth:Math.round(visualViewport?.width??0),
-            viewportMeta:document.querySelector('meta[name="viewport"]')?.content?.slice(0,100)??null,
-            media:matchMedia('(max-width:767px)').matches,
-            visibility:selectors.map(selector=>{
-              const element=document.querySelector(selector);
-              return element ? getComputedStyle(element).contentVisibility : null;
-            }),
-          });
-        }
+        for (const entry of entries.getEntries()) sample('lcp',entry.startTime);
       }).observe({type:'largest-contentful-paint',buffered:true});
       window.addEventListener('securitypolicyviolation', event=>{
         if (event.effectiveDirective.startsWith('style-')) window.viewportPolicy.push(event.effectiveDirective);
