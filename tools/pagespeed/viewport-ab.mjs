@@ -29,6 +29,7 @@ for (let run = 0; run < 6; run++) {
   const browser = await puppeteer.launch({
     executablePath:'/usr/bin/google-chrome',
     args:['--no-sandbox','--disable-background-networking',
+      '--window-size=412,900',
       '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
   });
   try {
@@ -77,7 +78,7 @@ for (let run = 0; run < 6; run++) {
     },variant==='candidate'?treatment:'',rows.map(row=>row.selector));
     const result = await lighthouse(url,{
       onlyCategories:['performance'], logLevel:'silent', port:Number(new URL(browser.wsEndpoint()).port),
-      screenEmulation:{mobile:true,width:412,height:823,deviceScaleFactor:1.75,disabled:true},
+      formFactor:'mobile',
     },undefined,page);
     const lhr=result.lhr;
     assert.equal(lhr.finalDisplayedUrl,url);
@@ -86,7 +87,7 @@ for (let run = 0; run < 6; run++) {
     const expected = variant==='candidate'?'auto':'visible';
     const measured = samples?.some(sample=>sample.media && sample.visibility.every(value=>value===expected));
     if (!measured) {
-      console.log('::error::Viewport measured styles '+JSON.stringify([variant,samples]));
+      console.log('::error::Viewport measured styles '+JSON.stringify([variant,samples,lhr.configSettings.screenEmulation]));
       throw new Error('Styles were not confirmed during mobile paint');
     }
     await page.setViewport(viewport);
