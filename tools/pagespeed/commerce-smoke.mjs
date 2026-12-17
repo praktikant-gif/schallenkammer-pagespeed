@@ -70,8 +70,8 @@ try{
   const baseline=await links();
   assert.ok(baseline.length>0);
   const filterLink=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',elements=>elements
-    .map(a=>new URL(a.href)).find(address=>address.origin===location.origin&&address.pathname===location.pathname&&
-     address.searchParams.get('q')==='Magnet'&&[...address.searchParams.keys()].some(key=>key!=='q'))?.href??null);
+    .map(a=>new URL(a.href)).find(address=>address.origin===location.origin&&/^\/(?:en\/)?catalogsearch\/result\/(?:index\/)?$/.test(address.pathname)&&
+     address.searchParams.get('q')==='Magnet'&&address.searchParams.has('cat'))?.href??null);
   if(!filterLink){
     const choices=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',elements=>elements.slice(0,20)
       .map(anchor=>{
@@ -88,7 +88,7 @@ try{
   assert.equal(new URL(page.url()).search,filteredAddress.search);
   assert.notEqual(await links(),baseline,'Search cards did not change');
   const resetLink=await page.$$eval('.filter-actions a[href],.filter-current a[href]',elements=>elements
-    .map(a=>new URL(a.href)).find(address=>address.origin===location.origin&&address.pathname===location.pathname&&
+    .map(a=>new URL(a.href)).find(address=>address.origin===location.origin&&/^\/(?:en\/)?catalogsearch\/result\/(?:index\/)?$/.test(address.pathname)&&
      address.searchParams.get('q')==='Magnet'&&[...address.searchParams.keys()].every(key=>key==='q'))?.href??null);
   assert.ok(resetLink,'No rendered clear-filter link matches the original search');
   const reset=new URL(resetLink);
