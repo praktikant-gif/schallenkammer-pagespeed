@@ -1,0 +1,21 @@
+name: PageSpeed Antwortzeiten und Cache messen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-ttfb-sample.yml, tools/pagespeed/ttfb-sample.mjs]
+permissions: {contents: read}
+jobs:
+  sample:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/ttfb-sample.mjs?ref=$GITHUB_SHA" > ttfb-sample.mjs
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node ttfb-sample.mjs
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
