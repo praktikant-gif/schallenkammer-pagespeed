@@ -51,7 +51,7 @@ for(const store of ['de','en'])for(const width of [412,1350]){
         links:links.length,visibleLinks:links.filter(a=>a.getBoundingClientRect().width>0).length,
         width:innerWidth,language:document.documentElement.lang};
     },homepage);
-    console.log('::notice::Whiteboards CSS layout '+(mobile?'mobile':'desktop')+' '+store+' '+JSON.stringify(result));
+
     const content=await page.evaluate(()=>{
       const main=document.querySelector('main');
       const outline=[...main.children].map(element=>{
@@ -66,7 +66,20 @@ for(const store of ['de','en'])for(const width of [412,1350]){
           return {kind:element.getAttribute('data-content-type')??element.className,height:Math.round(rect.height),
             chars:element.innerText?.trim().length??0,images:element.querySelectorAll('img').length};
         }).slice(0,12);
-      return {mainHeight:Math.round(main.getBoundingClientRect().height),bodyText:document.body.innerText.trim().length,
+      const dependencies=[...main.querySelectorAll('script[src],iframe[src],img[src]')].map(element=>{
+        const url=new URL(element.getAttribute('src'),location.href);
+        const ancestors=[];
+        for(let node=element;node&&node!==main;node=node.parentElement){
+          const style=getComputedStyle(node);
+          if(style.display==='none'||style.visibility!=='visible'){
+            ancestors.push([node.tagName,typeof node.className==='string'?node.className.slice(0,100):null,
+              style.display,style.visibility]);
+          }
+        }
+        return {tag:element.tagName,origin:url.origin===location.origin?'same':url.protocol,
+          path:url.origin===location.origin?url.pathname:null,hiddenBy:ancestors.slice(0,4)};
+      });
+      return {dependencies,mainHeight:Math.round(main.getBoundingClientRect().height),bodyText:document.body.innerText.trim().length,
         mainText:main.innerText.trim().length,markupText:main.textContent.trim().length,mainImages:main.querySelectorAll('img').length,
         loadedImages:[...main.querySelectorAll('img')].filter(img=>img.naturalWidth&&img.getClientRects().length).length,
         outline,sections};
