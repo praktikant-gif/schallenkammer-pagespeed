@@ -1,0 +1,28 @@
+name: Desktop-CSS auf Mobilgeräten prüfen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-desktop-css-ab.yml, tools/pagespeed/desktop-css-ab.mjs]
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    environment: pagespeed-staging
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        store: [0,1]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/desktop-css-ab.mjs?ref=$GITHUB_SHA" > desktop-css-ab.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node desktop-css-ab.mjs ${{ matrix.store }} mobile
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
