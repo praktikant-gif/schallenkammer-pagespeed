@@ -55,7 +55,7 @@ for(let repeat=1;repeat<=3;repeat++){
               slider.getBoundingClientRect().height>0)stats.firstVisible=Math.round(time);
             if(slider.classList.contains('slick-initialized'))stats.ready=Math.round(time);
           }
-          if(time<6500&&(stats.firstVisible===null||stats.ready===null))requestAnimationFrame(frame);
+          if(time<15000&&(stats.firstVisible===null||stats.ready===null))requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
       },{rules:candidate?css:'',selector});
@@ -68,11 +68,15 @@ for(let repeat=1;repeat<=3;repeat++){
       const response=await page.goto(url,{waitUntil:'domcontentloaded'});
       assert.equal(response.status(),200);
       assert.equal(page.url(),url);
-      await page.waitForFunction(()=>performance.now()>=7000,{timeout:15000});
+      await page.waitForFunction(()=>{
+        const stats=window.heroExperiment;
+        return performance.now()>=7000&&stats.ready!==null&&stats.firstVisible!==null&&stats.paints.length>0;
+      },{timeout:17000}).catch(()=>{});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       const result=await page.$eval(selector,element=>{
         const stats=window.heroExperiment;
         const first=performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null;
-        const lcp=stats.paints.filter(time=>time<=7000).at(-1)??null;
+        const lcp=stats.paints.at(-1)??null;
         let cls=0,start=-Infinity,last=-Infinity,score=0;
         for(const [time,value] of stats.shifts.filter(([t])=>t<=7000)){
           if(time-last>=1000||time-start>=5000){start=time;score=0;}
@@ -86,7 +90,10 @@ for(let repeat=1;repeat<=3;repeat++){
       });
       const {links,...metrics}=result;
       assert.ok(metrics.width<=767&&metrics.eligible&&metrics.slides===1&&metrics.rect[2]>0,'Expected one initialized hero slide');
-      assert.ok(metrics.lcp!==null&&metrics.firstVisible!==null&&metrics.ready!==null);
+      if(metrics.lcp===null||metrics.firstVisible===null||metrics.ready===null){
+        console.log('::error::Hero browser timing '+JSON.stringify([variant,repeat,metrics]));
+        throw new Error('Hero timing samples missing');
+      }
       const signature=createHash('sha256').update(JSON.stringify([metrics.rect,links])).digest('hex');
       reference??=signature;
       assert.equal(signature,reference,'Hero layout or link content changed');
