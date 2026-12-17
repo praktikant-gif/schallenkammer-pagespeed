@@ -117,6 +117,23 @@ for(let i=0;i<1;i++) {
     const filterAudit={blocks:document.querySelectorAll('[data-role=eln-filters-content]').length,
       actions:document.querySelectorAll('.eln-layer-clear-all,.filter-actions .filter-clear').length,
       cards:document.querySelectorAll('.product-item-info').length,controls:controls.slice(0,20)};
+    const backgroundUrl=element=>{
+      const css=getComputedStyle(element).backgroundImage;
+      const match=css.match(/^url\(["']?([^)"']+)["']?\)$/);
+      if(!match)return null;
+      const url=new URL(match[1],location.href);
+      return url.origin===location.origin?url.href:null;
+    };
+    const sliderThumbnails=[...document.querySelectorAll('.thumbnail-slider-wrap')].slice(0,6).map(wrapper=>{
+      const dots=[...wrapper.querySelectorAll('.slick-dots button')].map(backgroundUrl).filter(Boolean);
+      const slides=[...wrapper.querySelectorAll('.slick-slide [data-background-images]')].map(backgroundUrl).filter(Boolean);
+      const pure=[...new Set(dots)].filter(address=>!slides.includes(address));
+      return {top:Math.round(wrapper.getBoundingClientRect().top+scrollY),dots:dots.length,slides:slides.length,
+        onlyDot:pure.map(address=>{
+          const request=resources.find(r=>r.name===address);
+          return [new URL(address).pathname,request?.transferSize??0,Math.round(request?.startTime??0)];
+        })};
+    });
     const route = {
       actions:[...document.body.classList].filter(name=>/^(?:catalog|cms)-[a-z-]+$/.test(name)),
       merged:[...document.head.querySelectorAll('link[rel=stylesheet]')].filter(link=>link.href.includes('/_cache/merged/'))
@@ -178,13 +195,14 @@ for(let i=0;i<1;i++) {
       offscreen:{count:offscreenImages.length,bytes:offscreenImages.reduce((sum,image)=>sum+image.bytes,0),
         eager:offscreenImages.filter(image=>image.loading!=='lazy').length},
     };
-    return {filterAudit,route,imageAudit,dom,logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+    return {sliderThumbnails,filterAudit,route,imageAudit,dom,logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
       fonts:resources.filter(r=>/\.(?:woff2?|ttf|otf)(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).map(timing),
       fontFaces:[...document.fonts].filter(font=>font.status==='loaded').map(font=>[font.family,font.weight,font.style]),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
-  const {filterAudit,route,imageAudit,dom,...timings} = result;
+  const {sliderThumbnails,filterAudit,route,imageAudit,dom,...timings} = result;
+  console.log('::notice::slider-thumbnails '+path+' '+JSON.stringify(sliderThumbnails));
   const gallery=await page.evaluate(()=>{
     const resources=performance.getEntriesByType('resource').map(entry=>[entry,new URL(entry.name)])
       .filter(([,url])=>url.origin===location.origin&&url.pathname.startsWith('/media/catalog/product/'))
