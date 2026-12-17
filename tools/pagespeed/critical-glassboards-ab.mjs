@@ -160,9 +160,21 @@ for(let repeat=1;repeat<=3;repeat++){
       const items=await page.$$eval('main a[href]', links=>links.filter(a=>!a.closest('.slick-cloned'))
         .filter(a=>!new URL(a.href).pathname.includes('/customer/account/'))
         .map(a=>JSON.stringify([a.href,a.textContent.replace(/\s+/g,' ').trim()])));
-      const digest=hash(JSON.stringify([main.text,[...new Set(items)].sort()]));
-      linksHash??=digest;
-      assert.equal(digest,linksHash,'Main link destinations or labels changed');
+      const normalized=[...new Set(items)].sort();
+      const digest=hash(JSON.stringify([main.text,normalized]));
+      linksHash??={digest,links:normalized,text:hash(main.text)};
+      if(digest!==linksHash.digest){
+        const paths=items=>items.slice(0,12).map(item=>{
+          const address=new URL(JSON.parse(item)[0]);
+          return address.origin===origin?address.pathname:'external';
+        });
+        console.log('::error::Glassboards content compare '+JSON.stringify([variant,repeat,{
+          sameText:hash(main.text)===linksHash.text,
+          missing:paths(linksHash.links.filter(link=>!normalized.includes(link))),
+          added:paths(normalized.filter(link=>!linksHash.links.includes(link))),
+        }]));
+        throw new Error('Main link destinations or visible text changed');
+      }
       console.log('::notice::Critical CSS AB '+JSON.stringify([variant,repeat,result,digest]));
     } catch (error) {
       console.log('::error::Critical CSS AB '+variant+' '+repeat+' '+String(error.message).replace(/[^a-zA-Z0-9 .:-]/g,' ').slice(0,120));
