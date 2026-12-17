@@ -31,21 +31,24 @@ for(const width of [412,1350]){
       const sheets=[...document.styleSheets];
       const active=sheet=>sheet.ownerNode?.media?matchMedia(sheet.ownerNode.media).matches:true;
       const fullActive=sheets.some(sheet=>sheet.href&&new URL(sheet.href).pathname===full&&active(sheet));
-      const critical=sheets.some(sheet=>sheet.href&&new URL(sheet.href).pathname.includes('/whiteboards-en-critical-')&&active(sheet));
+      const critical=sheets.some(sheet=>sheet.href&&new URL(sheet.href).pathname.includes('/cases-en-critical-')&&active(sheet));
       const logo=document.querySelector('a.logo img');
       return fullActive&&critical===mobile&&logo?.naturalWidth>0;
     },{timeout:20000},{full,mobile});
     const result=await page.evaluate(()=>{
       const logo=document.querySelector('a.logo');
       const target=new URL(logo.href);
+      const main=document.querySelector('main');
+      const hero=[...main.querySelectorAll('img')].some(image=>image.naturalWidth>0&&image.getClientRects().length&&
+        image.currentSrc.includes('KVP-Dokumentation-Magnetfolie-beschreibbar'));
       return {home:target.origin===location.origin&&target.pathname==='/en/',
-        links:[...document.querySelectorAll('main a[href]')].filter(a=>a.getBoundingClientRect().width>0).length,
+        text:main.innerText.trim().length,hero,
         language:document.documentElement.lang};
     });
-    assert.ok(result.home&&result.links>0&&/^en/i.test(result.language));
-    console.log('::notice::Whiteboards CSS und Navigation bestätigt '+(mobile?'mobile':'desktop'));
+    assert.ok(result.home&&result.text>0&&result.hero&&/^en/i.test(result.language));
+    console.log('::notice::Anwendungsbeispiele CSS und Navigation bestätigt '+(mobile?'mobile':'desktop'));
   } catch(error) {
-    console.log('::error::Whiteboards CSS '+(mobile?'mobile':'desktop')+' '+String(error.message).replace(/[^a-zA-Z0-9 .:-]/g,' ').slice(0,120));
+    console.log('::error::Anwendungsbeispiele CSS '+(mobile?'mobile':'desktop')+' '+String(error.message).replace(/[^a-zA-Z0-9 .:-]/g,' ').slice(0,120));
     throw error;
   } finally {await browser.close();}
 }

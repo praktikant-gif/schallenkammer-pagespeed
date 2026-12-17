@@ -21,6 +21,6 @@ const rules=manifest.ranges.map(([startOffset,endOffset])=>({startOffset,endOffs
 const critical=criticalStylesheet(css,rules);
 assert.equal(hash(critical),manifest.criticalSha256,'Generated CSS differs from tested candidate');
 assert.equal(Buffer.byteLength(critical),manifest.criticalBytes);
-const filename='whiteboards-en-critical-'+manifest.criticalSha256.slice(0,12)+'.min.css';
+const filename='cases-en-critical-'+manifest.criticalSha256.slice(0,12)+'.min.css';
 await writeFile(filename,critical,{flag:'wx'});
 console.log('::notice::Kritisches CSS aus geprüfter Quelle erzeugt');

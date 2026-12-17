@@ -27,6 +27,14 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if ($route === '/en/anwendungsbeispiele' && in_array($this->request->getFullActionName(), ['cms_page_view', 'catalog_category_view'], true)) {
+                $page = (string) $response->getContent();
+                $updated = $this->prioritizeEnglishCasesCss($page);
+                if ($updated !== $page) {
+                    $response->setContent($updated);
+                }
+            }
+
             if (in_array($route, ['/whiteboards/glassboards', '/en/whiteboards/glassboards'], true)
                 && $this->request->getFullActionName() === 'catalog_category_view'
             ) {
@@ -448,5 +456,44 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+
+    private function prioritizeEnglishCasesCss(string $html): string
+    {
+        $full = '/static/_cache/merged/6a3758f8f5509371b1f6c11fea3ae852.min.css';
+        $critical = '/static/_cache/merged/cases-en-critical-8150af807c51.min.css';
+        $headEnd = stripos($html, '</head>');
+        if ($headEnd === false || !preg_match('~<html\b[^>]*\blang=["\x27]en(?:-[a-z]{2})?["\x27]~i', $html)) {
+            return $html;
+        }
+
+        $head = substr($html, 0, $headEnd);
+        $pattern = '~<link\b(?=[^>]*\brel=["\x27]stylesheet["\x27])'
+            . '(?=[^>]*\bhref=["\x27](?:https://pagespeed\.schallenkammer\.de)?'
+            . preg_quote($full, '~') . '["\x27])[^>]*>~i';
+        if (str_contains($head, $critical) || preg_match_all($pattern, $head, $links) !== 1) {
+            return $html;
+        }
+
+        $original = $links[0][0];
+        if (preg_match('~\b(onload|integrity)\s*=|\bmedia=["\x27](?!all["\x27])~i', $original)
+            || !is_readable(BP . '/pub' . $full)
+            || !is_readable(BP . '/pub' . $critical)
+            || hash_file('sha256', BP . '/pub' . $full) !== 'a1da331af7fa3e746137bd964adfb11d222a4882debf7b5e9bdb1c8d61777de1'
+            || hash_file('sha256', BP . '/pub' . $critical) !== '8150af807c5125bf2789a7d8547ab6ca673618189356b0a8e85ed0b8558f4cf9'
+        ) {
+            return $html;
+        }
+
+        $tag = preg_replace('~\s+media=["\x27]all["\x27]~i', '', $original);
+        $tag = rtrim($tag, '/> ');
+        $mobile = '(max-width: 767px)';
+        $replace = '<link rel="stylesheet" media="' . $mobile . '" href="' . $critical . '">'
+            . $tag . ' media="(width > 767px)">'
+            . $tag . ' media="print" onload="this.onload=null;this.media=&quot;' . $mobile . '&quot;;">'
+            . '<noscript>' . $tag . ' media="' . $mobile . '"></noscript>';
+
+        return str_replace($original, $replace, $head) . substr($html, $headEnd);
     }
 }
