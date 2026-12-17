@@ -80,13 +80,9 @@ for(let i=0;i<6;i++){
    stage = 'visible contact content';
    await page.waitForSelector('.modal-popup._show #contact-popup-modal', {visible: true, timeout: 8000});
    stage = 'contact close action';
-   if (attempt === 0) {
-    await page.keyboard.press('Escape');
-   } else {
-    const closer = await page.waitForSelector('.modal-popup._show:has(#contact-popup-modal) .action-close',
-     {visible: true, timeout: 8000});
-    await closer.click();
-   }
+   const closer = await page.waitForSelector('.modal-popup._show:has(#contact-popup-modal) .action-close',
+    {visible: true, timeout: 8000});
+   await closer.click();
    stage = 'contact closed';
    await page.waitForSelector('.modal-popup._show #contact-popup-modal', {hidden: true, timeout: 8000});
   }
