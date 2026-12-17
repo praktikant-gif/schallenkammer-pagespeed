@@ -92,10 +92,12 @@ for (let run = 0; run < 6; run++) {
     }
     await page.setViewport(viewport);
     await page.waitForFunction(()=>matchMedia('(max-width:767px)').matches,{timeout:5000});
-    const links=await page.$$eval('main a[href]', elements=>elements
+    const rowLinks=rows.map(({selector})=>selector+' a[href]').join(',');
+    const links=await page.$$eval(rowLinks, elements=>elements
       .filter(anchor=>!anchor.closest('.slick-cloned'))
       .map(anchor=>[anchor.href,anchor.textContent.replace(/\s+/g,' ').trim()]));
     const signatures=[...new Set(links.map(link=>JSON.stringify(link)))].sort();
+    assert.ok(signatures.length>0,'Expected links in experimental PageBuilder rows');
     const digest=createHash('sha256').update(JSON.stringify(signatures)).digest('hex');
     reference ??= signatures;
     if (JSON.stringify(signatures)!==JSON.stringify(reference)) {
@@ -107,7 +109,7 @@ for (let run = 0; run < 6; run++) {
       const missing=categories(reference.filter(value=>!signatures.includes(value)));
       const added=categories(signatures.filter(value=>!reference.includes(value)));
       console.log('::error::Viewport links '+JSON.stringify([variant,reference.length,signatures.length,missing,added]));
-      throw new Error('Distinct homepage link destinations or labels changed');
+      throw new Error('Distinct PageBuilder target-row link destinations or labels changed');
     }
 
     for (const {selector,minTop} of rows) {
