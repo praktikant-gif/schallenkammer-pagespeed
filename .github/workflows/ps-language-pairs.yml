@@ -1,0 +1,30 @@
+name: Lighthouse DE und EN Vergleich
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-language-pairs.yml, tools/pagespeed/measure-language-pairs.mjs]
+permissions: {contents: read}
+jobs:
+  audit:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        page: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-language-pairs.mjs?ref=$GITHUB_SHA" > measure-language-pairs.mjs
+          npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
+      - env:
+          REPEATS: "3"
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node measure-language-pairs.mjs ${{ matrix.page }}
+      - if: always()
+        run: |
+          test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
