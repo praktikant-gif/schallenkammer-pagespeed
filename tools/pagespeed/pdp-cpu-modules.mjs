@@ -87,6 +87,7 @@ for(let i=0;i<1;i++) {
     }
   }
   const modules=[];
+  const jqueryIds=new Set();
   const idPattern=/^[A-Za-z0-9_@/.-]{2,100}$/;
   for(const [id,count] of [...evalHits].sort((a,b)=>b[1]-a[1]).slice(0,20)){
     if(!scripts.get(id)?.parent)continue;
@@ -96,8 +97,42 @@ for(let i=0;i<1;i++) {
     const deps=[...dependencyList.matchAll(/['"]([A-Za-z0-9_@/.-]{2,100})['"]/g)]
       .map(value=>value[1]).filter(dependency=>idPattern.test(dependency)).slice(0,6);
     modules.push({name,deps,hits:count});
+    if(name==='jquery')jqueryIds.add(id);
   }
   console.log('::notice::CPU loader modules '+JSON.stringify([path,modules]));
+  const parents=new Map();
+  const byId=new Map(cpu.nodes.map(node=>[node.id,node]));
+  for(const node of cpu.nodes)for(const child of node.children??[])parents.set(child,node);
+  const ownFunctions=new Map();
+  const callers=new Map();
+  const clean=name=>/^[\w.$<> -]{1,60}$/.test(name)?name:'anonymous';
+  for(const [id,node] of byId){
+    if(!node.hitCount||!jqueryIds.has(node.callFrame.scriptId))continue;
+    const fn=clean(node.callFrame.functionName);
+    ownFunctions.set(fn,(ownFunctions.get(fn)??0)+node.hitCount);
+    let parent=parents.get(id);
+    while(parent&&(jqueryIds.has(parent.callFrame.scriptId)||Number(parent.callFrame.scriptId)===0))parent=parents.get(parent.id);
+    if(!parent)continue;
+    const frame=parent.callFrame;
+    const bucket=JSON.stringify([frame.scriptId,clean(frame.functionName),
+      frame.url.match(/\/static\/[^?#]+\/([^/?#]+\.js)$/)?.[1]??null]);
+    callers.set(bucket,(callers.get(bucket)??0)+node.hitCount);
+  }
+  const topEntries=entries=>[...entries].sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const origins=[];
+  for(const [key,hits] of topEntries(callers)){
+    const [id,fn,file]=JSON.parse(key);
+    const script=scripts.get(id);
+    let module=null,dependencies=[];
+    if(script?.inline&&script.parent){
+      const code=(await cdp.send('Debugger.getScriptSource',{scriptId:id})).scriptSource??'';
+      module=code.match(/\bdefine\s*\(\s*['"]([A-Za-z0-9_@/.-]{2,100})['"]\s*,/)?.[1]??null;
+      const list=code.match(/\bdefine\s*\(\s*(?:['"][A-Za-z0-9_@/.-]{2,100}['"]\s*,\s*)?\[([^\]]{0,1800})\]/)?.[1]??'';
+      dependencies=[...list.matchAll(/['"]([A-Za-z0-9_@/.-]{2,100})['"]/g)].map(value=>value[1]).slice(0,8);
+    }
+    origins.push({module,fn,file,dependencies,hits});
+  }
+  console.log('::notice::CPU jQuery callers '+JSON.stringify([path,topEntries(ownFunctions),origins]));
   await cdp.send('Debugger.disable');
   const {metrics}=await cdp.send('Performance.getMetrics');
   const counters=Object.fromEntries(metrics.filter(metric=>[
