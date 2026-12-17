@@ -1,5 +1,5 @@
 import puppeteer from 'puppeteer-core';
-const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele','/en/whiteboards/','/en/magnetic-foil-190.html','/alle-produkte/','/en/alle-produkte/','/catalogsearch/result/?q=Magnet','/en/catalogsearch/result/?q=Magnet'];
+const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele','/en/whiteboards/','/en/magnetic-foil-190.html','/alle-produkte/','/en/alle-produkte/','/catalogsearch/result/?q=Magnet','/en/catalogsearch/result/?q=Magnet','/en/traffic-lights.html'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -13,6 +13,14 @@ for(let i=0;i<1;i++) {
  try {
   const page=await browser.newPage();
   await page.setRequestInterception(true);
+  const galleryFormats=new Map();
+  page.on('response',response=>{
+   const url=new URL(response.url());
+   if(url.origin===origin&&url.pathname.startsWith('/media/catalog/product/')){
+    const type=response.headers()['content-type']?.split(';')[0];
+    if(type?.startsWith('image/'))galleryFormats.set(url.pathname,type);
+   }
+  });
   page.on('request',req=>{
    const u=new URL(req.url());
    if(['data:','blob:','about:'].includes(u.protocol))return req.continue();
@@ -177,6 +185,24 @@ for(let i=0;i<1;i++) {
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
   const {filterAudit,route,imageAudit,dom,...timings} = result;
+  const gallery=await page.evaluate(()=>{
+    const resources=performance.getEntriesByType('resource').map(entry=>[entry,new URL(entry.name)])
+      .filter(([,url])=>url.origin===location.origin&&url.pathname.startsWith('/media/catalog/product/'))
+      .map(([entry,url])=>({path:url.pathname,start:Math.round(entry.startTime),end:Math.round(entry.responseEnd),
+        bytes:entry.transferSize,initiator:entry.initiatorType}));
+    const target=[...document.querySelectorAll('.gallery-placeholder img, .fotorama__stage__frame img')]
+      .filter(img=>img.currentSrc&&img.getClientRects().length>0).slice(0,8)
+      .map(img=>{
+        const url=new URL(img.currentSrc);
+        return {path:url.origin===location.origin?url.pathname:null,
+          width:Math.round(img.getBoundingClientRect().width),naturalWidth:img.naturalWidth,
+          active:!!img.closest('.fotorama__active'),priority:img.getAttribute('fetchpriority')};
+      });
+    return {resources:resources.sort((a,b)=>a.start-b.start).slice(0,12),target,
+      total:resources.reduce((sum,resource)=>sum+resource.bytes,0)};
+  });
+  for(const resource of gallery.resources)resource.format=galleryFormats.get(resource.path)??null;
+  console.log('::notice::gallery-audit '+path+' '+JSON.stringify(gallery));
   console.log('::notice::filter-audit '+path+' '+JSON.stringify(filterAudit));
   console.log('::notice::route-audit '+path+' '+JSON.stringify(route));
   console.log('::notice::image-audit '+path+' '+JSON.stringify(imageAudit));
