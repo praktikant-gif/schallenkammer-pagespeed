@@ -27,6 +27,26 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if (in_array($route, ['/catalogsearch/result', '/en/catalogsearch/result'], true)
+                && $this->request->getFullActionName() === 'catalogsearch_result_index'
+            ) {
+                $page = (string) $response->getContent();
+                $updated = preg_replace_callback(
+                    '~<img\b[^>]*\sclass=(?:"[^"]*\bproduct-image-photo\b[^"]*"|\x27[^\x27]*\bproduct-image-photo\b[^\x27]*\x27)[^>]*>~i',
+                    static fn (array $match): string => preg_replace(
+                        '~(\sloading=)(["\x27])lazy\2~i',
+                        '$1$2eager$2',
+                        $match[0],
+                        1
+                    ) ?? $match[0],
+                    $page,
+                    2
+                );
+                if ($updated !== null && $updated !== $page) {
+                    $response->setContent($updated);
+                }
+                return $result;
+            }
             if (in_array($route, ['/whiteboards/glassboards', '/en/whiteboards/glassboards'], true)
                 && $this->request->getFullActionName() === 'catalog_category_view'
             ) {

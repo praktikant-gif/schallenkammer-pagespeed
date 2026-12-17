@@ -1,4 +1,4 @@
-name: PageSpeed Anwendungsbeispiele CSS zurücknehmen
+name: PageSpeed erste Suchbilder im isolierten Shop prüfen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '3cd5f9a376fb540bbf08e0d21061fa3a799ed9ed' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '67c3d0f6d04e35584b7b5f14d1d4446e0ade5975' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -61,8 +61,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=66a76e1f722d1d565ca766461e8450e3f33d5c7b0e4d8f3a1de577189e2cd47a
-          new=8894525b2c9555fd1358887fc80744d1c60d867344665c81409550abf405fcf8
+          old=8894525b2c9555fd1358887fc80744d1c60d867344665c81409550abf405fcf8
+          new=da58f101bcdf8d085b17916821010d4826cd8ac51fe8ee4fd661870b0ad45d5e
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -109,7 +109,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        page: [14,15]
+        page: [18,19]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -117,23 +117,25 @@ jobs:
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-language-pairs.mjs?ref=$GITHUB_SHA" > measure-language-pairs.mjs
           npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
       - env:
-          REPEATS: "3"
+          REPEATS: "5"
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: node measure-language-pairs.mjs ${{ matrix.page }}
-      - name: Mobiles LCP-Bild und Anforderungsreihenfolge prüfen
+      - name: Suchbilder, Filter und Zurücksetzen prüfen
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/glass-lcp.mjs?ref=$GITHUB_SHA" > glass-lcp.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-image-smoke.mjs?ref=$GITHUB_SHA" > search-image-smoke.mjs
           case "${{ matrix.page }}" in
-            14) trace=8 ;;
-            15) trace=15 ;;
+            18) store=de ;;
+            19) store=en ;;
             *) exit 1 ;;
           esac
-          node glass-lcp.mjs "$trace"
+          node search-image-smoke.mjs "$store" mobile
+          node search-image-smoke.mjs "$store" desktop
       - if: always()
         run: |
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
