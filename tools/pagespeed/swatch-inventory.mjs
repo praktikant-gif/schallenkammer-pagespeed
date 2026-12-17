@@ -1,0 +1,53 @@
+import puppeteer from 'puppeteer-core';
+
+const routes = ['/catalogsearch/result/?q=Magnet', '/en/catalogsearch/result/?q=Magnet', '/magnetfolien/', '/ampeln.html'];
+const origin = 'https://pagespeed.schallenkammer.de';
+const route = routes[Number(process.argv[2])];
+if (!route || !process.env.U || !process.env.P) throw Error('Missing input');
+const authorization = 'Basic ' + Buffer.from(process.env.U + ':' + process.env.P).toString('base64');
+delete process.env.U;
+delete process.env.P;
+
+const browser = await puppeteer.launch({
+  executablePath: '/usr/bin/google-chrome',
+  args: ['--no-sandbox', '--disable-background-networking',
+    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
+});
+try {
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
+    if (url.origin !== origin || !['GET', 'HEAD'].includes(request.method())) return request.abort();
+    return request.continue({headers: {...request.headers(), authorization}});
+  });
+  await page.setViewport({width: 412, height: 823, isMobile: true, deviceScaleFactor: 1.75, hasTouch: true});
+  const response = await page.goto(origin + route, {waitUntil: 'networkidle2'});
+  if (response.status() !== 200 || page.url() !== origin + route) throw Error('Unexpected page');
+  await page.waitForSelector('.page-wrapper');
+  await page.waitForSelector('.product-item-info, .product-info-main');
+  const inventory = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.product-item-info')];
+    const swatches = [...document.querySelectorAll('.swatch-option')];
+    const visible = node => {
+      const box = node.getBoundingClientRect();
+      return box.width && box.height && box.bottom > 0 && box.top < innerHeight;
+    };
+    const known = window.requirejs?.s?.contexts?._?.defined ?? {};
+    return {
+      cardCount: cards.length,
+      swatches: swatches.length,
+      aboveFold: swatches.filter(visible).length,
+      configuredCards: cards.filter(card => card.querySelector('.swatch-attribute')).length,
+      renderedContainers: document.querySelectorAll('[data-rendered] .swatch-attribute').length,
+      variationActions: document.querySelectorAll('.select-variation').length,
+      childUpdates: document.querySelectorAll('.child-update-frame').length,
+      activated: Object.keys(known).filter(id =>
+        /^[a-zA-Z0-9_./-]{2,100}$/.test(id) && /swatch|attribute-update/i.test(id)).slice(0, 25),
+    };
+  });
+  console.log('::notice::PageSpeed swatch inventory '+JSON.stringify({route,inventory}));
+} finally {
+  await browser.close();
+}
