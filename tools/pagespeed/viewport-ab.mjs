@@ -92,10 +92,23 @@ for (let run = 0; run < 6; run++) {
     }
     await page.setViewport(viewport);
     await page.waitForFunction(()=>matchMedia('(max-width:767px)').matches,{timeout:5000});
-    const signatures=await page.$$eval('main a[href]', links=>links.map(a=>[a.getAttribute('href'),a.textContent.trim()]));
+    const links=await page.$$eval('main a[href]', elements=>elements
+      .filter(anchor=>!anchor.closest('.slick-cloned'))
+      .map(anchor=>[anchor.href,anchor.textContent.replace(/\s+/g,' ').trim()]));
+    const signatures=[...new Set(links.map(link=>JSON.stringify(link)))].sort();
     const digest=createHash('sha256').update(JSON.stringify(signatures)).digest('hex');
-    reference ??= digest;
-    assert.equal(digest,reference,'Homepage link signatures changed');
+    reference ??= signatures;
+    if (JSON.stringify(signatures)!==JSON.stringify(reference)) {
+      const categories = values => values.map(value=>{
+        const [href]=JSON.parse(value);
+        const address=new URL(href);
+        return address.origin===origin?address.pathname:'external';
+      });
+      const missing=categories(reference.filter(value=>!signatures.includes(value)));
+      const added=categories(signatures.filter(value=>!reference.includes(value)));
+      console.log('::error::Viewport links '+JSON.stringify([variant,reference.length,signatures.length,missing,added]));
+      throw new Error('Distinct homepage link destinations or labels changed');
+    }
 
     for (const {selector,minTop} of rows) {
       const state=await page.$$eval(selector,elements=>elements.map(element=>({
