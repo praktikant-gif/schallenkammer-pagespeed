@@ -1,5 +1,4 @@
-import {request} from 'node:https';
-import {performance} from 'node:perf_hooks';
+import {spawnSync} from 'node:child_process';
 
 const origin = 'https://pagespeed.schallenkammer.de';
 const routes = [
@@ -13,37 +12,36 @@ delete process.env.U;
 delete process.env.P;
 
 function sample(path) {
-  return new Promise((resolve, reject) => {
-    const start = performance.now();
-    let secure = null;
-    const req = request(origin + path, {agent: false, headers: {authorization, accept: 'text/html'}}, res => {
-      const ttfb = Math.round(performance.now() - start);
-      const cache = value => String(value ?? '').toUpperCase().match(/\b(HIT|MISS|PASS|BYPASS|DYNAMIC)\b/)?.[1] ?? null;
-      const marker = {
-        status: res.statusCode,
-        ttfb,
-        tls: secure,
-        afterTls: secure === null ? null : ttfb - secure,
-        magento: cache(res.headers['x-magento-cache-debug']),
-        proxy: cache(res.headers['x-cache']),
-        privacy: /\b(private|no-store|no-cache)\b/i.test(res.headers['cache-control'] ?? ''),
-        setsCookie: Boolean(res.headers['set-cookie']),
-      };
-      res.on('error', reject);
-      res.on('end', () => resolve(marker));
-      res.resume();
-    });
-    req.on('socket', socket => socket.once('secureConnect', () => { secure = Math.round(performance.now() - start); }));
-    req.on('error', reject);
-    req.setTimeout(15000, () => req.destroy(new Error('Response timeout')));
-    req.end();
-  });
+  const result = spawnSync('curl', [
+    '--config', '-', '--silent', '--show-error', '--max-time', '15',
+    '--dump-header', '-', '--output', '/dev/null',
+    '--write-out', '\nCODE=%{http_code} TLS=%{time_appconnect} FIRST=%{time_starttransfer}\n',
+    origin + path,
+  ], {input: 'header = "Authorization: ' + authorization + '"\n', encoding: 'utf8'});
+  const data = result.stdout || '';
+  const measures = data.match(/CODE=(\d+) TLS=([\d.]+) FIRST=([\d.]+)/);
+  if (!measures || result.status !== 0) return {exit: result.status, status: null};
+  const headers = data.split(/\r?\n/).reduce((values, line) => {
+    const header = line.match(/^([a-z0-9-]+):\s*(.*)$/i);
+    if (header) values.set(header[1].toLowerCase(), header[2]);
+    return values;
+  }, new Map());
+  const cache = value => String(value ?? '').toUpperCase().match(/\b(HIT|MISS|PASS|BYPASS|DYNAMIC)\b/)?.[1] ?? null;
+  const tls = Math.round(Number(measures[2]) * 1000);
+  const ttfb = Math.round(Number(measures[3]) * 1000);
+  return {
+    status: Number(measures[1]), ttfb, tls, afterTls: ttfb - tls,
+    magento: cache(headers.get('x-magento-cache-debug')),
+    proxy: cache(headers.get('x-cache')),
+    privacy: /\b(private|no-store|no-cache)\b/i.test(headers.get('cache-control') ?? ''),
+    setsCookie: headers.has('set-cookie'),
+  };
 }
 
 const results = new Map(routes.map(path => [path, []]));
 for (let repeat = 0; repeat < 5; repeat++) {
   for (const path of routes) {
-    results.get(path).push(await sample(path));
+    results.get(path).push(sample(path));
   }
 }
 for (const [path, observations] of results) {
