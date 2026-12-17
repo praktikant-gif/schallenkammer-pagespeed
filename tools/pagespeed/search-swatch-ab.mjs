@@ -48,6 +48,8 @@ for (let run = 0; run < 6; run++) {
       '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
   });
   let served = false;
+  let stage = 'browser';
+  let targetIndex = null;
   try {
     const page = await browser.newPage();
     if (variant === 'candidate') {
@@ -98,11 +100,13 @@ for (let run = 0; run < 6; run++) {
       }
       return request.continue({headers: {...request.headers(), authorization}});
     });
+    stage = 'lighthouse';
     const result = await lighthouse(url, {
       onlyCategories: ['performance'], logLevel: 'silent',
       port: Number(new URL(browser.wsEndpoint()).port),
     }, profile === 'desktop' ? desktop : undefined, page);
     const audit = result.lhr;
+    stage = 'initial state';
     const hud = await page.evaluate(() => ({
       cards: document.querySelectorAll('.product-item-info').length,
       controls: document.querySelectorAll('.product-item-info .swatch-option').length,
@@ -114,17 +118,28 @@ for (let run = 0; run < 6; run++) {
       console.log('::error::Swatch AB invalid '+JSON.stringify({route,profile,variant,hud,served}));
       throw Error('Unexpected swatch or search state');
     }
+    stage = 'deferred controls';
     const targets = await page.$$('[data-role^="swatch-option-"]');
-    for (const target of targets) {
+    for (const [index, target] of targets.entries()) {
+      targetIndex = index;
       await target.evaluate(element => element.closest('.product-item-info')?.scrollIntoView({block:'center',behavior:'instant'}));
       await target.waitForSelector('.swatch-option', {timeout: 5000});
     }
-    const last = targets.at(-1);
-    const option = await last?.$('.swatch-option:not(.disabled)');
+    stage = 'select late option';
+    const options = await page.$$('.product-item-info .swatch-option:not(.disabled):not(.selected)');
+    let option;
+    for (const item of options.reverse()) {
+      if (await item.isVisible()) {
+        option = item;
+        break;
+      }
+    }
     if (!option) throw Error('Missing usable swatch');
     await option.click();
+    stage = 'confirm option selection';
     await page.waitForFunction(element => element.classList.contains('selected') ||
-      element.getAttribute('aria-checked') === 'true', {timeout:5000}, option);
+      element.getAttribute('aria-checked') === 'true' || Boolean(element.closest('.swatch-attribute[data-option-selected]')),
+      {timeout:5000}, option);
     const finalControls = await page.$$eval('.product-item-info .swatch-option', options => options.length);
     const metric = key => Math.round(audit.audits[key].numericValue);
     console.log('::notice::Swatch AB '+JSON.stringify({
@@ -132,6 +147,10 @@ for (let run = 0; run < 6; run++) {
       score: Math.round(audit.categories.performance.score * 100),
       lcp: metric('largest-contentful-paint'), tbt: metric('total-blocking-time'), hud, finalControls,
     }));
+  } catch (error) {
+    const kind = ['TimeoutError','TypeError','ProtocolError','Error'].includes(error.name) ? error.name : 'unknown';
+    console.log('::error::Swatch AB interrupted '+JSON.stringify({route,profile,variant,stage,targetIndex,kind}));
+    throw error;
   } finally {
     await browser.close();
   }
