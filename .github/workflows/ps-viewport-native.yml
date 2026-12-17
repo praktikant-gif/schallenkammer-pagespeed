@@ -1,0 +1,24 @@
+name: PageSpeed Startseite Browser-Renderingprofil
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-viewport-native.yml, tools/pagespeed/viewport-native.mjs]
+permissions: {contents: read}
+jobs:
+  compare:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/viewport-native.mjs?ref=$GITHUB_SHA" > viewport-native.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node viewport-native.mjs
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
