@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '4b54841701b4a97f044c3e200f793b54dc09c158' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '2d7694315e0849726004432ecbb203c2f5e662c1' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -16,9 +16,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalHome.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalHome.php"
+          set -o pipefail
           mkdir "$RUNNER_TEMP/woff2"
           for name in Glober-Bold-pagespeed.woff2 Glober-Regular-pagespeed.woff2 Glober-SemiBold-pagespeed.woff2 PTSans-Bold-pagespeed.woff2 PTSans-Regular-pagespeed.woff2; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/pub/media/pagespeed-fonts/$name?ref=$GITHUB_SHA" > "$RUNNER_TEMP/woff2/$name"
+            gh api "repos/$GITHUB_REPOSITORY/contents/pub/media/pagespeed-fonts/$name?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > "$RUNNER_TEMP/woff2/$name"
           done
       - name: WOFF2 gegen aktuell ausgelieferte Glyphen prüfen
         env:
