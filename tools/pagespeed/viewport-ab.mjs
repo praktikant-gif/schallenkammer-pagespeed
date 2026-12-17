@@ -42,10 +42,15 @@ for (let run = 0; run < 6; run++) {
     });
     await page.evaluateOnNewDocument(css=>{
       if (window !== window.top) return;
+      window.viewportPolicy = [];
+      window.addEventListener('securitypolicyviolation', event=>{
+        if (event.effectiveDirective.startsWith('style-')) window.viewportPolicy.push(event.effectiveDirective);
+      });
       const observer=new MutationObserver(()=>{
         if (!document.head) return;
         observer.disconnect();
         const style=document.createElement('style');
+        style.id='pagespeed-viewport-ab';
         style.textContent=css;
         document.head.append(style);
       });
@@ -70,7 +75,21 @@ for (let run = 0; run < 6; run++) {
       })));
       assert.equal(state.length,1,'Expected a unique PageBuilder row');
       assert.ok(state[0].top>=minTop && state[0].images>0,'Expected an offscreen image row');
-      assert.equal(state[0].visibility,variant==='candidate'?'auto':'visible');
+      if (state[0].visibility !== (variant==='candidate'?'auto':'visible')) {
+        const diagnostics=await page.evaluate(()=>{
+          const style=document.getElementById('pagespeed-viewport-ab');
+          return {
+            width:innerWidth,
+            media:matchMedia('(max-width:767px)').matches,
+            style:!!style,
+            length:style?.textContent.length??0,
+            rules:style?.sheet?.cssRules.length??0,
+            policies:window.viewportPolicy??[],
+          };
+        });
+        console.log('::error::Viewport style '+JSON.stringify([variant,selector,diagnostics]));
+        throw new Error('Experiment style did not take effect');
+      }
       await page.$eval(selector,element=>element.scrollIntoView({block:'start',behavior:'instant'}));
       await page.waitForFunction(select=>{
         const element=document.querySelector(select);
