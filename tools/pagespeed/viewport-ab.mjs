@@ -18,6 +18,7 @@ const rows = [
 const treatment = '@media (max-width:767px){' + rows.map(({selector,height}) =>
   selector + '{content-visibility:auto;contain-intrinsic-block-size:auto ' + height + 'px}'
 ).join('') + '}';
+const viewport = {width:412,height:823,deviceScaleFactor:1.75,isMobile:true,hasTouch:true};
 const warm = await fetch(url, {headers:{authorization}, redirect:'error'});
 assert.equal(warm.status, 200);
 await warm.arrayBuffer();
@@ -32,7 +33,7 @@ for (let run = 0; run < 6; run++) {
   });
   try {
     const page = await browser.newPage();
-    await page.setViewport({width:412,height:823,deviceScaleFactor:1.75,isMobile:true,hasTouch:true});
+    await page.setViewport(viewport);
     await page.setRequestInterception(true);
     page.on('request', request => {
       const address = new URL(request.url());
@@ -40,9 +41,23 @@ for (let run = 0; run < 6; run++) {
       if (address.origin !== origin || !['GET','HEAD'].includes(request.method())) return request.abort();
       return request.continue({headers:{...request.headers(),authorization}});
     });
-    await page.evaluateOnNewDocument(css=>{
+    await page.evaluateOnNewDocument((css,selectors)=>{
       if (window !== window.top) return;
       window.viewportPolicy = [];
+      window.viewportSamples=[];
+      new PerformanceObserver(entries=>{
+        for (const entry of entries.getEntries()) {
+          window.viewportSamples.push({
+            time:Math.round(entry.startTime),
+            width:innerWidth,
+            media:matchMedia('(max-width:767px)').matches,
+            visibility:selectors.map(selector=>{
+              const element=document.querySelector(selector);
+              return element ? getComputedStyle(element).contentVisibility : null;
+            }),
+          });
+        }
+      }).observe({type:'largest-contentful-paint',buffered:true});
       window.addEventListener('securitypolicyviolation', event=>{
         if (event.effectiveDirective.startsWith('style-')) window.viewportPolicy.push(event.effectiveDirective);
       });
@@ -55,13 +70,22 @@ for (let run = 0; run < 6; run++) {
         document.head.append(style);
       });
       observer.observe(document,{subtree:true,childList:true});
-    },variant==='candidate'?treatment:'');
+    },variant==='candidate'?treatment:'',rows.map(row=>row.selector));
     const result = await lighthouse(url,{
       onlyCategories:['performance'], logLevel:'silent', port:Number(new URL(browser.wsEndpoint()).port),
     },undefined,page);
     const lhr=result.lhr;
     assert.equal(lhr.finalDisplayedUrl,url);
     assert.ok(!lhr.runtimeError && lhr.categories.performance.score != null);
+    const samples = await page.evaluate(()=>window.viewportSamples);
+    const expected = variant==='candidate'?'auto':'visible';
+    const measured = samples?.some(sample=>sample.media && sample.visibility.every(value=>value===expected));
+    if (!measured) {
+      console.log('::error::Viewport measured styles '+JSON.stringify([variant,samples]));
+      throw new Error('Styles were not confirmed during mobile paint');
+    }
+    await page.setViewport(viewport);
+    await page.waitForFunction(()=>matchMedia('(max-width:767px)').matches,{timeout:5000});
     const signatures=await page.$$eval('main a[href]', links=>links.map(a=>[a.getAttribute('href'),a.textContent.trim()]));
     const digest=createHash('sha256').update(JSON.stringify(signatures)).digest('hex');
     reference ??= digest;
