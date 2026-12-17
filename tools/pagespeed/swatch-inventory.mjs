@@ -71,7 +71,32 @@ try {
     }
     return [...entries];
   }, await original.text());
-  console.log('::notice::PageSpeed swatch inventory '+JSON.stringify({route,inventory,declarations}));
+  const access = await page.evaluate(() => {
+    const options = [...document.querySelectorAll('.swatch-option')];
+    const counts = {total: options.length, displayed: 0, selectable: 0, accessibilityHidden: 0};
+    for (const option of options) {
+      const box = option.getBoundingClientRect();
+      const style = getComputedStyle(option);
+      if (option.closest('[aria-hidden="true"]')) counts.accessibilityHidden++;
+      if (box.width <= 0 || box.height <= 0 || style.visibility !== 'visible') continue;
+      counts.displayed++;
+      if (!option.matches('.disabled,[disabled],[aria-disabled="true"]') &&
+          style.pointerEvents !== 'none') counts.selectable++;
+    }
+    const candidate = options.findLast(option => {
+      const box = option.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && getComputedStyle(option).visibility === 'visible' &&
+        !option.matches('.disabled,[disabled],[aria-disabled="true"]');
+    });
+    if (candidate) {
+      candidate.scrollIntoView({block:'center', behavior:'instant'});
+      const box = candidate.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return {...counts, lastVisibleHit: Boolean(hit && candidate.contains(hit))};
+    }
+    return {...counts, lastVisibleHit: false};
+  });
+  console.log('::notice::PageSpeed swatch inventory '+JSON.stringify({route,inventory,declarations,access}));
 } finally {
   await browser.close();
 }
