@@ -1,0 +1,17 @@
+path,profile,variant,repeat,score,tbt_ms,lcp_ms,ttfb_ms,card_count,card_links_sha256,reads,writes,serialized_chars
+/en/magnetsysteme/topfmagnete/,desktop,candidate,1,64,351,3091,310,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,2,2,22875
+/en/magnetsysteme/topfmagnete/,desktop,candidate,2,76,20,3418,398,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,1,1,12368
+/en/magnetsysteme/topfmagnete/,desktop,control,1,82,24,2857,315,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,249,249,2618104
+/en/magnetsysteme/topfmagnete/,desktop,control,2,82,18,2875,307,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,249,249,2618104
+/en/magnetsysteme/topfmagnete/,mobile,candidate,1,73,570,3050,294,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,2,2,22875
+/en/magnetsysteme/topfmagnete/,mobile,candidate,2,53,160,14881,321,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,2,2,22875
+/en/magnetsysteme/topfmagnete/,mobile,control,1,53,164,14075,306,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,249,249,2618104
+/en/magnetsysteme/topfmagnete/,mobile,control,2,57,509,14454,308,21,5079dc10c9d832d1b16871e06c4dbeb546face8b5384325b40d14312c2c3c53e,249,249,2618104
+/magnetsysteme/topfmagnete/,desktop,candidate,1,75,44,3870,1004,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,2,2,23267
+/magnetsysteme/topfmagnete/,desktop,candidate,2,78,4,3531,324,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,2,2,23267
+/magnetsysteme/topfmagnete/,desktop,control,1,75,66,3864,328,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,249,249,2618496
+/magnetsysteme/topfmagnete/,desktop,control,2,78,3,3570,353,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,249,249,2618496
+/magnetsysteme/topfmagnete/,mobile,candidate,1,53,151,14459,295,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,2,2,23267
+/magnetsysteme/topfmagnete/,mobile,candidate,2,53,170,14431,348,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,2,2,23267
+/magnetsysteme/topfmagnete/,mobile,control,1,83,163,3020,565,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,249,249,2618496
+/magnetsysteme/topfmagnete/,mobile,control,2,46,168,14417,611,21,ad8db808927469561496bbbe3387c4c25f53e6b13d0130f85a9b447cc63dba5a,249,249,2618496
