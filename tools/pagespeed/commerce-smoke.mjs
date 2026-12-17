@@ -72,7 +72,17 @@ try{
   const filterLink=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',elements=>elements
     .map(a=>new URL(a.href)).find(address=>address.origin===location.origin&&address.pathname===location.pathname&&
      address.searchParams.get('q')==='Magnet'&&[...address.searchParams.keys()].some(key=>key!=='q'))?.href??null);
-  assert.ok(filterLink,'No rendered search filter link matches the current search');
+  if(!filterLink){
+    const choices=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',elements=>elements.slice(0,20)
+      .map(anchor=>{
+        const url=new URL(anchor.href);
+        return {sameOrigin:url.origin===location.origin,path:url.origin===location.origin?url.pathname:null,
+          params:[...url.searchParams.keys()].filter(key=>/^[a-zA-Z0-9_]{1,28}$/.test(key)),
+          sameTerm:url.searchParams.get('q')==='Magnet',fragment:!!url.hash,visible:anchor.getClientRects().length>0};
+      }));
+    console.log('::notice::Commerce filter links '+JSON.stringify([store,profile,choices]));
+    throw new Error('No rendered search filter link matches the current search');
+  }
   const filteredAddress=new URL(filterLink);
   await visit(filteredAddress.pathname+filteredAddress.search);
   assert.equal(new URL(page.url()).search,filteredAddress.search);
