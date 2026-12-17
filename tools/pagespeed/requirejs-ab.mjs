@@ -80,7 +80,11 @@ for(let i=0;i<6;i++){
   const l=result.lhr,a=l.audits;
   const cards=await page.$$eval('.products.list .product-item-info',els=>els.length);
   const urls=await page.$$eval('.products.list .product-item-info .product-item-photo',els=>els.map(e=>e.getAttribute('href')));
-  if(!served||errors||cards!==21||l.runtimeError||l.finalDisplayedUrl!==url||l.categories.performance.score==null)throw Error('Invalid audit or product cards');
+  const validAudit=Boolean(!l.runtimeError&&l.finalDisplayedUrl===url&&l.categories.performance.score!=null);
+  if(!served||errors||cards!==21||!validAudit){
+   console.log('::error::JSAB validation '+JSON.stringify([path,profile,variant,i+1,{served,errors,cards,validAudit}]));
+   throw Error('Invalid audit or product cards');
+  }
   const counters=await page.evaluate(()=>window.pageSpeedAbStorage);
   console.log('::notice::JSAB storage '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,counters]));
   console.log('::notice::JSAB '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,Math.round(l.categories.performance.score*100),...['total-blocking-time','largest-contentful-paint','server-response-time'].map(k=>Math.round(a[k].numericValue)),cards,sha(JSON.stringify(urls))]));
