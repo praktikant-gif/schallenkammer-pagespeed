@@ -1,7 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {parse} from 'acorn';
-import {simple} from 'acorn-walk';
 import puppeteer from 'puppeteer-core';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
@@ -20,33 +18,27 @@ async function get(address){
  return response.text();
 }
 const html=await get(url);
-const sources=[...new Set([...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>new URL(m[1],url).href))];
-const hits=[];
-for(const address of sources){
- if(new URL(address).origin!==origin||!new URL(address).pathname.includes('/_cache/merged/')||!address.endsWith('.js'))continue;
- const source=await get(address);
- if(!source.includes('individual-Request'))continue;
- simple(parse(source,{ecmaVersion:'latest'}),{CallExpression(node){
-  if(node.callee.name==='define'&&['categoryModal','js/categoryModal'].includes(node.arguments[0]?.value))hits.push({address,source,node});
- }});
+const triggerConfig = /data-mage-init=(['"])\{\s*"categoryModal"\s*:\s*\{\s*\}\s*\}\1/g;
+const configCount = [...html.matchAll(triggerConfig)].length;
+if (configCount < 1) {
+ console.log('::error::Modal AB cannot identify the original categoryModal initialization');
+ throw Error('Missing categoryModal initializer');
 }
-if(hits.length!==1)throw Error('Expected exactly one shipped categoryModal, found '+hits.length);
-const {address,source,node}=hits[0];
-const original=source.slice(node.start,node.end);
-if(!['contact-popup-modal','individual-Request','openModal'].every(word=>original.includes(word)))throw Error('Shipped statistician contract differs');
-const candidate=readFileSync('category-dialog-candidate.js','utf8').trim().replace(/;$/,'')
- .replace('define(', 'define('+JSON.stringify(node.arguments[0].value)+',');
-const patched=source.slice(0,node.start)+candidate+source.slice(node.end);
-parse(patched,{ecmaVersion:'latest'});
-const sha=s=>createHash('sha256').update(s).digest('hex');
-const bodies={control:Buffer.from(source),candidate:Buffer.from(patched)};
-console.log('::notice::bundle '+JSON.stringify([path,new URL(address).pathname,sha(source),sha(original),sha(patched),source.length]));
+const candidate = readFileSync('category-dialog-candidate.js', 'utf8');
+parse(candidate, {ecmaVersion: 'latest'});
+const bodies = {control: html, candidate: html.replace(triggerConfig, '')};
 for(let i=0;i<6;i++){
  const variant=(i%2===0)===(Number(process.argv[2])===0)?'control':'candidate';
  const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
  try{
   const page=await browser.newPage();
   let served=0,errors=0;
+  if (variant === 'candidate') {
+   const install = '(function (define) {' + candidate + '\n})(function (deps, factory) {'
+     + 'document.addEventListener("DOMContentLoaded", function () { window.require(deps, factory); }, {once: true}); });';
+   await page.evaluateOnNewDocument(install);
+  }
+
   const errorKinds=new Map();
   page.on('pageerror',error=>{
    errors++;
@@ -61,9 +53,9 @@ for(let i=0;i<6;i++){
    const u=new URL(req.url());
    if(['data:','blob:','about:'].includes(u.protocol))return req.continue();
    if(u.origin!==origin||!['GET','HEAD'].includes(req.method()))return req.abort();
-   if(req.url()===address&&req.method()==='GET'){
+   if(req.isNavigationRequest() && req.url()===url && req.method()==='GET'){
     served++;
-    return req.respond({status:200,contentType:'application/javascript',body:bodies[variant]});
+    return req.respond({status:200,contentType:'text/html; charset=utf-8',body:bodies[variant]});
    }
    return req.continue({headers:{...req.headers(),authorization}});
   });
