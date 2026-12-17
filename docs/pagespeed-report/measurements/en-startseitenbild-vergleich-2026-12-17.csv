@@ -1,0 +1,5 @@
+url_path,profile,runs,min,max,mean,median,baseline_mean,mean_delta,points_to_92_from_min,score_acceptance,median_lcp_ms,median_fcp_ms,median_tbt_ms,median_cls,median_ttfb_ms
+/,desktop,3,97,98,97.67,98.0,95.0,2.67,0,pending,886.794,686.794,0.0,0.0418,350.515
+/,mobile,3,86,91,88.0,87.0,77.0,11.0,6,fail,3161.25,2073.365,101.5,0.0,321.952
+/en/,desktop,3,86,96,92.0,94.0,93.0,-1.0,6,fail,1334.829,1094.829,0.0,0.0015,273.36
+/en/,mobile,3,80,89,84.33,84.0,58.0,26.33,12,fail,3645.632,2670.632,51.0,0.0501,290.477
