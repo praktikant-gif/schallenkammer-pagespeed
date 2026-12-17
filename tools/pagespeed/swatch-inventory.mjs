@@ -47,7 +47,31 @@ try {
         /^[a-zA-Z0-9_./-]{2,100}$/.test(id) && /swatch|attribute-update/i.test(id)).slice(0, 25),
     };
   });
-  console.log('::notice::PageSpeed swatch inventory '+JSON.stringify({route,inventory}));
+  const original = await fetch(origin + route, {headers: {authorization}, redirect: 'error'});
+  if (!original.ok) throw Error('Swatch markup fetch failed');
+  const declarations = await page.evaluate(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const entries = new Map();
+    const record = (kind, modules) => {
+      for (const id of Object.keys(modules ?? {})) {
+        if (!/^[a-zA-Z0-9_./-]{2,100}$/.test(id) || !/swatch/i.test(id)) continue;
+        const key = kind + ':' + id;
+        entries.set(key, (entries.get(key) ?? 0) + 1);
+      }
+    };
+    for (const node of doc.querySelectorAll('[data-mage-init],script[type="text/x-magento-init"]')) {
+      const explicit = node.getAttribute('data-mage-init');
+      try {
+        const config = JSON.parse(explicit ?? node.textContent);
+        if (explicit !== null) record('attribute', config);
+        else for (const value of Object.values(config)) record('script', value);
+      } catch {
+        // Malformed or unrelated embedded settings do not identify a swatch initializer.
+      }
+    }
+    return [...entries];
+  }, await original.text());
+  console.log('::notice::PageSpeed swatch inventory '+JSON.stringify({route,inventory,declarations}));
 } finally {
   await browser.close();
 }
