@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        page: [3,4,8,13,14,15]
+        page: [1,13,16]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
