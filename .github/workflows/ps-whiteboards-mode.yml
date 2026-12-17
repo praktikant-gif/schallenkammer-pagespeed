@@ -1,0 +1,82 @@
+name: PageSpeed Whiteboards CMS-Zuordnung lesen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-whiteboards-mode.yml]
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'd0937c35b3363ab34fa5a008c589eeeb74ebb346' && github.run_attempt == '1'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          command -v rsync
+      - name: Projektstand lesen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" | tr -d '\r' > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" 'cd /home/p-btsd26/html/staging-2-kopie/shop-staging && test "$(pwd -P)" = /home/p-btsd26/html/staging-2-kopie/shop-staging && php -d display_errors=0' <<'PHP'
+          <?php
+          $e=require 'app/etc/env.php';
+          $c=$e['db']['connection']['default'];
+          if ($c['dbname']!=='mysql_w6ri7r') exit(1);
+          $db=new PDO("mysql:host=".$c['host'].";dbname=mysql_w6ri7r",$c['username'],$c['password']);
+          $db->exec('START TRANSACTION READ ONLY');
+          $q=$db->query("SELECT u.store_id, u.request_path,
+            COALESCE(store_mode.value, default_mode.value, 'PRODUCTS') display_mode,
+            COALESCE(store_block.value, default_block.value) block_id,
+            b.is_active, CHAR_LENGTH(b.content) content_chars,
+            (SELECT GROUP_CONCAT(bs.store_id ORDER BY bs.store_id) FROM cms_block_store bs WHERE bs.block_id=b.block_id) allowed_stores
+            FROM url_rewrite u
+            JOIN eav_entity_type t ON t.entity_type_code='catalog_category'
+            JOIN eav_attribute mode ON mode.entity_type_id=t.entity_type_id AND mode.attribute_code='display_mode'
+            JOIN eav_attribute landing ON landing.entity_type_id=t.entity_type_id AND landing.attribute_code='landing_page'
+            LEFT JOIN catalog_category_entity_varchar store_mode ON store_mode.entity_id=u.entity_id AND store_mode.attribute_id=mode.attribute_id AND store_mode.store_id=u.store_id
+            LEFT JOIN catalog_category_entity_varchar default_mode ON default_mode.entity_id=u.entity_id AND default_mode.attribute_id=mode.attribute_id AND default_mode.store_id=0
+            LEFT JOIN catalog_category_entity_int store_block ON store_block.entity_id=u.entity_id AND store_block.attribute_id=landing.attribute_id AND store_block.store_id=u.store_id
+            LEFT JOIN catalog_category_entity_int default_block ON default_block.entity_id=u.entity_id AND default_block.attribute_id=landing.attribute_id AND default_block.store_id=0
+            LEFT JOIN cms_block b ON b.block_id=COALESCE(store_block.value, default_block.value)
+            WHERE u.entity_type='category' AND u.redirect_type=0 AND u.store_id IN (1,2)
+            AND u.request_path IN ('whiteboards/','whiteboards')
+            ORDER BY u.store_id");
+          foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)
+              echo '::notice::whiteboards-mode '.json_encode($row,JSON_UNESCAPED_SLASHES)."\n";
+          $db->rollBack();
+          PHP
