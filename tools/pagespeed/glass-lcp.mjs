@@ -1,5 +1,5 @@
 import puppeteer from 'puppeteer-core';
-const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele','/en/whiteboards/','/en/magnetic-foil-190.html'];
+const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele','/en/whiteboards/','/en/magnetic-foil-190.html','/alle-produkte/','/en/alle-produkte/','/catalogsearch/result/?q=Magnet','/en/catalogsearch/result/?q=Magnet'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -99,6 +99,16 @@ for(let i=0;i<1;i++) {
     }
     const icons = [...iconGlyphs].map(([key, codes]) => [key, [...codes].sort((a,b) => a-b)]);
     const layoutShifts = window.layoutShifts.sort((a,b) => b.value - a.value).slice(0, 6);
+    const controls = [...document.querySelectorAll('.eln-filter-option,.eln-price.input-text,#narrow-by-list a,.filter-options a')]
+      .map(element=>({
+        code:element.getAttribute('attribute-code')??element.closest('[attribute-code]')?.getAttribute('attribute-code')??null,
+        disabled:element.matches('.disabled,[disabled]'),
+        visible:element.getClientRects().length>0,
+        htmlTag:element.tagName,
+      }));
+    const filterAudit={blocks:document.querySelectorAll('[data-role=eln-filters-content]').length,
+      actions:document.querySelectorAll('.eln-layer-clear-all,.filter-actions .filter-clear').length,
+      cards:document.querySelectorAll('.product-item-info').length,controls:controls.slice(0,20)};
     const route = {
       actions:[...document.body.classList].filter(name=>/^(?:catalog|cms)-[a-z-]+$/.test(name)),
       merged:[...document.head.querySelectorAll('link[rel=stylesheet]')].filter(link=>link.href.includes('/_cache/merged/'))
@@ -160,13 +170,14 @@ for(let i=0;i<1;i++) {
       offscreen:{count:offscreenImages.length,bytes:offscreenImages.reduce((sum,image)=>sum+image.bytes,0),
         eager:offscreenImages.filter(image=>image.loading!=='lazy').length},
     };
-    return {route,imageAudit,dom,logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+    return {filterAudit,route,imageAudit,dom,logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
       fonts:resources.filter(r=>/\.(?:woff2?|ttf|otf)(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).map(timing),
       fontFaces:[...document.fonts].filter(font=>font.status==='loaded').map(font=>[font.family,font.weight,font.style]),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
-  const {route,imageAudit,dom,...timings} = result;
+  const {filterAudit,route,imageAudit,dom,...timings} = result;
+  console.log('::notice::filter-audit '+path+' '+JSON.stringify(filterAudit));
   console.log('::notice::route-audit '+path+' '+JSON.stringify(route));
   console.log('::notice::image-audit '+path+' '+JSON.stringify(imageAudit));
   console.log('::notice::viewport '+path+' '+JSON.stringify(dom));
