@@ -64,7 +64,15 @@ for(let i=0;i<6;i++){
     return set.call(this,key,value);
    };
   });
-  page.on('pageerror',()=>errors++);
+  const errorKinds=new Map();
+  page.on('pageerror',error=>{
+   errors++;
+   const message=String(error.message);
+   const detail=message.match(/^(?:Cannot read properties of (?:undefined|null) \(reading '[a-zA-Z0-9_$-]+'\)|[a-zA-Z0-9_$-]+ is not (?:defined|a function)|Illegal invocation|Unexpected token|Invalid or unexpected token|Script error)/)?.[0]??'other';
+   const file=String(error.stack).match(/\/static\/[^\s():]+\/([a-zA-Z0-9_.-]+\.js)(?=:)/)?.[1]??null;
+   const key=JSON.stringify([error.name,detail,file]);
+   errorKinds.set(key,(errorKinds.get(key)??0)+1);
+  });
   await page.setRequestInterception(true);
   page.on('request',req=>{
    const u=new URL(req.url());
@@ -82,7 +90,7 @@ for(let i=0;i<6;i++){
   const urls=await page.$$eval('.products.list .product-item-info .product-item-photo',els=>els.map(e=>e.getAttribute('href')));
   const validAudit=Boolean(!l.runtimeError&&l.finalDisplayedUrl===url&&l.categories.performance.score!=null);
   if(!served||errors||cards!==21||!validAudit){
-   console.log('::error::JSAB validation '+JSON.stringify([path,profile,variant,i+1,{served,errors,cards,validAudit}]));
+   console.log('::error::JSAB validation '+JSON.stringify([path,profile,variant,i+1,{served,errors,cards,validAudit,errorKinds:[...errorKinds]}]));
    throw Error('Invalid audit or product cards');
   }
   const counters=await page.evaluate(()=>window.pageSpeedAbStorage);

@@ -1,5 +1,5 @@
 import puppeteer from 'puppeteer-core';
-const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele','/en/whiteboards/'];
+const paths=['/','/whiteboards/','/magnetfolie-190-roh.html','/magnetfolien/','/whiteboards/glassboards/','/sondermagnete/','/ampeln.html','/unternehmen','/anwendungsbeispiele','/magnete-fuer-lean-management','/magnetsysteme/topfmagnete/','/en/magnetsysteme/topfmagnete/','/en/','/en/magnetfolien/','/en/whiteboards/glassboards/','/en/anwendungsbeispiele','/en/whiteboards/','/en/magnetic-foil-190.html'];
 const origin='https://pagespeed.schallenkammer.de', path=paths[Number(process.argv[2])];
 if(!path||!process.env.U||!process.env.P) throw Error('Missing input');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
@@ -85,7 +85,22 @@ for(let i=0;i<1;i++) {
       loaded: logo.complete && logo.naturalWidth > 0,
       requests: resources.filter(r=>new URL(r.name).pathname.endsWith('/images/logo.svg')).map(timing),
     } : null;
-    return {logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+    const sections = [...document.querySelectorAll('main [data-content-type="row"],main [data-content-type="slider"],main .product.media,main .product-info-main,main .product.info.detailed,main .block.related,main .block.upsell')]
+      .map(section => {
+        const rect = section.getBoundingClientRect();
+        return {
+          kind: section.getAttribute('data-content-type') ?? section.className,
+          top: Math.round(rect.top + scrollY),
+          height: Math.round(rect.height),
+          children: section.getElementsByTagName('*').length,
+          images: section.getElementsByTagName('img').length,
+        };
+      })
+      .filter(section => section.height > 0)
+      .sort((a,b) => a.top - b.top)
+      .slice(0,20);
+    const dom = {viewport:innerHeight,total:document.getElementsByTagName('*').length,sections};
+    return {dom,logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
       fonts:resources.filter(r=>/\.(?:woff2?|ttf|otf)(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).map(timing),
       fontFaces:[...document.fonts].filter(font=>font.status==='loaded').map(font=>[font.family,font.weight,font.style]),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
