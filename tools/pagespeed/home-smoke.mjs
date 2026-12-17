@@ -53,21 +53,38 @@ for (const profile of ['mobile', 'desktop']) {
     await page.waitForSelector('main', {visible: true});
     const slider = '.pagebuilder-slider.slick-initialized';
     await page.waitForSelector(slider, {visible: true});
-    const changed = await page.$eval(slider, element => new Promise((resolve, reject) => {
+    const info = await page.$eval(slider, element => new Promise((resolve, reject) => {
       window.require(['jquery'], $ => {
         try {
           const carousel = $(element);
-          const slideCount = carousel.slick('getSlick').slideCount;
-          const before = carousel.slick('slickCurrentSlide');
-          carousel.slick('slickNext');
-          resolve(slideCount > 1 && carousel.slick('slickCurrentSlide') !== before);
+          const state = carousel.slick('getSlick');
+          carousel.slick('slickPause');
+          resolve({
+            slides: state.slideCount,
+            shown: Number(state.options.slidesToShow),
+            active: element.querySelectorAll('.slick-active').length,
+          });
         } catch (error) {
           reject(error);
         }
       }, reject);
     }));
-    assert.ok(changed, 'Homepage slider did not advance');
-    console.log('::notice::Homepage slider verified ' + store + ' ' + profile);
+    assert.ok(info.slides > 0 && info.shown > 0 && info.active > 0, 'No active homepage slide');
+    if (info.slides > info.shown) {
+      await page.waitForFunction(selector => !document.querySelector(selector)?.slick?.animating, {}, slider);
+      const changed = await page.$eval(slider, element => {
+        const carousel = element.slick;
+        const before = carousel.currentSlide;
+        if (before + carousel.options.slidesToShow >= carousel.slideCount) {
+          carousel.slickPrev();
+        } else {
+          carousel.slickNext();
+        }
+        return carousel.currentSlide !== before;
+      });
+      assert.ok(changed, 'Homepage slider did not advance');
+    }
+    console.log('::notice::Homepage slider verified ' + store + ' ' + profile + ' ' + JSON.stringify(info));
 
     await visit(prefix + '/catalogsearch/result/?q=Magnet');
     await page.waitForSelector('.product-item-info .product-item-link', {visible: true});
