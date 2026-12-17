@@ -149,6 +149,16 @@ for(let repeat=1;repeat<=3;repeat++){
           throw error;
         }
       }
+      const sliders = await page.$$eval('main .pagebuilder-slider.slick-initialized', elements=>elements
+        .filter(element=>element.slick)
+        .map(element=>{
+          const slider=element.slick;
+          slider.slickPause();
+          slider.slickGoTo(0,true);
+          return [...element.querySelectorAll('.slick-slide:not(.slick-cloned)')].map(slide=>
+            slide.textContent.replace(/\s+/g,' ').trim());
+        }));
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       const main=await page.$eval('main',element=>({
         text:element.innerText.replace(/\s+/g,' ').trim(),
         visibleImages:[...element.querySelectorAll('img')].filter(image=>image.getClientRects().length&&image.naturalWidth).length,
@@ -161,8 +171,8 @@ for(let repeat=1;repeat<=3;repeat++){
         .filter(a=>!new URL(a.href).pathname.includes('/customer/account/'))
         .map(a=>JSON.stringify([a.href,a.textContent.replace(/\s+/g,' ').trim()])));
       const normalized=[...new Set(items)].sort();
-      const digest=hash(JSON.stringify([main.text,normalized]));
-      linksHash??={digest,links:normalized,text:hash(main.text)};
+      const digest=hash(JSON.stringify([main.text,normalized,sliders]));
+      linksHash??={digest,links:normalized,text:hash(main.text),slides:hash(JSON.stringify(sliders))};
       if(digest!==linksHash.digest){
         const paths=items=>items.slice(0,12).map(item=>{
           const address=new URL(JSON.parse(item)[0]);
@@ -170,6 +180,7 @@ for(let repeat=1;repeat<=3;repeat++){
         });
         console.log('::error::Glassboards content compare '+JSON.stringify([variant,repeat,{
           sameText:hash(main.text)===linksHash.text,
+          sameSlides:hash(JSON.stringify(sliders))===linksHash.slides,
           missing:paths(linksHash.links.filter(link=>!normalized.includes(link))),
           added:paths(normalized.filter(link=>!linksHash.links.includes(link))),
         }]));
