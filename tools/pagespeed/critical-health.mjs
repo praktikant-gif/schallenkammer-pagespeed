@@ -50,7 +50,7 @@ for(const store of ['de','en'])for(const width of [412,1350]){
         renders:main.getBoundingClientRect().height>0&&main.innerText.trim().length>0,
         links:links.length,visibleLinks:links.filter(a=>a.getBoundingClientRect().width>0).length,
         width:innerWidth,language:document.documentElement.lang};
-    });
+    },homepage);
     console.log('::notice::Whiteboards CSS layout '+(mobile?'mobile':'desktop')+' '+store+' '+JSON.stringify(result));
     const content=await page.evaluate(()=>{
       const main=document.querySelector('main');
