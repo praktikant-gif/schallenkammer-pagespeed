@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import {criticalStylesheet} from './critical-build.mjs';
+
+const origin='https://pagespeed.schallenkammer.de';
+const source='/static/_cache/merged/6a3758f8f5509371b1f6c11fea3ae852.min.css';
+const manifest=JSON.parse(await readFile('critical-manifest.json','utf8'));
+const hash=value=>createHash('sha256').update(value).digest('hex');
+assert.equal(manifest.source,source);
+assert.match(manifest.sourceSha256,/^[a-f0-9]{64}$/);
+assert.match(manifest.criticalSha256,/^[a-f0-9]{64}$/);
+assert.ok(process.env.U&&process.env.P);
+const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
+delete process.env.U; delete process.env.P;
+const response=await fetch(origin+source,{headers:{authorization},redirect:'error'});
+assert.equal(response.status,200);
+const css=await response.text();
+assert.equal(hash(css),manifest.sourceSha256,'Deployed CSS changed');
+const rules=manifest.ranges.map(([startOffset,endOffset])=>({startOffset,endOffset}));
+const critical=criticalStylesheet(css,rules);
+assert.equal(hash(critical),manifest.criticalSha256,'Generated CSS differs from tested candidate');
+assert.equal(Buffer.byteLength(critical),manifest.criticalBytes);
+const filename='whiteboards-en-critical-'+manifest.criticalSha256.slice(0,12)+'.min.css';
+await writeFile(filename,critical,{flag:'wx'});
+console.log('::notice::Kritisches CSS aus geprüfter Quelle erzeugt');
