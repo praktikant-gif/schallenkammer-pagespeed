@@ -1,0 +1,13 @@
+url_path,profile,runs,min,max,mean,median,baseline_mean,mean_delta,points_to_92_from_min,score_acceptance,median_lcp_ms,median_fcp_ms,median_tbt_ms,median_cls,median_ttfb_ms
+/anwendungsbeispiele,desktop,3,93,99,96.33,97.0,98.0,-1.67,0,pending,1110.5615,606.5615,7.0,0.0017,382.701
+/anwendungsbeispiele,mobile,3,66,79,74.33,78.0,73.67,0.67,26,fail,3447.3265,2593.495,326.5,0.0001,934.628
+/en/anwendungsbeispiele,desktop,3,99,99,99.0,99.0,97.0,2.0,0,pending,725.382,585.382,0.0,0.0022,297.639
+/en/anwendungsbeispiele,mobile,3,86,90,88.67,90.0,72.0,16.67,6,fail,3048.5605,2223.5605,133.5,0.0,310.749
+/en/magnetfolien/,desktop,3,90,98,94.67,96.0,92.0,2.67,2,fail,1023.2505,863.2505,0.0,0.0004,435.729
+/en/magnetfolien/,mobile,3,63,86,77.0,82.0,57.67,19.33,29,fail,3319.878,2419.878,296.0,0.0001,290.494
+/en/whiteboards/glassboards/,desktop,3,95,97,96.0,96.0,95.0,1.0,0,pending,1024.622,684.622,0.0,0.0021,362.768
+/en/whiteboards/glassboards/,mobile,3,83,86,84.33,84.0,78.0,6.33,9,fail,3274.0455,2313.331,160.5,0.0,376.306
+/magnetfolien/,desktop,3,95,98,97.0,98.0,96.67,0.33,0,pending,789.1805,629.1805,4.5,0.0022,375.125
+/magnetfolien/,mobile,3,53,81,71.67,81.0,73.67,-2.0,39,fail,3170.1705,2195.1705,372.5,0.0,343.639
+/whiteboards/glassboards/,desktop,3,93,94,93.33,93.0,93.67,-0.33,0,pending,1115.9855,661.1685,0.0,0.0023,302.953
+/whiteboards/glassboards/,mobile,3,79,83,81.33,82.0,76.67,4.67,13,fail,3288.626,2338.007,105.5,0.0015,276.709
