@@ -90,6 +90,12 @@ for(let i=0;i<1;i++) {
         const rect = section.getBoundingClientRect();
         return {
           kind: section.getAttribute('data-content-type') ?? section.className,
+          position: Array.prototype.indexOf.call(section.parentElement.children, section) + 1,
+          parent: section.parentElement.getAttribute('data-content-type') ?? section.parentElement.className,
+          grandparent: section.parentElement.parentElement?.getAttribute('data-content-type')
+            ?? section.parentElement.parentElement?.className ?? null,
+          appearance: section.getAttribute('data-appearance'),
+
           top: Math.round(rect.top + scrollY),
           height: Math.round(rect.height),
           children: section.getElementsByTagName('*').length,
@@ -106,7 +112,9 @@ for(let i=0;i<1;i++) {
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
-  console.log('::notice::mobile-trace '+path+' '+JSON.stringify(result));
+  const {dom, ...timings} = result;
+  console.log('::notice::viewport '+path+' '+JSON.stringify(dom));
+  console.log('::notice::mobile-trace '+path+' '+JSON.stringify(timings));
   if (['/en/whiteboards/', '/whiteboards/'].includes(path) && !result.logo?.loaded) {
     throw new Error('Whiteboards logo did not render');
   }

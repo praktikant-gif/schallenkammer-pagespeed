@@ -1,5 +1,4 @@
 import {readFileSync} from 'node:fs';
-import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {parse} from 'acorn';
 import {simple} from 'acorn-walk';
@@ -39,7 +38,7 @@ const candidate=readFileSync('statistician-candidate.js','utf8').trim().replace(
 const patched=source.slice(0,node.start)+candidate+source.slice(node.end);
 parse(patched,{ecmaVersion:'latest'});
 const sha=s=>createHash('sha256').update(s).digest('hex');
-const bodies={control:gzipSync(source),candidate:gzipSync(patched)};
+const bodies={control:Buffer.from(source),candidate:Buffer.from(patched)};
 console.log('::notice::bundle '+JSON.stringify([path,new URL(address).pathname,sha(source),sha(original),sha(patched),source.length]));
 for(let i=0;i<6;i++){
  const variant=(i%2===0)===(Number(process.argv[2])===0)?'control':'candidate';
@@ -80,7 +79,7 @@ for(let i=0;i<6;i++){
    if(u.origin!==origin||!['GET','HEAD'].includes(req.method()))return req.abort();
    if(req.url()===address&&req.method()==='GET'){
     served++;
-    return req.respond({status:200,contentType:'application/javascript',headers:{'content-encoding':'gzip'},body:bodies[variant]});
+    return req.respond({status:200,contentType:'application/javascript',body:bodies[variant]});
    }
    return req.continue({headers:{...req.headers(),authorization}});
   });
