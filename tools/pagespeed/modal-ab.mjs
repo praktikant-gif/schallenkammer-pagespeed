@@ -72,14 +72,29 @@ for(let i=0;i<6;i++){
    console.log('::error::Modal AB validation '+JSON.stringify([path,profile,variant,i+1,{served,errors,validAudit,wrappedBefore,errorKinds:[...errorKinds]}]));
    throw Error('Invalid audit or unexpected dialog state');
   }
-  stage = 'contact dialogue smoke';
   for (let attempt = 0; attempt < 2; attempt++) {
-   await page.click('#individual-Request');
+   stage = 'visible request trigger';
+   const trigger = await page.waitForSelector('#individual-Request', {visible: true, timeout: 8000});
+   await trigger.evaluate(element => element.scrollIntoView({block: 'center', behavior: 'instant'}));
+   await trigger.click();
+   stage = 'visible contact content';
    await page.waitForSelector('.modal-popup._show #contact-popup-modal', {visible: true, timeout: 8000});
-   await page.click('.modal-popup._show:has(#contact-popup-modal) .action-close');
+   stage = 'contact close action';
+   if (attempt === 0) {
+    await page.keyboard.press('Escape');
+   } else {
+    const closer = await page.waitForSelector('.modal-popup._show:has(#contact-popup-modal) .action-close',
+     {visible: true, timeout: 8000});
+    await closer.click();
+   }
+   stage = 'contact closed';
    await page.waitForSelector('.modal-popup._show #contact-popup-modal', {hidden: true, timeout: 8000});
   }
-  if (errors) throw Error('An error occurred opening or closing the dialog');
+  if (errors) {
+   stage = 'interaction script errors';
+   console.log('::error::Modal AB interaction errors '+JSON.stringify([path,profile,variant,[...errorKinds]]));
+   throw Error('An error occurred opening or closing the dialog');
+  }
   console.log('::notice::Modal AB '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,Math.round(l.categories.performance.score*100),...['total-blocking-time','largest-contentful-paint','server-response-time'].map(k=>Math.round(a[k].numericValue))]));
  } catch (error) {
   const errorType = ['TimeoutError', 'ProtocolError', 'Error'].includes(error.name) ? error.name : 'unknown';
