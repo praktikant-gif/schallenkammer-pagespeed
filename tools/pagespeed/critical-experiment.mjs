@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
 import puppeteer from 'puppeteer-core';
 import {criticalStylesheet} from './critical-build.mjs';
 
@@ -53,19 +53,24 @@ async function train() {
     const ranges=ruleUsage.filter(rule=>rule.styleSheetId===ids[0]&&rule.used);
     const critical=criticalStylesheet(css,ranges);
     console.log('::notice::Critical CSS source '+JSON.stringify([hash(css),css.length,critical.length,ranges.length]));
-    return {css,critical};
+    return {css,critical,ranges};
   } finally {await browser.close();}
 }
 
 const styles=await train();
-await mkdir('critical-output',{recursive:true});
-await writeFile('critical-output/whiteboards-en-critical.min.css',styles.critical);
-await writeFile('critical-output/manifest.json',JSON.stringify({
+
+const manifest={
   source:new URL(styleAddress).pathname,
   sourceSha256:hash(styles.css),
   criticalSha256:hash(styles.critical),
   criticalBytes:Buffer.byteLength(styles.critical),
-},null,2)+'\n');
+  ranges:styles.ranges.map(rule=>[rule.startOffset,rule.endOffset]),
+};
+const metadata=gzipSync(JSON.stringify(manifest)).toString('base64');
+for(let cursor=0;cursor<metadata.length;cursor+=2800){
+  console.log('::notice::Critical CSS metadata '+(cursor/2800)+' '+metadata.slice(cursor,cursor+2800));
+}
+
 let linksHash;
 for(let repeat=1;repeat<=3;repeat++){
   for(const candidate of [false,true]){
