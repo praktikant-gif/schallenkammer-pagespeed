@@ -27,6 +27,14 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if ($route === '/en/whiteboards' && $this->request->getFullActionName() === 'cms_page_view') {
+                $page = (string) $response->getContent();
+                $updated = $this->inlineVerifiedWhiteboardsLogo($page);
+                if ($updated !== $page) {
+                    $response->setContent($updated);
+                }
+            }
+
             if (in_array($route, ['/whiteboards/glassboards', '/en/whiteboards/glassboards'], true)
                 && $this->request->getFullActionName() === 'catalog_category_view'
             ) {
@@ -448,5 +456,41 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+
+    private function inlineVerifiedWhiteboardsLogo(string $html): string
+    {
+        $path = '/static/frontend/econsor/schallenkammer/en_US/images/logo.svg';
+        $pattern = '~(<a\b(?=[^>]*\bclass=["\x27][^"\x27]*\blogo\b)[^>]*>\s*)'
+            . '(<img\b(?=[^>]*\bsrc=["\x27](?:https://pagespeed\.schallenkammer\.de)?'
+            . preg_quote($path, '~') . '["\x27])[^>]*>)(\s*</a>)~i';
+        if (preg_match_all($pattern, $html, $matches) !== 1
+            || preg_match('~\b(?:srcset|data-srcset)\s*=~i', $matches[2][0])
+        ) {
+            return $html;
+        }
+
+        $logo = BP . '/pub' . $path;
+        if (!is_readable($logo)) {
+            return $html;
+        }
+        $svg = file_get_contents($logo);
+        if ($svg === false || hash('sha256', $svg) !== 'e7de713ed5628edefcb1380d281ae91138d8c039598858321c04d8ff450dd267') {
+            return $html;
+        }
+
+        $image = $matches[2][0];
+        $candidate = preg_replace(
+            '~(\s*/?>)$~',
+            ' srcset="data:image/svg+xml;base64,' . base64_encode($svg) . ' 1x"$1',
+            $image
+        );
+        if ($candidate === null || $candidate === $image) {
+            return $html;
+        }
+
+        $replacement = $matches[1][0] . $candidate . $matches[3][0];
+        return str_replace($matches[0][0], $replacement, $html);
     }
 }

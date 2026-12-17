@@ -47,7 +47,8 @@ for(let i=0;i<1;i++) {
    new PerformanceObserver(list=>{
     for(const entry of list.getEntries()){
      const el=entry.element;
-     const resource=entry.url?new URL(entry.url).pathname:null;
+     const imageUrl = entry.url ? new URL(entry.url) : null;
+     const resource = imageUrl?.protocol === 'data:' ? 'inline-image' : (imageUrl?.pathname ?? null);
      window.pagePerf.push({tag:el?.tagName,role:el?.getAttribute('data-content-type'),className:typeof el?.className==='string'?el.className.slice(0,100):null,path:resource,ms:Math.round(entry.startTime),size:entry.size});
     }
    }).observe({type:'largest-contentful-paint',buffered:true});
@@ -74,12 +75,25 @@ for(let i=0;i<1;i++) {
     }
     const icons = [...iconGlyphs].map(([key, codes]) => [key, [...codes].sort((a,b) => a-b)]);
     const layoutShifts = window.layoutShifts.sort((a,b) => b.value - a.value).slice(0, 6);
-    return {layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
+    const logo = document.querySelector('a.logo img');
+    const logoInfo = logo ? {
+      homeLink: (() => {
+        const target = new URL(logo.closest('a').href);
+        return target.origin === location.origin && target.pathname === (location.pathname.startsWith('/en/') ? '/en/' : '/');
+      })(),
+      inline: logo.currentSrc.startsWith('data:image/svg+xml;base64,'),
+      loaded: logo.complete && logo.naturalWidth > 0,
+      requests: resources.filter(r=>new URL(r.name).pathname.endsWith('/images/logo.svg')).map(timing),
+    } : null;
+    return {logo:logoInfo,layoutShifts,icons,language:document.documentElement.lang,lcp:window.pagePerf,longTasks:window.longTasks.sort((a,b)=>b[1]-a[1]).slice(0,8),preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(e=>[new URL(e.href).pathname,e.media]),images:resources.filter(r=>/\.webp(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(timing),
       fonts:resources.filter(r=>/\.(?:woff2?|ttf|otf)(?:\?|$)/i.test(r.name)).sort((a,b)=>b.transferSize-a.transferSize).map(timing),
       fontFaces:[...document.fonts].filter(font=>font.status==='loaded').map(font=>[font.family,font.weight,font.style]),
       styles:resources.filter(r=>/\.css(?:\?|$)/i.test(r.name)).slice(0,5).map(timing),
       navigation:performance.getEntriesByType('navigation').map(r=>[Math.round(r.responseStart),Math.round(r.domContentLoadedEventEnd)])};
   });
   console.log('::notice::mobile-trace '+path+' '+JSON.stringify(result));
+  if (['/en/whiteboards/', '/whiteboards/'].includes(path) && !result.logo?.loaded) {
+    throw new Error('Whiteboards logo did not render');
+  }
  }finally{await browser.close()}
 }

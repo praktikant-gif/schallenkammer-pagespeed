@@ -1,4 +1,4 @@
-name: PageSpeed WOFF2-Aktivierung zurücknehmen
+name: PageSpeed Whiteboards-Logo Englisch
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '40fbee36f39077d2d5050cb82841aad6c6359932' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'e780a60eb19386dc608da54ce42c1adf2f1c6b73' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -15,13 +15,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalHome.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalHome.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          php -l "$RUNNER_TEMP/PagespeedCriticalHome.php"
+          php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Plugin sichern, übertragen und prüfen
         shell: bash
         env:
@@ -60,9 +60,9 @@ jobs:
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
-          file=PagespeedCriticalHome.php
-          old=4091a3278a8a0a93575a2a35a1c34312107e99c385df274bdfe1dda7301c3856
-          new=d8e50a2bde3893ab917eeb5bbc20b7da1ce2fc6b636df15b575180c51751a488
+          file=PagespeedCriticalWhiteboards.php
+          old=8894525b2c9555fd1358887fc80744d1c60d867344665c81409550abf405fcf8
+          new=adb91caa90c96fda637787b5ebcd0c11ac1ea10a12b736bbfb0e33e0b7680ba5
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -89,7 +89,7 @@ jobs:
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
           [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalHome.php" "${@: -1}"
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalWhiteboards.php" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/$dir" || { echo '::error::Upload fehlgeschlagen'; exit 1; }
@@ -109,7 +109,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        page: [0,1]
+        page: [2,3]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -128,17 +128,12 @@ jobs:
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/glass-lcp.mjs?ref=$GITHUB_SHA" > glass-lcp.mjs
-          page=${{ matrix.page }}
-          node glass-lcp.mjs "$(( page * 12 ))"
-      - name: Slider und Produktsuche nach der Schriftumstellung prüfen
-        env:
-          GH_TOKEN: ${{ github.token }}
-          U: ${{ secrets.PAGESPEED_HTTP_USER }}
-          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/home-smoke.mjs?ref=$GITHUB_SHA" > home-smoke.mjs
-          stores=(de en)
-          node home-smoke.mjs "${stores[${{ matrix.page }}]}"
+          case "${{ matrix.page }}" in
+            2) trace=1 ;;
+            3) trace=16 ;;
+            *) exit 1 ;;
+          esac
+          node glass-lcp.mjs "$trace"
       - if: always()
         run: |
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
