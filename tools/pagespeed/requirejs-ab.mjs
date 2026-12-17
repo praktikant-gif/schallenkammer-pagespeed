@@ -47,6 +47,23 @@ for(let i=0;i<6;i++){
  try{
   const page=await browser.newPage();
   let served=0,errors=0;
+  await page.evaluateOnNewDocument(()=>{
+   const counters={reads:0,writes:0,chars:0};
+   window.pageSpeedAbStorage=counters;
+   const get=Storage.prototype.getItem;
+   const set=Storage.prototype.setItem;
+   Storage.prototype.getItem=function(key){
+    if(key==='all'||key==='used')counters.reads++;
+    return get.call(this,key);
+   };
+   Storage.prototype.setItem=function(key,value){
+    if(key==='all'||key==='used'){
+     counters.writes++;
+     counters.chars+=String(value).length;
+    }
+    return set.call(this,key,value);
+   };
+  });
   page.on('pageerror',()=>errors++);
   await page.setRequestInterception(true);
   page.on('request',req=>{
@@ -64,6 +81,8 @@ for(let i=0;i<6;i++){
   const cards=await page.$$eval('.products.list .product-item-info',els=>els.length);
   const urls=await page.$$eval('.products.list .product-item-info .product-item-photo',els=>els.map(e=>e.getAttribute('href')));
   if(!served||errors||cards!==21||l.runtimeError||l.finalDisplayedUrl!==url||l.categories.performance.score==null)throw Error('Invalid audit or product cards');
+  const counters=await page.evaluate(()=>window.pageSpeedAbStorage);
+  console.log('::notice::JSAB storage '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,counters]));
   console.log('::notice::JSAB '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,Math.round(l.categories.performance.score*100),...['total-blocking-time','largest-contentful-paint','server-response-time'].map(k=>Math.round(a[k].numericValue)),cards,sha(JSON.stringify(urls))]));
  }finally{await browser.close()}
 }

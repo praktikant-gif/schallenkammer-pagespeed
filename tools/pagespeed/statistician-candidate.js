@@ -5,11 +5,18 @@ define('statistician', [
     var storage,
         stringify   = JSON.stringify.bind(JSON),
         pendingUsed = new Set(),
-        flushTimer;
+        cancelFlush,
+        pageLoaded = document.readyState === 'complete';
+
+    function cancelPendingFlush() {
+        if (cancelFlush) {
+            cancelFlush();
+            cancelFlush = undefined;
+        }
+    }
 
     function flushUsed() {
-        window.clearTimeout(flushTimer);
-        flushTimer = undefined;
+        cancelPendingFlush();
         if (!pendingUsed.size) {
             return;
         }
@@ -19,6 +26,26 @@ define('statistician', [
         } catch (error) {
             // Diagnostics must not interrupt RequireJS when storage is unavailable.
         }
+    }
+
+    function scheduleFlush() {
+        if (!pageLoaded || cancelFlush || !pendingUsed.size) {
+            return;
+        }
+        if (typeof window.requestIdleCallback === 'function' && typeof window.cancelIdleCallback === 'function') {
+            var idle = window.requestIdleCallback(flushUsed, {timeout: 2000});
+            cancelFlush = function () { window.cancelIdleCallback(idle); };
+        } else {
+            var timer = window.setTimeout(flushUsed, 1000);
+            cancelFlush = function () { window.clearTimeout(timer); };
+        }
+    }
+
+    if (!pageLoaded) {
+        window.addEventListener('load', function () {
+            pageLoaded = true;
+            scheduleFlush();
+        }, {once: true});
     }
 
     function getUsedModules() {
@@ -145,9 +172,7 @@ define('statistician', [
          */
         utilize: function (module) {
             pendingUsed.add(module);
-            if (flushTimer === undefined) {
-                flushTimer = window.setTimeout(flushUsed, 250);
-            }
+            scheduleFlush();
         },
 
         /**
@@ -186,8 +211,7 @@ define('statistician', [
          * Clears "all" and "used" namespaces of localStorage.
          */
         clear: function () {
-            window.clearTimeout(flushTimer);
-            flushTimer = undefined;
+            cancelPendingFlush();
             pendingUsed.clear();
             storage.removeItem('all');
             storage.removeItem('used');
