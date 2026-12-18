@@ -51,11 +51,12 @@ try {
       el.getAttribute('data-pagespeed-list-phase')).catch(() => null);
     const parts = payload?.split(',') ?? [];
     const metrics = parts.slice(1).map(Number);
-    const invalid = trace ? parts[0] !== trace || metrics.length !== 6 ||
+    const invalid = trace ? parts[0] !== trace || metrics.length !== 13 ||
       metrics.some(value => !Number.isSafeInteger(value) || value < 0) : payload !== null;
     stages.push({label, ready:Math.round(performance.now()-start), ttfb:times[0], domReady:times[1],
       phases:!invalid && trace ? {beforeTemplate:metrics[0], collection:metrics[1], parents:metrics[2],
-        cards:metrics[3], template:metrics[4], peakIncreaseKiB:metrics[5]} : null, invalid});
+        cards:metrics[3], template:metrics[4], peakIncreaseKiB:metrics[5], image:metrics[6], url:metrics[7], label:metrics[8],
+        reviews:metrics[9], price:metrics[10], details:metrics[11], unusedCartUrl:metrics[12]} : null, invalid});
   }
 
   await navigate(route, '.logo', 'home');

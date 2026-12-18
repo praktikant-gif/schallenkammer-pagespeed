@@ -29,20 +29,65 @@
 +    if ($phaseClock !== null) {
 +        $phaseParentsEnd = hrtime(true);
 +    }
-@@ -74 +100,5 @@
+@@ -74 +100,14 @@
 -            <?php foreach ($_productCollection as $key => $_product):
 +            <?php
 +            if ($phaseClock !== null) {
 +                $phaseCardsStart = hrtime(true);
++                $cardWork = array_fill_keys(['image','url','label','reviews','price','details','other'], 0);
++                $phaseCardTick = static function (string $area, callable $work) use (&$cardWork) {
++                    $started = hrtime(true);
++                    try {
++                        return $work();
++                    } finally {
++                        $cardWork[$area] += hrtime(true) - $started;
++                    }
++                };
 +            }
 +            foreach ($_productCollection as $key => $_product):
-@@ -199,0 +230,5 @@
+@@ -84 +123,3 @@
+-                    $productImage = $block->getImage($_product, $imageDisplayArea);
++                    $productImage = $phaseClock === null
++                        ? $block->getImage($_product, $imageDisplayArea)
++                        : $phaseCardTick('image', static fn () => $block->getImage($_product, $imageDisplayArea));
+@@ -89 +130,2 @@
+-                    $url = $_product->getProductUrl();
++                    $url = $phaseClock === null ? $_product->getProductUrl()
++                        : $phaseCardTick('url', static fn () => $_product->getProductUrl());
+@@ -98 +140,2 @@
+-                        <?= $productImage->toHtml() ?>
++                        <?= $phaseClock === null ? $productImage->toHtml()
++                        : $phaseCardTick('image', static fn () => $productImage->toHtml()) ?>
+@@ -115,3 +158,11 @@
+-                        <span class="product-item-category"><?php $categoryHelper->getProductLastCategory($_product->getId())?></span>
+-                        <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
+-                        <?= /* @noEscape */ $block->getProductPrice($_product) ?>
++                        <span class="product-item-category"><?php
++                            if ($phaseClock === null) {
++                                $categoryHelper->getProductLastCategory($_product->getId());
++                            } else {
++                                $phaseCardTick('label', static fn () => $categoryHelper->getProductLastCategory($_product->getId()));
++                            }
++                        ?></span>
++                        <?= /* @noEscape */ $phaseClock === null ? $block->getReviewsSummaryHtml($_product, $templateType)
++                            : $phaseCardTick('reviews', static fn () => $block->getReviewsSummaryHtml($_product, $templateType)) ?>
++                        <?= /* @noEscape */ $phaseClock === null ? $block->getProductPrice($_product)
++                            : $phaseCardTick('price', static fn () => $block->getProductPrice($_product)) ?>
+@@ -119 +170,2 @@
+-                        <?= $block->getProductDetailsHtml($_product) ?>
++                        <?= /* @noEscape */ $phaseClock === null ? $block->getProductDetailsHtml($_product)
++                            : $phaseCardTick('details', static fn () => $block->getProductDetailsHtml($_product)) ?>
+@@ -125 +177,2 @@
+-                                        <?php $postParams = $block->getAddToCartPostParams($_product); ?>
++                                        <?php $postParams = $phaseClock === null ? $block->getAddToCartPostParams($_product)
++                            : $phaseCardTick('other', static fn () => $block->getAddToCartPostParams($_product)); ?>
+@@ -199,0 +253,5 @@
 +            <?php
 +            if ($phaseClock !== null) {
 +                $phaseCardsEnd = hrtime(true);
 +            }
 +            ?>
-@@ -212,0 +248,14 @@
+@@ -212,0 +271,15 @@
 +    <?php
 +    if ($phaseClock !== null) {
 +        $phaseMetrics = [
@@ -53,6 +98,7 @@
 +            (int) round(($phaseCardsEnd - $phaseCardsStart) / 1000000),
 +            (int) round((hrtime(true) - $phaseClock) / 1000000),
 +            (int) round((memory_get_peak_usage() - $phasePeak) / 1024),
++            ...array_values(array_map(static fn ($n) => (int) round($n / 1000000), $cardWork)),
 +        ];
 +        echo '<template data-pagespeed-list-phase="' . implode(',', $phaseMetrics) . '"></template>';
 +    }

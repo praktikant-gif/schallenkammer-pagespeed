@@ -1,0 +1,21 @@
+store,stage,ttfb_ms,beforeTemplate,collection,parents,cards,template,peakIncreaseKiB
+en,home,4211,,,,,,
+en,search,909,,,,,,
+en,filter,2822,810,0,3,931,990,0
+en,reset filter,640,,,,,,
+en,filter repeat,6359,944,0,4,2618,2716,0
+en,reset repeat,1431,,,,,,
+en,filter repeat,4961,1618,0,12,1866,2269,0
+en,reset repeat,400,,,,,,
+en,filter repeat,4267,1151,0,3,1953,2120,0
+en,reset repeat,752,,,,,,
+de,home,4503,,,,,,
+de,search,918,,,,,,
+de,filter,2674,900,0,2,773,837,0
+de,reset filter,475,,,,,,
+de,filter repeat,3452,783,0,1,1452,1510,0
+de,reset repeat,392,,,,,,
+de,filter repeat,2191,675,0,2,697,761,0
+de,reset repeat,421,,,,,,
+de,filter repeat,3404,1064,0,3,1097,1180,0
+de,reset repeat,351,,,,,,
