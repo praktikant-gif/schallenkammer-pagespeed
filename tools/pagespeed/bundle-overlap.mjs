@@ -28,6 +28,22 @@ for (const path of routes) {
   if (bundles.length !== 1) throw Error('Could not isolate one merged bundle');
   const [{tag,url:asset}] = bundles;
   const source = await get(asset.href);
+  const staticCandidates = new Set([...html.matchAll(/(?:https:\/\/pagespeed\.schallenkammer\.de)?(\/static\/(?:version[0-9]+\/)?frontend\/[\w.-]+\/[\w.-]+\/(?:de_DE|en_US)\/)/g)]
+    .map(match=>new URL(match[1],origin).pathname));
+  const shipped = [];
+  for (const prefix of [...staticCandidates].slice(0,4)) {
+    for (const filename of ['bundle_default.min.js','bundle_default.js']) {
+      const url = new URL(prefix+'js/bundle/'+filename,origin);
+      const response = await fetch(url,{headers:{authorization:'Basic '+credentials},redirect:'error'});
+      if (!response.ok || !/javascript/.test(response.headers.get('content-type') ?? '')) {
+        await response.body?.cancel();
+        continue;
+      }
+      const body = await response.text();
+      shipped.push({filename,cache:response.headers.get('cache-control'),
+        gzip:gzipSync(body).length,digest:digest(body.trim()),embedded:source.includes(body.trim())});
+    }
+  }
   const definitions = new Map();
   const segments = [];
   const repeated = new Set();
@@ -64,7 +80,7 @@ for (const path of routes) {
     throw Error('Expected serialized jsbuild module map');
   }
   for (const id of repeated) definitions.delete(id);
-  pages.push({path, sourceBytes:Buffer.byteLength(source), definitions, repeated:repeated.size,pools,segments,
+  pages.push({path, sourceBytes:Buffer.byteLength(source), definitions, repeated:repeated.size,pools,segments,shipped,
     head:tag.index < html.indexOf('</head>'), defer:/\bdefer\b/.test(tag[0]), async:/\basync\b/.test(tag[0])});
 }
 const common = [...pages[0].definitions].filter(([name,body]) =>
