@@ -30,21 +30,37 @@ for (const path of routes) {
   const source = await get(asset.href);
   const definitions = new Map();
   const repeated = new Set();
+  const keyOf = property => property?.computed ? null : property?.key?.name ?? property?.key?.value;
+  const property = (object,name) => object?.type === 'ObjectExpression'
+    ? object.properties.find(item=>keyOf(item)===name)?.value : null;
+  let pools = 0;
   simple(parse(source,{ecmaVersion:'latest'}),{CallExpression(node) {
-    const name = node.arguments[0]?.value;
-    if (node.callee.name !== 'define' || typeof name !== 'string' || !/^[\w/@.-]{2,100}$/.test(name)) return;
-    if (definitions.has(name)) repeated.add(name);
-    definitions.set(name,source.slice(node.start,node.end));
+    if (node.callee.type !== 'MemberExpression' || node.callee.object.name !== 'require' ||
+        node.callee.property.name !== 'config' || node.callee.computed) return;
+    const pool = property(property(node.arguments[0],'config'),'jsbuild');
+    if (pool?.type !== 'ObjectExpression') return;
+    pools++;
+    for (const entry of pool.properties) {
+      const name = keyOf(entry);
+      const value = entry.value?.value;
+      if (typeof name !== 'string' || !/^[\w/@.-]{2,130}$/.test(name) || typeof value !== 'string') continue;
+      if (definitions.has(name) && definitions.get(name) !== value) repeated.add(name);
+      definitions.set(name,value);
+    }
   }});
+  if (!pools || !definitions.size) {
+    console.log('::error::PageSpeed bundle pool unavailable '+JSON.stringify({path,pools}));
+    throw Error('Expected serialized jsbuild module map');
+  }
   for (const id of repeated) definitions.delete(id);
-  pages.push({path, sourceBytes:Buffer.byteLength(source), definitions, repeated:repeated.size,
+  pages.push({path, sourceBytes:Buffer.byteLength(source), definitions, repeated:repeated.size,pools,
     head:tag.index < html.indexOf('</head>'), defer:/\bdefer\b/.test(tag[0]), async:/\basync\b/.test(tag[0])});
 }
 const common = [...pages[0].definitions].filter(([name,body]) =>
   pages.slice(1).every(page=>page.definitions.get(name)===body));
 const highest = [...common].sort((a,b)=>b[1].length-a[1].length)
   .slice(0,12).map(([name,value])=>[name,Buffer.byteLength(value)]);
-console.log('::notice::PageSpeed bundle overlap '+JSON.stringify({
+console.log('::notice::PageSpeed jsbuild overlap '+JSON.stringify({
   store,pages:pages.map(({definitions,...page})=>({...page,modules:definitions.size})),
   common:common.length, commonDecoded:Buffer.byteLength(common.map(entry=>entry[1]).join('\n')),
   commonGzip:gzipSync(common.map(entry=>entry[1]).join('\n')).length,
