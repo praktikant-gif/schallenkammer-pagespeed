@@ -1,0 +1,25 @@
+name: PageSpeed Suchbild verlustfrei prüfen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-catalog-image-ab.yml, tools/pagespeed/catalog-image-ab.mjs, tools/pagespeed/webp-lossless.py]
+permissions: {contents: read}
+jobs:
+  audit:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/catalog-image-ab.mjs?ref=$GITHUB_SHA" > catalog-image-ab.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/webp-lossless.py?ref=$GITHUB_SHA" > webp-lossless.py
+          python -m pip install Pillow==11.3.0
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node catalog-image-ab.mjs
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
