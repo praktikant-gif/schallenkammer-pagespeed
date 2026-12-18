@@ -9,9 +9,6 @@ use Magento\Framework\App\Request\Http;
 
 class PagespeedCriticalWhiteboards
 {
-    private const SEARCH_PRODUCT_IMAGE_PATTERN = '~<img\b[^>]*\sclass=(?:"[^"]*\bproduct-image-photo\b[^"]*"|\x27[^\x27]*\bproduct-image-photo\b[^\x27]*\x27)[^>]*>~i';
-    private const SEARCH_WEBP = '/media/pagespeed-search-graviflex-cb53a3d6caccb35f.webp';
-
     private Http $request;
 
     public function __construct(Http $request)
@@ -41,7 +38,7 @@ class PagespeedCriticalWhiteboards
                 $page = (string) $response->getContent();
                 $prioritize = true;
                 $updated = preg_replace_callback(
-                    self::SEARCH_PRODUCT_IMAGE_PATTERN,
+                    '~<img\b[^>]*\sclass=(?:"[^"]*\bproduct-image-photo\b[^"]*"|\x27[^\x27]*\bproduct-image-photo\b[^\x27]*\x27)[^>]*>~i',
                     static function (array $match) use (&$prioritize): string {
                         $tag = preg_replace(
                             '~(\sloading=)(["\x27])lazy\2~i',
@@ -58,9 +55,6 @@ class PagespeedCriticalWhiteboards
                     $page,
                     $filteredSearch ? 1 : 2
                 );
-                if ($updated !== null && $route === '/en/catalogsearch/result') {
-                    $updated = $this->withSearchWebp($updated);
-                }
                 if ($updated !== null && $updated !== $page) {
                     $response->setContent($updated);
                 }
@@ -488,54 +482,4 @@ $response->setContent($output);
 
         return $result;
     }
-
-    private function withSearchWebp(string $page): string
-    {
-        if (!is_readable(BP . '/pub' . self::SEARCH_WEBP)
-            || preg_match(self::SEARCH_PRODUCT_IMAGE_PATTERN, $page, $match, PREG_OFFSET_CAPTURE) !== 1
-        ) {
-            return $page;
-        }
-
-        [$tag, $offset] = $match[0];
-        if (preg_match('~\ssrcset\s*=~i', $tag)
-            || !preg_match('~\ssrc=(["\x27])([^"\x27]+)\1~i', $tag, $src)
-        ) {
-            return $page;
-        }
-
-        $url = parse_url($src[2]);
-        $path = $url['path'] ?? '';
-        if (($url['host'] ?? 'pagespeed.schallenkammer.de') !== 'pagespeed.schallenkammer.de'
-            || ($url['scheme'] ?? 'https') !== 'https'
-            || isset($url['query']) || isset($url['fragment']) || isset($url['port']) || isset($url['user'])
-            || !preg_match(
-                '~^/media/catalog/product/(?:[a-zA-Z0-9_-]+/)+'
-                . 'graviflex-magnetsystem-mit-gummimantel-beidseitig-haftend-39147xxgp_1\.png$~D',
-                $path
-            )
-        ) {
-            return $page;
-        }
-
-        $original = BP . '/pub' . $path;
-        if (realpath($original) !== $original || !is_readable($original)
-            || hash_file('sha256', $original) !== 'e89683d1f5b8479bfdb0ee49420f9e212ec2510e744affcafaff078d00ff188b'
-        ) {
-            return $page;
-        }
-
-        $preceding = substr($page, 0, $offset);
-        $pictureOpen = strripos($preceding, '<picture');
-        $pictureClose = strripos($preceding, '</picture>');
-        if ($pictureOpen !== false && ($pictureClose === false || $pictureOpen > $pictureClose)) {
-            return $page;
-        }
-
-        $picture = '<picture data-pagespeed-search-webp="1" style="display:contents">'
-            . '<source type="image/webp" srcset="' . self::SEARCH_WEBP . '">' . $tag . '</picture>';
-
-        return substr_replace($page, $picture, $offset, strlen($tag));
-    }
-
 }

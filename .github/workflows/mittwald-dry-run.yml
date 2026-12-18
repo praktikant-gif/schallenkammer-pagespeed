@@ -1,4 +1,4 @@
-name: PageSpeed verlustfreies WebP für die englische Suche
+name: PageSpeed PNG-Fallback als Standard wiederherstellen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'ba069b86be65a416766993d456a7a46ee2677179' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '6a286a244b3cfda0a39e42c10f51bedc545f70b6' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -21,16 +21,7 @@ jobs:
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          python -m pip install Pillow==11.3.0
           php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
-      - name: PHP-Routen- und HTML-Fixtures
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-webp-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/search-webp-test.php"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/webp-lossless.py?ref=$GITHUB_SHA" > "$RUNNER_TEMP/webp-lossless.py"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-webp-delivery.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/search-webp-delivery.mjs"
-          php "$RUNNER_TEMP/search-webp-test.php" "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Plugin sichern, übertragen und prüfen
         shell: bash
         env:
@@ -38,8 +29,6 @@ jobs:
           KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
           PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
           HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
-          U: ${{ secrets.PAGESPEED_HTTP_USER }}
-          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: |
           set -euo pipefail
           umask 077
@@ -60,7 +49,7 @@ jobs:
           host=ssh.isenstedt.project.host
           ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
           printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
-          eval "$(env -u PASS -u MITTWALD_API_TOKEN -u U -u P ssh-agent -s)"
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
           trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
           printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
           chmod 700 ask
@@ -72,18 +61,12 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
-          new=21a44024ae38f32753b70b8d818af4c49d87ffca65f6a2308228e38a0996eb8d
-          asset=pagespeed-search-graviflex-cb53a3d6caccb35f.webp
-          asset_sha=cb53a3d6caccb35ff4570ab418ee2e8c3c357ae772ce774d7e5b0301c9d3e30d
-          mkdir src bin media
-          node "$RUNNER_TEMP/search-webp-delivery.mjs" prepare original.png
-          python "$RUNNER_TEMP/webp-lossless.py" original.png "media/$asset"
-          echo "$asset_sha  media/$asset" | sha256sum -c
-          chmod 0644 "media/$asset"
+          old=21a44024ae38f32753b70b8d818af4c49d87ffca65f6a2308228e38a0996eb8d
+          new=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
+          mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
-          remote() { ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" "$dir/$file" "$old" "$new" "$GITHUB_RUN_ID" "$asset" "$asset_sha"; }
+          remote() { ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" "$dir/$file" "$old" "$new" "$GITHUB_RUN_ID"; }
           remote <<'PRE' || { echo '::error::Ziel, Datenbankzuordnung oder Backup nicht bestätigt'; exit 1; }
           cd "$1"
           test "$(realpath "$2")" = "$1/$2"
@@ -93,17 +76,11 @@ jobs:
           php bin/magento cache:status
           actual=$(sha256sum "$2" | cut -d' ' -f1)
           test "$actual" = "$3" || { echo "::error::Abweichender Serverstand $actual"; exit 1; }
-          test "$(realpath pub/media)" = "$1/pub/media"
-          test ! -L "pub/media/$6"
-          if [[ -e "pub/media/$6" ]]; then
-            test -f "pub/media/$6"
-            echo "$7  pub/media/$6" | sha256sum -c
-          fi
           test -d var
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-search-webp.bak
+          backup=var/codex-$5-search-webp-rollback.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -112,29 +89,11 @@ jobs:
           #!/bin/bash
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
-          case "${@: -1}" in
-            'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/')
-              [[ ${@: -2:1} == "$PWD/src/" ]]
-              source="$PWD/src/PagespeedCriticalWhiteboards.php"
-              ;;
-            'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/pub/media/')
-              [[ ${@: -2:1} == "$PWD/media/" ]]
-              source="$PWD/media/pagespeed-search-graviflex-cb53a3d6caccb35f.webp"
-              ;;
-            *) exit 1 ;;
-          esac
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$source" "${@: -1}"
+          [[ ${@: -2:1} == "$PWD/src/" ]]
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalWhiteboards.php" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
-          upload_asset() {
-            PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/media/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/pub/media" || return
-            remote <<'MEDIA'
-          cd "$1"
-          test "$(pwd -P)" = "$1"
-          test "$(realpath "pub/media/$6")" = "$1/pub/media/$6"
-          echo "$7  pub/media/$6" | sha256sum -c
-          MEDIA
-          }
           upload() {
             PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/$dir"
           }
@@ -150,7 +109,7 @@ jobs:
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          if ! (upload_asset && upload && verify && node "$RUNNER_TEMP/search-webp-delivery.mjs" verify); then
+          if ! (set -e; upload && verify); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
@@ -159,7 +118,7 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           current=$(sha256sum "$2" | cut -d' ' -f1)
           if [[ "$current" == "$4" ]]; then
-            backup=var/codex-$5-search-webp.bak
+            backup=var/codex-$5-search-webp-rollback.bak
             test "$(realpath "$backup")" = "$1/$backup"
             echo "$3  $backup" | sha256sum -c
             cp -p "$backup" "$2"
@@ -188,7 +147,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-webp-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-priority-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/product-card-parity-before.json?ref=$GITHUB_SHA" > baseline.json
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
@@ -196,7 +155,6 @@ jobs:
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
           PS_EXPECT_FILTER_PRIORITY: "1"
           PS_EXPECT_ORDINARY_PRIORITY: "1"
-          PS_EXPECT_SEARCH_WEBP: "1"
         run: |
           set -o pipefail
           node category-label-smoke.mjs ${{ matrix.store }} ${{ matrix.profile }} | tee listing-results
