@@ -1,52 +1,66 @@
-import {spawnSync} from 'node:child_process';
+import {connect} from 'node:http2';
+import {once} from 'node:events';
+import {setTimeout as delay} from 'node:timers/promises';
 
-const origin = 'https://pagespeed.schallenkammer.de';
-const routes = [
-  '/', '/en/', '/magnetfolien/', '/en/magnetfolien/',
-  '/catalogsearch/result/?q=Magnet', '/en/catalogsearch/result/?q=Magnet',
-  '/ampeln.html', '/en/traffic-lights.html',
+const origin='https://pagespeed.schallenkammer.de';
+const routes=[
+  ['de','control','/magnetfolien/'],
+  ['de','search','/catalogsearch/result/?q=Magnet'],
+  ['de','filtered','/catalogsearch/result/index/?cat=3&q=Magnet'],
+  ['en','control','/en/magnetfolien/'],
+  ['en','search','/en/catalogsearch/result/?q=Magnet'],
+  ['en','filtered','/en/catalogsearch/result/index/?cat=3&q=Magnet'],
 ];
 if (!process.env.U || !process.env.P) throw Error('Missing authentication');
-const authorization = 'Basic ' + Buffer.from(process.env.U + ':' + process.env.P).toString('base64');
+const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
 delete process.env.U;
 delete process.env.P;
 
-function sample(path) {
-  const result = spawnSync('curl', [
-    '--config', '-', '--silent', '--show-error', '--max-time', '15',
-    '--dump-header', '-', '--output', '/dev/null',
-    '--write-out', '\nCODE=%{http_code} TLS=%{time_appconnect} FIRST=%{time_starttransfer}\n',
-    origin + path,
-  ], {input: 'header = "Authorization: ' + authorization + '"\n', encoding: 'utf8'});
-  const data = result.stdout || '';
-  const measures = data.match(/CODE=(\d+) TLS=([\d.]+) FIRST=([\d.]+)/);
-  if (!measures || result.status !== 0) return {exit: result.status, status: null};
-  const headers = data.split(/\r?\n/).reduce((values, line) => {
-    const header = line.match(/^([a-z0-9-]+):\s*(.*)$/i);
-    if (header) values.set(header[1].toLowerCase(), header[2]);
-    return values;
-  }, new Map());
-  const cache = value => String(value ?? '').toUpperCase().match(/\b(HIT|MISS|PASS|BYPASS|DYNAMIC)\b/)?.[1] ?? null;
-  const tls = Math.round(Number(measures[2]) * 1000);
-  const ttfb = Math.round(Number(measures[3]) * 1000);
-  return {
-    status: Number(measures[1]), ttfb, tls, afterTls: ttfb - tls,
-    magento: cache(headers.get('x-magento-cache-debug')),
-    proxy: cache(headers.get('x-cache')),
-    privacy: /\b(private|no-store|no-cache)\b/i.test(headers.get('cache-control') ?? ''),
-    setsCookie: headers.has('set-cookie'),
-  };
+const ms=(since)=>Math.round(performance.now()-since);
+const cacheHint=value=>String(value??'').match(/\b(HIT|MISS|PASS|BYPASS|DYNAMIC)\b/i)?.[1]?.toUpperCase()??null;
+
+function sample(session,[language,kind,path],round,repeat) {
+  return new Promise((resolve,reject)=>{
+    const start=performance.now();
+    const stream=session.request({':path':path,authorization,'accept-encoding':'gzip'});
+    let observation,bytes=0;
+    stream.setTimeout(15000,()=>stream.destroy(new Error('Request timeout')));
+    stream.once('response',headers=>{
+      const control=String(headers['cache-control']??'');
+      observation={language,kind,path,round,repeat,ttfb:ms(start),status:headers[':status'],
+        magento:cacheHint(headers['x-magento-cache-debug']),proxy:cacheHint(headers['x-cache']),
+        age:/^\d+$/.test(headers.age??'')?Number(headers.age):null,
+        private:/\bprivate\b/i.test(control),noStore:/\bno-store\b/i.test(control),
+        noCache:/\bno-cache\b/i.test(control),setsCookie:headers['set-cookie']!==undefined,
+        encoding:headers['content-encoding']==='gzip'?'gzip':'identity'};
+    });
+    stream.on('data',chunk=>{bytes+=chunk.length;});
+    stream.once('error',reject);
+    stream.once('end',()=>resolve({...observation,bytes,complete:ms(start)}));
+    stream.end();
+  });
 }
 
-const results = new Map(routes.map(path => [path, []]));
-for (let repeat = 0; repeat < 5; repeat++) {
-  for (const path of routes) {
-    results.get(path).push(sample(path));
-  }
+let invalid=false;
+for (let round=1;round<=3;round++) {
+  const started=performance.now();
+  const session=connect(origin,{settings:{enablePush:false}});
+  try {
+    await once(session,'connect');
+    const tls=ms(started);
+    const order=round%2?routes:[...routes].reverse();
+    for (let repeat=1;repeat<=2;repeat++) {
+      for (const route of order) {
+        const observation=await sample(session,route,round,repeat);
+        console.log('::notice::PageSpeed reused origin TTFB '+JSON.stringify({tls,...observation}));
+        if (observation.status!==200||!observation.bytes) invalid=true;
+        await delay(350);
+      }
+    }
+  } catch (error) {
+    console.log('::error::Origin timing '+round+' '+error.name+' '+(error.code??''));
+    invalid=true;
+  } finally {session.destroy();}
+  if (round<3) await delay(1000);
 }
-for (const [path, observations] of results) {
-  console.log('::notice::PageSpeed TTFB ' + JSON.stringify({path, observations}));
-}
-if ([...results.values()].flat().some(sample => sample.status !== 200)) {
-  throw Error('Unexpected response status');
-}
+if (invalid) process.exitCode=1;
