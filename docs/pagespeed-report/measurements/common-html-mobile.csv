@@ -1,0 +1,9 @@
+store,index,fragmentBytes,fragmentStandaloneGzip,nodes,forms,hiddenInputs,hasFormKey,scriptNodes,initNodes,captcha,totalNodes,menus
+de,0,21584,4699,128,1,3,True,0,9,True,1431,678|671|668
+de,1,16474,3450,126,1,3,True,0,9,True,1785,678|671|668
+de,2,21584,4699,128,1,3,True,0,9,True,1294,678|671|668
+de,3,21584,4700,128,1,3,True,0,9,True,1820,678|671|668
+en,0,21181,4518,127,1,3,True,0,9,True,1985,1244|1237|1234
+en,1,21181,4517,127,1,3,True,0,9,True,2193,1244|1237|1234
+en,2,21181,4517,127,1,3,True,0,9,True,1858,1244|1237|1234
+en,3,21181,4518,127,1,3,True,0,9,True,2384,1244|1237|1234
