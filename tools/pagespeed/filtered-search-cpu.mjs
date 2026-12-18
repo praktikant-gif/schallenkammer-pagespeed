@@ -97,22 +97,28 @@ try {
   const built=await page.evaluate(()=>Object.entries(window.requirejs?.s?.contexts?._?.config?.config?.jsbuild??{}));
   const map=new Map();
   for (const [name,source] of built) {
-    if (!/^[w./@-]{2,130}$/.test(name) || typeof source!=='string') continue;
+    if (!/^[\w./@-]{2,130}$/.test(name) || typeof source!=='string') continue;
     const digest=hash(source);
     if (!map.has(digest)) map.set(digest,[]);
     map.get(digest).push(name);
   }
+  if (map.size < 100) throw Error('Expected named module sources');
   const modules=new Map();
   async function summarize(profile) {
     const nodes=new Map(profile.nodes.map(node=>[node.id,node]));
     const hits=new Map();
+    const functions=new Map();
     const round=usec=>Math.round(usec/100)/10;
     for (const [index,id] of (profile.samples??[]).entries()) {
       const node=nodes.get(id);
       if (!node) continue;
       const frame=node.callFrame;
       const key=appScripts.has(frame.scriptId) ? frame.scriptId : frame.functionName==='(idle)' ? 'idle' : 'other';
-      hits.set(key,(hits.get(key)??0)+(profile.timeDeltas?.[index]??0));
+      const duration=profile.timeDeltas?.[index]??0;
+      hits.set(key,(hits.get(key)??0)+duration);
+      if (appScripts.get(frame.scriptId)?.asset && /^[A-Za-z0-9_.$<> -]{1,60}$/.test(frame.functionName)) {
+        functions.set(frame.functionName,(functions.get(frame.functionName)??0)+duration);
+      }
     }
     const scriptTimes=[...hits].filter(([id])=>appScripts.has(id)).sort((a,b)=>b[1]-a[1]);
     let mapped=0;
@@ -126,7 +132,7 @@ try {
       }
       if (!modules.has(id)) {
         const {scriptSource}=await cdp.send('Debugger.getScriptSource',{scriptId:id});
-        const body=scriptSource.replace(/^function anonymous(s*)s*{s*/,'').replace(/s*}s*$/,'');
+        const body=scriptSource.replace(/^function anonymous\(\s*\)\s*\{\s*/,'').replace(/\s*\}\s*$/,'');
         modules.set(id,map.get(hash(scriptSource))??map.get(hash(body))??[]);
       }
       const names=modules.get(id);
@@ -139,6 +145,7 @@ try {
     }
     return {mappedMs:round(mapped),unmatchedMs:round(unmatched),idleMs:round(hits.get('idle')??0),
       otherMs:round(hits.get('other')??0),
+      functions:[...functions].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([name,time])=>[name,round(time)]),
       largest:[...labels].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([name,time])=>[name,round(time)])};
   }
   const taskMs=startupMetrics.tasks.reduce((sum,[,duration])=>sum+Math.max(0,duration-50),0);
