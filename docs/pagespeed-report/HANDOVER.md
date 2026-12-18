@@ -10,6 +10,8 @@ Die Rücknahme `53d5c301e` hat auf Mittwald exakt das vorherige Template mit SHA
 
 Die alternative Wiederverwendung des bereits geladenen Produkts für Kategoriebezeichnungen wurde lokal geprüft und wegen der Überschneidung mit dem zurückgenommenen P03-Versuch nicht veröffentlicht.
 
+Die gezielte Variantenprüfung fand auf Magnetfolien und in der Suche bei den getesteten Ansichten keine sichtbaren Swatches und keine Produktauswahl-Abfragen nach dem Laden. Bei Ampeln lösten zwei Auswahlen pro Profil vier Produktauswahl-Abfragen mit vorhandenem Attribut-Widget aus. Zusammen dauerten sie 0,1 bis 0,5 ms je Fall. Sechs Staffelpreis-Zeilen waren verfügbar. Der lokale Entwurf wurde wegen des fehlenden nachgewiesenen Nutzens nicht übernommen. [Browsertest](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50265584864)
+
 ## Aktueller Stand – gemeinsame Ressourcen und Mobilmenü
 
 Der Browser hat die gemeinsame JavaScript-Datei in Englisch über mehrere Seiten wiederverwendet. Im synthetischen Vergleich war der mobile LCP der deutschen Suche im Median langsamer. Das Bundle-Paket wurde nicht installiert. Details stehen in [JS-BUNDLE-NAVIGATION.md](JS-BUNDLE-NAVIGATION.md).
