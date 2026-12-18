@@ -1,4 +1,4 @@
-name: PageSpeed Bildmetadaten der gefilterten Suche
+name: PageSpeed vorherige Bildmetadaten wiederherstellen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '467c1ceff4b0a2575875ab00ad60cb4b5ff89d45' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '471dccdf3ca4669a40474c19ac4bd17a0aa50a67' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -16,14 +16,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Magecomp/Altimage/Block/Load/Js.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/Js.php"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-filter-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-filter-test.php"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
           php -l "$RUNNER_TEMP/Js.php"
-          php "$RUNNER_TEMP/altimage-filter-test.php" "$RUNNER_TEMP/Js.php"
       - name: Block sichern, übertragen und prüfen
         shell: bash
         env:
@@ -65,8 +63,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Magecomp/Altimage/Block/Load
           file=Js.php
-          old=9a149b8f03da18d850026f06dc171f66e87963eed75dc5db086a72e529c48fbc
-          new=eed2f6f255cfff96ee4e15b0113c6585afa0c9b10e11c19b922fb351f67e1821
+          old=eed2f6f255cfff96ee4e15b0113c6585afa0c9b10e11c19b922fb351f67e1821
+          new=9a149b8f03da18d850026f06dc171f66e87963eed75dc5db086a72e529c48fbc
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -84,7 +82,7 @@ jobs:
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-altimage-filter.bak
+          backup=var/codex-$5-altimage-filter-rollback.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -121,7 +119,7 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           current=$(sha256sum "$2" | cut -d' ' -f1)
           if [[ "$current" == "$4" ]]; then
-            backup=var/codex-$5-altimage-filter.bak
+            backup=var/codex-$5-altimage-filter-rollback.bak
             test "$(realpath "$backup")" = "$1/$backup"
             echo "$3  $backup" | sha256sum -c
             cp -p "$backup" "$2"
@@ -151,9 +149,7 @@ jobs:
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filter-eager-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/product-card-parity-before.json?ref=$GITHUB_SHA" > baseline.json
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-filter-verify.mjs?ref=$GITHUB_SHA" > altimage-filter-verify.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/altimage-filter-before.json?ref=$GITHUB_SHA" > altimage-filter-before.json
-          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0 acorn@8.15.0 acorn-walk@8.3.4
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
@@ -176,12 +172,6 @@ jobs:
               raise SystemExit('Product card signatures differ from baseline')
           print('::notice::All four product-card signatures match the baseline')
           PYTHON
-          case "${{ matrix.store }}" in
-            de) store=0 ;;
-            en) store=1 ;;
-            *) exit 1 ;;
-          esac
-          node altimage-filter-verify.mjs "$store" "${{ matrix.profile }}"
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
 
