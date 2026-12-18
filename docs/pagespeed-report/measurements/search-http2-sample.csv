@@ -1,0 +1,11 @@
+tls,language,kind,path,round,repeat,ttfb,status,magento,proxy,age,private,noStore,noCache,setsCookie,encoding,bytes,complete
+566,de,control,/magnetfolien/,1,1,2585,200,,,,False,True,True,False,gzip,125947,3033
+566,de,filtered,/catalogsearch/result/index/?cat=3&q=Magnet,1,1,3367,200,,,,False,True,True,True,gzip,122292,3681
+566,de,search,/catalogsearch/result/?q=Magnet,1,1,1913,200,,,,False,True,True,False,gzip,119695,2320
+566,en,control,/en/magnetfolien/,1,1,2588,200,,,,False,True,True,False,gzip,119537,2995
+566,en,filtered,/en/catalogsearch/result/index/?cat=3&q=Magnet,1,1,2477,200,,,,False,True,True,True,gzip,122384,2885
+566,en,search,/en/catalogsearch/result/?q=Magnet,1,1,3013,200,,,,False,True,True,False,gzip,122847,3324
+566,de,control,/magnetfolien/,1,2,480,200,,,,False,True,True,True,gzip,125947,956
+566,de,filtered,/catalogsearch/result/index/?cat=3&q=Magnet,1,2,1886,200,,,,False,True,True,True,gzip,122292,2199
+566,de,search,/catalogsearch/result/?q=Magnet,1,2,422,200,,,,False,True,True,True,gzip,119695,825
+566,en,control,/en/magnetfolien/,1,2,372,200,,,,False,True,True,True,gzip,119537,778

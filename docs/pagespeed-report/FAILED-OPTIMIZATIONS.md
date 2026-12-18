@@ -1,5 +1,9 @@
 # Fehlgeschlagene und zurückgenommene Optimierungen
 
+## Kompakte, vollständige Altimage-Datensätze
+
+Die Auslieferung kompakterer, inhaltlich identischer Bildmetadaten reduzierte das modellierte gzip-HTML um rund 10 kB pro regulärer Suchantwort. Die mobile Kurzserie zeigte niedrigere Mediane und einen höheren LCP in beiden Sprachversionen. Das ursprüngliche Template wurde bytegenau wiederhergestellt. [Messwerte und Rücknahme](Suchantwort-und-Altimage.md)
+
 ## Verlustfreies WebP für die englische Suche
 
 Die verlustfreie Bilddatei war um 27.925 Bytes kleiner, die mobile Kurzserie fiel nach der Installation jedoch von 87 auf 84 Punkte und der LCP stieg um 73 ms. Desktop verbesserte sich um zwei Punkte. Die Maßnahme wurde wegen des mobilen Ergebnisses zurückgenommen und die ursprüngliche Serverdatei bestätigt. Die Testergebnisse belegen keinen isolierten kausalen Effekt des Dateiformats auf den LCP. [Messwerte und Rücknahme](WebP-Suchbild.md)

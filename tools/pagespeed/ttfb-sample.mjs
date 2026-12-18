@@ -41,26 +41,41 @@ function sample(session,[language,kind,path],round,repeat) {
   });
 }
 
+const pairs=[[routes[0],routes[1]],[routes[3],routes[4]],
+  [routes[1],routes[2]],[routes[4],routes[5]]];
 let invalid=false;
 for (let round=1;round<=3;round++) {
-  const started=performance.now();
-  const session=connect(origin,{settings:{enablePush:false}});
-  try {
-    await once(session,'connect');
-    const tls=ms(started);
-    const order=round%2?routes:[...routes].reverse();
-    for (let repeat=1;repeat<=2;repeat++) {
-      for (const route of order) {
-        const observation=await sample(session,route,round,repeat);
-        console.log('::notice::PageSpeed reused origin TTFB '+JSON.stringify({tls,...observation}));
-        if (observation.status!==200||!observation.bytes) invalid=true;
-        await delay(350);
-      }
+  for (const [index,pair] of pairs.entries()) {
+    const order=(round+index)%2?pair:[...pair].reverse();
+    let complete=false;
+    for (let attempt=1;attempt<=2&&!complete;attempt++) {
+      const started=performance.now();
+      const session=connect(origin,{settings:{enablePush:false}});
+      session.setTimeout(18000,()=>session.destroy(new Error('Connection timed out')));
+      session.on('error',()=>{});
+      try {
+        await once(session,'connect');
+        const tls=ms(started), observations=[];
+        for (const [repeat,route] of order.entries()) {
+          if (session.closed||session.destroyed) throw Error('HTTP/2 session closed');
+          const observation=await sample(session,route,round,repeat+1);
+          if (observation.status!==200||!observation.bytes) throw Error('Unexpected storefront response');
+          observations.push(observation);
+          if (!repeat) await delay(350);
+        }
+        for (const observation of observations) {
+          console.log('::notice::PageSpeed reused origin TTFB '+JSON.stringify({tls,pair:index,...observation}));
+        }
+        complete=true;
+      } catch (error) {
+        console.log('::notice::Origin timing retry '+JSON.stringify({round,pair:index,attempt,error:error.code??error.name}));
+      } finally {session.destroy();}
     }
-  } catch (error) {
-    console.log('::error::Origin timing '+round+' '+error.name+' '+(error.code??''));
-    invalid=true;
-  } finally {session.destroy();}
-  if (round<3) await delay(1000);
+    if (!complete) {
+      console.log('::error::Incomplete origin timing pair '+round+'/'+index);
+      invalid=true;
+    }
+    await delay(350);
+  }
 }
 if (invalid) process.exitCode=1;
