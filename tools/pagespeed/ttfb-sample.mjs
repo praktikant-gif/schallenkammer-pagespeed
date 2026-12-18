@@ -43,6 +43,7 @@ function sample(session,[language,kind,path],round,repeat) {
 
 const pairs=[[routes[0],routes[1]],[routes[3],routes[4]],
   [routes[1],routes[2]],[routes[4],routes[5]]];
+const observationsByRoute=new Map();
 let invalid=false;
 for (let round=1;round<=3;round++) {
   for (const [index,pair] of pairs.entries()) {
@@ -64,7 +65,9 @@ for (let round=1;round<=3;round++) {
           if (!repeat) await delay(350);
         }
         for (const observation of observations) {
-          console.log('::notice::PageSpeed reused origin TTFB '+JSON.stringify({tls,pair:index,...observation}));
+          const records=observationsByRoute.get(observation.path)??[];
+          records.push({tls,pair:index,...observation});
+          observationsByRoute.set(observation.path,records);
         }
         complete=true;
       } catch (error) {
@@ -78,4 +81,7 @@ for (let round=1;round<=3;round++) {
     await delay(350);
   }
 }
-if (invalid) process.exitCode=1;
+for (const [path,observations] of observationsByRoute) {
+  console.log('::notice::PageSpeed reused origin group '+JSON.stringify({path,observations}));
+}
+if (invalid || [...observationsByRoute.values()].flat().length!==24) process.exitCode=1;
