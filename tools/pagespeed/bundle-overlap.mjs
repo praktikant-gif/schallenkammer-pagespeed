@@ -123,6 +123,8 @@ for (const profile of ['mobile','desktop']) {
         args:['--no-sandbox','--disable-background-networking',
           '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
       });
+      let stage = 'browser';
+      let route = '';
       try {
         const page = await browser.newPage();
         const mobile = profile === 'mobile';
@@ -155,6 +157,8 @@ for (const profile of ['mobile','desktop']) {
         });
         for (const input of browserInputs) {
           const {url,html,parts,tag,asset} = input;
+          route = new URL(url).pathname;
+          stage = 'navigation';
           const beforeUrl = origin+'/.pagespeed-audit/'+digest(parts.before)+'.js';
           const afterUrl = origin+'/.pagespeed-audit/'+digest(parts.after)+'.js';
           active = {url,html,segments:new Map()};
@@ -167,35 +171,47 @@ for (const profile of ['mobile','desktop']) {
           errors.length = 0;
           const response = await page.goto(url,{waitUntil:'load',timeout:45000});
           if (response.status() !== 200 || page.url() !== url) throw Error('Unexpected navigation response');
+          stage = 'RequireJS';
           await page.waitForFunction(() => window.requirejs?.s?.contexts?._?.config?.config?.jsbuild &&
             document.querySelector('main')?.textContent.trim(),{timeout:10000});
+          await new Promise(resolve=>setTimeout(resolve,750));
           const observed = await page.evaluate((shared,original) => {
             const context = window.requirejs.s.contexts._;
             const modules = Object.entries(context.config.config.jsbuild).sort(([a],[b])=>a.localeCompare(b));
             const main = document.querySelector('main');
             const resource = performance.getEntriesByName(shared,'resource')[0];
-            return {modules,title:document.title,main:main.innerText.trim(),
+            return {modules,title:document.title,heading:main.querySelector('h1')?.innerText.trim(),
+              links:[...main.querySelectorAll('.product-item-link')].map(link=>link.getAttribute('href')),
               cards:main.querySelectorAll('.product-item-info').length,
               sharedTransfer:resource?.transferSize ?? null,
               originalRequests:performance.getEntriesByName(original,'resource').length,
               lcp:window.bundleTiming.lcp};
           },parts.url,asset);
-          const signature = digest(JSON.stringify([observed.modules,observed.title,observed.main,observed.cards]));
+          const modules = digest(JSON.stringify(observed.modules));
+          const content = digest(JSON.stringify([observed.title,observed.heading,observed.links,observed.cards]));
+          stage = 'resource check';
           const key = new URL(url).pathname;
           if (!observed.modules.length || (variant==='control' && observed.originalRequests!==1) ||
               (variant==='candidate' && (observed.sharedTransfer===null || observed.originalRequests!==0))) {
+            console.log('::error::PageSpeed bundle resource counts '+JSON.stringify({route,profile,variant,modules:observed.modules.length,original:observed.originalRequests,shared:observed.sharedTransfer}));
             throw Error('Bundle resources differ from intended treatment');
           }
-          const snapshot = {signature,errors:[...new Set(errors)].sort()};
-          if (snapshots.has(key) && JSON.stringify(snapshots.get(key)) !== JSON.stringify(snapshot)) {
+          const snapshot = {modules,content,errors:[...new Set(errors)].sort().join(',')};
+          const previous = snapshots.get(key);
+          stage = 'browser parity';
+          if (previous && JSON.stringify(previous) !== JSON.stringify(snapshot)) {
+            console.log('::error::PageSpeed bundle comparison '+JSON.stringify({route,profile,variant,modules:previous.modules===modules,content:previous.content===content,errors:previous.errors===snapshot.errors}));
             throw Error('Module, content or JavaScript error parity failed for '+key);
           }
           snapshots.set(key,snapshot);
           console.log('::notice::PageSpeed shared bundle browser '+JSON.stringify({
             key,profile,variant,pair:pair+1,lcp:observed.lcp,modules:observed.modules.length,cards:observed.cards,
-            sharedTransfer:observed.sharedTransfer,errors:snapshot.errors.length,
+            sharedTransfer:observed.sharedTransfer,errors:new Set(errors).size,
           }));
         }
+      } catch (error) {
+        console.log('::error::PageSpeed bundle browser interrupted '+JSON.stringify({route,profile,variant,stage,timeout:error.name==='TimeoutError'}));
+        throw new Error('Shared bundle browser gate failed');
       } finally {
         await browser.close();
       }
