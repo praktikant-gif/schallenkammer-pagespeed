@@ -104,9 +104,21 @@ try {
   }
   if (map.size < 100) throw Error('Expected named module sources');
   const modules=new Map();
+  async function moduleFor(id) {
+    if (!appScripts.get(id)?.eval) return [];
+    if (!modules.has(id)) {
+      const {scriptSource}=await cdp.send('Debugger.getScriptSource',{scriptId:id});
+      const body=scriptSource.match(/^\(?function anonymous\(\s*\)\s*\{([\s\S]*)\}\)?\s*$/)?.[1];
+      modules.set(id,map.get(hash(scriptSource))??(body===undefined ? [] : map.get(hash(body))??[]));
+    }
+    return modules.get(id);
+  }
   async function summarize(profile) {
     const nodes=new Map(profile.nodes.map(node=>[node.id,node]));
+    const parents=new Map();
+    for (const node of profile.nodes) for (const child of node.children??[]) parents.set(child,node);
     const hits=new Map();
+    const functionHits=new Map();
     const functions=new Map();
     const round=usec=>Math.round(usec/100)/10;
     for (const [index,id] of (profile.samples??[]).entries()) {
@@ -116,6 +128,7 @@ try {
       const key=appScripts.has(frame.scriptId) ? frame.scriptId : frame.functionName==='(idle)' ? 'idle' : 'other';
       const duration=profile.timeDeltas?.[index]??0;
       hits.set(key,(hits.get(key)??0)+duration);
+      functionHits.set(id,(functionHits.get(id)??0)+duration);
       if (appScripts.get(frame.scriptId)?.asset && /^[A-Za-z0-9_.$<> -]{1,60}$/.test(frame.functionName)) {
         functions.set(frame.functionName,(functions.get(frame.functionName)??0)+duration);
       }
@@ -130,12 +143,7 @@ try {
         labels.set(meta.asset,(labels.get(meta.asset)??0)+time);
         continue;
       }
-      if (!modules.has(id)) {
-        const {scriptSource}=await cdp.send('Debugger.getScriptSource',{scriptId:id});
-        const body=scriptSource.match(/^\(?function anonymous\(\s*\)\s*\{([\s\S]*)\}\)?\s*$/)?.[1];
-        modules.set(id,map.get(hash(scriptSource))??(body===undefined ? [] : map.get(hash(body))??[]));
-      }
-      const names=modules.get(id);
+      const names=await moduleFor(id);
       if (names.length!==1) {
         unmatched+=time;
         continue;
@@ -143,7 +151,30 @@ try {
       mapped+=time;
       labels.set(names[0],(labels.get(names[0])??0)+time);
     }
+    const callers=new Map();
+    const jqueryIds=new Set([...modules].filter(([,names])=>names.length===1 && names[0]==='jquery.min.js').map(([id])=>id));
+    const safeName=/^[\w.$<> -]{1,60}$/;
+    for (const [id,duration] of functionHits) {
+      if (!jqueryIds.has(nodes.get(id).callFrame.scriptId)) continue;
+      let parent=parents.get(id);
+      let label='unattributed';
+      while (parent) {
+        const {scriptId,functionName}=parent.callFrame;
+        if (!jqueryIds.has(scriptId)) {
+          const names=await moduleFor(scriptId);
+          const asset=appScripts.get(scriptId)?.asset;
+          const safeFunction=safeName.test(functionName) ? functionName : null;
+          if (names.length===1 || (asset && safeFunction)) {
+            label=names.length===1 ? names[0] : 'merged:'+safeFunction;
+            break;
+          }
+        }
+        parent=parents.get(parent.id);
+      }
+      callers.set(label,(callers.get(label)??0)+duration);
+    }
     return {mappedMs:round(mapped),unmatchedMs:round(unmatched),idleMs:round(hits.get('idle')??0),
+      jqueryCallers:[...callers].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([name,time])=>[name,round(time)]),
       otherMs:round(hits.get('other')??0),
       functions:[...functions].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([name,time])=>[name,round(time)]),
       largest:[...labels].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([name,time])=>[name,round(time)])};

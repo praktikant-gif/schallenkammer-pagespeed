@@ -1,8 +1,8 @@
-name: PageSpeed Mirasvit-Modulerfassung im Browser vergleichen
+name: PageSpeed JavaScript der gefilterten Suche profilieren
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-search-cpu-modules.yml, tools/pagespeed/tracker-native-ab.mjs, tools/pagespeed/tracker-candidate.js]
+    paths: [.github/workflows/ps-search-cpu-modules.yml, tools/pagespeed/filtered-search-cpu.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -18,13 +18,12 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/tracker-native-ab.mjs?ref=$GITHUB_SHA" > tracker-native-ab.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/tracker-candidate.js?ref=$GITHUB_SHA" > tracker-candidate.js
-          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0 acorn@8.15.0 acorn-walk@8.3.4
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filtered-search-cpu.mjs?ref=$GITHUB_SHA" > filtered-search-cpu.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node tracker-native-ab.mjs ${{ matrix.page }}
+        run: node filtered-search-cpu.mjs ${{ matrix.page }}
       - if: always()
         run: |
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
