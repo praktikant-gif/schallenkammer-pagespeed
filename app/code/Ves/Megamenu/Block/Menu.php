@@ -138,14 +138,17 @@ class Menu extends \Magento\Framework\View\Element\Template
 
     public function getMobileTemplateHtml($menuAlias, $menu = null)
     {
-        if (!$menuAlias) {
-            return '';
+        $html = '';
+        if($menu) {
+            $html = $this->getLayout()->createBlock('Ves\Megamenu\Block\MobileMenu')->setData('menu', $menu)->toHtml();
+        } else if($menuAlias){
+            $html = $this->getLayout()->createBlock('Ves\Megamenu\Block\MobileMenu')->setData('alias', $menuAlias)->toHtml();
         }
-
-        return $this->getLayout()
-            ->createBlock('Ves\Megamenu\Block\MobileMenu')
-            ->setData('alias', $menuAlias)
-            ->toHtml();
+        $html = '';
+        if($menuAlias){
+            $html = $this->getLayout()->createBlock('Ves\Megamenu\Block\MobileMenu')->setData('alias', $menuAlias)->toHtml();
+        }
+        return $html;
     }
 
     /**
