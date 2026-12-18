@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## Aktueller Stand – gemeinsame Ressourcen und Mobilmenü
+
+Der Browser hat die gemeinsame JavaScript-Datei in Englisch über mehrere Seiten wiederverwendet. Im synthetischen Vergleich war der mobile LCP der deutschen Suche im Median langsamer. Das Bundle-Paket wurde nicht installiert. Details stehen in [JS-BUNDLE-NAVIGATION.md](JS-BUNDLE-NAVIGATION.md).
+
+Die nächste gezielte Änderung betrifft `app/code/Ves/Megamenu/Block/Menu.php`. `getMobileTemplateHtml` hat auf dem Alias-Pfad zwei Renderaufrufe ausgeführt und das erste HTML verworfen. Lokale Fixtures bestätigen identische Rückgabe für vier Alias-/Modellkombinationen und einen Renderaufruf pro nicht leerem Alias. GitHub enthält die Änderung. Vor der Installation den Server-Ausgangshash und die vorhandene Ziel-/Datenbankprüfung bestätigen. Danach das mobil sichtbare Menü und die Linkziele in DE/EN prüfen. Der zugehörige Pfad setzt den mobilen Menütyp 2 und einen gesetzten Alias voraus. Den aktiven Pfad im Testshop bestätigen, bevor eine Laufzeitwirkung zugeschrieben wird.
+
 P01 läuft. Der Betreiber meldete die Wiederherstellung der Produktlisten nach Einschränkung von OpenSearch-Aliasabfragen auf das Projektpräfix. Der Serverabgleich und die erneute Baseline wurden in 3101e3150 gestartet.
 
 - [Server- und Indexprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49771060110)
