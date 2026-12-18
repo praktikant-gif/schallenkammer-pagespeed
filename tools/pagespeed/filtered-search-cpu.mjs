@@ -132,8 +132,8 @@ try {
       }
       if (!modules.has(id)) {
         const {scriptSource}=await cdp.send('Debugger.getScriptSource',{scriptId:id});
-        const body=scriptSource.replace(/^function anonymous\(\s*\)\s*\{\s*/,'').replace(/\s*\}\s*$/,'');
-        modules.set(id,map.get(hash(scriptSource))??map.get(hash(body))??[]);
+        const body=scriptSource.match(/^\(?function anonymous\(\s*\)\s*\{([\s\S]*)\}\)?\s*$/)?.[1];
+        modules.set(id,map.get(hash(scriptSource))??(body===undefined ? [] : map.get(hash(body))??[]));
       }
       const names=modules.get(id);
       if (names.length!==1) {
