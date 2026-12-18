@@ -1,0 +1,258 @@
+{
+  "1/0/filtered": {
+    "store": 1,
+    "mobile": false,
+    "type": "filtered",
+    "cards": 20,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 173290,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 149,
+    "signature": "c62cbb420ecb6d19dc37356ce5b439f37ab3820a23b3a48567794fcd73af9af0"
+  },
+  "1/0/ordinary": {
+    "store": 1,
+    "mobile": false,
+    "type": "ordinary",
+    "cards": 36,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 173290,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 165,
+    "signature": "5e05b642347213a484647786cad879bace317f8a9a3bf60d7543432ccae1f442"
+  },
+  "1/1/filtered": {
+    "store": 1,
+    "mobile": true,
+    "type": "filtered",
+    "cards": 20,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 173290,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 149,
+    "signature": "c62cbb420ecb6d19dc37356ce5b439f37ab3820a23b3a48567794fcd73af9af0"
+  },
+  "1/1/ordinary": {
+    "store": 1,
+    "mobile": true,
+    "type": "ordinary",
+    "cards": 36,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 173290,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 165,
+    "signature": "5e05b642347213a484647786cad879bace317f8a9a3bf60d7543432ccae1f442"
+  },
+  "0/0/filtered": {
+    "store": 0,
+    "mobile": false,
+    "type": "filtered",
+    "cards": 20,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 174146,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 87,
+    "signature": "54b3022dc8beadebc29fdcc741c7728e13d5632d655cc0bb28c0bd9b03cdbcc2"
+  },
+  "0/0/ordinary": {
+    "store": 0,
+    "mobile": false,
+    "type": "ordinary",
+    "cards": 36,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 174146,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 103,
+    "signature": "15278ee1be4c971fdabb81389b057aa79cc88b89e865c098e6a8d28e1e3cd876"
+  },
+  "0/1/filtered": {
+    "store": 0,
+    "mobile": true,
+    "type": "filtered",
+    "cards": 20,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 174146,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 87,
+    "signature": "54b3022dc8beadebc29fdcc741c7728e13d5632d655cc0bb28c0bd9b03cdbcc2"
+  },
+  "0/1/ordinary": {
+    "store": 0,
+    "mobile": true,
+    "type": "ordinary",
+    "cards": 36,
+    "eligible": 0,
+    "relevant": 0,
+    "sizes": {
+      "name": {
+        "bytes": 174146,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "sku": {
+        "bytes": 38652,
+        "entries": 2172,
+        "nonempty": 2172
+      },
+      "color": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      },
+      "manufacturer": {
+        "bytes": 23893,
+        "entries": 2172,
+        "nonempty": 0
+      }
+    },
+    "images": 103,
+    "signature": "15278ee1be4c971fdabb81389b057aa79cc88b89e865c098e6a8d28e1e3cd876"
+  }
+}

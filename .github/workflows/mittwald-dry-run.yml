@@ -1,4 +1,4 @@
-name: PageSpeed vorherige Autocomplete-Auflösung wiederherstellen
+name: PageSpeed Bildmetadaten der gefilterten Suche
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,28 +6,25 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '3ff3b69f526bdd348dc1956f6fd79f4456be17cc' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '467c1ceff4b0a2575875ab00ad60cb4b5ff89d45' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Einzelne Plugindatei aus dem Commit lesen
+      - name: Einzelne Blockdatei aus dem Commit lesen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Helper/ProductHelper.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/ProductHelper.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Magecomp/Altimage/Block/Load/Js.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/Js.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-filter-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-filter-test.php"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          php -l "$RUNNER_TEMP/ProductHelper.php"
-      - name: Prüfung der Autocomplete-URLs laden
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/autocomplete-rewrite-verify.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/autocomplete-rewrite-verify.mjs"
-      - name: Plugin sichern, übertragen und prüfen
+          php -l "$RUNNER_TEMP/Js.php"
+          php "$RUNNER_TEMP/altimage-filter-test.php" "$RUNNER_TEMP/Js.php"
+      - name: Block sichern, übertragen und prüfen
         shell: bash
         env:
           MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
@@ -66,10 +63,10 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/code/Econsor/Schallenkammer/Helper
-          file=ProductHelper.php
-          old=b1e24ea904cbf906c96afe2aea6e2c61a47c747d000603f13cb73448d109abaf
-          new=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
+          dir=app/code/Magecomp/Altimage/Block/Load
+          file=Js.php
+          old=9a149b8f03da18d850026f06dc171f66e87963eed75dc5db086a72e529c48fbc
+          new=eed2f6f255cfff96ee4e15b0113c6585afa0c9b10e11c19b922fb351f67e1821
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -87,7 +84,7 @@ jobs:
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-autocomplete-deploy.bak
+          backup=var/codex-$5-altimage-filter.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -97,8 +94,8 @@ jobs:
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Helper/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/ProductHelper.php" "${@: -1}"
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Magecomp/Altimage/Block/Load/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/Js.php" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           upload() {
@@ -115,9 +112,7 @@ jobs:
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          node "$RUNNER_TEMP/autocomplete-rewrite-verify.mjs" before "$RUNNER_TEMP/autocomplete-before.json"
-          if ! (set -e; upload && verify &&
-              node "$RUNNER_TEMP/autocomplete-rewrite-verify.mjs" after "$RUNNER_TEMP/autocomplete-before.json"); then
+          if ! (upload && verify); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
@@ -126,12 +121,12 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           current=$(sha256sum "$2" | cut -d' ' -f1)
           if [[ "$current" == "$4" ]]; then
-            backup=var/codex-$5-autocomplete-deploy.bak
+            backup=var/codex-$5-altimage-filter.bak
             test "$(realpath "$backup")" = "$1/$backup"
             echo "$3  $backup" | sha256sum -c
             cp -p "$backup" "$2"
             echo "$3  $2" | sha256sum -c
-              echo "::notice::Vorherige Autocomplete-URL-Auflösung wiederhergestellt"
+              echo "::notice::Vorherige Bildmetadaten wiederhergestellt"
           else
             test "$current" = "$3"
           fi
@@ -156,7 +151,9 @@ jobs:
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filter-eager-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/product-card-parity-before.json?ref=$GITHUB_SHA" > baseline.json
-          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-filter-verify.mjs?ref=$GITHUB_SHA" > altimage-filter-verify.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/altimage-filter-before.json?ref=$GITHUB_SHA" > altimage-filter-before.json
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0 acorn@8.15.0 acorn-walk@8.3.4
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
@@ -179,6 +176,12 @@ jobs:
               raise SystemExit('Product card signatures differ from baseline')
           print('::notice::All four product-card signatures match the baseline')
           PYTHON
+          case "${{ matrix.store }}" in
+            de) store=0 ;;
+            en) store=1 ;;
+            *) exit 1 ;;
+          esac
+          node altimage-filter-verify.mjs "$store" "${{ matrix.profile }}"
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
 
