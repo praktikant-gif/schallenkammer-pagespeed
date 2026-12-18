@@ -1,5 +1,13 @@
 # Übergabe V4
 
+## Aktueller Stand – URL-Auflösung für Suchvorschläge
+
+Das Magento-Profil grenzte die gefilterte Suche auf das Layout-Rendering ein. Der Controller-Einstieg und das Laden der Layoutdefinition beanspruchten deutlich weniger Zeit. Im Layout gehört die Erzeugung der Zieladressen für Suchvorschläge zu den teureren gemeinsam genutzten Arbeiten. [PHP-Phasen](measurements/filter-dispatch-phases.csv) · [Template-Profil](measurements/filter-render-templates.csv)
+
+Die Magento-URL-Rewrites für 133 von 135 konfigurierbaren Produkten werden gesammelt geladen. Für nicht eindeutige oder fehlende Rewrites bleibt die vorhandene Einzelauflösung zuständig. In den gepaarten Messungen sank die mediane Zeit für den Aufbau der URL-Liste in DE von 64 auf 20 ms und in EN von 89 auf 25 ms. Die Liste blieb je Sprache bytegenau gleich. [Paarvergleich](measurements/autocomplete-rewrite-ab.csv)
+
+Der Helper aus Commit `116dcb957` ist auf `p-btsd26` installiert und per SHA-256 bestätigt. Das Backup liegt in `var/codex-50276431537-autocomplete-deploy.bak`. Startseite, ungefilterte und gefilterte Suche lieferten in beiden Sprachen nach der Installation dieselben 135 Autocomplete-URLs wie vorher. Die Browser- und Lighthouse-Nachmessungen folgen im selben Workflow. [Installation](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50276431537)
+
 ## Aktueller Stand – JavaScript der gefilterten Suche
 
 Das Chrome-CPU-Profil ordnet die anonym kompilierten Module den tatsächlich ausgelieferten Magento-Modulquellen zu. In den beiden mobilen Profilen lag jQuery bei rund 455 bzw. 513 ms CPU-Zeit, Knockout bei 134 bzw. 150 ms, Mirasvits Bundle-Erfassung bei 57 bzw. 69 ms. Das zusammengeführte Skript belegte jeweils rund 784 ms. Die Werte stammen aus einem Chrome-Profil und sind keine Lighthouse-Blockierzeiten. Zwei Vorläufe haben wegen eines fehlerhaften Modulabgleichs keine verwendbare modulbezogene Zuordnung geliefert. [Korrigiertes Profil](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50271725891)
