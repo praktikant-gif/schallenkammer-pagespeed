@@ -1,0 +1,82 @@
+{
+  "de/desktop/category": [
+    21,
+    21,
+    "e1b3c5510c29db4ecfe8c42fd4f0eca2d7e410d7c064eed81cc5cb8c6bd56677"
+  ],
+  "de/desktop/filtered": [
+    20,
+    20,
+    "c869aa839579e35594f4e6be058f6fd412d12d565e03bd9fb6e18a035a3b1583"
+  ],
+  "de/desktop/reset": [
+    36,
+    17,
+    "d7141bbd73b69c31c3a69c8b4e7306669396845b9a553eddb8ae14e543d6d2c0"
+  ],
+  "de/desktop/search": [
+    36,
+    17,
+    "d7141bbd73b69c31c3a69c8b4e7306669396845b9a553eddb8ae14e543d6d2c0"
+  ],
+  "de/mobile/category": [
+    21,
+    21,
+    "e1b3c5510c29db4ecfe8c42fd4f0eca2d7e410d7c064eed81cc5cb8c6bd56677"
+  ],
+  "de/mobile/filtered": [
+    20,
+    20,
+    "c869aa839579e35594f4e6be058f6fd412d12d565e03bd9fb6e18a035a3b1583"
+  ],
+  "de/mobile/reset": [
+    36,
+    17,
+    "d7141bbd73b69c31c3a69c8b4e7306669396845b9a553eddb8ae14e543d6d2c0"
+  ],
+  "de/mobile/search": [
+    36,
+    17,
+    "d7141bbd73b69c31c3a69c8b4e7306669396845b9a553eddb8ae14e543d6d2c0"
+  ],
+  "en/desktop/category": [
+    21,
+    21,
+    "e93417786d577ab6a0a7bc9146c67acbc818c00b5c18785f55e297943e0dd30d"
+  ],
+  "en/desktop/filtered": [
+    20,
+    20,
+    "609ba46a741fb7b03d6defb3b2f9d313d3ab678d1796bb787e12cf4493d6f603"
+  ],
+  "en/desktop/reset": [
+    36,
+    36,
+    "521d830e3dbb62bf006d2e7b084d4cf5932b0543cf4d4f350cc1061fe4b74c53"
+  ],
+  "en/desktop/search": [
+    36,
+    36,
+    "521d830e3dbb62bf006d2e7b084d4cf5932b0543cf4d4f350cc1061fe4b74c53"
+  ],
+  "en/mobile/category": [
+    21,
+    21,
+    "e93417786d577ab6a0a7bc9146c67acbc818c00b5c18785f55e297943e0dd30d"
+  ],
+  "en/mobile/filtered": [
+    20,
+    20,
+    "609ba46a741fb7b03d6defb3b2f9d313d3ab678d1796bb787e12cf4493d6f603"
+  ],
+  "en/mobile/reset": [
+    36,
+    36,
+    "521d830e3dbb62bf006d2e7b084d4cf5932b0543cf4d4f350cc1061fe4b74c53"
+  ],
+  "en/mobile/search": [
+    36,
+    36,
+    "521d830e3dbb62bf006d2e7b084d4cf5932b0543cf4d4f350cc1061fe4b74c53"
+  ]
+}
