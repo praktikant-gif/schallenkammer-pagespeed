@@ -1,0 +1,5 @@
+store,route,ttfb_ms,html_transfer_bytes,lcp_ms,lcp_element_width,lcp_image_natural_width,lcp_image,image_request_ms,image_response_end_ms,image_transfer_bytes,image_initial_priority,blocking_css_bytes,blocking_css_end_ms,first_product_image_loading,first_product_image_fetchpriority
+de,/magnetfolien/,1336,126287,2580,382,800,magnetfolie-165-170.webp,1390,2167,35540,High,130438,2372,lazy,
+de,/catalogsearch/result/?q=Magnet,1017,120004,1712,191,285,magnet-polanzeiger-50013-02-web_28.jpg,1083,1696,5749,Low,130438,1505,eager,
+en,/en/magnetfolien/,702,119893,1592,382,800,magnetfolie-165-170.webp,770,1533,35540,High,130308,1283,lazy,
+en,/en/catalogsearch/result/?q=Magnet,643,123157,1284,191,285,graviflex-magnetsystem-mit-gummimantel-beidseitig-haftend-39147xxgp_1.png,724,1161,65719,Low,130308,1060,eager,

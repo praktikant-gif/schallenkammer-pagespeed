@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## Aktueller Stand – mobiler Ladepfad der Suche
+
+Auf den regulären Suchseiten DE/EN war das erste Produktbild in beiden Kaltprofilen der LCP. Drei Browserpaare je Sprache zeigen einen verbesserten LCP-Median nach Erhöhung der Anfragepriorität. Bestätigt sind gleiche Bildquellen, Alternativtexte und Links. In EN endete die Bildantwort im Kandidaten später. Die im Browser simulierte Änderung wird im GitHub-Workflow als getrennte native Vorher-Nachher-Serie auf den festen Suchrouten 18/19 geprüft. Vor der Übertragung sind zwölf Ausgangsläufe vorgesehen. Eine Erhöhung der Anfragepriorität gilt bis zur bestätigten Installation und den Vergleichsmessungen als Versuch. [Details](Mobiler-Ladepfad-Suche.md) · [Native Prüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50282882847)
+
+Der verlustfreie WebP-Prototyp spart 27.925 Bytes auf dem in der englischen Suche beobachteten PNG. Die Browserdarstellung war pixelgleich. Der Prototyp wurde für diese Runde weder im Shop aktiviert noch zusammen mit der Prioritätsänderung bewertet.
+
 ## Aktueller Stand – gemeinsame Kontakt- und Navigationskomponenten
 
 Acht authentifizierte mobile Ansichten (Start, Magnetfolien, Magnetfolie 190, gefilterte Suche in DE/EN) zeigen ein Kontaktfragment von rund 16 bis 22 kB. Jede Ansicht hat einen Formularschlüssel und CAPTCHA-Markup. Das Fragment bleibt in die normale Magento-Antwort eingebunden. Seine isolierte gzip-Größe liegt bei 3,45 bis 4,70 kB und entspricht keiner gemessenen Transferersparnis. [Inventur](measurements/common-html-mobile.csv)

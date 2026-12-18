@@ -1,0 +1,13 @@
+store,pair,variant,cards,initial_priority,lcp_ms,first_result_is_lcp,request_start_ms,request_end_ms
+de,1,control,36,Medium,2076,True,395,755
+de,1,candidate,36,High,1144,True,198,896
+de,2,control,36,Medium,1396,True,248,968
+de,2,candidate,36,High,984,True,193,658
+de,3,control,36,Medium,968,True,197,654
+de,3,candidate,36,High,1052,True,260,457
+en,1,control,36,Medium,1168,True,228,679
+en,1,candidate,36,High,1116,True,236,966
+en,2,control,36,Medium,948,True,157,799
+en,2,candidate,36,High,1008,True,196,844
+en,3,control,36,Medium,1276,True,171,834
+en,3,candidate,36,High,1100,True,214,943
