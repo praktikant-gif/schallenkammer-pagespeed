@@ -1,5 +1,9 @@
 # Übergabe V4
 
+## Aktueller Stand – Bildmetadaten der gefilterten Suche
+
+Der A/B-Versuch im Browser weist rund 40 kB potenzielle gzip-Einsparung pro gefilterter HTML-Antwort nach. Die serverseitige Umsetzung wurde wegen der fehlgeschlagenen Bildmetadatenprüfung zurückgenommen. Die feste 20-URL-Referenzmatrix bleibt auf dem bisherigen Messstand. Für die Filter-URLs liegt aus diesem Versuch keine neue Lighthouse-Vergleichsreihe vor. Vor einer Wiederaufnahme die abgefragte Layoutstruktur und den Ladezustand der Produkt-Collection getrennt messen. Die Fehlerprüfung soll die fehlgeschlagene Bedingung ohne vollständige Logdatei ausweisen. [Details und Rücknahme](FAILED-OPTIMIZATIONS.md)
+
 ## Aktueller Stand – URL-Auflösung für Suchvorschläge
 
 Das Magento-Profil grenzte die gefilterte Suche auf das Layout-Rendering ein. Der Controller-Einstieg und das Laden der Layoutdefinition beanspruchten deutlich weniger Zeit. Im Layout gehört die Erzeugung der Zieladressen für Suchvorschläge zu den teureren gemeinsam genutzten Arbeiten. [PHP-Phasen](measurements/filter-dispatch-phases.csv) · [Template-Profil](measurements/filter-render-templates.csv)
