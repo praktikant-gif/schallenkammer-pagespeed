@@ -1,0 +1,78 @@
+--- CustomerDataContext.php
++++ CustomerDataContext.php
+@@ -24,0 +25,17 @@
++        $probe = $_SERVER['HTTP_X_PAGESPEED_DISPATCH_PHASE'] ?? '';
++        $profile = defined('BP') && BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
++            && ($_SERVER['HTTP_HOST'] ?? '') === 'pagespeed.schallenkammer.de'
++            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
++            && preg_match('/^dispatch-[a-f0-9]{24}$/D', $probe) === 1
++            && $subject instanceof \Magento\CatalogSearch\Controller\Result\Index
++            && in_array(rtrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'), [
++                '/catalogsearch/result/index', '/en/catalogsearch/result/index',
++            ], true)
++            && ($request->getParam('q') ?? '') === 'Magnet'
++            && is_string($_GET['cat'] ?? null) && ctype_digit($_GET['cat'])
++            && !\Magento\Framework\Profiler::isEnabled();
++        if ($profile) {
++            $beforeDispatch = max(0, microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true)));
++            $contextStart = hrtime(true);
++        }
++
+@@ -31 +48,56 @@
+-        return $proceed($request);
++        if (!$profile) {
++            return $proceed($request);
++        }
++
++        $customerContext = hrtime(true) - $contextStart;
++        $stats = new class extends \Magento\Framework\Profiler\Driver\Standard\Stat {
++            public function snapshot(): array
++            {
++                return $this->_timers;
++            }
++        };
++        \Magento\Framework\Profiler::add(new \Magento\Framework\Profiler\Driver\Standard(['stat' => $stats]));
++        $dispatchStart = hrtime(true);
++        try {
++            $result = $proceed($request);
++        } finally {
++            $dispatchDuration = hrtime(true) - $dispatchStart;
++            \Magento\Framework\Profiler::disable();
++        }
++
++        if ($result instanceof \Magento\Framework\App\Response\Http && $result->getHttpResponseCode() === 200) {
++            $data = [
++                'beforeDispatch' => (int) round($beforeDispatch * 1000),
++                'customerContext' => (int) round($customerContext / 1e6),
++                'dispatch' => (int) round($dispatchDuration / 1e6),
++            ];
++            $allowed = [
++                'action_body', 'layout_load', 'layout_generate_xml', 'layout_generate_blocks',
++                'layout_render', 'build_structure', 'generate_elements', 'EVENT:catalog_block_product_list_collection',
++            ];
++            foreach ($stats->snapshot() as $id => $timer) {
++                $segments = explode(\Magento\Framework\Profiler::NESTING_SEPARATOR, $id);
++                $leaf = end($segments);
++                $name = match (true) {
++                    in_array($leaf, $allowed, true) => $leaf,
++                    str_starts_with($leaf, 'TEMPLATE:') && str_ends_with(
++                        $leaf,
++                        '/Magento_Catalog/templates/product/list.phtml'
++                    ) => 'productList',
++                    str_starts_with($leaf, 'TEMPLATE:') && str_contains($leaf, '/Ves_Megamenu/') => 'menuTemplate',
++                    default => null,
++                };
++                if ($name !== null && $timer['start'] === false) {
++                    $data[$name] = max($data[$name] ?? 0, (int) round($timer['sum'] * 1000));
++                }
++            }
++
++            $body = $result->getContent();
++            if (is_string($body) && ($end = strripos($body, '</body>')) !== false) {
++                $marker = '<template data-pagespeed-dispatch-phase="' . $probe . ':'
++                    . base64_encode(json_encode($data, JSON_THROW_ON_ERROR)) . '"></template>';
++                $result->setContent(substr_replace($body, $marker, $end, 0));
++            }
++        }
++
++        return $result;
