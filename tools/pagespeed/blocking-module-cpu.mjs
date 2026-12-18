@@ -67,9 +67,9 @@ try {
   if (!startupMetrics.lcp || (store!==3&&!startupMetrics.cards)) throw Error('Unexpected storefront page state');
   const metrics=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(row=>[row.name,row.value]));
   const navUs=metrics.NavigationStart*1e6;
-  if (!Number.isFinite(navUs)||navUs<startup.startTime-20000||navUs>startup.endTime) throw Error('Profiler clock not aligned');
-  const blockingWindows=startupMetrics.tasks.filter(([,duration])=>duration>50)
-    .map(([start,duration])=>[navUs+(start+50)*1000,navUs+(start+duration)*1000]);
+  const aligned=Number.isFinite(navUs)&&navUs>=startup.startTime-20000&&navUs<=startup.endTime;
+  const blockingWindows=aligned?startupMetrics.tasks.filter(([,duration])=>duration>50)
+    .map(([start,duration])=>[navUs+(start+50)*1000,navUs+(start+duration)*1000]):null;
   const built=await page.evaluate(()=>Object.entries(window.requirejs?.s?.contexts?._?.config?.config?.jsbuild??{}));
   const map=new Map();
   for (const [name,source] of built) {
@@ -162,9 +162,12 @@ try {
   console.log('::notice::PageSpeed blocking module CPU '+JSON.stringify({
     path,ttfb:startupMetrics.ttfb,lcp:startupMetrics.lcp,cards:startupMetrics.cards,
     tasks:startupMetrics.tasks.length,taskExcessMs:Math.round(taskMs),
-    moduleCount:built.length,startup:await summarize(startup),blocking:await summarize(startup,blockingWindows),
+    moduleCount:built.length,aligned,startup:await summarize(startup),blocking:aligned?await summarize(startup,blockingWindows):null,
     pageErrors:errors.length,
   }));
+} catch(error) {
+  console.log('::error::PageSpeed module profile '+store+' '+error.name+' '+String(error.message).replace(/[^a-zA-Z0-9 .:-]/g,' ').slice(0,100));
+  process.exitCode=1;
 } finally {
   await browser.close();
 }
