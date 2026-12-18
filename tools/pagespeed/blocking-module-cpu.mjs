@@ -56,7 +56,9 @@ try {
   if (response.status()!==200 || page.url()!==url) throw Error('Filter navigation failed');
   await page.waitForSelector(store===3?'.page-wrapper':'.product-item-info');
   await new Promise(resolve=>setTimeout(resolve,4500));
+  const beforeStop=await page.evaluate(()=>performance.now());
   const startup=(await cdp.send('Profiler.stop')).profile;
+  const afterStop=await page.evaluate(()=>performance.now());
   const startupMetrics=await page.evaluate(()=>{
     const nav=performance.getEntriesByType('navigation')[0];
     const cards=[...document.querySelectorAll('.product-item-info')];
@@ -65,11 +67,11 @@ try {
       tasks:window.cpuTasks.filter(([start])=>start>=nav.responseStart)};
   });
   if (!startupMetrics.lcp || (store!==3&&!startupMetrics.cards)) throw Error('Unexpected storefront page state');
-  const metrics=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(row=>[row.name,row.value]));
-  const navUs=metrics.NavigationStart*1e6;
-  const aligned=Number.isFinite(navUs)&&navUs>=startup.startTime-20000&&navUs<=startup.endTime;
-  const blockingWindows=aligned?startupMetrics.tasks.filter(([,duration])=>duration>50)
-    .map(([start,duration])=>[navUs+(start+50)*1000,navUs+(start+duration)*1000]):null;
+  const bracketMs=afterStop-beforeStop;
+  const navUs=startup.endTime-((beforeStop+afterStop)/2)*1000;
+  const aligned=bracketMs<=35&&navUs>=startup.startTime-20000;
+  const blockingWindows=aligned?startupMetrics.tasks.filter(([,duration])=>duration>50+bracketMs)
+    .map(([start,duration])=>[navUs+(start+50+bracketMs/2)*1000,navUs+(start+duration-bracketMs/2)*1000]):null;
   const built=await page.evaluate(()=>Object.entries(window.requirejs?.s?.contexts?._?.config?.config?.jsbuild??{}));
   const map=new Map();
   for (const [name,source] of built) {
@@ -162,7 +164,7 @@ try {
   console.log('::notice::PageSpeed blocking module CPU '+JSON.stringify({
     path,ttfb:startupMetrics.ttfb,lcp:startupMetrics.lcp,cards:startupMetrics.cards,
     tasks:startupMetrics.tasks.length,taskExcessMs:Math.round(taskMs),
-    moduleCount:built.length,aligned,startup:await summarize(startup),blocking:aligned?await summarize(startup,blockingWindows):null,
+    moduleCount:built.length,aligned,bracketMs:Math.round(bracketMs),startup:await summarize(startup),blocking:aligned?await summarize(startup,blockingWindows):null,
     pageErrors:errors.length,
   }));
 } catch(error) {
