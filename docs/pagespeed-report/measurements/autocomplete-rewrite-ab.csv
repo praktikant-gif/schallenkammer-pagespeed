@@ -1,0 +1,13 @@
+store,pair,variant,count,preloaded,elapsed,ttfb
+de,1,batched,135,133,22,1169
+de,1,control,135,0,73,3245
+de,2,batched,135,133,16,1029
+de,2,control,135,0,51,1295
+de,3,batched,135,133,20,1171
+de,3,control,135,0,64,1119
+en,1,batched,135,133,24,1573
+en,1,control,135,0,89,2257
+en,2,batched,135,133,25,1860
+en,2,control,135,0,85,2143
+en,3,batched,135,133,42,2347
+en,3,control,135,0,148,2554
