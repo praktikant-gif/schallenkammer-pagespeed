@@ -1,5 +1,13 @@
 # Übergabe V4
 
+## Aktueller Stand – gemeinsame Kontakt- und Navigationskomponenten
+
+Acht authentifizierte mobile Ansichten (Start, Magnetfolien, Magnetfolie 190, gefilterte Suche in DE/EN) zeigen ein Kontaktfragment von rund 16 bis 22 kB. Jede Ansicht hat einen Formularschlüssel und CAPTCHA-Markup. Das Fragment bleibt in die normale Magento-Antwort eingebunden. Seine isolierte gzip-Größe liegt bei 3,45 bis 4,70 kB und entspricht keiner gemessenen Transferersparnis. [Inventur](measurements/common-html-mobile.csv)
+
+Der Menübaum enthält 668 Elemente in DE und 1.234 in EN. Die darüberliegenden Container in der Inventur zählen denselben Baum mit. Auf den beiden Magnetfolien-Kategorien wurde die untersuchte Inline-Scrollbereinigung nicht ausgeliefert. Die ausgelieferte Menüinitialisierung erhielt in beiden Sprachen den ScrollToFixed-Wert `0`; 40 ausgelöste Scroll-Ereignisse erfassten keinen Durchlauf der fraglichen Auswahl. Die 71 bzw. 133 Menülinks blieben im Test stabil. Der Selektorentwurf wurde nicht installiert. [Konfiguration und Browsertest](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50281152569)
+
+Die Such- und Kategorieseiten bleiben mobil durch Main-Thread-Arbeit und LCP begrenzt. Als Nächstes lohnt ein gezieltes Browserprofil des tatsächlichen Menüöffnens auf DE Magnetfolien sowie die Trennung von Initialisierung und Ausklappen. Die Daten belegen bisher nur die Größe des Markups und das inaktive Scroll-Flag.
+
 ## Aktueller Stand – Bildmetadaten der gefilterten Suche
 
 Der A/B-Versuch im Browser weist rund 40 kB potenzielle gzip-Einsparung pro gefilterter HTML-Antwort nach. Die serverseitige Umsetzung wurde wegen der fehlgeschlagenen Bildmetadatenprüfung zurückgenommen. Die feste 20-URL-Referenzmatrix bleibt auf dem bisherigen Messstand. Für die Filter-URLs liegt aus diesem Versuch keine neue Lighthouse-Vergleichsreihe vor. Vor einer Wiederaufnahme die abgefragte Layoutstruktur und den Ladezustand der Produkt-Collection getrennt messen. Die Fehlerprüfung soll die fehlgeschlagene Bedingung ohne vollständige Logdatei ausweisen. [Details und Rücknahme](FAILED-OPTIMIZATIONS.md)
