@@ -1,4 +1,4 @@
-name: PageSpeed kanonische Autocomplete-URLs gesammelt laden
+name: PageSpeed vorherige Autocomplete-Auflösung wiederherstellen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '2c7768faeabac5065fd0a0d7cf0eac3bae6694ba' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '3ff3b69f526bdd348dc1956f6fd79f4456be17cc' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -22,12 +22,10 @@ jobs:
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
           php -l "$RUNNER_TEMP/ProductHelper.php"
-      - name: PHP-Routen- und HTML-Fixtures
+      - name: Prüfung der Autocomplete-URLs laden
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/autocomplete-rewrite-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/autocomplete-rewrite-test.php"
-          php "$RUNNER_TEMP/autocomplete-rewrite-test.php" "$RUNNER_TEMP/ProductHelper.php"
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/autocomplete-rewrite-verify.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/autocomplete-rewrite-verify.mjs"
       - name: Plugin sichern, übertragen und prüfen
         shell: bash
@@ -70,8 +68,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Helper
           file=ProductHelper.php
-          old=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
-          new=b1e24ea904cbf906c96afe2aea6e2c61a47c747d000603f13cb73448d109abaf
+          old=b1e24ea904cbf906c96afe2aea6e2c61a47c747d000603f13cb73448d109abaf
+          new=cf4ea037d80e38773df764b7838fbfbaad2264da452872d4a562a0f2f90e3325
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c

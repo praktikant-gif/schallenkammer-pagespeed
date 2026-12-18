@@ -1,0 +1,13 @@
+path,profile,repeat,captured_at,lighthouse_version,chrome_version,score,fcp_ms,lcp_ms,tbt_ms,cls,speed_index_ms,ttfb_ms
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,1,2026-12-18T10:32:39.564Z,12.8.2,Chrome/158.0.8127.88,93,732.309,872.309,0,0.016,2621.9486,2926.474
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,2,2026-12-18T10:33:26.806Z,12.8.2,Chrome/158.0.8127.88,90,827.783,967.783,0,0.016,3380.3916,3700.918
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,3,2026-12-18T10:34:17.642Z,12.8.2,Chrome/158.0.8127.88,90,822.009,1346.009,0,0.0232,2447.0472,2197.54
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,1,2026-12-18T10:32:18.462Z,12.8.2,Chrome/158.0.8127.88,69,2402.057,5627.057,131,0.0011,6262.9209,2490.767
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,2,2026-12-18T10:33:01.673Z,12.8.2,Chrome/158.0.8127.88,60,5094.506,5688.506,117,0.0011,9272.5129,3223.106
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,3,2026-12-18T10:33:53.764Z,12.8.2,Chrome/158.0.8127.88,61,4970.961,5568.461,127.5,0.0012,8191.4642,2822.972
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,1,2026-12-18T10:33:00.823Z,12.8.2,Chrome/158.0.8127.88,81,1239.1275,1762.1275,0,0.0228,3841.292,3757.936
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,2,2026-12-18T10:33:54.831Z,12.8.2,Chrome/158.0.8127.88,83,1343.2715,1463.2715,69,0.0162,3922.225,4112.292
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,3,2026-12-18T10:34:44.023Z,12.8.2,Chrome/158.0.8127.88,89,794.2435,1347.2435,23,0.0239,2699.1623,2387.838
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,1,2026-12-18T10:32:34.869Z,12.8.2,Chrome/158.0.8127.88,54,2409.4405,3234.4405,2537.5,0.001,6764.5752,1989.771
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,2,2026-12-18T10:33:28.493Z,12.8.2,Chrome/158.0.8127.88,77,2405.884,3155.884,247,0.001,9249.4976,3699.985
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,3,2026-12-18T10:34:20.681Z,12.8.2,Chrome/158.0.8127.88,78,2340.2745,3165.2745,221.5,0.001,9135.2312,3930.146
