@@ -29,17 +29,28 @@ for (const path of routes) {
   const [{tag,url:asset}] = bundles;
   const source = await get(asset.href);
   const definitions = new Map();
+  const segments = [];
   const repeated = new Set();
   const keyOf = property => property?.computed ? null : property?.key?.name ?? property?.key?.value;
   const property = (object,name) => object?.type === 'ObjectExpression'
     ? object.properties.find(item=>keyOf(item)===name)?.value : null;
   let pools = 0;
-  simple(parse(source,{ecmaVersion:'latest'}),{CallExpression(node) {
+  const ast = parse(source,{ecmaVersion:'latest'});
+  simple(ast,{CallExpression(node) {
     if (node.callee.type !== 'MemberExpression' || node.callee.object.name !== 'require' ||
         node.callee.property.name !== 'config' || node.callee.computed) return;
     const pool = property(property(node.arguments[0],'config'),'jsbuild');
     if (pool?.type !== 'ObjectExpression') return;
     pools++;
+    const statement = ast.body.find(item => item.type === 'ExpressionStatement' && item.expression === node);
+    if (statement) {
+      const script = source.slice(statement.start,statement.end);
+      segments.push({digest:digest(script),gzip:gzipSync(script).length,entries:pool.properties.length,
+        before:Buffer.byteLength(source.slice(0,statement.start)),
+        after:Buffer.byteLength(source.slice(statement.end))});
+      parse(source.slice(0,statement.start),{ecmaVersion:'latest'});
+      parse(source.slice(statement.end),{ecmaVersion:'latest'});
+    }
     for (const entry of pool.properties) {
       const name = keyOf(entry);
       const value = entry.value?.value;
@@ -53,7 +64,7 @@ for (const path of routes) {
     throw Error('Expected serialized jsbuild module map');
   }
   for (const id of repeated) definitions.delete(id);
-  pages.push({path, sourceBytes:Buffer.byteLength(source), definitions, repeated:repeated.size,pools,
+  pages.push({path, sourceBytes:Buffer.byteLength(source), definitions, repeated:repeated.size,pools,segments,
     head:tag.index < html.indexOf('</head>'), defer:/\bdefer\b/.test(tag[0]), async:/\basync\b/.test(tag[0])});
 }
 const common = [...pages[0].definitions].filter(([name,body]) =>
