@@ -1,0 +1,13 @@
+path,profile,repeat,captured_at,lighthouse_version,chrome_version,score,fcp_ms,lcp_ms,tbt_ms,cls,speed_index_ms,ttfb_ms
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,1,2026-12-18T10:38:33.748Z,12.8.2,Chrome/158.0.8127.88,90,783.075,1350.075,37,0.016,2391.8729,2359.352
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,2,2026-12-18T10:39:22.021Z,12.8.2,Chrome/158.0.8127.88,88,1260.794,1380.794,17,0.0161,2361.4967,1875.444
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,3,2026-12-18T10:40:04.076Z,12.8.2,Chrome/158.0.8127.88,87,1245.225,1365.225,15.5,0.0157,2714.5856,2657.861
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,1,2026-12-18T10:38:10.025Z,12.8.2,Chrome/158.0.8127.88,73,2419.08,3244.08,438,0.0016,6533.3583,2455.118
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,2,2026-12-18T10:38:57.549Z,12.8.2,Chrome/158.0.8127.88,52,5081.685,5531.685,439,0.0012,8305.7647,3075.139
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,3,2026-12-18T10:39:42.663Z,12.8.2,Chrome/158.0.8127.88,79,2353.517,3178.517,332,0.0013,5071.3056,1386.078
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,1,2026-12-18T10:38:36.698Z,12.8.2,Chrome/158.0.8127.88,91,816.462,956.462,0,0.0162,2768.8245,2989.203
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,2,2026-12-18T10:39:27.355Z,12.8.2,Chrome/158.0.8127.88,94,661.7915,781.7915,0,0.0162,2276.7402,2160.721
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,3,2026-12-18T10:40:08.541Z,12.8.2,Chrome/158.0.8127.88,86,890.9585,1417.9585,0,0.016,3751.9594,3863.433
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,1,2026-12-18T10:38:14.189Z,12.8.2,Chrome/158.0.8127.88,83,2377.153,3202.153,128.5,0.0008,6414.7528,2411.946
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,2,2026-12-18T10:39:01.336Z,12.8.2,Chrome/158.0.8127.88,80,2477.721,3227.721,110.5,0.001,10357.2902,4854.482
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,3,2026-12-18T10:39:47.900Z,12.8.2,Chrome/158.0.8127.88,85,2340.9845,3165.9845,114,0.0009,5635.2362,1639.104
