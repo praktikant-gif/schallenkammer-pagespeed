@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/bundle-overlap.mjs?ref=$GITHUB_SHA" > bundle-overlap.mjs
-          npm install --ignore-scripts --no-audit --no-fund acorn@8.15.0 acorn-walk@8.3.4
+          npm install --ignore-scripts --no-audit --no-fund acorn@8.15.0 acorn-walk@8.3.4 puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
