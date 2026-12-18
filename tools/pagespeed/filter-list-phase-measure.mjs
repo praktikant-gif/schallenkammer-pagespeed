@@ -1,95 +1,98 @@
-import {randomBytes} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {createHash,randomBytes} from 'node:crypto';
 import puppeteer from 'puppeteer-core';
 
-const routes = ['/', '/en/'];
+const store = Number(process.argv[2]);
+const prefix = store === 0 ? '' : store === 1 ? '/en' : null;
 const origin = 'https://pagespeed.schallenkammer.de';
-const route = routes[Number(process.argv[2])];
-if (!route || !process.env.U || !process.env.P) throw Error('Missing input');
-const authorization = 'Basic ' + Buffer.from(process.env.U + ':' + process.env.P).toString('base64');
+assert.ok(prefix !== null && process.env.U && process.env.P);
+const authorization = 'Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
 delete process.env.U;
 delete process.env.P;
-
 const browser = await puppeteer.launch({
-  executablePath: '/usr/bin/google-chrome',
-  args: ['--no-sandbox', '--disable-background-networking',
+  executablePath:'/usr/bin/google-chrome',
+  args:['--no-sandbox','--disable-background-networking',
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
 });
 try {
   const page = await browser.newPage();
+  await page.setViewport({width:412,height:823,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  await page.setCacheEnabled(false);
+  let arm = null;
   let trace = null;
+  let filter = null;
   await page.setRequestInterception(true);
-  page.on('request', request => {
-    const url = new URL(request.url());
-    if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
-    if (url.origin !== origin || !['GET', 'HEAD'].includes(request.method())) return request.abort();
-    const headers = {...request.headers(), authorization};
-    if (trace && request.isNavigationRequest() && request.frame()===page.mainFrame() &&
-        url.searchParams.get('q')==='Magnet' && /^\d+$/.test(url.searchParams.get('cat') ?? '') &&
-        /^\/(?:en\/)?catalogsearch\/result(?:\/index)?\/?$/.test(url.pathname)) {
+  page.on('request',req=>{
+    const url = new URL(req.url());
+    if (['about:','blob:','data:'].includes(url.protocol)) return req.continue();
+    if (url.origin !== origin || !['GET','HEAD'].includes(req.method())) return req.abort();
+    const headers = {...req.headers(),authorization};
+    if (arm && req.isNavigationRequest() && req.frame()===page.mainFrame() && req.url()===filter) {
       headers['x-pagespeed-list-phase'] = trace;
+      headers['x-pagespeed-list-variant'] = arm;
     }
-    return request.continue({headers});
+    return req.continue({headers});
   });
-  await page.setViewport({width: 412, height: 823, isMobile: true, deviceScaleFactor: 1.75, hasTouch: true});
-  const stages = [];
-  const cdp = await page.createCDPSession();
-  await cdp.send('Emulation.setCPUThrottlingRate', {rate: 4});
-  const searchPath = (route === '/en/' ? '/en' : '') + '/catalogsearch/result/?q=Magnet';
-  const selector = '.product-item-info .product-item-link';
-
-  async function navigate(path, ready, label) {
-    trace = label.startsWith('filter') ? 'lphase-'+randomBytes(12).toString('hex') : null;
-    const start = performance.now();
-    const response = await page.goto(origin + path, {waitUntil:'domcontentloaded'});
-    if (response.status() !== 200 || new URL(page.url()).origin !== origin) throw Error('Navigation response');
-    await page.waitForSelector(ready, {visible:true, timeout:15000});
-    const times = await page.evaluate(() => {
-      const nav = performance.getEntriesByType('navigation')[0];
-      return [Math.round(nav.responseStart), Math.round(nav.domContentLoadedEventEnd)];
-    });
-    const payload = await page.$eval('[data-pagespeed-list-phase]', el =>
-      el.getAttribute('data-pagespeed-list-phase')).catch(() => null);
-    const parts = payload?.split(',') ?? [];
-    const metrics = parts.slice(1).map(Number);
-    const invalid = trace ? parts[0] !== trace || metrics.length !== 13 ||
-      metrics.some(value => !Number.isSafeInteger(value) || value < 0) : payload !== null;
-    stages.push({label, ready:Math.round(performance.now()-start), ttfb:times[0], domReady:times[1],
-      phases:!invalid && trace ? {beforeTemplate:metrics[0], collection:metrics[1], parents:metrics[2],
-        cards:metrics[3], template:metrics[4], peakIncreaseKiB:metrics[5], image:metrics[6], url:metrics[7], label:metrics[8],
-        reviews:metrics[9], price:metrics[10], details:metrics[11], unusedCartUrl:metrics[12]} : null, invalid});
+  const errors = [];
+  page.on('pageerror',error=>errors.push(createHash('sha256').update(error.message).digest('hex')));
+  const search = origin+prefix+'/catalogsearch/result/?q=Magnet';
+  const selector = '.product-item-info';
+  const compare = async address => {
+    const response = await page.goto(address,{waitUntil:'domcontentloaded',timeout:45000});
+    assert.equal(response.status(),200);
+    assert.equal(page.url(),address);
+    assert.equal(await page.$eval('html',e=>e.lang.toLowerCase().split('-')[0]),store?'en':'de');
+    await page.waitForSelector(selector,{timeout:15000});
+    return await page.$$eval(selector,cards=>cards.map(card=>({
+      title:card.querySelector('.product-item-link')?.textContent.trim(),
+      href:card.querySelector('.product-item-link')?.getAttribute('href'),
+      label:card.querySelector('.product-item-category')?.textContent.trim(),
+      cta:card.querySelector('a.action.tocart')?.getAttribute('href') ?? null,
+      price:card.querySelector('.price-box')?.innerText.trim() ?? null,
+    })));
+  };
+  const initial = await compare(search);
+  filter = await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',anchors=>anchors.map(anchor=>new URL(anchor.href))
+    .find(url=>url.origin===location.origin && ['/catalogsearch/result/','/en/catalogsearch/result/','/catalogsearch/result/index/','/en/catalogsearch/result/index/'].includes(url.pathname) &&
+      url.searchParams.get('q')==='Magnet' && /^[0-9]+$/.test(url.searchParams.get('cat') ?? ''))?.href ?? null);
+  assert.ok(filter,'Rendered category filter missing');
+  let baseline = null;
+  let baselineErrors = null;
+  const rows = [];
+  for (let pair=1;pair<=3;pair++) {
+    for (const variant of pair % 2 ? ['control','reuse'] : ['reuse','control']) {
+      arm = variant;
+      trace = 'lphase-'+randomBytes(12).toString('hex');
+      errors.length = 0;
+      const cards = await compare(filter);
+      assert.ok(cards.length && cards.every(card=>card.href && card.title && typeof card.label==='string'));
+      assert.notEqual(cards.map(card=>card.href).join(' '),initial.map(card=>card.href).join(' '),'Filter must change results');
+      const timing = await page.evaluate(()=>{
+        return [performance.getEntriesByType('navigation')[0].responseStart,
+          document.querySelector('[data-pagespeed-list-phase]')?.getAttribute('data-pagespeed-list-phase') ?? null];
+      });
+      const parts = timing[1]?.split(',') ?? [];
+      assert.ok(parts[0]===trace && parts[1]===variant && parts.length===15,'Missing or stale server phases');
+      const values = parts.slice(2).map(Number);
+      assert.ok(values.every(value=>Number.isSafeInteger(value)&&value>=0),'Invalid server phases');
+      assert.ok(values[4]>=values[3] && values[3]>=values[8],'Phase hierarchy invalid');
+      const signature = createHash('sha256').update(JSON.stringify(cards)).digest('hex');
+      if (baseline===null) baseline=signature;
+      assert.ok(signature===baseline,'Filtered product cards, labels, prices or CTA differ');
+      const errorSignature = [...new Set(errors)].sort().join();
+      if (baselineErrors===null) baselineErrors=errorSignature;
+      assert.ok(errorSignature===baselineErrors,'Unexpected browser JavaScript error');
+      rows.push({pair,variant,cards:cards.length,ttfb:Math.round(timing[0]),
+        beforeTemplate:values[0],items:values[3],template:values[4],labels:values[8]});
+    }
   }
-
-  await navigate(route, '.logo', 'home');
-  await navigate(searchPath, selector, 'search');
-  const links = () => page.$$eval(selector, anchors => anchors.map(anchor => anchor.href).join(' '));
-  const baseline = await links();
-  const facet = await page.$$eval('#narrow-by-list a[href],.filter-options a[href]', anchors =>
-    anchors.map(anchor => new URL(anchor.href)).find(address =>
-      address.origin === location.origin && /^\/(?:en\/)?catalogsearch\/result\/(?:index\/)?$/.test(address.pathname) &&
-      address.searchParams.get('q') === 'Magnet' && address.searchParams.has('cat'))?.href ?? null);
-  if (!facet) throw Error('Missing facet link');
-  const filter = new URL(facet);
-  await navigate(filter.pathname + filter.search, selector, 'filter');
-  if (await links() === baseline) throw Error('Filter did not change results');
-  const reset = await page.$$eval('.filter-actions a[href],.filter-current a[href]', anchors =>
-    anchors.map(anchor => new URL(anchor.href)).find(address =>
-      address.origin === location.origin && /^\/(?:en\/)?catalogsearch\/result\/(?:index\/)?$/.test(address.pathname) &&
-      address.searchParams.get('q') === 'Magnet' && [...address.searchParams.keys()].every(key => key === 'q'))?.href ?? null);
-  if (!reset) throw Error('Missing reset link');
-  const resetUrl = new URL(reset);
-  await navigate(resetUrl.pathname + resetUrl.search, selector, 'reset filter');
-  if (await links() !== baseline) throw Error('Reset did not restore results');
-
-  const repeated = [];
-  for (let repeat = 0; repeat < 3; repeat++) {
-    await navigate(filter.pathname + filter.search, selector, 'filter repeat');
-    if (await links() === baseline) throw Error('Repeated filter did not change results');
-    await navigate(resetUrl.pathname + resetUrl.search, selector, 'reset repeat');
-    if (await links() !== baseline) throw Error('Repeated reset did not restore results');
-    repeated.push(stages.splice(-2, 2));
-  }
-  console.log('::notice::PageSpeed filter server timing '+JSON.stringify({route,initial:stages,repeated}));
-  if ([...stages,...repeated.flat()].some(stage=>stage.invalid)) throw Error('Missing or unexpected isolated template timing');
+  arm = null;
+  const reset = await page.$$eval('.filter-actions a[href],.filter-current a[href]',anchors=>anchors.map(anchor=>new URL(anchor.href))
+    .find(url=>url.origin===location.origin && ['/catalogsearch/result/','/en/catalogsearch/result/','/catalogsearch/result/index/','/en/catalogsearch/result/index/'].includes(url.pathname) &&
+      url.searchParams.get('q')==='Magnet' && [...url.searchParams.keys()].every(key=>key==='q'))?.href ?? null);
+  assert.ok(reset,'Rendered clear-filter link missing');
+  assert.deepEqual((await compare(reset)).map(card=>card.href),initial.map(card=>card.href),'Reset did not restore results');
+  console.log('::notice::PageSpeed listing category label paired '+JSON.stringify({store:store?'en':'de',rows}));
 } finally {
   await browser.close();
 }

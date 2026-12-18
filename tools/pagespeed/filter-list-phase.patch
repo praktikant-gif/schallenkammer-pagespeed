@@ -29,11 +29,34 @@
 +    if ($phaseClock !== null) {
 +        $phaseParentsEnd = hrtime(true);
 +    }
-@@ -74 +100,14 @@
+@@ -74 +100,37 @@
 -            <?php foreach ($_productCollection as $key => $_product):
 +            <?php
 +            if ($phaseClock !== null) {
 +                $phaseCardsStart = hrtime(true);
++                $phaseReuseProduct = ($_SERVER['HTTP_X_PAGESPEED_LIST_VARIANT'] ?? '') === 'reuse';
++                if ($phaseReuseProduct) {
++                    $phaseCategoryRepository = \Magento\Framework\App\ObjectManager::getInstance()
++                        ->get(\Magento\Catalog\Api\CategoryRepositoryInterface::class);
++                    $phaseCategoryLabel = static function (\Magento\Catalog\Model\Product $product)
++                        use ($phaseCategoryRepository): void {
++                        $level = -1;
++                        $selected = null;
++                        foreach ($product->getCategoryIds() as $id) {
++                            $category = $phaseCategoryRepository->get($id);
++                            if ($category->getName() == 'Alle Produkte') {
++                                continue;
++                            }
++                            if ($level < $category->getLevel()) {
++                                $selected = $category;
++                                $level = $category->getLevel();
++                            }
++                        }
++                        if ($selected !== null) {
++                            echo $selected->getName();
++                        }
++                    };
++                }
 +                $cardWork = array_fill_keys(['image','url','label','reviews','price','details','other'], 0);
 +                $phaseCardTick = static function (string $area, callable $work) use (&$cardWork) {
 +                    $started = hrtime(true);
@@ -45,26 +68,28 @@
 +                };
 +            }
 +            foreach ($_productCollection as $key => $_product):
-@@ -84 +123,3 @@
+@@ -84 +146,3 @@
 -                    $productImage = $block->getImage($_product, $imageDisplayArea);
 +                    $productImage = $phaseClock === null
 +                        ? $block->getImage($_product, $imageDisplayArea)
 +                        : $phaseCardTick('image', static fn () => $block->getImage($_product, $imageDisplayArea));
-@@ -89 +130,2 @@
+@@ -89 +153,2 @@
 -                    $url = $_product->getProductUrl();
 +                    $url = $phaseClock === null ? $_product->getProductUrl()
 +                        : $phaseCardTick('url', static fn () => $_product->getProductUrl());
-@@ -98 +140,2 @@
+@@ -98 +163,2 @@
 -                        <?= $productImage->toHtml() ?>
 +                        <?= $phaseClock === null ? $productImage->toHtml()
 +                        : $phaseCardTick('image', static fn () => $productImage->toHtml()) ?>
-@@ -115,3 +158,11 @@
+@@ -115,3 +181,13 @@
 -                        <span class="product-item-category"><?php $categoryHelper->getProductLastCategory($_product->getId())?></span>
 -                        <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
 -                        <?= /* @noEscape */ $block->getProductPrice($_product) ?>
 +                        <span class="product-item-category"><?php
 +                            if ($phaseClock === null) {
 +                                $categoryHelper->getProductLastCategory($_product->getId());
++                            } elseif ($phaseReuseProduct) {
++                                $phaseCardTick('label', static fn () => $phaseCategoryLabel($_product));
 +                            } else {
 +                                $phaseCardTick('label', static fn () => $categoryHelper->getProductLastCategory($_product->getId()));
 +                            }
@@ -73,25 +98,26 @@
 +                            : $phaseCardTick('reviews', static fn () => $block->getReviewsSummaryHtml($_product, $templateType)) ?>
 +                        <?= /* @noEscape */ $phaseClock === null ? $block->getProductPrice($_product)
 +                            : $phaseCardTick('price', static fn () => $block->getProductPrice($_product)) ?>
-@@ -119 +170,2 @@
+@@ -119 +195,2 @@
 -                        <?= $block->getProductDetailsHtml($_product) ?>
 +                        <?= /* @noEscape */ $phaseClock === null ? $block->getProductDetailsHtml($_product)
 +                            : $phaseCardTick('details', static fn () => $block->getProductDetailsHtml($_product)) ?>
-@@ -125 +177,2 @@
+@@ -125 +202,2 @@
 -                                        <?php $postParams = $block->getAddToCartPostParams($_product); ?>
 +                                        <?php $postParams = $phaseClock === null ? $block->getAddToCartPostParams($_product)
 +                            : $phaseCardTick('other', static fn () => $block->getAddToCartPostParams($_product)); ?>
-@@ -199,0 +253,5 @@
+@@ -199,0 +278,5 @@
 +            <?php
 +            if ($phaseClock !== null) {
 +                $phaseCardsEnd = hrtime(true);
 +            }
 +            ?>
-@@ -212,0 +271,15 @@
+@@ -212,0 +296,16 @@
 +    <?php
 +    if ($phaseClock !== null) {
 +        $phaseMetrics = [
 +            $phaseValue,
++            $phaseReuseProduct ? 'reuse' : 'control',
 +            (int) round($phaseElapsedAtEntry * 1000),
 +            (int) round(($phaseCollectionEnd - $phaseClock) / 1000000),
 +            (int) round(($phaseParentsEnd - $phaseCollectionEnd) / 1000000),

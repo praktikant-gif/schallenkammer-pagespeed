@@ -1,0 +1,21 @@
+store,stage,ttfb_ms,beforeTemplate,collection,parents,cards,template,peakIncreaseKiB,image,url,label,reviews,price,details,unusedCartUrl
+en,home,618,,,,,,,,,,,,,
+en,search,862,,,,,,,,,,,,,
+en,filter,4428,755,0,4,1774,1846,0,210,3,1213,34,16,234,3
+en,reset filter,579,,,,,,,,,,,,,
+en,filter repeat,2432,698,0,2,876,947,0,76,3,594,8,18,116,3
+en,reset repeat,324,,,,,,,,,,,,,
+en,filter repeat,2241,568,0,11,684,751,0,60,3,434,9,14,101,3
+en,reset repeat,350,,,,,,,,,,,,,
+en,filter repeat,4663,2422,0,4,957,1008,0,104,4,658,8,13,105,4
+en,reset repeat,425,,,,,,,,,,,,,
+de,home,1568,,,,,,,,,,,,,
+de,search,1378,,,,,,,,,,,,,
+de,filter,2836,783,0,2,1104,1189,0,97,3,774,8,17,136,4
+de,reset filter,363,,,,,,,,,,,,,
+de,filter repeat,3333,1049,0,2,1035,1077,0,156,3,653,8,13,146,3
+de,reset repeat,413,,,,,,,,,,,,,
+de,filter repeat,4250,1191,0,4,1936,1995,0,124,7,1216,9,15,470,6
+de,reset repeat,670,,,,,,,,,,,,,
+de,filter repeat,5525,2315,0,2,1075,1138,0,66,3,792,9,13,132,3
+de,reset repeat,708,,,,,,,,,,,,,
