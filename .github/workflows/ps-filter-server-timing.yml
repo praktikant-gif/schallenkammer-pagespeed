@@ -1,4 +1,4 @@
-name: PageSpeed Serverlaufzeit gefilterter Suchergebnisse
+name: PageSpeed Renderphasen gefilterter Suchergebnisse
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'b3abdefbf6553446632b96c87c82a2bed3a6ed5e' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '9a7672796835789e4826c331cfd8ec585ed3d2ad' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -15,17 +15,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filter-timing-candidate.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/list.phtml"
+          echo "f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7  $RUNNER_TEMP/list.phtml" | sha256sum -c
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filter-list-phase.patch?ref=$GITHUB_SHA" > "$RUNNER_TEMP/filter-list-phase.patch"
+          patch --batch --fuzz=0 "$RUNNER_TEMP/list.phtml" < "$RUNNER_TEMP/filter-list-phase.patch"
           mkdir "$RUNNER_TEMP/filter-timing"
           cd "$RUNNER_TEMP/filter-timing"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filter-timing-measure.mjs?ref=$GITHUB_SHA" > measure.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filter-list-phase-measure.mjs?ref=$GITHUB_SHA" > measure.mjs
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
+          php -l "$RUNNER_TEMP/list.phtml"
       - name: Plugin sichern, übertragen und prüfen
         shell: bash
         env:
@@ -65,10 +68,10 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/code/Econsor/Schallenkammer/Plugin
-          file=PagespeedCriticalWhiteboards.php
-          old=da58f101bcdf8d085b17916821010d4826cd8ac51fe8ee4fd661870b0ad45d5e
-          new=e1e7325adc45fc8d57824e3f0503b2468501d9634d553841048642e3f6eba092
+          dir=app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product
+          file=list.phtml
+          old=f6fb43908de30f167b892669fae4ef906087dc34a2bbe45ef4f05318d724baf7
+          new=2f9454429dc82025d5eb468e06802180dd660000eabf42ed114f82628d343f2e
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -78,13 +81,15 @@ jobs:
           test "$(realpath "$2")" = "$1/$2"
           test "$(pwd -P)" = "$1"
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);' || { echo "::error::Datenbankzuordnung nicht bestätigt"; exit 1; }
+          php bin/magento deploy:mode:show
+          php bin/magento cache:status
           actual=$(sha256sum "$2" | cut -d' ' -f1)
           test "$actual" = "$3" || { echo "::error::Abweichender Serverstand $actual"; exit 1; }
           test -d var
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-ps.bak
+          backup=var/codex-$5-list-phases.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -96,7 +101,10 @@ jobs:
           cd "$1"
           test "$(pwd -P)" = "$1"
           test "$(realpath "$2")" = "$1/$2"
-          backup=var/codex-$5-ps.bak
+          test "$(realpath var)" = "$1/var"
+          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
+          backup=var/codex-$5-list-phases.bak
+          test "$(realpath "$backup")" = "$1/$backup"
           echo "$3  $backup" | sha256sum -c
           actual=$(sha256sum "$2" | cut -d' ' -f1)
           if test "$actual" = "$4"; then
@@ -105,7 +113,6 @@ jobs:
             test "$actual" = "$3"
           fi
           echo "$3  $2" | sha256sum -c
-          if test "$actual" = "$4"; then php bin/magento cache:clean full_page; fi
           echo "::notice::Vorherige Serverdatei wiederhergestellt und bytegenau bestätigt"
           RESTORE
             then
@@ -122,17 +129,22 @@ jobs:
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalWhiteboards.php" "${@: -1}"
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/list.phtml" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/$dir" || { echo '::error::Upload fehlgeschlagen'; exit 1; }
           remote <<'POST' || { echo '::error::Nachprüfung oder Cache-Aktualisierung fehlgeschlagen'; exit 1; }
           cd "$1"
+          test "$(pwd -P)" = "$1"
+          test "$(realpath "$2")" = "$1/$2"
           echo "$4  $2" | sha256sum -c
+          php -l "$2"
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
-          node "$RUNNER_TEMP/filter-timing/measure.mjs" 0
-          node "$RUNNER_TEMP/filter-timing/measure.mjs" 1
+          status=0
+          node "$RUNNER_TEMP/filter-timing/measure.mjs" 0 || status=1
+          node "$RUNNER_TEMP/filter-timing/measure.mjs" 1 || status=1
+          exit "$status"
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401

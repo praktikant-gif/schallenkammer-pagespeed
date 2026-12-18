@@ -1,0 +1,59 @@
+--- list.phtml
++++ list.phtml
+@@ -17,0 +18,20 @@
++<?php
++$phaseValue = $_SERVER['HTTP_X_PAGESPEED_LIST_PHASE'] ?? '';
++$phaseClock = null;
++if (BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
++    && ($_SERVER['HTTP_HOST'] ?? '') === 'pagespeed.schallenkammer.de'
++    && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
++    && preg_match('/^lphase-[a-f0-9]{24}$/D', $phaseValue) === 1
++    && in_array(rtrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'), [
++        '/catalogsearch/result', '/en/catalogsearch/result',
++        '/catalogsearch/result/index', '/en/catalogsearch/result/index',
++    ], true)
++    && ($_GET['q'] ?? '') === 'Magnet'
++    && is_string($_GET['cat'] ?? null)
++    && ctype_digit($_GET['cat'])
++) {
++    $phaseClock = hrtime(true);
++    $phaseElapsedAtEntry = max(0, microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true)));
++    $phasePeak = memory_get_peak_usage();
++}
++?>
+@@ -34,0 +55,3 @@
++    if ($phaseClock !== null) {
++        $phaseCollectionEnd = hrtime(true);
++    }
+@@ -44,0 +68,3 @@
++    if ($phaseClock !== null) {
++        $phaseParentsEnd = hrtime(true);
++    }
+@@ -74 +100,5 @@
+-            <?php foreach ($_productCollection as $key => $_product):
++            <?php
++            if ($phaseClock !== null) {
++                $phaseCardsStart = hrtime(true);
++            }
++            foreach ($_productCollection as $key => $_product):
+@@ -199,0 +230,5 @@
++            <?php
++            if ($phaseClock !== null) {
++                $phaseCardsEnd = hrtime(true);
++            }
++            ?>
+@@ -212,0 +248,14 @@
++    <?php
++    if ($phaseClock !== null) {
++        $phaseMetrics = [
++            $phaseValue,
++            (int) round($phaseElapsedAtEntry * 1000),
++            (int) round(($phaseCollectionEnd - $phaseClock) / 1000000),
++            (int) round(($phaseParentsEnd - $phaseCollectionEnd) / 1000000),
++            (int) round(($phaseCardsEnd - $phaseCardsStart) / 1000000),
++            (int) round((hrtime(true) - $phaseClock) / 1000000),
++            (int) round((memory_get_peak_usage() - $phasePeak) / 1024),
++        ];
++        echo '<template data-pagespeed-list-phase="' . implode(',', $phaseMetrics) . '"></template>';
++    }
++    ?>
