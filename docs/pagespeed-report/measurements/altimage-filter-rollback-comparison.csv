@@ -1,0 +1,5 @@
+path,profile,before_scores,after_scores,score_before_median,score_after_median,score_change,ttfb_ms_before_median,ttfb_ms_after_median,ttfb_ms_change,lcp_ms_before_median,lcp_ms_after_median,lcp_ms_change,fcp_ms_before_median,fcp_ms_after_median,fcp_ms_change,tbt_ms_before_median,tbt_ms_after_median,tbt_ms_change,cls_before_median,cls_after_median,cls_change
+/catalogsearch/result/index/?cat=3&q=Magnet,desktop,90/88/87,97/95/97,88.0,97.0,9.0,2359.352,1203.682,-1155.67,1365.225,920.927,-444.298,1245.225,780.927,-464.298,17.0,0.0,-17.0,0.016,0.0222,0.0062
+/catalogsearch/result/index/?cat=3&q=Magnet,mobile,73/52/79,79/81/84,73.0,81.0,8.0,2455.118,2133.927,-321.191,3244.08,3124.79,-119.29,2419.08,2374.79,-44.29,438.0,177.5,-260.5,0.0013,0.0011,-0.0002
+/en/catalogsearch/result/index/?cat=3&q=Magnet,desktop,91/94/86,96/88/94,91.0,94.0,3.0,2989.203,1650.092,-1339.111,956.462,910.8235,-45.6385,816.462,770.8235,-45.6385,0.0,13.0,13.0,0.0162,0.0162,0.0
+/en/catalogsearch/result/index/?cat=3&q=Magnet,mobile,83/80/85,79/52/78,83.0,78.0,-5.0,2411.946,1527.206,-884.74,3202.153,3053.6335,-148.5195,2377.153,2228.6335,-148.5195,114.0,401.0,287.0,0.0009,0.0002,-0.0007

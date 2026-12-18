@@ -4,6 +4,8 @@
 
 Der A/B-Versuch im Browser weist rund 40 kB potenzielle gzip-Einsparung pro gefilterter HTML-Antwort nach. Die serverseitige Umsetzung wurde wegen der fehlgeschlagenen Bildmetadatenprüfung zurückgenommen. Die feste 20-URL-Referenzmatrix bleibt auf dem bisherigen Messstand. Für die Filter-URLs liegt aus diesem Versuch keine neue Lighthouse-Vergleichsreihe vor. Vor einer Wiederaufnahme die abgefragte Layoutstruktur und den Ladezustand der Produkt-Collection getrennt messen. Die Fehlerprüfung soll die fehlgeschlagene Bedingung ohne vollständige Logdatei ausweisen. [Details und Rücknahme](FAILED-OPTIMIZATIONS.md)
 
+Rücknahme auf Mittwald per SHA-256 bestätigt. Das Backup des Versuchstands liegt in `var/codex-50279704040-altimage-filter-rollback.bak`. Passwortschutz (HTTP 401) und alle 16 Kartenansichten bestanden. Nach der Rücknahme ergaben zwölf Lighthouse-Läufe die Mediane DE 81 mobil und 97 Desktop sowie EN 78 mobil und 94 Desktop. Ein gültiger EN-Mobillauf lag bei 52. Die Werte beschreiben den wiederhergestellten Stand. [Einzelwerte](measurements/altimage-filter-rollback.csv) · [Vergleich zum letzten wiederhergestellten Stand](measurements/altimage-filter-rollback-comparison.csv)
+
 ## Aktueller Stand – URL-Auflösung für Suchvorschläge
 
 Das Magento-Profil grenzte die gefilterte Suche auf das Layout-Rendering ein. Der Controller-Einstieg und das Laden der Layoutdefinition beanspruchten deutlich weniger Zeit. Im Layout gehört die Erzeugung der Zieladressen für Suchvorschläge zu den teureren gemeinsam genutzten Arbeiten. [PHP-Phasen](measurements/filter-dispatch-phases.csv) · [Template-Profil](measurements/filter-render-templates.csv)
