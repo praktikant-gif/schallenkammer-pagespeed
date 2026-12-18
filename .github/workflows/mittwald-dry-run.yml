@@ -1,4 +1,4 @@
-name: PageSpeed PNG-Fallback als Standard wiederherstellen
+name: PageSpeed vollständige Bildmetadaten kompakt ausliefern
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,29 +6,40 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '6a286a244b3cfda0a39e42c10f51bedc545f70b6' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '79f66bd0cc989196d0015a3f74269fa4d675ef9f' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Einzelne Plugindatei aus dem Commit lesen
+      - name: Einzelne Templatedatei aus dem Commit lesen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Magecomp/Altimage/view/frontend/templates/js.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/js.phtml"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
-      - name: Plugin sichern, übertragen und prüfen
+          php -l "$RUNNER_TEMP/js.phtml"
+      - name: PHP-Routen- und HTML-Fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-packed-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-packed-test.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-packed-delivery.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-packed-delivery.mjs"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Magecomp/Altimage/view/frontend/templates/js.phtml?ref=ca5c707ae90c7e75e1c742c72227613e1707d097" > "$RUNNER_TEMP/original.phtml"
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund acorn@8.15.0 acorn-walk@8.3.4
+          php "$RUNNER_TEMP/altimage-packed-test.php" "$RUNNER_TEMP/js.phtml" "$RUNNER_TEMP/original.phtml"
+      - name: Template sichern, übertragen und prüfen
         shell: bash
         env:
           MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
           KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
           PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
           HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: |
           set -euo pipefail
           umask 077
@@ -49,7 +60,7 @@ jobs:
           host=ssh.isenstedt.project.host
           ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
           printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
-          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN -u U -u P ssh-agent -s)"
           trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
           printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
           chmod 700 ask
@@ -59,10 +70,10 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/code/Econsor/Schallenkammer/Plugin
-          file=PagespeedCriticalWhiteboards.php
-          old=21a44024ae38f32753b70b8d818af4c49d87ffca65f6a2308228e38a0996eb8d
-          new=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
+          dir=app/code/Magecomp/Altimage/view/frontend/templates
+          file=js.phtml
+          old=7509a9974cbdf860d35d4809ba77fa2b8342de15abaf6908cad4a866fba84329
+          new=0c1b322956af113e5336336da99536e5fec0a50a04f2c505899ba5b1d988c3b8
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -80,7 +91,7 @@ jobs:
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-search-webp-rollback.bak
+          backup=var/codex-$5-altimage-packed.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -90,8 +101,8 @@ jobs:
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalWhiteboards.php" "${@: -1}"
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Magecomp/Altimage/view/frontend/templates/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/js.phtml" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           upload() {
@@ -109,7 +120,8 @@ jobs:
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          if ! (set -e; upload && verify); then
+          node "$RUNNER_TEMP/altimage-packed-delivery.mjs" before "$PWD/metadata.json"
+          if ! (upload && verify && node "$RUNNER_TEMP/altimage-packed-delivery.mjs" after "$PWD/metadata.json"); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
@@ -118,13 +130,13 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           current=$(sha256sum "$2" | cut -d' ' -f1)
           if [[ "$current" == "$4" ]]; then
-            backup=var/codex-$5-search-webp-rollback.bak
+            backup=var/codex-$5-altimage-packed.bak
             test "$(realpath "$backup")" = "$1/$backup"
             echo "$3  $backup" | sha256sum -c
             cp -p "$backup" "$2"
             echo "$3  $2" | sha256sum -c
             php bin/magento cache:clean full_page
-              echo "::notice::Vorherige Bildpriorisierung wiederhergestellt"
+              echo "::notice::Vorherige Bildmetadaten wiederhergestellt"
           else
             test "$current" = "$3"
           fi
@@ -149,12 +161,15 @@ jobs:
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-priority-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/product-card-parity-before.json?ref=$GITHUB_SHA" > baseline.json
-          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-packed-browser.mjs?ref=$GITHUB_SHA" > altimage-packed-browser.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/altimage-filter-before.json?ref=$GITHUB_SHA" > altimage-filter-before.json
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0 acorn@8.15.0 acorn-walk@8.3.4
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
           PS_EXPECT_FILTER_PRIORITY: "1"
           PS_EXPECT_ORDINARY_PRIORITY: "1"
+          PS_EXPECT_PACKED: "1"
         run: |
           set -o pipefail
           node category-label-smoke.mjs ${{ matrix.store }} ${{ matrix.profile }} | tee listing-results
@@ -173,6 +188,12 @@ jobs:
               raise SystemExit('Product card signatures differ from baseline')
           print('::notice::All four product-card signatures match the baseline')
           PYTHON
+          case "${{ matrix.store }}" in
+            de) store=0 ;;
+            en) store=1 ;;
+            *) exit 1 ;;
+          esac
+          node altimage-packed-browser.mjs "$store" "${{ matrix.profile }}"
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
 
@@ -185,7 +206,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        page: [19]
+        page: [18,19]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}

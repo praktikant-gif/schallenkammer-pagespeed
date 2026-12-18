@@ -54,8 +54,35 @@ $category_name=$parent_category_name=$product_config_value=$cms_config_value="";
         : $block->getProductCollection();
 
     /* END PAGESPEED ALTIMAGE HOME OPTIMIZATION */
+
+    $packSearchMetadata = BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
+        && strtolower((string) $block->getRequest()->getServer('HTTP_HOST')) === 'pagespeed.schallenkammer.de'
+        && $block->getRequest()->getFullActionName() === 'catalogsearch_result_index'
+        && in_array(
+            rtrim((string) parse_url($block->getRequest()->getRequestUri(), PHP_URL_PATH), '/'),
+            ['/catalogsearch/result', '/en/catalogsearch/result'],
+            true
+        )
+        && $block->getRequest()->getParam('cat') === null;
+    $productAltData = [];
 	foreach ($productCollection as $product) {
         $id=$product->getEntityId();
+
+        if ($packSearchMetadata) {
+            $colorValue = $productColor
+                ? $product->getResource()->getAttribute('color')->getFrontend()->getValue($product)
+                : '';
+            $manufacturerValue = $productManufacturer
+                ? $product->getResource()->getAttribute('manufacturer')->getFrontend()->getValue($product)
+                : '';
+            $productAltData[$id] = [
+                $productName ? $product->getName() : '',
+                $productSku ? $product->getSku() : '',
+                $colorValue ?: '',
+                $manufacturerValue ?: '',
+            ];
+            continue;
+        }
 
         if($productName)
             $name[$id]=$product->getName();
@@ -107,10 +134,14 @@ require([
             var cms_config_value= "<?php /*@noEscape */ echo $cms_config_value;?>";
             var category_name= "<?php /*@noEscape */ echo $category_name;?>";
             var parent_category_name= "<?php /*@noEscape */ echo $parent_category_name;?>";
+<?php if ($packSearchMetadata) : ?>
+            var productAltData = <?php /* @noEscape */ echo json_encode($productAltData, JSON_HEX_TAG); ?>;
+<?php else : ?>
             var name = <?php /*@noEscape */ echo json_encode($name); ?>;
             var sku = <?php /*@noEscape */ echo json_encode($sku); ?>;
             var color = <?php /*@noEscape */ echo json_encode($color); ?>;
             var manufacturer = <?php /*@noEscape */ echo json_encode($manufacturer); ?>;
+<?php endif; ?>
 
             $('img').each(function() {
                 if($(this,'img')){
@@ -140,6 +171,23 @@ require([
                 }
             });    
 
+<?php if ($packSearchMetadata) : ?>
+            $('.product-items li').each(function () {
+                var id = $('input[name="product"]', this).val();
+                var $images = $('img', this);
+                if (!$images.attr('alt') || !Object.prototype.hasOwnProperty.call(productAltData, id)) {
+                    return;
+                }
+
+                var altText = product_config_value;
+                var codes = ['{product_name}','{product_sku}','{color}','{manufacturer}','{category_name}','{parent_category_name}'];
+                var details = productAltData[id].concat([category_name, parent_category_name]);
+                for (var index = 0; index < codes.length; index++) {
+                    altText = altText.replace(codes[index], details[index]);
+                }
+                $images.attr('alt', altText);
+            });
+<?php else : ?>
             $('.product-items li').each(function() {
                 var id=$('input[name="product"]',this).val();
                 var i=1;
@@ -157,6 +205,7 @@ require([
                     }
                 }
             });
+<?php endif; ?>
 
             $('img').each(function() {
                 if ((!$(this).attr('alt')) || $(this).attr('alt')==undefined){ 
