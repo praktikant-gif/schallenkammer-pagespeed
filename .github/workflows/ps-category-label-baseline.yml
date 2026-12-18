@@ -1,0 +1,28 @@
+name: PageSpeed Produktkarten vor Kategorieoptimierung
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-category-label-baseline.yml, tools/pagespeed/category-label-smoke.mjs]
+permissions: {contents: read}
+jobs:
+  audit:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [de,en]
+        profile: [mobile,desktop]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/category-label-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node category-label-smoke.mjs ${{ matrix.store }} ${{ matrix.profile }}
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
