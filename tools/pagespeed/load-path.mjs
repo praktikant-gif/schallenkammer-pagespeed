@@ -15,7 +15,8 @@ const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',ar
 
 try {
   for (const [index,path] of paths.entries()) {
-    const page=await browser.newPage();
+    const context=await browser.createBrowserContext();
+    const page=await context.newPage();
     try {
       await page.setViewport({width:412,height:823,isMobile:true,hasTouch:true,deviceScaleFactor:1.75});
       await page.setRequestInterception(true);
@@ -28,6 +29,7 @@ try {
       const cdp=await page.createCDPSession();
       await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
       await cdp.send('Network.enable');
+      await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
       const priorities=new Map();
       cdp.on('Network.requestWillBeSent',event=>{
         if (event.request.url.startsWith(origin+'/')) priorities.set(event.request.url,event.request.initialPriority);
@@ -39,7 +41,9 @@ try {
             const node=entry.element, box=node?.getBoundingClientRect();
             window.loadPath.lcp.push({time:entry.startTime,load:entry.loadTime,url:entry.url,tag:node?.tagName,
               width:Math.round(box?.width||0),height:Math.round(box?.height||0),
-              naturalWidth:node?.naturalWidth,naturalHeight:node?.naturalHeight});
+              naturalWidth:node?.naturalWidth,naturalHeight:node?.naturalHeight,
+              productIndex:[...document.querySelectorAll('.product-item-info img.product-image-photo')].indexOf(node),
+              loading:node?.getAttribute('loading'),fetchPriority:node?.getAttribute('fetchpriority')});
           }
         }).observe({type:'largest-contentful-paint',buffered:true});
         new PerformanceObserver(list=>{
@@ -63,6 +67,8 @@ try {
           blocking:resources.filter(r=>r.renderBlockingStatus==='blocking').map(r=>[r.name,r.startTime,r.responseEnd,r.transferSize,r.initiatorType]),
           top:resources.sort((a,b)=>b.transferSize-a.transferSize).slice(0,7).map(r=>[r.name,r.startTime,r.responseEnd,r.transferSize,r.initiatorType]),
           hero:resources.filter(r=>r.name===lcp.url).map(r=>[r.name,r.startTime,r.responseEnd,r.transferSize,r.initiatorType]),
+          firstProducts:[...document.querySelectorAll('.product-item-info img.product-image-photo')].slice(0,4).map(image=>[
+            image.getAttribute('loading'),image.getAttribute('fetchpriority'),new URL(image.currentSrc || image.src).pathname.split('/').pop()]),
           matchingPreload:[...document.querySelectorAll('link[rel="preload"]')].filter(link=>link.href===lcp.url).map(link=>link.as),
         };
       });
@@ -76,6 +82,6 @@ try {
     } catch (error) {
       console.log('::error::Load path '+store+'/'+index+' '+error.name);
       process.exitCode=1;
-    } finally { await page.close(); }
+    } finally { await context.close(); }
   }
 } finally {await browser.close();}
