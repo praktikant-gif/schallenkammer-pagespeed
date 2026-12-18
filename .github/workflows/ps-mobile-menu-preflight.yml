@@ -1,0 +1,83 @@
+name: PageSpeed Mobilmenü auf isoliertem Mittwald prüfen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-mobile-menu-preflight.yml]
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '84a74ff76769ee73de6ffb6297df370cc3d5845e' && github.run_attempt == '1'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Mittwald CLI 1.31.2
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
+          echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+      - name: Installierte Datei und aktiven Mobilmenüpfad lesend prüfen
+        shell: bash
+        env:
+          MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
+          KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
+          PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
+          HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          [[ -n "$MITTWALD_API_TOKEN" ]] || missing+=(MITTWALD_API_TOKEN)
+          [[ -n "$KEY" ]] || missing+=(MITTWALD_SSH_PRIVATE_KEY)
+          [[ -n "$PASS" ]] || missing+=(MITTWALD_SSH_PASSPHRASE)
+          [[ -n "$HOSTS" ]] || missing+=(MITTWALD_KNOWN_HOSTS)
+          if (( ${#missing[@]} )); then
+            echo "::error::Fehlende Secrets: ${missing[*]}"
+            exit 1
+          fi
+          cd "$(mktemp -d)"
+          install -d -m700 ~/.ssh
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$KEY" | tr -d '\r' > identity
+          unset KEY HOSTS
+          host=ssh.isenstedt.project.host
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
+          printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
+          chmod 700 ask
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          unset PASS
+          export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
+          mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
+          mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
+          root=/home/p-btsd26/html/staging-2-kopie/shop-staging
+
+          ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          test "$(pwd -P)" = "$1"
+          file=app/code/Ves/Megamenu/Block/Menu.php
+          test "$(realpath "$file")" = "$1/$file"
+          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
+          test "$(sha256sum "$file" | cut -d' ' -f1)" = 1f8e20efab5dd390ed0f6e9df35312ba1b3014f015c69567294c4954ef2e7b7c
+          echo "::notice::Vorhandener Menücode entspricht dem Git-Ausgangsstand"
+          php bin/magento deploy:mode:show
+          php bin/magento cache:status
+          php <<'PHP'
+          <?php
+          require 'app/bootstrap.php';
+          $bootstrap = \Magento\Framework\App\Bootstrap::create(BP, $_SERVER);
+          $resources = $bootstrap->getObjectManager()->get(\Magento\Framework\App\ResourceConnection::class);
+          $connection = $resources->getConnection();
+          $select = $connection->select()
+              ->from($resources->getTableName('ves_megamenu_menu'), ['count' => new \Zend_Db_Expr('COUNT(*)')])
+              ->where('status = ?', 1)
+              ->where('mobile_template = ?', 2)
+              ->where('mobile_menu_alias IS NOT NULL')
+              ->where('mobile_menu_alias <> ?', '');
+          echo '::notice::Aktive Menüprofile mit separatem Mobilmenü: ', (int) $connection->fetchOne($select), PHP_EOL;
+          PHP
+          REMOTE
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
