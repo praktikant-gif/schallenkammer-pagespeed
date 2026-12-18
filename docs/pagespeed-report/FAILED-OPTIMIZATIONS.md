@@ -1,5 +1,9 @@
 # Fehlgeschlagene und zurückgenommene Optimierungen
 
+## Verlustfreies WebP für die englische Suche
+
+Die verlustfreie Bilddatei war um 27.925 Bytes kleiner, die mobile Kurzserie fiel nach der Installation jedoch von 87 auf 84 Punkte und der LCP stieg um 73 ms. Desktop verbesserte sich um zwei Punkte. Die Maßnahme wurde wegen des mobilen Ergebnisses zurückgenommen und die ursprüngliche Serverdatei bestätigt. Die Testergebnisse belegen keinen isolierten kausalen Effekt des Dateiformats auf den LCP. [Messwerte und Rücknahme](WebP-Suchbild.md)
+
 ## Bildmetadaten der gefilterten Suche
 
 Die Magento-Suche übertrug vier JavaScript-Maps mit je 2.172 Katalogprodukten. Ein Browserversuch mit drei gepaarten Durchläufen je Sprache bestätigte identische Bild-URLs, Alternativtexte und Produktlinks nach Entfernen der Maps im Testbrowser. Die modellierte gzip-Größe des HTML sank um 40.033 Bytes (DE) bzw. 40.483 Bytes (EN). Das ist ein Labornachweis des möglichen Einsparpotenzials. [Inventur](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50278306631) · [A/B-Versuch](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50278612449)

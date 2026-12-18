@@ -1,0 +1,3 @@
+profile,scores_before,scores_after,score_before,score_after,score_change,lcp_ms_before,lcp_ms_after,lcp_ms_change,tbt_ms_before,tbt_ms_after,tbt_ms_change,ttfb_ms_before,ttfb_ms_after,ttfb_ms_change,fcp_ms_before,fcp_ms_after,fcp_ms_change,cls_before,cls_after,cls_change
+mobile,87/87/83,84/87/78,87.0,84.0,-3.0,3264.967,3337.816,72.849,208.5,236.5,28.0,329.623,361.589,31.966,2228.095,2362.816,134.721,0.0002,0.0004,0.0002
+desktop,96/91/98,99/98/94,96.0,98.0,2.0,1266.387,889.079,-377.308,15.0,0.0,-15.0,356.098,360.896,4.798,683.703,709.079,25.376,0.0222,0.0222,0.0

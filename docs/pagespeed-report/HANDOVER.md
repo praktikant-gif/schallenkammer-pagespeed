@@ -1,5 +1,9 @@
 # Übergabe V4
 
+## Aktueller Stand – verlustfreies Suchbild zurückgenommen
+
+Die WebP-Variante des ersten englischen Suchbilds war pixelgleich und reduzierte die Dateigröße von 65.419 auf 37.494 Bytes. Nach der Installation mit Commit `6a286a244` bestanden die Bild-, Karten- und Filterprüfungen. Nach sechs nativen Lighthouse-Läufen lag der Mobilmedian bei 84 statt 87 und der LCP bei 3,34 statt 3,26 Sekunden. Desktop lag bei 98 statt 96. Wegen der mobilen Verschlechterung wurde Commit `f90d2df6f` übertragen. Mittwald bestätigte die vorherige PHP-Datei bytegenau. Die hohe Bildpriorität für die reguläre Suche bleibt installiert. Passwortschutz und Karten-/Filtertests bestanden auch nach der Rücknahme. Die WebP-Datei bleibt als unreferenziertes Artefakt im Testprojekt. [Vergleich und Nachweise](WebP-Suchbild.md)
+
 ## Aktueller Stand – Bildpriorität der regulären Suche
 
 Commit `b7db9284e` ist installiert. Gezielte Bereinigung des Full Page Cache, bestätigte Serverdatei und authentifizierte Auslieferung in DE/EN. Backup `var/codex-50284345891-search-priority-delivery.bak`. Alle 16 Kartenansichten sowie Filter und Rücksetzen bestanden. Gegenüber den drei Kontrollen nach der Rücknahme stieg der Mobilmedian DE 77 → 85 und EN 76 → 87. Gegen die erste Ausgangsreihe ergibt sich DE 85 → 85 und EN 80 → 87. Der mobile LCP sank gegenüber der Rücknahmeserie DE 3,15 → 3,05 s und EN 3,46 → 3,26 s. Auf EN Desktop bleibt die Streuung zu beobachten. Der 46-Punkte-Mobillauf in DE ist enthalten. Die Änderung bleibt installiert, die Abnahme bleibt offen. [Auswertung und Messreihen](Mobiler-Ladepfad-Suche.md)
