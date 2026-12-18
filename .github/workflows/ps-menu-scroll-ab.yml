@@ -1,8 +1,8 @@
-name: PageSpeed Menü-Scrollarbeit vergleichen
+name: PageSpeed aktive Menüroutinen prüfen
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-menu-scroll-ab.yml, tools/pagespeed/menu-scroll-ab.mjs]
+    paths: [.github/workflows/ps-menu-scroll-ab.yml, tools/pagespeed/menu-runtime.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -18,11 +18,11 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/menu-scroll-ab.mjs?ref=$GITHUB_SHA" > menu-scroll-ab.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/menu-runtime.mjs?ref=$GITHUB_SHA" > menu-runtime.mjs
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node menu-scroll-ab.mjs ${{ matrix.store }}
+        run: node menu-runtime.mjs ${{ matrix.store }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
