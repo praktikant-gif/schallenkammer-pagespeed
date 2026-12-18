@@ -2,9 +2,13 @@
 
 ## Aktueller Stand – mobiler Ladepfad der Suche
 
-Auf den regulären Suchseiten DE/EN war das erste Produktbild in beiden Kaltprofilen der LCP. Drei Browserpaare je Sprache zeigen einen verbesserten LCP-Median nach Erhöhung der Anfragepriorität. Bestätigt sind gleiche Bildquellen, Alternativtexte und Links. In EN endete die Bildantwort im Kandidaten später. Die im Browser simulierte Änderung wird im GitHub-Workflow als getrennte native Vorher-Nachher-Serie auf den festen Suchrouten 18/19 geprüft. Vor der Übertragung sind zwölf Ausgangsläufe vorgesehen. Eine Erhöhung der Anfragepriorität gilt bis zur bestätigten Installation und den Vergleichsmessungen als Versuch. [Details](Mobiler-Ladepfad-Suche.md) · [Native Prüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50282882847)
+Auf den regulären Suchseiten DE/EN war das erste Produktbild in beiden Kaltprofilen der LCP. Drei Browserpaare je Sprache liefern einen verbesserten LCP-Median nach Erhöhung der Anfragepriorität. Die Bildquellen, Alternativtexte und Links waren identisch. In EN endete die Bildantwort im Kandidaten später. [Kaltprofile und Browservergleich](Mobiler-Ladepfad-Suche.md)
 
-Der verlustfreie WebP-Prototyp spart 27.925 Bytes auf dem in der englischen Suche beobachteten PNG. Die Browserdarstellung war pixelgleich. Der Prototyp wurde für diese Runde weder im Shop aktiviert noch zusammen mit der Prioritätsänderung bewertet.
+Die native Ausgangsreihe lieferte 12 gültige Läufe. Die Score-Mediane waren mobil DE 85 und EN 80, auf Desktop DE 98 und EN 96. Commit `1d81826e0` war auf Mittwald per Prüfsumme bestätigt. Das HTML enthielt in keiner der vier Sprach- und Profilkombinationen das erwartete Attribut. Die Workflows übersprangen deshalb die Nachmessung des Kandidaten. Der historische Workflow, der reguläre Suchbilder priorisierte, hatte den Full Page Cache gezielt aktualisiert. Der diesmal von der gefilterten Suche abgeleitete Workflow enthielt diesen Schritt nicht. Ein alter Cache ist als Ursache plausibel und noch unbestätigt. [Ausgangswerte](measurements/search-priority-native-before.csv) · [Versuchsdeployment](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50282882847)
+
+Commit `3032b69b5` stellte die vorherige Serverdatei bytegenau wieder her. Backup des Versuchstands `var/codex-50283628054-search-priority-rollback.bak`. Nach der Rücknahme folgen Funktionsprüfungen und Messungen. Eine Wiederaufnahme setzt eine Prüfung des tatsächlich ausgelieferten HTML unmittelbar nach gezielter Cache-Aktualisierung voraus. [Rücknahme](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50283628054)
+
+Der verlustfreie WebP-Prototyp spart 27.925 Bytes auf dem in der englischen Suche beobachteten PNG. Die Browserdarstellung war pixelgleich. Der Prototyp wurde für diese Runde im Shop nicht aktiviert.
 
 ## Aktueller Stand – gemeinsame Kontakt- und Navigationskomponenten
 

@@ -1,0 +1,13 @@
+path,profile,repeat,captured_at,lighthouse_version,chrome_version,score,fcp_ms,lcp_ms,tbt_ms,cls,speed_index_ms,ttfb_ms
+/catalogsearch/result/?q=Magnet,desktop,1,2026-12-18T11:10:41.293Z,12.8.2,Chrome/158.0.8127.88,95,738.871,1273.871,5,0.0234,1531.4639,438.537
+/catalogsearch/result/?q=Magnet,desktop,2,2026-12-18T11:11:21.847Z,12.8.2,Chrome/158.0.8127.88,98,581.141,721.141,0,0.0315,1377.1381,366.718
+/catalogsearch/result/?q=Magnet,desktop,3,2026-12-18T11:11:58.274Z,12.8.2,Chrome/158.0.8127.88,99,579.8095,719.8095,0,0.0315,1244.7193,329.1
+/catalogsearch/result/?q=Magnet,mobile,1,2026-12-18T11:10:19.943Z,12.8.2,Chrome/158.0.8127.88,45,2428.95,5571.45,2356,0.0007,4394.7666,369.989
+/catalogsearch/result/?q=Magnet,mobile,2,2026-12-18T11:11:00.984Z,12.8.2,Chrome/158.0.8127.88,85,2457.376,3207.376,202.5,0.0007,3478.413,357.348
+/catalogsearch/result/?q=Magnet,mobile,3,2026-12-18T11:11:40.306Z,12.8.2,Chrome/158.0.8127.88,86,2264.687,3089.687,242.5,0.0002,3085.7769,327.295
+/en/catalogsearch/result/?q=Magnet,desktop,1,2026-12-18T11:10:36.799Z,12.8.2,Chrome/158.0.8127.88,96,660.385,1285.385,7.5,0.0302,1020.4782,291.765
+/en/catalogsearch/result/?q=Magnet,desktop,2,2026-12-18T11:11:15.893Z,12.8.2,Chrome/158.0.8127.88,96,735.764,1297.764,32,0.0302,1262.4766,354.741
+/en/catalogsearch/result/?q=Magnet,desktop,3,2026-12-18T11:11:55.133Z,12.8.2,Chrome/158.0.8127.88,99,644.379,824.379,8.5,0.0222,989.6466,268.942
+/en/catalogsearch/result/?q=Magnet,mobile,1,2026-12-18T11:10:15.367Z,12.8.2,Chrome/158.0.8127.88,75,2722.617,3622.617,394,0.0007,3804.14,797.352
+/en/catalogsearch/result/?q=Magnet,mobile,2,2026-12-18T11:10:56.687Z,12.8.2,Chrome/158.0.8127.88,80,2216.132,3116.132,432.5,0.0002,3304.8429,304.852
+/en/catalogsearch/result/?q=Magnet,mobile,3,2026-12-18T11:11:36.411Z,12.8.2,Chrome/158.0.8127.88,80,2247.551,3372.551,362.5,0,3019.4361,264.896
