@@ -87,7 +87,14 @@ try {
     if (await links() !== baseline) throw Error('Repeated reset did not restore results');
     repeated.push(stages.splice(-2, 2));
   }
-  console.log('::notice::PageSpeed filter dispatch timing '+JSON.stringify({route,initial:stages,repeated}));
+  const samples=[...stages,...repeated.flat()].filter(stage=>stage.phases);
+  const normalized=samples.map(stage=>{
+    const {templates,...phases}=stage.phases;
+    return {ttfb:stage.ttfb,phases,templates};
+  });
+  for (const [index,sample] of normalized.entries()) {
+    console.log('::notice::PageSpeed filter top templates '+JSON.stringify({store:route==='/'?'de':'en',repeat:index,...sample}));
+  }
   if ([...stages,...repeated.flat()].some(stage=>stage.invalid)) throw Error('Missing or unexpected isolated template timing');
 } finally {
   await browser.close();

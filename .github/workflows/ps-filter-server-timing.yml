@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '188b24b795789f203189c8109685ba68667e795d' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '36a0897c239c9a76071b6216ff10a6f75d358e25' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -71,7 +71,7 @@ jobs:
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=CustomerDataContext.php
           old=803965f9d0fc65248a8c21816bd27132fb231ae4478c10f43412101b5a1f374e
-          new=4cbf279f538fd4a32037ba443c34063cabedfb694b40ff8ac32966291ae3dc53
+          new=838e2eec5b9dad71b394dd55508ae942fc84540d741e532b2580b333df9504b7
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c

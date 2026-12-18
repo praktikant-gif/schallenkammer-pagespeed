@@ -18,7 +18,7 @@
 +            $contextStart = hrtime(true);
 +        }
 +
-@@ -31 +48,56 @@
+@@ -31 +48,89 @@
 -        return $proceed($request);
 +        if (!$profile) {
 +            return $proceed($request);
@@ -50,7 +50,18 @@
 +                'action_body', 'layout_load', 'layout_generate_xml', 'layout_generate_blocks',
 +                'layout_render', 'build_structure', 'generate_elements', 'EVENT:catalog_block_product_list_collection',
 +            ];
-+            foreach ($stats->snapshot() as $id => $timer) {
++            $timers = $stats->snapshot();
++            $childTime = [];
++            $separator = \Magento\Framework\Profiler::NESTING_SEPARATOR;
++            foreach ($timers as $id => $timer) {
++                if ($timer['start'] !== false || ($end = strrpos($id, $separator)) === false) {
++                    continue;
++                }
++                $parent = substr($id, 0, $end);
++                $childTime[$parent] = ($childTime[$parent] ?? 0) + $timer['sum'];
++            }
++            $templates = [];
++            foreach ($timers as $id => $timer) {
 +                $segments = explode(\Magento\Framework\Profiler::NESTING_SEPARATOR, $id);
 +                $leaf = end($segments);
 +                $name = match (true) {
@@ -62,10 +73,32 @@
 +                    str_starts_with($leaf, 'TEMPLATE:') && str_contains($leaf, '/Ves_Megamenu/') => 'menuTemplate',
 +                    default => null,
 +                };
-+                if ($name !== null && $timer['start'] === false) {
++                if ($timer['start'] !== false) {
++                    continue;
++                }
++                if ($name !== null) {
 +                    $data[$name] = max($data[$name] ?? 0, (int) round($timer['sum'] * 1000));
 +                }
++                if (preg_match('~(?:^|->)layout_render(?:->|$)~', $id)
++                    && str_starts_with($leaf, 'TEMPLATE:' . BP . '/')
++                ) {
++                    $file = substr($leaf, strlen('TEMPLATE:' . BP . '/'));
++                    if (preg_match('~^(?:app/(?:code|design)|vendor)/[A-Za-z0-9_./-]+\.phtml$~D', $file)) {
++                        $template = $templates[$file] ?? ['calls' => 0, 'ms' => 0, 'exclusive' => 0];
++                        $template['calls'] += $timer['count'];
++                        $template['ms'] += $timer['sum'] * 1000;
++                        $template['exclusive'] += max(0, $timer['sum'] - ($childTime[$id] ?? 0)) * 1000;
++                        $templates[$file] = $template;
++                    }
++                }
 +            }
++
++            uasort($templates, static fn (array $a, array $b): int => $b['exclusive'] <=> $a['exclusive']);
++            $data['templates'] = array_map(
++                static fn (array $timer): array => [$timer['calls'], (int) round($timer['ms']),
++                    (int) round($timer['exclusive'])],
++                array_slice($templates, 0, 6, true)
++            );
 +
 +            $body = $result->getContent();
 +            if (is_string($body) && ($end = strripos($body, '</body>')) !== false) {
