@@ -36,18 +36,20 @@ class PagespeedCriticalWhiteboards
                 && $this->request->getFullActionName() === 'catalogsearch_result_index'
             ) {
                 $page = (string) $response->getContent();
+                $prioritize = true;
                 $updated = preg_replace_callback(
                     '~<img\b[^>]*\sclass=(?:"[^"]*\bproduct-image-photo\b[^"]*"|\x27[^\x27]*\bproduct-image-photo\b[^\x27]*\x27)[^>]*>~i',
-                    static function (array $match) use ($filteredSearch): string {
+                    static function (array $match) use (&$prioritize): string {
                         $tag = preg_replace(
                             '~(\sloading=)(["\x27])lazy\2~i',
                             '$1$2eager$2',
                             $match[0],
                             1
                         ) ?? $match[0];
-                        if ($filteredSearch && !preg_match('~\sfetchpriority\s*=~i', $tag)) {
+                        if ($prioritize && !preg_match('~\sfetchpriority\s*=~i', $tag)) {
                             $tag = substr_replace($tag, ' fetchpriority="high"', 4, 0);
                         }
+                        $prioritize = false;
                         return $tag;
                     },
                     $page,

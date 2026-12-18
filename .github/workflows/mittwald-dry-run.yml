@@ -1,4 +1,4 @@
-name: PageSpeed vorherige Suchbildpriorität wiederherstellen
+name: PageSpeed Suchbildpriorität mit Auslieferungsprüfung
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'aad44621e7c4eb4fde02b0357819c0fa889c9642' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '65062e92a305f79df63683f52898a8a303c24684' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -22,6 +22,13 @@ jobs:
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
           php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
+      - name: PHP-Routen- und HTML-Fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-priority-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/search-priority-test.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-priority-delivery.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/search-priority-delivery.mjs"
+          php "$RUNNER_TEMP/search-priority-test.php" "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Plugin sichern, übertragen und prüfen
         shell: bash
         env:
@@ -29,6 +36,8 @@ jobs:
           KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
           PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
           HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: |
           set -euo pipefail
           umask 077
@@ -49,7 +58,7 @@ jobs:
           host=ssh.isenstedt.project.host
           ssh-keygen -F "$host" -f ~/.ssh/known_hosts >/dev/null || { echo '::error::Hosteintrag fehlt'; exit 1; }
           printf '%s\n' 'Host *' ' BatchMode yes' ' StrictHostKeyChecking yes' ' IdentitiesOnly yes' ' ConnectTimeout 15' > ~/.ssh/config
-          eval "$(env -u PASS -u MITTWALD_API_TOKEN ssh-agent -s)"
+          eval "$(env -u PASS -u MITTWALD_API_TOKEN -u U -u P ssh-agent -s)"
           trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
           printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
           chmod 700 ask
@@ -61,8 +70,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
-          new=90b619e9fe5cf427b5f479cabd61c8694210d80215e546323f9f3a99f847dc9c
+          old=90b619e9fe5cf427b5f479cabd61c8694210d80215e546323f9f3a99f847dc9c
+          new=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -80,7 +89,7 @@ jobs:
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-search-priority-rollback.bak
+          backup=var/codex-$5-search-priority-delivery.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -105,10 +114,11 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           echo "$4  $2" | sha256sum -c
           php -l "$2"
+          php bin/magento cache:clean full_page
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          if ! (set -e; upload && verify); then
+          if ! (upload && verify && node "$RUNNER_TEMP/search-priority-delivery.mjs"); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
@@ -117,11 +127,12 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           current=$(sha256sum "$2" | cut -d' ' -f1)
           if [[ "$current" == "$4" ]]; then
-            backup=var/codex-$5-search-priority-rollback.bak
+            backup=var/codex-$5-search-priority-delivery.bak
             test "$(realpath "$backup")" = "$1/$backup"
             echo "$3  $backup" | sha256sum -c
             cp -p "$backup" "$2"
             echo "$3  $2" | sha256sum -c
+            php bin/magento cache:clean full_page
               echo "::notice::Vorherige Bildpriorisierung wiederhergestellt"
           else
             test "$current" = "$3"
@@ -152,7 +163,7 @@ jobs:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
           PS_EXPECT_FILTER_PRIORITY: "1"
-          PS_EXPECT_ORDINARY_PRIORITY: "0"
+          PS_EXPECT_ORDINARY_PRIORITY: "1"
         run: |
           set -o pipefail
           node category-label-smoke.mjs ${{ matrix.store }} ${{ matrix.profile }} | tee listing-results
