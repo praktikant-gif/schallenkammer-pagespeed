@@ -25,34 +25,33 @@ class CategoryHelper extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getProductLastCategory($productID)
     {
-        $product = $this->productRepository->getById($productID);
-        $categoryIDs = $product->getCategoryIds();
-        $currentLevel = -1;
-        $cat = null;
+        echo $this->getLastCategoryName($this->productRepository->getById($productID));
+    }
 
-        foreach($categoryIDs as $id)
-        {
+    /**
+     * Resolve the label from a product already loaded by the listing.
+     */
+    public function getLastCategoryName(\Magento\Catalog\Api\Data\ProductInterface $product): string
+    {
+        $currentLevel = -1;
+        $name = '';
+        foreach ($product->getCategoryIds() as $id) {
             $category = $this->categoryRepository->get($id);
-            if ($category->getName() == 'Alle Produkte') {
+            $categoryName = $category->getName();
+            if ($categoryName == 'Alle Produkte') {
                 continue;
             }
-            if($currentLevel < $category->getLevel())
-            {
-                $cat = $category;
-                $currentLevel = $category->getLevel();
+
+            $level = $category->getLevel();
+            if ($currentLevel < $level) {
+                $name = $categoryName;
+                $currentLevel = $level;
             }
-
-
-
         }
-        if($cat !== null)
-        {
-            echo $cat->getName();
-        }
-        else{
-            echo '';
-        }
+
+        return (string) $name;
     }
+
     public function getCurrentCategory()
     {
         return $this->_registry->registry('current_category');

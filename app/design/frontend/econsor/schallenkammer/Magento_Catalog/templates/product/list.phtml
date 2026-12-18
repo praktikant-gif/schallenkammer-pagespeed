@@ -23,6 +23,9 @@ $_productCollection = $block->getLoadedProductCollection();
 $_helper = $block->getData('outputHelper');
 $categoryHelper = $this->helper('Econsor\Schallenkammer\Helper\CategoryHelper');
 $category = $categoryHelper->getCurrentCategory();
+$filterCategory = $this->getRequest()->getParam('cat');
+$reuseCategoryLabelProduct = $this->getRequest()->getFullActionName() === 'catalogsearch_result_index'
+    && ((is_string($filterCategory) && ctype_digit($filterCategory)) || is_int($filterCategory));
 if($category!==null && $category->getName()=='Alle Produkte')
 {
 }
@@ -112,7 +115,13 @@ if($category!==null && $category->getName()=='Alle Produkte')
                             <?php endif; ?>
 
                         </strong>
-                        <span class="product-item-category"><?php $categoryHelper->getProductLastCategory($_product->getId())?></span>
+                        <span class="product-item-category"><?php
+                            if ($reuseCategoryLabelProduct) {
+                                echo $categoryHelper->getLastCategoryName($_product);
+                            } else {
+                                $categoryHelper->getProductLastCategory($_product->getId());
+                            }
+                        ?></span>
                         <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
                         <?= /* @noEscape */ $block->getProductPrice($_product) ?>
 
