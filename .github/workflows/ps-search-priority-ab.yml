@@ -1,0 +1,28 @@
+name: PageSpeed erstes Bild der regulären Suche priorisieren
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-search-priority-ab.yml, tools/pagespeed/search-priority-ab.mjs]
+permissions: {contents: read}
+jobs:
+  audit:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        store: [de,en]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-priority-ab.mjs?ref=$GITHUB_SHA" > search-priority-ab.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node search-priority-ab.mjs ${{ matrix.store }}
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
