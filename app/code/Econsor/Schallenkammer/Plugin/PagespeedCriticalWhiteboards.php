@@ -27,20 +27,31 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
-            if (in_array($route, ['/catalogsearch/result', '/en/catalogsearch/result'], true)
+            $categoryFilter = $this->request->getParam('cat');
+            $filteredSearch = in_array($route, [
+                '/catalogsearch/result/index', '/en/catalogsearch/result/index',
+            ], true) && (is_string($categoryFilter) || is_int($categoryFilter))
+                && ctype_digit((string) $categoryFilter) && (int) $categoryFilter > 0;
+            if (($filteredSearch || in_array($route, ['/catalogsearch/result', '/en/catalogsearch/result'], true))
                 && $this->request->getFullActionName() === 'catalogsearch_result_index'
             ) {
                 $page = (string) $response->getContent();
                 $updated = preg_replace_callback(
                     '~<img\b[^>]*\sclass=(?:"[^"]*\bproduct-image-photo\b[^"]*"|\x27[^\x27]*\bproduct-image-photo\b[^\x27]*\x27)[^>]*>~i',
-                    static fn (array $match): string => preg_replace(
-                        '~(\sloading=)(["\x27])lazy\2~i',
-                        '$1$2eager$2',
-                        $match[0],
-                        1
-                    ) ?? $match[0],
+                    static function (array $match) use ($filteredSearch): string {
+                        $tag = preg_replace(
+                            '~(\sloading=)(["\x27])lazy\2~i',
+                            '$1$2eager$2',
+                            $match[0],
+                            1
+                        ) ?? $match[0];
+                        if ($filteredSearch && !preg_match('~\sfetchpriority\s*=~i', $tag)) {
+                            $tag = substr_replace($tag, ' fetchpriority="high"', 4, 0);
+                        }
+                        return $tag;
+                    },
                     $page,
-                    2
+                    $filteredSearch ? 1 : 2
                 );
                 if ($updated !== null && $updated !== $page) {
                     $response->setContent($updated);
