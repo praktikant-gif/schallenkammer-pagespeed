@@ -17,6 +17,7 @@ const browser = await puppeteer.launch({
 try {
   for (const [index, path] of routes.entries()) {
     const page = await browser.newPage();
+    let stage='page';
     try {
       await page.setViewport({width:412, height:823, isMobile:true, hasTouch:true, deviceScaleFactor:1});
       await page.setRequestInterception(true);
@@ -28,9 +29,12 @@ try {
       });
       const response = await page.goto(origin + path,{waitUntil:'domcontentloaded'});
       if (response.status() !== 200 || page.url() !== origin + path) throw Error('Unexpected storefront response');
+      stage='menu-tree';
       await page.waitForSelector('.ves-megamenu a[href]');
       const toggle = '.nav-toggle, [data-action="toggle-nav"]';
-      await page.waitForSelector(toggle,{visible:true});
+      stage='toggle';
+      await page.waitForSelector(toggle,{visible:true,timeout:6000});
+      await page.waitForNetworkIdle({idleTime:500,timeout:6000}).catch(()=>{});
       const cdp = await page.createCDPSession();
       await cdp.send('Performance.enable');
       await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
@@ -45,18 +49,26 @@ try {
       const metric = async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(({name,value})=>[name,value]));
       const click = async open => {
         await page.evaluate(()=>performance.mark('menu-click-start'));
-        await page.click(toggle);
-        await page.waitForFunction(value=>document.documentElement.classList.contains('nav-open')===value,{},open);
+        if (open) {
+          await page.click(toggle);
+        } else {
+          const close = await page.$('.ves-overlay');
+          if (close) await close.click();
+          else await page.click(toggle);
+        }
+        await page.waitForFunction(value=>document.documentElement.classList.contains('nav-open')===value,{timeout:6000},open);
         return await page.evaluate(()=>performance.now()-performance.getEntriesByName('menu-click-start').at(-1).startTime);
       };
       const opening=[];
       const phases=['ScriptDuration','LayoutDuration','RecalcStyleDuration','TaskDuration'];
       for (let repeat=0;repeat<3;repeat++) {
         const before=await metric();
+        stage='open-'+repeat;
         const openMs=await click(true);
         await new Promise(resolve=>setTimeout(resolve,450));
         const after=await metric();
         opening.push({openMs:Math.round(openMs),...Object.fromEntries(phases.map(name=>[name,Math.round((after[name]-before[name])*1000)]))});
+        stage='close-'+repeat;
         await click(false);
         await new Promise(resolve=>setTimeout(resolve,400));
       }
@@ -67,7 +79,7 @@ try {
       if (!result.sameLinks || !measurements.links) throw Error('Navigation links changed during the menu cycles');
       console.log('::notice::PageSpeed menu opening '+JSON.stringify({store,...measurements,opening,...result}));
     } catch (error) {
-      console.log('::error::Contact inventory '+store+'/'+index+' '+error.name);
+      console.log('::error::Menu opening '+store+'/'+index+' '+stage+' '+error.name);
       process.exitCode = 1;
     } finally { await page.close(); }
   }
