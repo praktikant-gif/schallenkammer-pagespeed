@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## Aktueller Stand – erstes Trefferbild der gefilterten Suche
+
+Auf den gefilterten DE- und EN-Suchergebnisseiten war das erste Trefferbild in beiden Geräteprofilen das größte sichtbare Inhaltselement. Alle ersten vier Bilder waren als Lazy Loading gekennzeichnet. Bei diesem Bild begann der Abruf 561 bis 833 ms nach der ersten Serverantwort. [Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50269697309)
+
+Commit `bc79099b0` priorisiert dieses erste Bild auf den gefilterten Suchpfaden mit numerischem Kategoriefilter. Der Workflow bestätigte die Installation der Plugin-Datei auf `p-btsd26` und das Backup `var/codex-50270107155-filter-eager.bak`. Die Funktionsprüfung verlangt den ursprünglichen Karteninhalt und genau ein sofort und mit hoher Priorität geladenes Trefferbild. Vergleichsstand für Lighthouse sind die Messungen nach der bereits installierten Kategoriebezeichnungsoptimierung. [Installation und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50270107155)
+
 ## Aktueller Stand – gefilterte Suche
 
 Im authentifizierten Filterpfad entfielen im Median 783 ms (DE) und 626 ms (EN) pro Antwort auf die Kategoriebezeichnungen der Produktkarten. Im nachfolgenden Vergleich mit drei abwechselnden Paaren je Sprache reduzierte die Verwendung bereits geladener Produkte diese Phase von 481 auf 54 ms (DE) und von 671 auf 57 ms (EN). Die mobile Antwortzeit bis zum ersten Byte sank im Median von 3.220 auf 2.464 ms (DE) und von 3.480 auf 2.584 ms (EN). Ein DE-Paar war insgesamt langsamer. Alle 20 sichtbaren Karten behielten Bezeichnung, Linkziel, Preis und CTA. Rücksetzen der Suche funktionierte. Beide Diagnoseversionen wurden nach dem Versuch bytegenau zurückgenommen. [Phasenprofil](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50267091106) · [Paarvergleich](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50267713714)
