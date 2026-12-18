@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## Aktueller Stand – gefilterte Suche
+
+Im authentifizierten Filterpfad entfielen im Median 783 ms (DE) und 626 ms (EN) pro Antwort auf die Kategoriebezeichnungen der Produktkarten. Im nachfolgenden Vergleich mit drei abwechselnden Paaren je Sprache reduzierte die Verwendung bereits geladener Produkte diese Phase von 481 auf 54 ms (DE) und von 671 auf 57 ms (EN). Die mobile Antwortzeit bis zum ersten Byte sank im Median von 3.220 auf 2.464 ms (DE) und von 3.480 auf 2.584 ms (EN). Ein DE-Paar war insgesamt langsamer. Alle 20 sichtbaren Karten behielten Bezeichnung, Linkziel, Preis und CTA. Rücksetzen der Suche funktionierte. Beide Diagnoseversionen wurden nach dem Versuch bytegenau zurückgenommen. [Phasenprofil](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50267091106) · [Paarvergleich](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50267713714)
+
+Eine eng auf numerische Kategoriefilter der Suche begrenzte Änderung ist vorbereitet. Die Browservergleiche betreffen die gefilterte Suche und nicht die in P03 getesteten Kategorie-Listings. Vor der dauerhaften Installation läuft die Lighthouse-Baseline für die tatsächlichen Filterziele. Dauerhafte Messwerte und der Abnahmestatus der öffentlichen Referenzseiten bleiben bis zur Auslieferungsprüfung getrennt. [Rohdaten des Paarvergleichs](measurements/filter-category-label-ab.csv)
+
 ## Aktueller Stand – Produktlisten
 
 Commit `4f35ae1b0` entfernt beim Rendern von Produktkarten eine ungenutzte Berechnung der Warenkorb-URL. Die SKU-Regel und das verwendete Linkziel bleiben im Template erhalten. Die PHP-Datei `app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml` wurde auf `p-btsd26` installiert. Der Workflow bestätigte den Zielhash `9f8238bb7f116d80514c9e0253890b336ed299192636e8079f7c011749742f0e`, die gezielte Cache-Aktualisierung und das Backup `var/codex-50263048373-product-card.bak`. [Deployment und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50263048373)
