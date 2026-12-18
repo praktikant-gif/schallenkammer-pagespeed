@@ -1,0 +1,25 @@
+name: PageSpeed WebP-Fallback auf Mobil und Desktop prüfen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-search-webp-picture-ab.yml, tools/pagespeed/search-webp-picture-ab.mjs, tools/pagespeed/webp-lossless.py]
+permissions: {contents: read}
+jobs:
+  audit:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-webp-picture-ab.mjs?ref=$GITHUB_SHA" > search-webp-picture-ab.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/webp-lossless.py?ref=$GITHUB_SHA" > webp-lossless.py
+          python -m pip install Pillow==11.3.0
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node search-webp-picture-ab.mjs
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
