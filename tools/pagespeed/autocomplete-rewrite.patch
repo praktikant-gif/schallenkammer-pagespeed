@@ -1,0 +1,82 @@
+--- ProductHelper.php
++++ ProductHelper.php
+@@ -40,0 +41,12 @@
++        $probe = $_SERVER['HTTP_X_PAGESPEED_PARENT_MAP'] ?? '';
++        $profile = defined('BP') && BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
++            && ($_SERVER['HTTP_HOST'] ?? '') === 'pagespeed.schallenkammer.de'
++            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
++            && preg_match('/^pmap-[a-f0-9]{24}$/D', $probe) === 1
++            && in_array(rtrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/'), [
++                '/catalogsearch/result/index', '/en/catalogsearch/result/index',
++            ], true)
++            && ($_GET['q'] ?? '') === 'Magnet' && is_string($_GET['cat'] ?? null) && ctype_digit($_GET['cat']);
++        $variant = $profile && ($_SERVER['HTTP_X_PAGESPEED_PARENT_VARIANT'] ?? '') === 'batched' ? 'batched' : 'control';
++        $start = $profile ? hrtime(true) : null;
++
+@@ -42,0 +55,7 @@
++        $products = $collection->getItems();
++        $preloaded = 0;
++        if ($variant === 'batched') {
++            $storage = \Magento\Framework\App\ObjectManager::getInstance()
++                ->get(\Magento\CatalogUrlRewrite\Model\Storage\DbStorage::class);
++            $preloaded = $this->preloadCanonicalParentPaths($products, $storage);
++        }
+@@ -45,2 +64 @@
+-        foreach($collection->getItems() as $product)
+-        {
++        foreach ($products as $product) {
+@@ -47,0 +66,10 @@
++        }
++        $map = rtrim($jsArray, ',').'}';
++        if ($start !== null) {
++            $map .= ' /* pagespeed-parent-map:' . $probe . ':' . $variant . ':'
++                . count($products) . ':' . $preloaded . ':'
++                . (int) round((hrtime(true) - $start) / 1e6) . ' */';
++        }
++
++        return $map;
++    }
+@@ -48,0 +77,12 @@
++    private function preloadCanonicalParentPaths(
++        array $products,
++        \Magento\CatalogUrlRewrite\Model\Storage\DbStorage $storage
++    ): int {
++        $byStore = [];
++        foreach ($products as $product) {
++            $requestPath = $product->getRequestPath();
++            if (!$product->hasUrlDataObject() && !$product->getCategoryId()
++                && ($requestPath === null || $requestPath === '') && (int) $product->getId() > 0
++            ) {
++                $byStore[$product->getStoreId()][(int) $product->getId()] = $product;
++            }
+@@ -50 +90,29 @@
+-        return rtrim($jsArray, ',').'}';
++
++        $count = 0;
++        foreach ($byStore as $storeId => $items) {
++            foreach (array_chunk($items, 500, true) as $batch) {
++                $rewrites = $storage->findAllByData([
++                    'entity_type' => 'product',
++                    'entity_id' => array_keys($batch),
++                    'store_id' => $storeId,
++                    'redirect_type' => 0,
++                    'metadata' => ['category_id' => ''],
++                ]);
++
++                $paths = [];
++                foreach ($rewrites as $rewrite) {
++                    $id = (int) $rewrite->getEntityId();
++                    $path = $rewrite->getRequestPath();
++                    $paths[$id] = !array_key_exists($id, $paths) && is_string($path) && $path !== ''
++                        ? $path : null;
++                }
++                foreach ($batch as $id => $product) {
++                    if (isset($paths[$id])) {
++                        $product->setRequestPath($paths[$id]);
++                        $count++;
++                    }
++                }
++            }
++        }
++
++        return $count;
