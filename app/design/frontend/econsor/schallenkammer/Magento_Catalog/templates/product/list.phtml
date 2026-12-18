@@ -22,7 +22,10 @@ $_productCollection = $block->getLoadedProductCollection();
 /** @var \Magento\Catalog\Helper\Output $_helper */
 $_helper = $block->getData('outputHelper');
 $categoryHelper = $this->helper('Econsor\Schallenkammer\Helper\CategoryHelper');
-$isSearchResults = $this->getRequest()->getFullActionName() === 'catalogsearch_result_index';
+$category = $categoryHelper->getCurrentCategory();
+if($category!==null && $category->getName()=='Alle Produkte')
+{
+}
 ?>
 <?php if (!$_productCollection->count()): ?>
     <div class="message info empty">
@@ -102,7 +105,9 @@ $isSearchResults = $this->getRequest()->getFullActionName() === 'catalogsearch_r
                                 <?=/* @noEscape */ $_helper->productAttribute($_product, $_product->getName(), 'name')?>
                             </a>
                             
-                            <?php if ($isSearchResults && strpos(strtolower($_product->getSku()), 'gp') === false) :?>
+                            <?php $currentPageContext =  $this->getRequest()->getFullActionName(); ?>
+                            <?php $generateSku = strpos(strtolower($_product->getSku()), 'gp') === false; ?>
+                            <?php if ($currentPageContext == "catalogsearch_result_index" && $generateSku) :?>
                                 <span class="product-sku"><?php echo __("Artikelnummer: ") . $_product->getSku() ?></span>
                             <?php endif; ?>
 
@@ -117,6 +122,7 @@ $isSearchResults = $this->getRequest()->getFullActionName() === 'catalogsearch_r
                             <div class="product actions product-item-actions">
                                 <div class="actions-primary">
                                     <?php if ($_product->isSaleable()):?>
+                                        <?php $postParams = $block->getAddToCartPostParams($_product); ?>
                                         <?php  $showAddToCart =$countryHelper->checkIfCountryIsAllowed()?>
                                         <?php if($showAddToCart): ?>
                                         <a href="<?= $escaper->escapeUrl($url) ?>"
