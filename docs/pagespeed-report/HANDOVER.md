@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## Aktueller Stand – JavaScript der gefilterten Suche
+
+Das Chrome-CPU-Profil ordnet die anonym kompilierten Module den tatsächlich ausgelieferten Magento-Modulquellen zu. In den beiden mobilen Profilen lag jQuery bei rund 455 bzw. 513 ms CPU-Zeit, Knockout bei 134 bzw. 150 ms, Mirasvits Bundle-Erfassung bei 57 bzw. 69 ms. Das zusammengeführte Skript belegte jeweils rund 784 ms. Die Werte stammen aus einem Chrome-Profil und sind keine Lighthouse-Blockierzeiten. Zwei Vorläufe haben wegen eines fehlerhaften Modulabgleichs keine verwendbare modulbezogene Zuordnung geliefert. [Korrigiertes Profil](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50271725891)
+
+Der Mirasvit-Entwurf merkt sich, welche Modul-URLs bereits in der vom Server gelieferten Liste stehen. Im Browservergleich sank die mediane Dauer je Intervall von 10,6 auf 0,7 ms (DE) und von 15,45 auf 0,1 ms (EN). Die 20 Produktlinks stimmten überein. Das lokale Prüfskript bestätigte identische Meldedaten bei identischer Eingabefolge. In einem deutschen Browservorlauf versuchte die Variante eine zusätzliche Meldung. Die Browserprüfung blockierte alle POST-Anfragen. Eine gleichbleibende Meldungsfolge im echten Shop und ein belastbarer Lighthouse-Gewinn sind damit noch offen. Für den Entwurf wurde kein Shop-Bundle neu gebaut oder installiert. [Browservergleich](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50272507892) · [Einzelwerte](measurements/tracker-browser-comparison.csv)
+
 ## Aktueller Stand – erstes Trefferbild der gefilterten Suche
 
 Auf den gefilterten DE- und EN-Suchergebnisseiten war das erste Trefferbild in beiden Geräteprofilen das größte sichtbare Inhaltselement. Alle ersten vier Bilder waren als Lazy Loading gekennzeichnet. Bei diesem Bild begann der Abruf 561 bis 833 ms nach der ersten Serverantwort. [Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50269697309)
