@@ -1,8 +1,8 @@
-name: PageSpeed mobile Suchmodule profilieren
+name: PageSpeed JavaScript der gefilterten Suche profilieren
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-search-cpu-modules.yml, tools/pagespeed/search-cpu-modules.mjs]
+    paths: [.github/workflows/ps-search-cpu-modules.yml, tools/pagespeed/filtered-search-cpu.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -18,12 +18,12 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-cpu-modules.mjs?ref=$GITHUB_SHA" > search-cpu-modules.mjs
-          npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/filtered-search-cpu.mjs?ref=$GITHUB_SHA" > filtered-search-cpu.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node search-cpu-modules.mjs ${{ matrix.page }}
+        run: node filtered-search-cpu.mjs ${{ matrix.page }}
       - if: always()
         run: |
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
