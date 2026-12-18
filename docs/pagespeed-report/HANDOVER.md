@@ -1,5 +1,13 @@
 # Übergabe V4
 
+## Aktueller Stand – Produktlisten
+
+Commit `4f35ae1b0` entfernt beim Rendern von Produktkarten eine ungenutzte Berechnung der Warenkorb-URL. Die SKU-Regel und das verwendete Linkziel bleiben im Template erhalten. Die PHP-Datei `app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/list.phtml` wurde auf `p-btsd26` installiert. Der Workflow bestätigte den Zielhash `9f8238bb7f116d80514c9e0253890b336ed299192636e8079f7c011749742f0e`, die gezielte Cache-Aktualisierung und das Backup `var/codex-50263048373-product-card.bak`. [Deployment und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50263048373)
+
+Die Browserprüfung vergleicht 16 protokollierte Kartenansichten aus Kategorie, Suche, Suche mit Filter und zurückgesetzter Suche für DE/EN auf Mobil und Desktop. Bei bestandener Parität folgen drei Lighthouse-Läufe pro Profil für Magnetfolien und Suche in beiden Sprachen. Die Performance-Matrix bleibt bis zur Auswertung auf dem letzten gemessenen Stand. Bei einer reproduzierbaren Regression die vorherige Template-Datei mit den bestehenden Ziel- und Hash-Prüfungen zurückspielen. [Baseline der Kartenansichten](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50262665497)
+
+Die alternative Wiederverwendung des bereits geladenen Produkts für Kategoriebezeichnungen wurde lokal geprüft und wegen der Überschneidung mit dem zurückgenommenen P03-Versuch nicht veröffentlicht.
+
 ## Aktueller Stand – gemeinsame Ressourcen und Mobilmenü
 
 Der Browser hat die gemeinsame JavaScript-Datei in Englisch über mehrere Seiten wiederverwendet. Im synthetischen Vergleich war der mobile LCP der deutschen Suche im Median langsamer. Das Bundle-Paket wurde nicht installiert. Details stehen in [JS-BUNDLE-NAVIGATION.md](JS-BUNDLE-NAVIGATION.md).
