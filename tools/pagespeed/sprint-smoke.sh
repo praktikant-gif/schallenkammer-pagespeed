@@ -10,7 +10,7 @@ trap 'rm -rf -- "$scratch"' EXIT
 
 fetch() {
     curl -sS --max-time 30 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" \
-        -o "$2" -w '%{http_code}' "$origin$1"
+        -H "Cache-Control: no-cache" -o "$2" -w '%{http_code}' "$origin$1"
 }
 
 for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
@@ -41,18 +41,21 @@ with open(sys.argv[1], encoding="utf-8") as page:
     Scripts().feed(page.read())
 PY
     )
-    if [[ "${SPRINT_CHECK_SPLIT:-}" == 1 ]]; then
+    [[ -n "$bundle" && "$(fetch "$bundle" "$scratch/bundle")" == 200 ]]
+    [[ -s "$scratch/bundle" ]]
+    if [[ -n "${SPRINT_SPLIT_MANIFEST:-}" ]]; then
         case "$route" in
             /magnetfolien/|'/catalogsearch/result/?q=Magnet')
-                [[ "$bundle" =~ /_cache/merged/pagespeed-sprint-[a-f0-9]{32}\.min\.js$ ]] || {
+                asset=$(sed -E 's#^/static/version[0-9]+/#/static/#' <<< "$bundle")
+                expected=$(awk -v path="pub$asset" '$3 == path { print $2 }' "$SPRINT_SPLIT_MANIFEST")
+                actual=$(sha256sum -- "$scratch/bundle" | cut -d' ' -f1)
+                [[ "$actual" == "$expected" ]] || {
                     printf '::error::Ausgelagertes JS-Bundle fehlt (%s)\n' "$route"
                     exit 1
                 }
                 ;;
         esac
     fi
-    [[ -n "$bundle" && "$(fetch "$bundle" "$scratch/bundle")" == 200 ]]
-    [[ -s "$scratch/bundle" ]]
     if grep -aiqE '^ *(<!doctype html|<html)' "$scratch/bundle"; then exit 1; fi
     printf 'HTTP 200, HTML und JS-Bundle bestätigt (%s)\n' "$route"
 done

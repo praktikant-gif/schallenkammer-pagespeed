@@ -24,26 +24,16 @@ class PagespeedCriticalHome
         if (
             BP !== '/home/p-btsd26/html/staging-2-kopie/shop-staging' ||
             strtolower((string) $this->request->getServer('HTTP_HOST'))
-                !== 'pagespeed.schallenkammer.de'
-            || !method_exists($response, 'getContent')
-            || !method_exists($response, 'setContent')
+                !== 'pagespeed.schallenkammer.de' ||
+            $this->request->getFullActionName() !== 'cms_index_index' ||
+            !in_array($this->request->getPathInfo(), ['', '/', '/en', '/en/'], true)
         ) {
             return $result;
         }
 
-        $path = $this->request->getPathInfo();
-        $route = rtrim($path, '/');
-        if ($route === '/magnetfolien' || $route === '/catalogsearch/result') {
-            $page = (string) $response->getContent();
-            $candidate = $this->useSplitBundle($page, $route);
-            if ($candidate !== $page) {
-                $response->setContent($candidate);
-            }
-            return $result;
-        }
-
-        if ($this->request->getFullActionName() !== 'cms_index_index'
-            || !in_array($path, ['', '/', '/en', '/en/'], true)
+        if (
+            !method_exists($response, 'getContent') ||
+            !method_exists($response, 'setContent')
         ) {
             return $result;
         }
@@ -141,28 +131,6 @@ class PagespeedCriticalHome
         $response->setContent($newHead . substr($html, $headEnd));
 
         return $result;
-    }
-
-    private function useSplitBundle(string $html, string $path): string
-    {
-        $asset = $path === '/magnetfolien'
-            ? '9714acf302896ba8ed0e2749e06abbfb'
-            : '14c92a89f0f0b0b44e24d23f27c1228d';
-        $name = 'pagespeed-sprint-' . $asset . '.min.js';
-        if (!is_file(BP . '/pub/static/_cache/merged/' . $name)) {
-            return $html;
-        }
-
-        $pattern = '~(<script\b(?![^>]*\bintegrity\s*=)[^>]*\bsrc=(["\x27])'
-            . '(?:https://(?:pagespeed|staging2)\.schallenkammer\.de)?'
-            . '/static/(?:version[0-9]+/)?_cache/merged/)' . $asset . '\.min\.js\2~i';
-
-        return preg_replace_callback(
-            $pattern,
-            static fn (array $match): string => $match[1] . $name . $match[2],
-            $html,
-            1
-        ) ?? $html;
     }
 
     private function prioritizeEnglishMobileHero(string $html): string

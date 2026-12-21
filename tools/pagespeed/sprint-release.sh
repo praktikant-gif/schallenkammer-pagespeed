@@ -29,13 +29,13 @@ trap 'rm -rf -- "$archive"' EXIT
 if [[ "$package" == 2-* ]]; then
     bash tools/pagespeed/sprint-build-js.sh "$archive" "$manifest"
     manifest="$archive/package.tsv"
-    export SPRINT_CHECK_SPLIT=1
+    export SPRINT_SPLIT_MANIFEST="$manifest"
 fi
 cp -- "$manifest" "$archive/manifest"
 test -s "$archive/manifest"
 while read -r previous candidate path; do
     [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ||
-       "$path" =~ ^pub/static/_cache/merged/pagespeed-sprint-[a-f0-9]{32}\.min\.js$ ]]
+       "$path" =~ ^pub/static/_cache/merged/(9714acf302896ba8ed0e2749e06abbfb|14c92a89f0f0b0b44e24d23f27c1228d)\.min\.js$ ]]
     [[ "$(realpath "$path")" == "$root/$path" ]]
     [[ -f "$path" && "$candidate" =~ ^[a-f0-9]{64}$ ]]
     [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]

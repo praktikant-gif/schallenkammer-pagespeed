@@ -19,9 +19,9 @@ for selection in "${selections[@]}"; do
     read -r public original <<< "$selection"
     [[ "$original" =~ ^[a-f0-9]{64}$ ]]
     [[ "$public" =~ ^/static/_cache/merged/([a-f0-9]{32})\.min\.js$ ]]
-    target="pub/static/_cache/merged/pagespeed-sprint-${BASH_REMATCH[1]}.min.js"
+    target="pub$public"
     test ! -e "$target"
     install -D -m 0644 -- "$scratch/candidate-$original.js" "$target"
     candidate=$(sha256sum -- "$target" | cut -d' ' -f1)
-    printf 'new %s %s\n' "$candidate" "$target" >> "$scratch/package.tsv"
+    printf '%s %s %s\n' "$original" "$candidate" "$target" >> "$scratch/package.tsv"
 done
