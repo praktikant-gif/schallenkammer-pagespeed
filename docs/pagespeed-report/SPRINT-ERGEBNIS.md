@@ -16,3 +16,8 @@
 - Auslieferungsprüfung: fünf synchron geladene CSS-Referenzen über die fünf Seiten, jeweils ein Merge-Stylesheet pro Seite. Das Desktop-Stylesheet wird separat mit der bestehenden Mindestbreite eingebunden. [CSS-Prüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50820539989)
 - Paket 1 nutzt die vorhandene, hashgeprüfte Critical-CSS-Datei auf der deutschen Startseite mobil. Die zusammengeführte CSS-Datei blockiert weiterhin wie bisher auf Desktop. Lokale PHP-Syntaxprüfung bestanden. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50821720792)
 - Installiert mit Backup `var/pagespeed-sprint-1-2`. HTTP 200, HTML und JS-Bundle für alle fünf Routen bestätigt. Mobil Ø 78,8 → 83,4 und TBT Ø 403 → 194 ms. LCP Ø 3,17 → 3,38 s. Desktop Ø 92,4 → 95,4, Minimum 90 → 92. Startseite mobil 79 → 92, LCP 3,39 → 2,55 s. Suche mobil 76 → 65 bei 2,98 → 5,37 s LCP. Das Paket ändert nur die deutsche Startseite. [Installation und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50822068604)
+
+## Paket 2 · JavaScript
+
+- Mobile Vorhermessung über fünf deutsche Seiten: Ø 73,0 Punkte, LCP 4,09 s und TBT 420 ms. [Messlauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50823765756)
+- Die fünf zusammengeführten Skripte liegen bei 395–510 kB gzip. Die größte Gruppe enthält Bibliotheken außerhalb der Magento-Modulpräfixe. [JS-Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50824094453)
