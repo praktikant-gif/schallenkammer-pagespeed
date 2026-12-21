@@ -45,11 +45,12 @@ restore() {
             cp -p -- "$backup/original/$path" "$path" || return
         fi
     done < "$backup/manifest"
-    # Restore the generated tree as a unit so newly generated files disappear.
-    for path in generated pub/static var/view_preprocessed; do
-        rm -rf -- "$path" || return
-    done
-    tar -xf "$backup/build.tar" || return
+    if [[ -f "$backup/build.tar" ]]; then
+        for path in generated pub/static var/view_preprocessed; do
+            rm -rf -- "$path" || return
+        done
+        tar -xf "$backup/build.tar" || return
+    fi
     clean_cache || return
     printf 'Rollback bestätigt (%s)\n' "$package"
 }
@@ -84,6 +85,8 @@ tar -tvf "$backup/payload.tar" | awk 'substr($0,1,1) != "-" { exit 1 }'
 tar -xf "$backup/payload.tar" -C "$backup/incoming" --no-same-owner --no-same-permissions
 cp -- "$backup/incoming/manifest" "$backup/manifest"
 test -s "$backup/manifest"
+static_rebuild=0
+di_rebuild=0
 
 while read -r previous candidate path; do
     [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ]]
@@ -98,17 +101,27 @@ while read -r previous candidate path; do
         mkdir -p -- "$backup/original/$(dirname "$path")"
         cp -p -- "$path" "$backup/original/$path"
     fi
-    case "$path" in *.php|*.phtml) php -l "$backup/incoming/$path";; esac
+    case "$path" in
+        *.php)
+            php -l "$backup/incoming/$path"
+            if [[ "$previous" == new ]]; then di_rebuild=1; fi
+            ;;
+        *.phtml) php -l "$backup/incoming/$path";;
+        *.less|*.css|*.js) static_rebuild=1;;
+        */etc/*.xml) di_rebuild=1;;
+    esac
 done < "$backup/manifest"
 
 show_config > "$backup/config-before.txt"
-build_paths=(generated pub/static)
-if [[ -d var/view_preprocessed ]]; then build_paths+=(var/view_preprocessed); fi
-for path in "${build_paths[@]}"; do
-    [[ -d "$path" && "$(realpath "$path")" == "$root/$path" ]]
-done
-tar -cf "$backup/build.tar" "${build_paths[@]}"
-tar -df "$backup/build.tar"
+if (( static_rebuild || di_rebuild )); then
+    build_paths=(generated pub/static)
+    if [[ -d var/view_preprocessed ]]; then build_paths+=(var/view_preprocessed); fi
+    for path in "${build_paths[@]}"; do
+        [[ -d "$path" && "$(realpath "$path")" == "$root/$path" ]]
+    done
+    tar -cf "$backup/build.tar" "${build_paths[@]}"
+    tar -df "$backup/build.tar"
+fi
 
 rollback_on_failure() {
     local code=$?
@@ -127,7 +140,7 @@ trap rollback_on_failure EXIT
 while read -r previous candidate path; do
     install -m 0644 -- "$backup/incoming/$path" "$path"
 done < "$backup/manifest"
-php bin/magento setup:di:compile
-php bin/magento setup:static-content:deploy --jobs 2 de_DE en_US
+if (( di_rebuild )); then php bin/magento setup:di:compile; fi
+if (( static_rebuild )); then php bin/magento setup:static-content:deploy --jobs 2 de_DE en_US; fi
 clean_cache
 printf 'Paket installiert, Backup unter %s\n' "$backup"

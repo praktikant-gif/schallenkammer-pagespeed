@@ -65,7 +65,9 @@ class PagespeedCriticalHome
             return $result;
         }
 
-        $pattern = '~<link\b(?=[^>]*\brel=["\x27]stylesheet["\x27])(?=[^>]*\bhref=["\x27]https://staging2\.schallenkammer\.de/static/[^"\x27>]*_cache/merged/[^"\x27>]+\.css["\x27])[^>]*>~i';
+        $pattern = '~<link\b(?=[^>]*\brel=["\x27]stylesheet["\x27])'
+            . '(?=[^>]*\bhref=["\x27](?:https://(?:pagespeed|staging2)\.schallenkammer\.de)?'
+            . '/static/(?:version[0-9]+/)?_cache/merged/d141fc20d1685c7c356476ab41b8f8bc\.min\.css["\x27])[^>]*>~i';
 
         $headEnd = stripos($html, '</head>');
 
@@ -88,40 +90,11 @@ class PagespeedCriticalHome
             return $result;
         }
 
-        // PageSpeed: reversible WOFF2 test for German homepage.
-        $stylesheet = $original;
-
-        $woff2Critical = BP . '/pub/media/pagespeed-critical-home-woff2-fa-test.css';
-
-        $woff2Merged = BP . '/pub/static/_cache/merged/pagespeed-home-woff2-fa-test.min.css';
-
-        $woff2Original = BP . '/pub/static/_cache/merged/d141fc20d1685c7c356476ab41b8f8bc.min.css';
-
-        if (
-            strpos($original, '/_cache/merged/d141fc20d1685c7c356476ab41b8f8bc.min.css') !== false
-            && is_readable($woff2Original)
-            && hash_file('sha256', $woff2Original) === 'da3b32466dffc4945192178c90df4412e50614ed2da7c1be0492850f786d3ef4'
-            && is_readable($woff2Critical)
-            && hash_file('sha256', $woff2Critical) === 'eaf24a874aade7f2a0d8c45923472b5d147b1f14c9904ccc808a3b490012cc4d'
-            && is_readable($woff2Merged)
-            && hash_file('sha256', $woff2Merged) === '1734dd3b3375552f13aeb7a22d6214d69c8b1353861d079ce569eadf9b819cbc'
-        ) {
-            $cssFile = $woff2Critical;
-            $stylesheet = str_replace(
-                '/_cache/merged/d141fc20d1685c7c356476ab41b8f8bc.min.css',
-                '/_cache/merged/pagespeed-home-woff2-fa-test.min.css',
-                $original
-            );
-        }
-
-        $async = preg_replace(
-            '~\s+media=["\x27]all["\x27]~i',
-            '',
-            $stylesheet
-        );
-
-        $async = rtrim($async, '/> ');
-        $async .= ' media="print" onload="this.onload=null;this.media=\'all\';var c=document.getElementById(\'pagespeed-critical-home\');if(c)c.remove();">';
+        $stylesheet = preg_replace('~\s+media=["\x27]all["\x27]~i', '', $original);
+        $stylesheet = rtrim($stylesheet, '/> ');
+        $async = $stylesheet
+            . ' media="not all and (max-width: 767px)"'
+            . ' onload="this.onload=null;this.media=\'all\';var c=document.getElementById(\'pagespeed-critical-home\');if(c)c.remove();">';
 
         $cssContent = file_get_contents($cssFile);
 
@@ -130,13 +103,13 @@ class PagespeedCriticalHome
             return $result;
         }
 
-        $critical = '<style id="pagespeed-critical-home">'
-            . $cssContent
+        $critical = '<style id="pagespeed-critical-home" media="screen and (max-width: 767px)">'
+            . str_replace('https://staging2.schallenkammer.de/', '/', $cssContent)
             . '</style>';
 
         $replacement = $critical
             . $async
-            . '<noscript>' . $stylesheet . '</noscript>';
+            . '<noscript>' . $original . '</noscript>';
 
         $newHead = str_replace($original, $replacement, $head);
         // PageSpeed: move existing hero preload before inline CSS.
@@ -152,32 +125,6 @@ class PagespeedCriticalHome
                     $preload . $critical,
                     $candidate
                 );
-            }
-        }
-
-        // PageSpeed: load desktop stylesheet only when required.
-        $desktopPattern = '~<link\b(?=[^>]*\bhref=["\x27][^"\x27>]+/css/styles-l\.min\.css["\x27])(?=[^>]*\brel=["\x27]stylesheet["\x27])[^>]*>~i';
-
-        if (preg_match_all($desktopPattern, $newHead, $desktopLinks) === 1) {
-            $desktopLink = $desktopLinks[0][0];
-
-            $encodedLink = json_encode(
-                $desktopLink,
-                JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-            );
-
-            if ($encodedLink !== false) {
-                $loader = '<script id="pagespeed-desktop-css-v2">'
-                    . '(function(){var m=matchMedia("(min-width:768px)");'
-                    . 'var s=document.currentScript;var loaded=false;'
-                    . 'function load(){if(!m.matches||loaded)return;'
-                    . 's.insertAdjacentHTML("beforebegin",' . $encodedLink . ');'
-                    . 'loaded=true;}load();'
-                    . 'if(m.addEventListener)m.addEventListener("change",load);'
-                    . 'else m.addListener(load);})();</script>'
-                    . '<noscript>' . $desktopLink . '</noscript>';
-
-                // PageSpeed CLS test B1: keep original desktop stylesheet.
             }
         }
 
