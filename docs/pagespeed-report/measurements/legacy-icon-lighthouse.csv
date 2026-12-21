@@ -1,0 +1,2 @@
+path,profile,run,lighthouse,chrome,score,fcp_ms,lcp_ms,tbt_ms,cls,speed_index_ms,ttfb_ms,main_thread_ms
+/magnetfolien/,mobile,50770631821,12.8.2,Chrome/158.0.8127.88,82,2393.403,3368.403,302,0,3214.9368,284.106,3729.564

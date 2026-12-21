@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        store: [de,en]
+        store: [de]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
