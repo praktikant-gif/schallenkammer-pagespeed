@@ -17,10 +17,15 @@ for (const path of routes) {
   const html=await response.text();
   const lists=[...html.matchAll(/<div\s+class=["']categorylist["'][^>]*>[\s\S]*?<\/ul>/gi)].map(m=>m[0]);
   const cards=[...html.matchAll(/<a\b[^>]*\bclass=["'][^"']*product-item-link[^"']*["'][^>]*>/gi)].map(m=>m[0]);
+  const panels=[...html.matchAll(/<div\b[^>]*\bclass=["']individual-request-img["'][^>]*>([\s\S]*?)<\/div>/gi)];
+  const layerCount=[...html.matchAll(/\bid=["']layered-filter-block["']/gi)].length;
+  const panelImages=panels.flatMap(panel=>[...panel[1].matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]));
+  const panelSources=panelImages.filter(img=>/\s+src=["'][^"']+["']/i.test(img)).length;
+  const lazyPanels=panelImages.filter(img=>/\sloading=["']lazy["']/i.test(img)).length;
   const signature=createHash('sha256').update(JSON.stringify([lists,cards])).digest('hex');
   signatures.push(signature);
   console.log('::notice::PageSpeed category navigation '+JSON.stringify({phase:phase??'inventory',path,ttfb,
-    copies:lists.length,unique:new Set(lists).size,cards:cards.length,signature}));
+    copies:lists.length,unique:new Set(lists).size,cards:cards.length,layerCount,panelSources,lazyPanels,signature}));
 }
 if (phase==='before') writeFileSync(baselineFile,JSON.stringify(signatures),{flag:'wx'});
 if (phase==='after'&&readFileSync(baselineFile,'utf8')!==JSON.stringify(signatures)) throw Error('Category navigation or product links changed');
