@@ -1,4 +1,4 @@
-name: PageSpeed Länderfeld je Formular einmal auflösen
+name: PageSpeed Produktgalerie einmal aufbereiten
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'c46713e254e4e4dfeb38c8c889e61fc23ce083e6' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '2c426837572c4a086f8315b6211a4c58ce7f8bea' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -15,21 +15,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/design/frontend/econsor/schallenkammer/MageMe_WebForms/templates/form/element/field/type/country.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country.phtml"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/view/gallery.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/gallery.phtml"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          php -l "$RUNNER_TEMP/country.phtml"
+          php -l "$RUNNER_TEMP/gallery.phtml"
       - name: PHP-Routen- und HTML-Fixtures
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/country-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country-test.php"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/country-gate.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country-gate.mjs"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/vendor/mageme/module-webforms-3/view/frontend/templates/form/element/field/type/country.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country-original.phtml"
-          php "$RUNNER_TEMP/country-test.php" "$RUNNER_TEMP/country-original.phtml" "$RUNNER_TEMP/country.phtml"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/gallery-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/gallery-test.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/gallery-gate.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/gallery-gate.mjs"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/vendor/magento/module-catalog/view/frontend/templates/product/view/gallery.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/gallery-original.phtml"
+          php "$RUNNER_TEMP/gallery-test.php" "$RUNNER_TEMP/gallery-original.phtml" "$RUNNER_TEMP/gallery.phtml"
       - name: Template sichern, übertragen und prüfen
         shell: bash
         env:
@@ -69,10 +69,10 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/design/frontend/econsor/schallenkammer/MageMe_WebForms/templates/form/element/field/type
-          file=country.phtml
-          old=4bf2731148a3b1dc473cd36124f1e3b6bc5080a1e8daf6b841696f3c4f4f195e
-          new=517bd7fae794a78efd06d2fe6ee53f58cb6e9da466184c9f63d99c8cf075e121
+          dir=app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/view
+          file=gallery.phtml
+          old=07f366fc5b680724618688937acc0d6beb417be8db4224fb0bb3260a6975e37d
+          new=32cb105d62bbecc75b9830455eb1d2f148d8ea135df3b5e7ba8fa3aa88465140
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -85,14 +85,14 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);' || { echo "::error::Datenbankzuordnung nicht bestätigt"; exit 1; }
           php bin/magento deploy:mode:show
           php bin/magento cache:status
-          vendor=vendor/mageme/module-webforms-3/view/frontend/templates/form/element/field/type/country.phtml
+          vendor=vendor/magento/module-catalog/view/frontend/templates/product/view/gallery.phtml
           test "$(realpath "$vendor")" = "$1/$vendor"
           echo "$3  $vendor" | sha256sum -c
           test -d var
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-country-fallback.bak
+          backup=var/codex-$5-gallery-fallback.bak
           cat "$vendor" > "$backup"
           cmp "$vendor" "$backup"
           (umask 022; mkdir -p "$(dirname "$2")")
@@ -104,8 +104,8 @@ jobs:
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/design/frontend/econsor/schallenkammer/MageMe_WebForms/templates/form/element/field/type/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/country.phtml" "${@: -1}"
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/view/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/gallery.phtml" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           upload() {
@@ -123,8 +123,8 @@ jobs:
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          node "$RUNNER_TEMP/country-gate.mjs" before "$PWD/country-baseline.json"
-          if ! (upload && verify && node "$RUNNER_TEMP/country-gate.mjs" after "$PWD/country-baseline.json"); then
+          node "$RUNNER_TEMP/gallery-gate.mjs" before "$PWD/gallery-baseline.json"
+          if ! (upload && verify && node "$RUNNER_TEMP/gallery-gate.mjs" after "$PWD/gallery-baseline.json"); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
@@ -135,7 +135,7 @@ jobs:
             rm -- "$2"
             php bin/magento cache:clean layout block_html full_page
           fi
-          echo "$3  vendor/mageme/module-webforms-3/view/frontend/templates/form/element/field/type/country.phtml" | sha256sum -c
+          echo "$3  vendor/magento/module-catalog/view/frontend/templates/product/view/gallery.phtml" | sha256sum -c
           echo "::notice::Ursprüngliches Vendor-Template als Fallback bestätigt"
           ROLLBACK
             exit 1
@@ -151,17 +151,17 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        page: [0]
+        page: [10]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-filter-lighthouse.mjs?ref=$GITHUB_SHA" > measure-filter-lighthouse.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-gallery-mobile.mjs?ref=$GITHUB_SHA" > measure-gallery-mobile.mjs
           npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
       - env:
           PS_MOBILE_SINGLE: "1"
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node measure-filter-lighthouse.mjs ${{ matrix.page }}
+        run: node measure-gallery-mobile.mjs ${{ matrix.page }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
