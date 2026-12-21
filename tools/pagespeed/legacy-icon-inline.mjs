@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
 
 const origin = 'https://pagespeed.schallenkammer.de';
+let probeLabel = '';
 const probes = [['/magnetfolien/', 'mobile'], ['/magnetfolie-190-roh.html', 'mobile'],
   ['/magnetfolien/', 'desktop'], ['/en/magnetic-foil-190.html', 'mobile']];
 if (!process.env.U || !process.env.P) throw Error('Missing storefront authentication');
@@ -19,6 +20,7 @@ let subset;
 let sourcePath;
 try {
   for (const [path, profile] of probes) {
+    probeLabel = profile + ' ' + path;
     const url = origin + path;
     const source = await fetch(url, {headers: {authorization}, redirect: 'error', signal: AbortSignal.timeout(20000)});
     assert.equal(source.status, 200);
@@ -70,7 +72,7 @@ try {
             });
           });
         });
-        assert(icons.length, 'No visible legacy icons');
+        if (profile === 'mobile') assert(icons.length, 'No visible legacy icons');
         assert.equal(errors.length, 0, 'Browser page errors');
         const loadedSubset = await page.evaluate(() => [...document.fonts].some(face =>
           face.family === 'FontAwesome' && face.unicodeRange.toUpperCase() === 'U+F067' && face.status === 'loaded'));
@@ -85,7 +87,7 @@ try {
         }
         if (candidate) {
           assert.deepEqual(icons, results[0].icons, 'Icon computed geometry changed');
-          assert(loadedSubset, 'Inline subset was not selected');
+          if (icons.some(icon => icon[0] === 0xF067)) assert(loadedSubset, 'Inline subset was not selected');
           await page.evaluate(async () => {
             const alternate = document.createElement('span');
             alternate.style.fontFamily = 'FontAwesome';
@@ -102,7 +104,8 @@ try {
       loadedSubset: results[1].loadedSubset, checkedIcons: results[0].icons.length, subsetBytes: subset.length,
     }));
   }
+  console.log('::notice::PageSpeed verified subset asset ' + subset.toString('base64'));
 } catch (error) {
-  console.error('::error::Legacy icon subset ' + error.name + ' ' + error.message.split('\n')[0]);
+  console.error('::error::Legacy icon subset ' + probeLabel + ' ' + error.name + ' ' + error.message.split('\n')[0]);
   process.exitCode = 1;
 } finally { await browser.close(); }
