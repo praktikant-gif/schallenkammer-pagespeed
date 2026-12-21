@@ -1,4 +1,4 @@
-name: PageSpeed ursprüngliche Produktgalerie wiederherstellen
+name: PageSpeed CMS-Altimage-Daten gezielt reduzieren
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,21 +6,30 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'b170fd76113544a0539e0a069113795cd5ceaf9a' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '09ad58ef04085e7a0dd66a16a8ebca7a04ca1e9f' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Einzelne Templatedatei aus dem Commit lesen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/gallery-gate.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/gallery-gate.mjs"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
           command -v rsync
+          php -l "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
+      - name: PHP-Routen- und HTML-Fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-cms-test.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-delivery.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-cms-delivery.mjs"
+          php "$RUNNER_TEMP/altimage-cms-test.php" "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Template sichern, übertragen und prüfen
         shell: bash
         env:
@@ -54,37 +63,106 @@ jobs:
           trap 'ssh-agent -k >/dev/null; rm -f identity ask' EXIT
           printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$PASS"' > ask
           chmod 700 ask
-          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 300 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
+          SSH_ASKPASS="$PWD/ask" SSH_ASKPASS_REQUIRE=force ssh-add -t 600 identity 2>/dev/null </dev/null || { echo '::error::Schlüssel konnte mit Passphrase nicht geladen werden'; exit 1; }
           unset PASS
           export MITTWALD_SSH_IDENTITY_FILE="$PWD/identity"
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/design/frontend/econsor/schallenkammer/Magento_Catalog/templates/product/view
-          file=gallery.phtml
-          old=07f366fc5b680724618688937acc0d6beb417be8db4224fb0bb3260a6975e37d
-          new=32cb105d62bbecc75b9830455eb1d2f148d8ea135df3b5e7ba8fa3aa88465140
+          dir=app/code/Econsor/Schallenkammer/Plugin
+          file=PagespeedCriticalWhiteboards.php
+          old=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
+          new=2e75f7b9144619e07b157b121995e6d4b11e555ce843f9310694e2b9aaeff306
+          mkdir src bin
+          cp "$RUNNER_TEMP/$file" "src/$file"
+          echo "$new  src/$file" | sha256sum -c
           remote() { ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" "$dir/$file" "$old" "$new" "$GITHUB_RUN_ID"; }
-          node "$RUNNER_TEMP/gallery-gate.mjs" before "$PWD/gallery-baseline.json"
-          remote <<'RESTORE'
+          remote <<'PRE' || { echo '::error::Ziel, Datenbankzuordnung oder Backup nicht bestätigt'; exit 1; }
+          cd "$1"
+          test "$(realpath "$2")" = "$1/$2"
+          test -f "$2" && test ! -L "$2"
+          test "$(pwd -P)" = "$1"
+          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);' || { echo "::error::Datenbankzuordnung nicht bestätigt"; exit 1; }
+          php bin/magento deploy:mode:show
+          php bin/magento cache:status
+          echo "$3  $2" | sha256sum -c
+          test -d var
+          test "$(realpath var)" = "$1/var"
+          umask 077
+          set -C
+          backup=var/codex-$5-altimage-cms.bak
+          cat "$2" > "$backup"
+          cmp "$2" "$backup"
+          echo "::notice::Backup $backup"
+          PRE
+          cat > bin/rsync <<'RSYNC'
+          #!/bin/bash
+          set -eu
+          if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
+          [[ ${@: -2:1} == "$PWD/src/" ]]
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Econsor/Schallenkammer/Plugin/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/PagespeedCriticalWhiteboards.php" "${@: -1}"
+          RSYNC
+          chmod 700 bin/rsync
+          upload() {
+            PATH="$PWD/bin:$PATH" mw app upload a-w11wuc --source "$PWD/src/" --ssh-user ssh-uj28et --ssh-identity-file "$MITTWALD_SSH_IDENTITY_FILE" --remote-sub-directory "shop-staging/$dir"
+          }
+          verify() {
+            remote <<'POST'
           cd "$1"
           test "$(pwd -P)" = "$1"
           test "$(realpath "$2")" = "$1/$2"
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
-          vendor=vendor/magento/module-catalog/view/frontend/templates/product/view/gallery.phtml
-          test "$(realpath "$vendor")" = "$1/$vendor"
-          echo "$3  $vendor" | sha256sum -c
           echo "$4  $2" | sha256sum -c
-          test "$(realpath var)" = "$1/var"
-          backup=var/codex-$5-gallery-rollback.bak
-          umask 077
-          set -C
-          cat "$2" > "$backup"
-          cmp "$2" "$backup"
-          rm -- "$2"
+          php -l "$2"
           php bin/magento cache:clean layout block_html full_page
-          echo "::notice::Vorheriges Vendor-Template wiederhergestellt, Backup $backup"
-          RESTORE
-          node "$RUNNER_TEMP/gallery-gate.mjs" after "$PWD/gallery-baseline.json"
+          echo "::notice::Serverdatei bytegenau bestätigt"
+          POST
+          }
+          node "$RUNNER_TEMP/altimage-cms-delivery.mjs" before "$PWD/altimage-baseline.json"
+          if ! (upload && verify && node "$RUNNER_TEMP/altimage-cms-delivery.mjs" after "$PWD/altimage-baseline.json"); then
+            remote <<'ROLLBACK'
+          cd "$1"
+          test "$(pwd -P)" = "$1"
+          test "$(realpath "$2")" = "$1/$2"
+          php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
+          actual=$(sha256sum "$2" | cut -d' ' -f1)
+          if [[ "$actual" == "$4" ]]; then
+            backup=var/codex-$5-altimage-cms.bak
+            test "$(realpath "$backup")" = "$1/$backup"
+            echo "$3  $backup" | sha256sum -c
+            cp -p "$backup" "$2"
+            echo "$3  $2" | sha256sum -c
+            php bin/magento cache:clean layout block_html full_page
+            echo "::notice::Ursprüngliche Serverdatei wiederhergestellt"
+          else
+            test "$actual" = "$3"
+          fi
+          ROLLBACK
+            exit 1
+          fi
+      - if: always()
+        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
+  measure:
+    needs: check
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        page: [16]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-language-pairs.mjs?ref=$GITHUB_SHA" > measure-language-pairs.mjs
+          npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
+      - env:
+          PS_MOBILE_SINGLE: "1"
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node measure-language-pairs.mjs ${{ matrix.page }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401

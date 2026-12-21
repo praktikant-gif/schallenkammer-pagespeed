@@ -27,6 +27,17 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if ($this->request->getFullActionName() === 'cms_page_view' && in_array($route, [
+                '/magnete-fuer-lean-management', '/anwendungsbeispiele',
+                '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
+            ], true)) {
+                $page = (string) $response->getContent();
+                $updated = $this->omitUnusedCmsProductMaps($page);
+                if ($updated !== $page) {
+                    $response->setContent($updated);
+                }
+            }
+
             $categoryFilter = $this->request->getParam('cat');
             $filteredSearch = in_array($route, [
                 '/catalogsearch/result/index', '/en/catalogsearch/result/index',
@@ -481,5 +492,42 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+    private function omitUnusedCmsProductMaps(string $page): string
+    {
+        if (stripos($page, 'altnative_text_value') === false
+            || preg_match('~<(?!script\b)[a-z][^>]*\s(?:class\s*=\s*["\x27][^"\x27]*\bproduct-items\b'
+                . '|name\s*=\s*(?:["\x27]product["\x27]|product(?=[\s/>])))~i', $page) !== 0
+        ) {
+            return $page;
+        }
+
+        $scriptsChanged = 0;
+        $updated = preg_replace_callback('~<script\b[^>]*>.*?</script\s*>~is', static function (array $match)
+            use (&$scriptsChanged): string {
+                $script = $match[0];
+                if (!str_contains($script, 'altnative_text_value')
+                    || !str_contains($script, "$('.product-items li')")
+                ) {
+                    return $script;
+                }
+                $fields = [];
+                $result = preg_replace_callback(
+                    '~\bvar (name|sku|color|manufacturer) = \{[^\r\n]*\};~',
+                    static function (array $assignment) use (&$fields): string {
+                        $fields[] = $assignment[1];
+                        return 'var ' . $assignment[1] . ' = [];';
+                    },
+                    $script
+                );
+                sort($fields);
+                if ($result === null || $fields !== ['color', 'manufacturer', 'name', 'sku']) {
+                    return $script;
+                }
+                $scriptsChanged++;
+                return $result;
+            }, $page);
+        return $scriptsChanged === 1 && $updated !== null ? $updated : $page;
     }
 }
