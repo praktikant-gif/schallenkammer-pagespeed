@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## V4-Paket DOM-Arbeit des Altimage-Callbacks
+
+**Im Browser geprüft.** Der Kandidat liest den CMS-Schalter einmal und setzt den CMS-Text einmal pro Seite zusammen. Die Produktlogik und der Fallback blieben bytegleich. In je zwei abwechselnden Kontroll- und Kandidatenläufen bei vierfach gedrosselter CPU sank die Laufzeit des isolierten Callbacks bei Magnetfolien DE von 28,1 auf 22,0 ms und bei Lean Management DE von 7,6 auf 4,9 ms. Bildquellen und Alttexte waren auf allen 163 erfassten Bildern gleich. Beide Seiten blieben ohne erfasste JavaScript-Seitenfehler. [Browserlauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50768976456) · [Einzelwerte](measurements/altimage-dom.csv)
+
+**Zurückgestellt.** Die absolute Ersparnis des isolierten Callbacks beträgt rund 3–6 ms. Ein Beitrag zur Senkung der langen Tasks oder zum mobilen Lighthouse-Score ist daraus nicht belegt. Keine Shop-Codeänderung und keine Installation auf Mittwald. Die bereits installierte Reduktion der CMS-HTML-Antworten bleibt bestehen. Nächster Prüfpunkt sind große, auf mehreren langsamen Kategorien und Produktseiten nachweisbar ausgelieferte Ressourcen oder Startaufgaben.
+
 ## V4-Paket Altimage auf CMS-Seiten
 
 **Analysiert und installiert.** Lean Management und Anwendungsbeispiele lieferten in DE/EN je vier JavaScript-Tabellen mit je 2.172 Produkteinträgen aus. Auf den vier Routen fehlten Produktlisten und Produktfelder im HTML. Commit `27a67a5b9` entfernt die vier Tabellen aus genau diesen CMS-Antworten, solange die vollständige HTML-Antwort keine Produktliste oder Produktfelder enthält. PHP-Syntax, fünf lokale Fälle und die Prüfung auf dem Zielserver bestanden. Der Produktdatenbankabruf bleibt bestehen. [Quellmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50767641220) · [Vorprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50767850460)
