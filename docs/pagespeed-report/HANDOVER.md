@@ -1,5 +1,15 @@
 # Übergabe V4
 
+## V4-Paket CMS- und Branchen-Landingpages
+
+**Analysiert.** Der mobile LCP der deutschen Lean-Management-Seite war in zwei authentifizierten Browserläufen ein Textabsatz (2.512 und 2.396 ms). Die Lazy-Loading-Bilder wurden erst 16 bzw. 37 ms vor dem LCP angefordert. Anwendungsbeispiele DE lädt das bestätigte LCP-Bild (rund 16,6 kB übertragen) bereits mit Preload und hoher Priorität. Ein zusätzlicher Bild-Preload ist auf diesen Befunden nicht begründet. [Browserläufe](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50765939633) · [Bildpositionen](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50766144007)
+
+**Kandidaten geprüft.** Zwei 720-Pixel-Varianten für Bilder unterhalb des sichtbaren Bereichs verkleinerten die Nutzlast zusammen von 160.836 auf 72.424 Byte (55,0 %). Die niedrigsten geprüften PSNR-Werte waren 39,23 und 39,92 dB. Das ist ein statischer Bildvergleich und kein Nachweis einer Auslieferungs- oder Lighthouse-Verbesserung. [Dateiprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50766395040) · [Einzelwerte](measurements/cms-mobile-loading.csv)
+
+**Zurückgestellt.** Der Browservergleich mit lokal eingespeistem HTML bestätigte Bildauswahl und Layoutparität weder im ersten Lauf noch im Diagnoselauf. Die verfügbaren Anmerkungen zeigen einen Prozessfehler vor der Ausgabe der Browsergeometrie. Die Detailprotokolle waren über die GitHub CLI nicht abrufbar. Die genaue Ursache ist offen. Die Prüfung des HTTP-Passwortschutzes blieb erfolgreich. Kein Shop-Code verändert, kein Mittwald-Deployment, keine neuen Lighthouse-Werte. Die Referenzmatrix bleibt auf dem vorigen Stand. [Browserprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50766754404) · [Diagnoselauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50766880621)
+
+Als Nächstes eine gemeinsame mobile Ursache mit größerer Reichweite prüfen. Bei der Altimage-Ausgabe zuerst feststellen, ob reine CMS-Routen den Produktdatenblock ausliefern und ob er dort Inhalte oder Alt-Texte verändert. Die frühere auf Kataloglisten getestete Tupeländerung nicht wiederholen. Primäre Kennzahlen sind TBT und Main-Thread-Arbeit sowie übertragene HTML-Daten.
+
 ## V4-Paket Kategorie- und Unterkategorie-Templates
 
 **Analysiert.** Die statische Prüfung fand im Wyomind-Template eine vollständige Produkt-Collection für einen Existenztest und potenziell wiederholte Ausgabe der Kategorienavigation. Der authentifizierte Abruf von Magnetfolien und Topfmagneten in DE/EN sowie Glassboards DE bestätigte jedoch auf keiner Route das betreffende Filter-Panel, die Kategorienavigation oder das Bild aus dem unteren Anfrageblock. Für eine Änderung dieser Templates ist auf dieser Stichprobe kein Nutzen belegt. Es wurde kein Shop-Deployment ausgelöst. [Abdeckung](measurements/category-template-coverage.csv) · [Prüflauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50765430168)

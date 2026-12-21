@@ -1,0 +1,6 @@
+url,profile,artifact,lcp_element,lcp_ms,asset,request_start_ms,original_body_bytes,candidate_body_bytes,candidate_min_psnr_db,status
+/magnete-fuer-lean-management,mobile,50765939633,P,2512,,2496,,,,browser_diagnostic
+/anwendungsbeispiele,mobile,50765939633,IMG,2568,Hero-WebP,1757,16566,,,already_preloaded
+/magnete-fuer-lean-management,mobile,50766144007,P,2396,Wertstrom-Magnete-15-web_1.webp,2359,,,,unchanged
+/magnete-fuer-lean-management,mobile,50766395040,,,Magnetsysmbol-Pfeil_1.webp,2359,54056,25048,39.92,static_candidate
+/magnete-fuer-lean-management,mobile,50766395040,,,Magnete-Organisationsmagnete-bedruckt-farbig-Ferrit-Neodym-01-web_1.webp,2359,106780,47376,39.23,static_candidate
