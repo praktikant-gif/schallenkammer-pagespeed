@@ -42,8 +42,9 @@ const path=parsed.pathname+parsed.search;
 const warm=await fetch(url,{headers:{authorization},redirect:'error'});
 if(warm.status!==200||!(await warm.text()).includes('page-wrapper')) throw Error('Preflight');
 const repeats=Number(process.env.REPEATS||3);
+const singleMobile=process.env.PS_MOBILE_SINGLE==="1";
 if(![3,5].includes(repeats))throw Error('Unexpected repetitions');
-for(let i=0;i<repeats*2;i++) {
+for(let i=0;i<(singleMobile?1:repeats*2);i++) {
  const profile=i%2?'desktop':'mobile';
  const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:browserArgs});
  try {

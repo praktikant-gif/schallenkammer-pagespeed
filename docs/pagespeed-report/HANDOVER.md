@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## V4-Pakete CSS und Magento-Backend
+
+**Globales CSS, analysiert.** Vier ausgelieferte zusammengeführte Stylesheets enthielten 500 bis 512 identische Regeln im selben CSS-Kontext. Ihre Entfernung sparte rechnerisch rund 3,8 kB gzip je Stylesheet. Auf den vier Routen wurden keine doppelten Links auf dieselbe Datei gefunden. Für diese geringe Einsparung wird die vollständige Asset-Auslieferung nicht verändert. [Statische Prüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50762256053)
+
+**Länderfeld, Code geändert.** Primäre Kennzahl ist TTFB, ergänzt um die wiederholten Zugriffe bei der Formularausgabe. Das Theme-Template löst den ausgewählten Wert einmal statt pro Option auf. Lokale Fixtures bestätigten identische funktionale Ausgabe bei 249 Optionen, leeren Werten und leerer Liste. Der autorisierte Workflow vergleicht Länderoptionen und Kontrollmerkmale des Kontaktformulars auf drei Routen vor und nach dem Upload. Er erlaubt ausschließlich eine neue Datei im Theme und sichert das unveränderte Vendor-Template als Fallback.
+
 ## Verbindlicher Arbeitsauftrag
 
 [MASTER-PROMPT FINAL V4](MASTER-PROMPT-V4.md) enthält alle vier Ergänzungen und hat bei widersprüchlichen Arbeits-, Test- und Priorisierungsregeln Vorrang vor V3. Mobile Referenzbasis 83,4 Punkte aus 18 URL-Medianen, Zwischenziele 86, 88 und 90 Punkte. Whiteboards DE/EN bleiben in der Referenzgruppe mit offenem Messstand. Die Sicherheitsvorgaben gelten weiter.

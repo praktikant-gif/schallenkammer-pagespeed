@@ -1,4 +1,4 @@
-name: PageSpeed ursprüngliche Bildmetadaten wiederherstellen
+name: PageSpeed Länderfeld je Formular einmal auflösen
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'ed0f7dd5f486a19e69e13407814b0a444051f256' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'c46713e254e4e4dfeb38c8c889e61fc23ce083e6' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -15,13 +15,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Magecomp/Altimage/view/frontend/templates/js.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/js.phtml"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/design/frontend/econsor/schallenkammer/MageMe_WebForms/templates/form/element/field/type/country.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country.phtml"
       - name: Mittwald CLI 1.31.2
         run: |
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
           command -v rsync
-          php -l "$RUNNER_TEMP/js.phtml"
+          php -l "$RUNNER_TEMP/country.phtml"
+      - name: PHP-Routen- und HTML-Fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/country-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country-test.php"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/country-gate.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country-gate.mjs"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/vendor/mageme/module-webforms-3/view/frontend/templates/form/element/field/type/country.phtml?ref=$GITHUB_SHA" > "$RUNNER_TEMP/country-original.phtml"
+          php "$RUNNER_TEMP/country-test.php" "$RUNNER_TEMP/country-original.phtml" "$RUNNER_TEMP/country.phtml"
       - name: Template sichern, übertragen und prüfen
         shell: bash
         env:
@@ -61,30 +69,34 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
-          dir=app/code/Magecomp/Altimage/view/frontend/templates
-          file=js.phtml
-          old=0c1b322956af113e5336336da99536e5fec0a50a04f2c505899ba5b1d988c3b8
-          new=7509a9974cbdf860d35d4809ba77fa2b8342de15abaf6908cad4a866fba84329
+          dir=app/design/frontend/econsor/schallenkammer/MageMe_WebForms/templates/form/element/field/type
+          file=country.phtml
+          old=4bf2731148a3b1dc473cd36124f1e3b6bc5080a1e8daf6b841696f3c4f4f195e
+          new=517bd7fae794a78efd06d2fe6ee53f58cb6e9da466184c9f63d99c8cf075e121
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
           remote() { ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -se -- "$root" "$dir/$file" "$old" "$new" "$GITHUB_RUN_ID"; }
           remote <<'PRE' || { echo '::error::Ziel, Datenbankzuordnung oder Backup nicht bestätigt'; exit 1; }
           cd "$1"
-          test "$(realpath "$2")" = "$1/$2"
+          test "$(realpath -m "$2")" = "$1/$2"
+          test ! -e "$2" && test ! -L "$2"
           test "$(pwd -P)" = "$1"
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);' || { echo "::error::Datenbankzuordnung nicht bestätigt"; exit 1; }
           php bin/magento deploy:mode:show
           php bin/magento cache:status
-          actual=$(sha256sum "$2" | cut -d' ' -f1)
-          test "$actual" = "$3" || { echo "::error::Abweichender Serverstand $actual"; exit 1; }
+          vendor=vendor/mageme/module-webforms-3/view/frontend/templates/form/element/field/type/country.phtml
+          test "$(realpath "$vendor")" = "$1/$vendor"
+          echo "$3  $vendor" | sha256sum -c
           test -d var
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-altimage-packed-rollback.bak
-          cat "$2" > "$backup"
-          cmp "$2" "$backup"
+          backup=var/codex-$5-country-fallback.bak
+          cat "$vendor" > "$backup"
+          cmp "$vendor" "$backup"
+          (umask 022; mkdir -p "$(dirname "$2")")
+          test "$(realpath "$(dirname "$2")")" = "$1/$(dirname "$2")"
           echo "::notice::Backup $backup"
           PRE
           cat > bin/rsync <<'RSYNC'
@@ -92,8 +104,8 @@ jobs:
           set -eu
           if [[ $1 == --version ]]; then exec /usr/bin/rsync --version; fi
           [[ ${@: -2:1} == "$PWD/src/" ]]
-          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/code/Magecomp/Altimage/view/frontend/templates/' ]]
-          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/js.phtml" "${@: -1}"
+          [[ ${@: -1} == 'ssh-uj28et@a-w11wuc@ssh.isenstedt.project.host:/home/p-btsd26/html/staging-2-kopie/shop-staging/app/design/frontend/econsor/schallenkammer/MageMe_WebForms/templates/form/element/field/type/' ]]
+          exec /usr/bin/rsync "${@:1:$#-2}" --checksum --no-owner --no-group --no-perms -- "$PWD/src/country.phtml" "${@: -1}"
           RSYNC
           chmod 700 bin/rsync
           upload() {
@@ -107,88 +119,31 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           echo "$4  $2" | sha256sum -c
           php -l "$2"
-          php bin/magento cache:clean full_page
+          php bin/magento cache:clean layout block_html full_page
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          if ! (upload && verify); then
+          node "$RUNNER_TEMP/country-gate.mjs" before "$PWD/country-baseline.json"
+          if ! (upload && verify && node "$RUNNER_TEMP/country-gate.mjs" after "$PWD/country-baseline.json"); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
-          test "$(realpath "$2")" = "$1/$2"
-          test "$(realpath var)" = "$1/var"
+          test "$(realpath -m "$2")" = "$1/$2"
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
-          current=$(sha256sum "$2" | cut -d' ' -f1)
-          if [[ "$current" == "$4" ]]; then
-            backup=var/codex-$5-altimage-packed-rollback.bak
-            test "$(realpath "$backup")" = "$1/$backup"
-            echo "$3  $backup" | sha256sum -c
-            cp -p "$backup" "$2"
-            echo "$3  $2" | sha256sum -c
-            php bin/magento cache:clean full_page
-              echo "::notice::Vorherige Bildmetadaten wiederhergestellt"
-          else
-            test "$current" = "$3"
+          if [[ -e "$2" ]]; then
+            echo "$4  $2" | sha256sum -c
+            rm -- "$2"
+            php bin/magento cache:clean layout block_html full_page
           fi
+          echo "$3  vendor/mageme/module-webforms-3/view/frontend/templates/form/element/field/type/country.phtml" | sha256sum -c
+          echo "::notice::Ursprüngliches Vendor-Template als Fallback bestätigt"
           ROLLBACK
             exit 1
           fi
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
-  audit:
-    needs: check
-    environment: pagespeed-staging
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        store: [de,en]
-        profile: [mobile,desktop]
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/search-priority-smoke.mjs?ref=$GITHUB_SHA" > category-label-smoke.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/product-card-parity-before.json?ref=$GITHUB_SHA" > baseline.json
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-packed-browser.mjs?ref=$GITHUB_SHA" > altimage-packed-browser.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/pagespeed-report/measurements/altimage-filter-before.json?ref=$GITHUB_SHA" > altimage-filter-before.json
-          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0 acorn@8.15.0 acorn-walk@8.3.4
-      - env:
-          U: ${{ secrets.PAGESPEED_HTTP_USER }}
-          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-          PS_EXPECT_FILTER_PRIORITY: "1"
-          PS_EXPECT_ORDINARY_PRIORITY: "1"
-          PS_EXPECT_PACKED: "0"
-        run: |
-          set -o pipefail
-          node category-label-smoke.mjs ${{ matrix.store }} ${{ matrix.profile }} | tee listing-results
-          python - '${{ matrix.store }}/${{ matrix.profile }}/' <<'PYTHON'
-          import json, sys
-          expected = {key: value for key, value in json.load(open('baseline.json')).items() if key.startswith(sys.argv[1])}
-          prefix = '::notice::PageSpeed listing label '
-          actual = {}
-          with open('listing-results') as output:
-              for line in output:
-                  if line.startswith(prefix):
-                      row = json.loads(line[len(prefix):])
-                      key = '/'.join(row[field] for field in ('store','profile','route'))
-                      actual[key] = [row['count'],row['nonempty'],row['hash']]
-          if len(expected) != 4 or actual != expected:
-              raise SystemExit('Product card signatures differ from baseline')
-          print('::notice::All four product-card signatures match the baseline')
-          PYTHON
-          case "${{ matrix.store }}" in
-            de) store=0 ;;
-            en) store=1 ;;
-            *) exit 1 ;;
-          esac
-          node altimage-packed-browser.mjs "$store" "${{ matrix.profile }}"
-      - if: always()
-        run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
-
   measure:
-    needs: audit
+    needs: check
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -196,17 +151,17 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        page: [18,19]
+        page: [0]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-language-pairs.mjs?ref=$GITHUB_SHA" > measure-language-pairs.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/measure-filter-lighthouse.mjs?ref=$GITHUB_SHA" > measure-filter-lighthouse.mjs
           npm install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 puppeteer-core@24.15.0
       - env:
-          REPEATS: "3"
+          PS_MOBILE_SINGLE: "1"
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node measure-language-pairs.mjs ${{ matrix.page }}
+        run: node measure-filter-lighthouse.mjs ${{ matrix.page }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
