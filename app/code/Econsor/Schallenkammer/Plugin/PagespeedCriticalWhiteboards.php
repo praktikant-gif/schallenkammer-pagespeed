@@ -53,10 +53,8 @@ class PagespeedCriticalWhiteboards
 
             $action = $this->request->getFullActionName();
             if (($action === 'catalog_category_view' && in_array($route, [
-                '/en/magnetfolien',
                 '/en/whiteboards/glassboards',
                 '/magnetfolien',
-                '/whiteboards/glassboards',
             ], true)) || ($action === 'catalog_product_view' && in_array($route, [
                 '/ampeln.html',
                 '/en/magnetic-foil-190.html',
