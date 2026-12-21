@@ -69,9 +69,29 @@ try {
         assert.equal(marker, markerExpected, 'Unexpected stylesheet target');
         assert.equal(loadedSubset, active, 'Unexpected font-face selection');
         observed[key] = {icons, errors, full};
+          if (profile === 'mobile' && ['/whiteboards/glassboards/', '/en/magnetfolien/'].includes(path)) {
+            const linksBefore = await page.$$eval('.ves-megamenu a[href]', links => links.map(link => link.href));
+            assert(linksBefore.length > 0, 'Menu links missing');
+            const toggle = '.nav-toggle, [data-action="toggle-nav"]';
+            await page.waitForSelector(toggle, {visible: true, timeout: 6000});
+            await page.waitForNetworkIdle({idleTime:500,timeout:6000}).catch(error => {
+              if (error.name !== 'TimeoutError') throw error;
+            });
+            probeLabel = key + ' menu open';
+            await page.click(toggle);
+            await page.waitForFunction(() => document.documentElement.classList.contains('nav-open'), {timeout: 6000});
+            probeLabel = key + ' menu close';
+            const overlay = await page.$('.ves-overlay');
+            if (overlay) await overlay.click();
+            else await page.click(toggle);
+            await page.waitForFunction(() => !document.documentElement.classList.contains('nav-open'), {timeout: 10000});
+            assert.deepEqual(await page.$$eval('.ves-megamenu a[href]', links => links.map(link => link.href)), linksBefore);
+            observed[key].menuLinks = linksBefore.length;
+          }
         if (mode === 'after') {
           assert.deepEqual(icons, expected[key].icons, 'Icon computed geometry changed');
           assert.deepEqual(errors, expected[key].errors, 'Browser errors changed');
+          assert.equal(observed[key].menuLinks, expected[key].menuLinks, 'Menu link count changed');
           if (active) assert.equal(full, 0, 'Legacy font loaded before fallback use');
           if (profile === 'mobile' && expanded.has(path)) assert(full > 0, 'Original legacy request not restored');
           if (!active && !expanded.has(path)) assert.equal(full, expected[key].full, 'Unexpected control font requests');
@@ -84,20 +104,6 @@ try {
               await document.fonts.load('16px FontAwesome', alternate.textContent);
             });
             assert(full > 0, 'Full legacy font unavailable for other glyphs');
-          }
-          if (profile === 'mobile' && ['/whiteboards/glassboards/', '/en/magnetfolien/'].includes(path)) {
-            const linksBefore = await page.$$eval('.ves-megamenu a[href]', links => links.map(link => link.href));
-            assert(linksBefore.length > 0, 'Menu links missing');
-            const toggle = '.nav-toggle, [data-action="toggle-nav"]';
-            await page.waitForSelector(toggle, {visible: true, timeout: 6000});
-            await page.click(toggle);
-            await page.waitForFunction(() => document.documentElement.classList.contains('nav-open'), {timeout: 6000});
-            const overlay = await page.$('.ves-overlay');
-            if (overlay) await overlay.click();
-            else await page.click(toggle);
-            await page.waitForFunction(() => !document.documentElement.classList.contains('nav-open'), {timeout: 6000});
-            assert.deepEqual(await page.$$eval('.ves-megamenu a[href]', links => links.map(link => link.href)), linksBefore);
-            observed[key].menuLinks = linksBefore.length;
           }
           receipts.push({
             key, active, icons: icons.length, before: expected[key].full, after: observed[key].full, menuLinks: observed[key].menuLinks,
