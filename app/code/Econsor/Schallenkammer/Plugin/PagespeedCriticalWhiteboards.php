@@ -52,9 +52,19 @@ class PagespeedCriticalWhiteboards
             }
 
             $action = $this->request->getFullActionName();
-            if (($route === '/magnetfolien' && $action === 'catalog_category_view')
-                || ($route === '/magnetfolie-190-roh.html' && $action === 'catalog_product_view')
-            ) {
+            if (($action === 'catalog_category_view' && in_array($route, [
+                '/en/magnetfolien',
+                '/en/whiteboards/glassboards',
+                '/magnetfolien',
+                '/whiteboards/glassboards',
+            ], true)) || ($action === 'catalog_product_view' && in_array($route, [
+                '/ampeln.html',
+                '/en/magnetic-foil-190.html',
+                '/en/magnetic-system-pot-magnet-with-magnetic-core-made-of-ferrite.html',
+                '/en/traffic-lights.html',
+                '/magnetfolie-190-roh.html',
+                '/magnetsystem-topfmagnet-mit-magnetkern-aus-ferrit.html',
+            ], true))) {
                 $page = (string) $response->getContent();
                 $head = stripos($page, '</head>');
                 if ($head !== false && !str_contains($page, 'id="pagespeed-fa4-plus"')) {
