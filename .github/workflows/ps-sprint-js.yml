@@ -1,0 +1,30 @@
+name: PageSpeed Sprint JS-Inventar
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-js.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Gebündelte Module zusammenfassen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/sprint-js-inspect.mjs?ref=$GITHUB_SHA" > inspect.mjs
+          unset GH_TOKEN
+          npm install --ignore-scripts --no-audit --no-fund acorn@8.15.0
+          node inspect.mjs > bundles.jsonl
+          while IFS= read -r line; do
+            echo "::notice::$line"
+            printf '`%s`\n\n' "$line" >> "$GITHUB_STEP_SUMMARY"
+          done < bundles.jsonl

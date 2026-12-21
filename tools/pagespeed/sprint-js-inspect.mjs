@@ -1,0 +1,70 @@
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {parse} from 'acorn';
+
+const origin = 'https://pagespeed.schallenkammer.de';
+const routes = ['/', '/magnetfolien/', '/ampeln.html', '/catalogsearch/result/?q=Magnet', '/magnete-fuer-lean-management'];
+const {HTTP_USER, HTTP_PASSWORD} = process.env;
+if (!HTTP_USER || !HTTP_PASSWORD) throw new Error('HTTP credentials unavailable');
+const authorization = 'Basic ' + Buffer.from(HTTP_USER + ':' + HTTP_PASSWORD).toString('base64');
+
+async function fetchText(url) {
+    const target = new URL(url, origin);
+    if (target.origin !== origin) throw new Error('Unexpected origin');
+    const response = await fetch(target, {
+        headers: {authorization}, redirect: 'error', signal: AbortSignal.timeout(30000)
+    });
+    if (response.status !== 200) throw new Error('HTTP ' + response.status);
+    return response.text();
+}
+
+function property(object, name) {
+    return object?.type === 'ObjectExpression'
+        ? object.properties.find(entry => !entry.computed && (entry.key.name ?? entry.key.value) === name)?.value
+        : undefined;
+}
+
+function pools(source) {
+    return parse(source, {ecmaVersion: 'latest'}).body.flatMap(statement => {
+        const expression = statement.expression;
+        if (expression?.type !== 'CallExpression' ||
+            expression.callee.object?.name !== 'require' || expression.callee.property?.name !== 'config') return [];
+        const pool = property(property(expression.arguments[0], 'config'), 'jsbuild');
+        return pool?.type === 'ObjectExpression' ? [pool] : [];
+    });
+}
+
+const summaries = new Map();
+for (const route of routes) {
+    const html = await fetchText(route);
+    const assets = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
+        .map(match => new URL(match[1], origin))
+        .filter(url => url.origin === origin && /^\/static\/(?:version\d+\/)?_cache\/merged\/[\da-f]+\.min\.js$/.test(url.pathname));
+    if (assets.length !== 1) throw new Error('Expected one merged script for ' + route);
+    const path = assets[0].pathname;
+    if (!summaries.has(path)) {
+        const source = await fetchText(path);
+        const groups = new Map();
+        for (const pool of pools(source)) {
+            for (const entry of pool.properties) {
+                const name = entry.key?.name ?? entry.key?.value;
+                if (typeof name !== 'string' || typeof entry.value?.value !== 'string') continue;
+                const group = name.match(/^[a-zA-Z0-9]+_[a-zA-Z0-9]+(?=\/)/)?.[0] ?? '(other)';
+                if (!groups.has(group)) groups.set(group, []);
+                groups.get(group).push(entry.value.value);
+            }
+        }
+        summaries.set(path, {
+            routes: [],
+            bytes: Buffer.byteLength(source),
+            gzip: gzipSync(source).length,
+            sha256: createHash('sha256').update(source).digest('hex'),
+            groups: [...groups].map(([group, entries]) => [group, entries.length, gzipSync(entries.join('\n')).length])
+                .sort((a, b) => b[2] - a[2]).slice(0, 15)
+        });
+    }
+    summaries.get(path).routes.push(route);
+}
+for (const [path, summary] of summaries) {
+    console.log(JSON.stringify({path, ...summary}));
+}
