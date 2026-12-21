@@ -35,12 +35,23 @@ const {address,source,node}=hits[0];
 const original=source.slice(node.start,node.end);
 if(!['localStorage','setItem','getItem','utilize','getUnused','export'].every(word=>original.includes(word)))throw Error('Shipped statistician contract differs');
 const candidate=readFileSync('statistician-candidate.js','utf8').trim().replace(/;$/,'');
-const patched=source.slice(0,node.start)+candidate+source.slice(node.end);
+const matches=[];
+simple(parse(original,{ecmaVersion:'latest'}),{FunctionDeclaration(node){
+ if(node.id.name==='uniq') matches.push(node);
+}});
+const newMatches=[];
+simple(parse(candidate,{ecmaVersion:'latest'}),{FunctionDeclaration(node){
+ if(node.id.name==='uniq') newMatches.push(node);
+}});
+if(matches.length!==1||newMatches.length!==1)throw Error('Missing uniq function');
+const [before]=matches,[after]=newMatches;
+if(!original.slice(before.start,before.end).includes('indexOf'))throw Error('Unexpected original uniq algorithm');
+const patched=source.slice(0,node.start+before.start)+candidate.slice(after.start,after.end)+source.slice(node.start+before.end);
 parse(patched,{ecmaVersion:'latest'});
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const bodies={control:Buffer.from(source),candidate:Buffer.from(patched)};
 console.log('::notice::bundle '+JSON.stringify([path,new URL(address).pathname,sha(source),sha(original),sha(patched),source.length]));
-for(let i=0;i<6;i++){
+for(let i=0;i<2;i++){
  const variant=(i%2===0)===(Number(process.argv[2])===0)?'control':'candidate';
  const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
  try{

@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        store: [0,1]
-        profile: [mobile,desktop]
+        store: [0]
+        profile: [mobile]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}

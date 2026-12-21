@@ -3,56 +3,7 @@ define('statistician', [
     'use strict';
 
     var storage,
-        stringify   = JSON.stringify.bind(JSON),
-        pendingUsed = new Set(),
-        cancelFlush,
-        pageLoaded = document.readyState === 'complete';
-
-    function cancelPendingFlush() {
-        if (cancelFlush) {
-            cancelFlush();
-            cancelFlush = undefined;
-        }
-    }
-
-    function flushUsed() {
-        cancelPendingFlush();
-        if (!pendingUsed.size) {
-            return;
-        }
-        try {
-            storeModules(Array.from(pendingUsed), 'used');
-            pendingUsed.clear();
-        } catch (error) {
-            // Diagnostics must not interrupt RequireJS when storage is unavailable.
-        }
-    }
-
-    function scheduleFlush() {
-        if (!pageLoaded || cancelFlush || !pendingUsed.size) {
-            return;
-        }
-        if (typeof window.requestIdleCallback === 'function' && typeof window.cancelIdleCallback === 'function') {
-            var idle = window.requestIdleCallback(flushUsed, {timeout: 2000});
-            cancelFlush = function () { window.cancelIdleCallback(idle); };
-        } else {
-            var timer = window.setTimeout(flushUsed, 1000);
-            cancelFlush = function () { window.clearTimeout(timer); };
-        }
-    }
-
-    if (!pageLoaded) {
-        window.addEventListener('load', function () {
-            pageLoaded = true;
-            scheduleFlush();
-        }, {once: true});
-    }
-
-    function getUsedModules() {
-        return uniq(getModules('used').concat(Array.from(pendingUsed)));
-    }
-
-    window.addEventListener('pagehide', flushUsed);
+        stringify   = JSON.stringify.bind(JSON);
 
     try {
         storage = window.localStorage;
@@ -67,7 +18,16 @@ define('statistician', [
      * @returns {Array}
      */
     function uniq(arr) {
-        return Array.from(new Set(arr));
+        var seen = new Set();
+
+        return arr.filter(function (entry) {
+            if (entry !== entry || seen.has(entry)) {
+                return false;
+            }
+
+            seen.add(entry);
+            return true;
+        });
     }
 
     /**
@@ -171,8 +131,7 @@ define('statistician', [
          * @param {String} module
          */
         utilize: function (module) {
-            pendingUsed.add(module);
-            scheduleFlush();
+            storeModules([module], 'used');
         },
 
         /**
@@ -192,7 +151,7 @@ define('statistician', [
          * @return {Array}
          */
         getUsed: function () {
-            return getUsedModules();
+            return getModules('used');
         },
 
         /**
@@ -202,7 +161,7 @@ define('statistician', [
          */
         getUnused: function () {
             var all     = getModules('all'),
-                used    = getUsedModules();
+                used    = getModules('used');
 
             return difference(all, used);
         },
@@ -211,8 +170,6 @@ define('statistician', [
          * Clears "all" and "used" namespaces of localStorage.
          */
         clear: function () {
-            cancelPendingFlush();
-            pendingUsed.clear();
             storage.removeItem('all');
             storage.removeItem('used');
         },
