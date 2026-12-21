@@ -78,6 +78,7 @@ mkdir -- "$backup/incoming" "$backup/original"
 cat > "$backup/payload.tar"
 tar -tf "$backup/payload.tar" | awk '
     $0 == "manifest" { next }
+    $0 ~ /^pub\/static\/_cache\/merged\/pagespeed-sprint-[a-f0-9]+\.min\.js$/ { next }
     $0 !~ /^app\/(design\/frontend\/econsor\/schallenkammer|code\/[[:alnum:]_]+\/[[:alnum:]_]+)\/[[:alnum:]_./-]+$/ || $0 ~ /(^|\/)\.\.?($|\/)/ { exit 1 }
 '
 # Accept only regular files to avoid following links anywhere in the payload.
@@ -89,7 +90,8 @@ static_rebuild=0
 di_rebuild=0
 
 while read -r previous candidate path; do
-    [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ]]
+    [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ||
+       "$path" =~ ^pub/static/_cache/merged/pagespeed-sprint-[a-f0-9]{32}\.min\.js$ ]]
     [[ "$(realpath -m "$path")" == "$root/$path" && -d "$(dirname "$path")" ]]
     [[ "$candidate" =~ ^[a-f0-9]{64}$ ]]
     [[ "$(sha256sum -- "$backup/incoming/$path" | cut -d' ' -f1)" == "$candidate" ]]
@@ -107,7 +109,7 @@ while read -r previous candidate path; do
             if [[ "$previous" == new ]]; then di_rebuild=1; fi
             ;;
         *.phtml) php -l "$backup/incoming/$path";;
-        *.less|*.css|*.js) static_rebuild=1;;
+        app/*.less|app/*.css|app/*.js) static_rebuild=1;;
         */etc/*.xml) di_rebuild=1;;
     esac
 done < "$backup/manifest"

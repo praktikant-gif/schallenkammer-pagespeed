@@ -41,6 +41,16 @@ with open(sys.argv[1], encoding="utf-8") as page:
     Scripts().feed(page.read())
 PY
     )
+    if [[ "${SPRINT_CHECK_SPLIT:-}" == 1 ]]; then
+        case "$route" in
+            /magnetfolien/|'/catalogsearch/result/?q=Magnet')
+                [[ "$bundle" =~ /_cache/merged/pagespeed-sprint-[a-f0-9]{32}\.min\.js$ ]] || {
+                    printf '::error::Ausgelagertes JS-Bundle fehlt (%s)\n' "$route"
+                    exit 1
+                }
+                ;;
+        esac
+    fi
     [[ -n "$bundle" && "$(fetch "$bundle" "$scratch/bundle")" == 200 ]]
     [[ -s "$scratch/bundle" ]]
     if grep -aiqE '^ *(<!doctype html|<html)' "$scratch/bundle"; then exit 1; fi

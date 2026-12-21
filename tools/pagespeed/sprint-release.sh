@@ -26,10 +26,16 @@ esac
 manifest="${3:?Manifest required}"
 archive=$(mktemp -d)
 trap 'rm -rf -- "$archive"' EXIT
+if [[ "$package" == 2-* ]]; then
+    bash tools/pagespeed/sprint-build-js.sh "$archive" "$manifest"
+    manifest="$archive/package.tsv"
+    export SPRINT_CHECK_SPLIT=1
+fi
 cp -- "$manifest" "$archive/manifest"
 test -s "$archive/manifest"
 while read -r previous candidate path; do
-    [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ]]
+    [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ||
+       "$path" =~ ^pub/static/_cache/merged/pagespeed-sprint-[a-f0-9]{32}\.min\.js$ ]]
     [[ "$(realpath "$path")" == "$root/$path" ]]
     [[ -f "$path" && "$candidate" =~ ^[a-f0-9]{64}$ ]]
     [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]
