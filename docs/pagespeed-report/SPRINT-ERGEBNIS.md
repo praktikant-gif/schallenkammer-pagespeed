@@ -21,3 +21,5 @@
 
 - Mobile Vorhermessung über fünf deutsche Seiten: Ø 73,0 Punkte, LCP 4,09 s und TBT 420 ms. [Messlauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50823765756)
 - Die fünf zusammengeführten Skripte liegen bei 395–510 kB gzip. Die größte Gruppe enthält Bibliotheken außerhalb der Magento-Modulpräfixe. [JS-Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50824094453)
+- Magento-RequireJS lädt sechs ausgelagerte Module bei Bedarf bytegleich als Einzeldateien. Ersparnis im Startbundle: Magnetfolien 65.278 B und Suche 65.281 B gzip. [Kandidatenprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50825112431)
+- Paket 2 prüft nach Deploy per curl die kleineren Bundle-URLs auf Magnetfolien und Suche. Bei Fehlschlag folgt die Rücknahme. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50825653983)

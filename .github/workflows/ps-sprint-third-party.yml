@@ -1,0 +1,38 @@
+name: PageSpeed Sprint Drittanbieter
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-third-party.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Drittanbieter-Einbindungen im HTML erfassen
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          origin=https://pagespeed.schallenkammer.de
+          test -n "$HTTP_USER" && test -n "$HTTP_PASSWORD"
+          test "$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "$origin/")" = 401
+          page=$(mktemp)
+          trap 'rm -f -- "$page"' EXIT
+          for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+            test "$(curl -sS --max-time 30 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$page" -w '%{http_code}' "$origin$route")" = 200
+            matches=()
+            if grep -aiqE 'googletagmanager\.com|scommerce mage google tag manager' "$page"; then matches+=(GTM); fi
+            if grep -aiqE 'google-analytics\.com|analytics\.google\.com' "$page"; then matches+=(Analytics); fi
+            if grep -aiqE 'cookieyes|cookie-law-info' "$page"; then matches+=(CookieYes); fi
+            if grep -aiqE 'hcaptcha(\.com|-container|/js)|magecomp_hcaptcha' "$page"; then matches+=(hCaptcha); fi
+            result="$route | ${matches[*]:-keine Marker}"
+            echo "::notice::$result"
+            printf '%s\n\n' "$result" >> "$GITHUB_STEP_SUMMARY"
+          done
