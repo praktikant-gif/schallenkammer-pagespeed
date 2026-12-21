@@ -1,5 +1,13 @@
 # Übergabe V4
 
+## V4-Paket Kategorie- und Unterkategorie-Templates
+
+**Analysiert.** Die statische Prüfung fand im Wyomind-Template eine vollständige Produkt-Collection für einen Existenztest und potenziell wiederholte Ausgabe der Kategorienavigation. Der authentifizierte Abruf von Magnetfolien und Topfmagneten in DE/EN sowie Glassboards DE bestätigte jedoch auf keiner Route das betreffende Filter-Panel, die Kategorienavigation oder das Bild aus dem unteren Anfrageblock. Für eine Änderung dieser Templates ist auf dieser Stichprobe kein Nutzen belegt. Es wurde kein Shop-Deployment ausgelöst. [Abdeckung](measurements/category-template-coverage.csv) · [Prüflauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50765430168)
+
+**Whiteboards.** Die erneute Browserprüfung am 21.12.2026 bestätigte HTTP 200 und in DE/EN auf Mobil und Desktop weiterhin null sichtbare Textzeichen und null geladene sichtbare Bilder im Hauptbereich. Beide Whiteboards-Routen bleiben in der Referenzmatrix mit fehlenden aktuellen Werten. Die frühere CMS-Zuordnung bleibt als Befund dokumentiert; sie wurde in dieser Runde nicht erneut auf Datenbankebene geprüft. Es wurde keine Lighthouse-Abnahmeserie für die leeren Hauptbereiche ausgelöst. [Browserwerte](measurements/whiteboards-content.csv) · [Prüflauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50059051873/attempts/2)
+
+Als Nächstes folgen die gemeinsamen CMS- und Branchen-Landingpages. Primäre Kennzahlen für den betrachteten Ladepfad sind LCP und Zeitpunkt der Anforderung des sichtbaren LCP-Elements. Bestehende Such- und Formularoptimierungen bleiben aktiv.
+
 ## V4-Paket Produktgalerie
 
 **Analysiert und umgesetzt.** Die gemeinsame Produktgalerie erzeugte beim Rendern der Vorschau und des Galerie-JSON dieselben Bild-URLs mehrmals. Ein Theme-Override verwendete die bereits vorbereitete Magento-Sammlung. Vier lokale Fälle bestätigten identische funktionale Ausgabe bei einem statt zwei bis drei Aufrufen. Die Auslieferungsprüfung bestätigte auf vier Produktseiten identische Platzhalter, Galerie- und Variantendaten sowie gleiche Staffelpreis-Merkmale. Das Mobilprofil von Ampeln bestätigte Galerie, Variantenauswahl und sichtbare Staffelpreise.
