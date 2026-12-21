@@ -1,28 +1,26 @@
-name: PageSpeed CMS-Bilder und mobile Rendering-Abfolge prüfen
+name: PageSpeed CMS Mobilbilder statisch vergleichen
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/cms-load-path.mjs]
+    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/cms-responsive-fetch.mjs, tools/pagespeed/cms-responsive-check.py]
 permissions: {contents: read}
 jobs:
   audit:
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 18
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        store: [de]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/cms-load-path.mjs?ref=$GITHUB_SHA" > cms-load-path.mjs
-          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/cms-responsive-fetch.mjs?ref=$GITHUB_SHA" > cms-responsive-fetch.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/cms-responsive-check.py?ref=$GITHUB_SHA" > cms-responsive-check.py
+          python -m pip install Pillow==11.3.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node cms-load-path.mjs ${{ matrix.store }}
+        run: |
+          node cms-responsive-fetch.mjs
+          python cms-responsive-check.py ./*.webp
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
