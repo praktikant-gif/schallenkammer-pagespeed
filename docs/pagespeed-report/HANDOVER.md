@@ -10,6 +10,10 @@
 
 **Mobile Einzelmessung.** Magnetfolien DE erreichte 82 Punkte gegenüber 78 im früheren Dreiermedian. TBT 302 statt 405 ms, TTFB 284 statt 388 ms, LCP 3.368 statt 3.306 ms und CLS 0. Die Einzelmessung belegt keinen stabilen Score- oder TBT-Effekt. Die belegte Reduktion der Startressourcen bleibt installiert. Die Referenzmediane bleiben unverändert. [Gezielte Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50770631821)
 
+**Menü geprüft.** Auf Magnetfolien DE wurde das mobile Menü dreimal geöffnet und geschlossen. Alle 71 Zielverweise blieben erhalten. Der Passwortschutz blieb aktiv. [Interaktionstest](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50771148112)
+
+Als Nächstes den gleichen Legacy-Glyphen auf weiteren gemeinsamen langsamen Routen prüfen. Die englische Mobil-Stichprobe auf Magnetfolie 190 hat die Browser-Vorprüfung bestanden, dort ist die Variante noch nicht installiert. Nach einem größeren Paket die feste Referenzgruppe neu messen. Die beiden Whiteboards-Routen bleiben bis zur fachlichen Klärung ihrer CMS-Inhalte offen.
+
 ## V4-Paket DOM-Arbeit des Altimage-Callbacks
 
 **Im Browser geprüft.** Der Kandidat liest den CMS-Schalter einmal und setzt den CMS-Text einmal pro Seite zusammen. Die Produktlogik und der Fallback blieben bytegleich. In je zwei abwechselnden Kontroll- und Kandidatenläufen bei vierfach gedrosselter CPU sank die Laufzeit des isolierten Callbacks bei Magnetfolien DE von 28,1 auf 22,0 ms und bei Lean Management DE von 7,6 auf 4,9 ms. Bildquellen und Alttexte waren auf allen 163 erfassten Bildern gleich. Beide Seiten blieben ohne erfasste JavaScript-Seitenfehler. [Browserlauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50768976456) · [Einzelwerte](measurements/altimage-dom.csv)
