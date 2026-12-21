@@ -1,5 +1,15 @@
 # Übergabe V4
 
+## V4-Paket Altimage auf CMS-Seiten
+
+**Analysiert und installiert.** Lean Management und Anwendungsbeispiele lieferten in DE/EN je vier JavaScript-Tabellen mit je 2.172 Produkteinträgen aus. Auf den vier Routen fehlten Produktlisten und Produktfelder im HTML. Commit `27a67a5b9` entfernt die vier Tabellen aus genau diesen CMS-Antworten, solange die vollständige HTML-Antwort keine Produktliste oder Produktfelder enthält. PHP-Syntax, fünf lokale Fälle und die Prüfung auf dem Zielserver bestanden. Der Produktdatenbankabruf bleibt bestehen. [Quellmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50767641220) · [Vorprüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50767850460)
+
+**Auslieferung und Funktion bestätigt.** Die auf Mittwald abgeholten HTML-Antworten sind bei lokaler gzip-Kompression je Route 40.632 bis 41.124 Byte kleiner (rund 38–39 %). Im Mobilbrowser waren alle 40 Bildquellen und Alttexte auf den vier Routen identisch. Keine Produktkarten und keine neuen JavaScript-Fehler im Prüfumfang. Die Server-Prüfsumme der Plugindatei stimmt mit GitHub überein. Backup `var/codex-50768169315-altimage-cms.bak`. Layout-, Block-HTML- und Full Page Cache wurden gezielt bereinigt, der Passwortschutz bestätigte HTTP 401. Die automatisch mitgestartete allgemeine Messung wurde abgebrochen, damit die gezielte Nachmessung separat läuft. [Deployment](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50768169315) · [HTML-Datenmenge](measurements/altimage-cms.csv)
+
+**Mobile Einzelmessung, Lean Management DE.** 90 Punkte gegenüber 87 im früheren Fünfermedian. LCP 2.686 statt 2.895 ms, TTFB 295 statt 339 ms, CLS weiterhin 0. TBT stieg in der Einzelmessung von 233,5 auf 264,5 ms. Ein stabiler Score- oder TBT-Effekt ist offen. Die Änderung bleibt wegen der nachgewiesenen HTML-Reduktion und der identischen Bildausgabe installiert. Die Referenzmatrix behält ihre vergleichbaren Serienmediane und weist den Einzelwert separat aus. Desktop sowie die übrigen CMS-Seiten wurden in diesem Paket nicht erneut mit Lighthouse gemessen. [Lighthouse-Einzelwert](measurements/altimage-cms-lighthouse.csv)
+
+Als Nächstes weitere gemeinsame mobile Ursachen außerhalb der Suchfunktion priorisieren und nach größeren Paketen die feste DE/EN-Referenzgruppe inklusive Desktop neu messen. Die beiden Whiteboards-Routen bleiben bis zur Klärung ihrer CMS-Inhalte offene Referenzfälle.
+
 ## V4-Paket CMS- und Branchen-Landingpages
 
 **Analysiert.** Der mobile LCP der deutschen Lean-Management-Seite war in zwei authentifizierten Browserläufen ein Textabsatz (2.512 und 2.396 ms). Die Lazy-Loading-Bilder wurden erst 16 bzw. 37 ms vor dem LCP angefordert. Anwendungsbeispiele DE lädt das bestätigte LCP-Bild (rund 16,6 kB übertragen) bereits mit Preload und hoher Priorität. Ein zusätzlicher Bild-Preload ist auf diesen Befunden nicht begründet. [Browserläufe](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50765939633) · [Bildpositionen](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50766144007)

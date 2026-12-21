@@ -1,0 +1,2 @@
+path,profile,run,lighthouse,chrome,score,fcp_ms,lcp_ms,tbt_ms,cls,speed_index_ms,ttfb_ms,main_thread_ms
+/magnete-fuer-lean-management,mobile,50768169315,12.8.2,Chrome/158.0.8127.88,90,1935.931,2685.931,264.5,0,2657.543,295.383,3296.06

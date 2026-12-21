@@ -1,0 +1,5 @@
+path,audit_run,products_per_map,product_inputs,static_html_savings_bytes,static_gzip_savings_bytes,deployment_run,served_before_html_gzip_bytes,served_after_html_gzip_bytes,verified_image_pairs
+/anwendungsbeispiele,50767641220,2172,0,260576,40633,50768169315,106055,65423,10
+/en/anwendungsbeispiele,50767641220,2172,0,259720,41104,50768169315,105603,64501,10
+/en/magnete-fuer-lean-management,50767641220,2172,0,259720,41122,50768169315,106291,65167,10
+/magnete-fuer-lean-management,50767641220,2172,0,260576,40655,50768169315,106455,65800,10
