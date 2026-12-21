@@ -4,7 +4,11 @@
 
 [MASTER-PROMPT FINAL V4](MASTER-PROMPT-V4.md) enthält alle vier Ergänzungen und hat bei widersprüchlichen Arbeits-, Test- und Priorisierungsregeln Vorrang vor V3. Mobile Referenzbasis 83,4 Punkte aus 18 URL-Medianen, Zwischenziele 86, 88 und 90 Punkte. Whiteboards DE/EN bleiben in der Referenzgruppe mit offenem Messstand. Die Sicherheitsvorgaben gelten weiter.
 
-Erstes V4-Paket ist die globale mobile JavaScript-Ausführung. Primäre Kennzahlen sind TBT und Main-Thread-Arbeit. Deutsche Mobilseiten haben Vorrang.
+### Erstes V4-Paket abgeschlossen
+
+**Globale mobile JavaScript-Ausführung, TBT und Main-Thread-Arbeit.** Die vorhandenen Startprofile wiesen wiederholt Zeit für eine Funktion namens `uniq` aus. Ein Kandidat ersetzte die wiederholte lineare Suche nach Duplikaten durch ein Set und behielt die Reihenfolge der Module bei. Lokal stimmten Ausgaben und gespeicherte Modulstatistik mit der Referenz überein. Im autorisierten deutschen Mobilvergleich konnte die Zielfunktion im ausgelieferten Bundle auch nach zwei Korrekturzyklen nicht eindeutig zugeordnet werden. Der Workflow stoppte vor Lighthouse. Der Code blieb im Prüfwerkzeug. Es gab weder ein Shop-Deployment noch einen nachgewiesenen TBT-Effekt. Keine Änderungen an der bestätigten Suchoptimierung. [Letzter Prüfversuch](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50761946735)
+
+**Nächstes Paket** folgt der V4-Reihenfolge und untersucht globales Render-Blocking anhand des bereits gemessenen zusammengeführten Stylesheets (rund 130 kB). Primäre Kennzahlen sind Rendering, LCP und CLS. Die statische Prüfung beginnt bei den Layout-Einträgen und der Herkunft der Regeln. Frühere Versuche, das Desktop-Stylesheet zurückzuhalten, werden ohne neue Evidenz nicht wiederholt.
 
 ## Aktueller Stand – Suchantwort und Bildmetadaten
 
