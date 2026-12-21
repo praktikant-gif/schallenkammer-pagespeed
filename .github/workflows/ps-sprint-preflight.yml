@@ -78,6 +78,10 @@ jobs:
             exit
           fi
           ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -s -- inspect < "$script" > settings.txt
+          (
+            cd "$checkout"
+            bash tools/pagespeed/sprint-css-inspect.sh
+          ) | tee -a "$GITHUB_STEP_SUMMARY"
           {
             echo 'Produktionsmodus, Datenbankzuordnung und Passwortschutz bestätigt.'
             echo
