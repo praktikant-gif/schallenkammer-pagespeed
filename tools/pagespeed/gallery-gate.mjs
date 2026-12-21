@@ -22,7 +22,7 @@ try {
       .map(script=>JSON.parse(script));
     const marker=html.includes('<!-- pagespeed-gallery-single-pass -->');
     const hasTier=html.includes('tier-prices-template');
-    if (!placeholder||inits.length<2||marker!==(phase==='after')) throw Error('Expected gallery and variant configuration missing on route '+index);
+    if (!placeholder||inits.length<2||marker!==(phase==='before')) throw Error('Expected gallery and variant configuration missing on route '+index);
     const signature=createHash('sha256').update(JSON.stringify([placeholder,inits,hasTier])).digest('hex');
     observations.push(signature);
     console.log('::notice::PageSpeed gallery parity '+JSON.stringify({phase,index,ttfb,marker,hasTier,signature}));
