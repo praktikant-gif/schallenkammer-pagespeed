@@ -33,3 +33,20 @@
 - CookieYes-Kandidat lädt das Originalskript bei erster Interaktion oder nach dem Parsen in einem Idle-Zeitfenster. Andere direkte Drittanbieter-Skripte oder Tracking-Marker lassen die bisherige Einbindung bestehen. PHP- und XML-Prüfung bestanden. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50828633400)
 - Mobile Vorhermessung: Ø 79,4 Punkte, LCP 3,07 s, TBT 429 ms. [Messlauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50827903501)
 - Der DI-Build des ersten Deploys überschritt das Speicherlimit. Der ursprüngliche Stand wurde automatisch wiederhergestellt. Der zweite Versuch nutzt den registrierten Layout-Hook ohne neuen DI-Build. [Rollback](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50828633400) · [Zweiter Deploy](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50830348030)
+- Der zweite Deploy installierte den Kandidaten, aber auf der Startseite fehlte der erwartete CookieYes-Loader. Automatisches Rollback bestätigte die Wiederherstellung und den gezielten Cache-Clean. Es gab keine Nachmessung. [Zweiter Deploy und Rücknahme](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50830348030)
+
+## Abschluss
+
+Zwei Pakete in Folge ohne bestätigten Gewinn. Paket 1 bleibt im Testshop installiert. Die Original-Bundles und die ursprüngliche CookieYes-Einbindung sind wieder aktiv. Der Passwortschutz wurde am Ende mit HTTP 401 bestätigt.
+
+| Messung auf fünf deutschen Referenzseiten | Vorher | Nachher |
+|---|---:|---:|
+| Paket 1 · Mobil Ø Score | 78,8 | 83,4 |
+| Paket 1 · Mobil Ø LCP | 3,17 s | 3,38 s |
+| Paket 1 · Mobil Ø TBT | 403 ms | 194 ms |
+| Paket 1 · Desktop Ø / Minimum | 92,4 / 90 | 95,4 / 92 |
+| Paket 2 · Mobil Ø Score | 73,0 | 69,8, zurückgenommen |
+| Paket 2 · Mobil Ø LCP / TBT | 4,09 s / 420 ms | 5,00 s / 533 ms |
+| Paket 3 · Mobil Ø Score | 79,4 | keine gültige Nachmessung |
+
+Die letzte mobile Serie auf dem beibehaltenen Stand ermittelte vor Paket 3 79,4 Punkte, 3,07 s LCP und 429 ms TBT. Das Mobile- und Desktop-Ziel wurde in den Sprintmessungen nicht erreicht. Die Bildoptimierung, die 30-URL-Abnahme und die klickbare Abnahme sind offen. [Letzte mobile Referenz](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50827903501)
