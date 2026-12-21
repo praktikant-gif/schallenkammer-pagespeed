@@ -1,8 +1,8 @@
-name: PageSpeed Altimage DOM-Arbeit vergleichen
+name: PageSpeed Katalog-Ladepfade abgleichen
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/altimage-dom-variant.mjs]
+    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/catalog-load-path.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -10,16 +10,19 @@ jobs:
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [de, en]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-dom-browser.mjs?ref=$GITHUB_SHA" > browser.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-dom-variant.mjs?ref=$GITHUB_SHA" > altimage-dom-variant.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/catalog-load-path.mjs?ref=$GITHUB_SHA" > catalog-load-path.mjs
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node browser.mjs
+        run: node catalog-load-path.mjs ${{ matrix.store }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
