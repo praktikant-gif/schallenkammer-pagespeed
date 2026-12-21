@@ -1,8 +1,8 @@
-name: PageSpeed CMS-Altimage-Daten prüfen
+name: PageSpeed Altimage DOM-Arbeit vergleichen
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/altimage-cms-audit.mjs]
+    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/altimage-dom-variant.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -14,8 +14,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-audit.mjs?ref=$GITHUB_SHA" > audit.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-browser.mjs?ref=$GITHUB_SHA" > browser.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-dom-browser.mjs?ref=$GITHUB_SHA" > browser.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-dom-variant.mjs?ref=$GITHUB_SHA" > altimage-dom-variant.mjs
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
