@@ -1,0 +1,5 @@
+path,profile,subset_active,verified_icons,legacy_full_requests_before,legacy_full_requests_after,menu_links,rollback_run
+/en/magnetfolien/,desktop,false,0,0,0,,50775291214
+/en/magnetfolien/,mobile,false,8,0,2,133,50775291214
+/magnetfolien/,mobile,true,8,0,0,,50775291214
+/whiteboards/glassboards/,mobile,false,8,0,2,71,50775291214
