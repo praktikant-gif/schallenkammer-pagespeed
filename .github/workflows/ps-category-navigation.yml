@@ -1,0 +1,23 @@
+name: PageSpeed wiederholte Kategorienavigation prüfen
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-category-navigation.yml, tools/pagespeed/category-navigation.mjs]
+permissions: {contents: read}
+jobs:
+  audit:
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/category-navigation.mjs?ref=$GITHUB_SHA" > category-navigation.mjs
+      - env:
+          U: ${{ secrets.PAGESPEED_HTTP_USER }}
+          P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        run: node category-navigation.mjs
+      - if: always()
+        run: |
+          test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
