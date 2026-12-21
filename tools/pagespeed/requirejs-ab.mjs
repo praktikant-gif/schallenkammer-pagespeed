@@ -19,6 +19,7 @@ async function get(address){
  if(!response.ok)throw Error('HTTP '+response.status);
  return response.text();
 }
+try {
 const html=await get(url);
 const sources=[...new Set([...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>new URL(m[1],url).href))];
 const hits=[];
@@ -37,13 +38,15 @@ if(!['localStorage','setItem','getItem','utilize','getUnused','export'].every(wo
 const candidate=readFileSync('statistician-candidate.js','utf8').trim().replace(/;$/,'');
 const matches=[];
 simple(parse(original,{ecmaVersion:'latest'}),{FunctionDeclaration(node){
- if(node.id.name==='uniq') matches.push(node);
+ const source=original.slice(node.start,node.end);
+ if(node.params.length===1 && /\.filter\s*\(/.test(source) &&
+    /\.indexOf\s*\(/.test(source) && /(?:>=|<=)/.test(source)) matches.push(node);
 }});
 const newMatches=[];
 simple(parse(candidate,{ecmaVersion:'latest'}),{FunctionDeclaration(node){
  if(node.id.name==='uniq') newMatches.push(node);
 }});
-if(matches.length!==1||newMatches.length!==1)throw Error('Missing uniq function');
+if(matches.length!==1||newMatches.length!==1)throw Error('Expected exactly one deduplication function in each asset');
 const [before]=matches,[after]=newMatches;
 if(!original.slice(before.start,before.end).includes('indexOf'))throw Error('Unexpected original uniq algorithm');
 const patched=source.slice(0,node.start+before.start)+candidate.slice(after.start,after.end)+source.slice(node.start+before.end);
@@ -107,4 +110,9 @@ for(let i=0;i<2;i++){
   console.log('::notice::JSAB storage '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,counters]));
   console.log('::notice::JSAB '+JSON.stringify([path,profile,variant,Math.floor(i/2)+1,Math.round(l.categories.performance.score*100),...['total-blocking-time','largest-contentful-paint','server-response-time'].map(k=>Math.round(a[k].numericValue)),cards,sha(JSON.stringify(urls))]));
  }finally{await browser.close()}
+}
+
+} catch(error) {
+ console.log('::error::RequireJS setup '+error.name+' '+String(error.message).replace(/[^a-zA-Z0-9 .:-]/g,' ').slice(0,120));
+ process.exitCode=1;
 }
