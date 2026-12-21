@@ -37,19 +37,27 @@ const original=source.slice(node.start,node.end);
 if(!['localStorage','setItem','getItem','utilize','getUnused','export'].every(word=>original.includes(word)))throw Error('Shipped statistician contract differs');
 const candidate=readFileSync('statistician-candidate.js','utf8').trim().replace(/;$/,'');
 const matches=[];
-simple(parse(original,{ecmaVersion:'latest'}),{FunctionDeclaration(node){
- const source=original.slice(node.start,node.end);
- if(node.params.length===1 && /\.filter\s*\(/.test(source) &&
-    /\.indexOf\s*\(/.test(source) && /(?:>=|<=)/.test(source)) matches.push(node);
-}});
+function matchDeduplication(fn) {
+ const result=fn.body?.body?.[0]?.argument;
+ if(fn.params?.length!==1 || fn.params[0].type!=='Identifier' ||
+    fn.body.body.length!==1 || result?.type!=='CallExpression' ||
+    result.callee.property?.name!=='filter' || result.callee.object?.name!==fn.params[0].name) return;
+ const snippet=original.slice(fn.body.start,fn.body.end);
+ if(snippet.includes('indexOf')) matches.push(fn);
+}
+simple(parse(original,{ecmaVersion:'latest'}),{
+ FunctionDeclaration:matchDeduplication,FunctionExpression:matchDeduplication,ArrowFunctionExpression:matchDeduplication,
+});
+if(matches.length!==1)throw Error('Delivered deduplication pattern matched '+matches.length+' times');
+const [before]=matches;
 const newMatches=[];
 simple(parse(candidate,{ecmaVersion:'latest'}),{FunctionDeclaration(node){
  if(node.id.name==='uniq') newMatches.push(node);
 }});
-if(matches.length!==1||newMatches.length!==1)throw Error('Expected exactly one deduplication function in each asset');
-const [before]=matches,[after]=newMatches;
-if(!original.slice(before.start,before.end).includes('indexOf'))throw Error('Unexpected original uniq algorithm');
-const patched=source.slice(0,node.start+before.start)+candidate.slice(after.start,after.end)+source.slice(node.start+before.end);
+if(newMatches.length!==1)throw Error('Missing fixture implementation');
+const [after]=newMatches;
+const replacement=candidate.slice(after.body.start,after.body.end).replace(/\barr\b/g,before.params[0].name);
+const patched=source.slice(0,node.start+before.body.start)+replacement+source.slice(node.start+before.body.end);
 parse(patched,{ecmaVersion:'latest'});
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const bodies={control:Buffer.from(source),candidate:Buffer.from(patched)};
