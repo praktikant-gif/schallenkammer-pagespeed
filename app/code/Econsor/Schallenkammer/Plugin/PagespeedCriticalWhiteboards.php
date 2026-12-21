@@ -9,6 +9,19 @@ use Magento\Framework\App\Request\Http;
 
 class PagespeedCriticalWhiteboards
 {
+    // Exact U+F067 outline from Ves/Megamenu's original font. Other glyphs use its complete face.
+    private const LEGACY_PLUS_STYLE = '<style id="pagespeed-fa4-plus" media="(max-width:767px)">@font-face{font-family:FontAwesome;'
+        . 'font-style:normal;font-weight:400;src:url(data:font/woff2;base64,'
+        . 'd09GMgABAAAAAAHIAAwAAAAAA+gAAAF7AAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGhQGYAA0EQgKbHgBNgIk'
+        . 'AwgLBgAEIAWCVAcgGx0DAC4G7Bb5ELuyG8/HUkwtYh7PLFuNINqP/ew9QSWLJkLSRqh4pYpqjIRooUPlW/3P'
+        . '//+53Z2/FF5IM9yaaMTn1nZICUKjJfJMszsA8hE0deomwQOP1XJN1wTuAul8TEwwDCwtgYlRKeRuUakUhVhs'
+        . 'CDQCQtazcjpeFPL8Ia+Bq3zetA5xR3Mru2vrxj/4A6WKUvSDAEAPh4QMnUygk9cDuVzwo6qypKUN0qgqib3I'
+        . 'ERiAYYAcEAP7qrf6xqRU/d1HZI1UnH42NGVEw/271KSdYT2vI/lIn4LFOwACeZTLHRbXlrF/tQ014CMdDnyv'
+        . 'v19QnBQVaiUQlP6vo7sygDRlJ1bsCQLJAAcSQmAKADXmMJHXYQlqGLovMGm2ATOjb5gb+sHCwN8o8f+e8QVK'
+        . 'EZPOkKC5u4yKVu48LyVSJLkh0ITDQcjlGEVUMVVkd70ISz5PYiKnivlcqj2VLuW4iy6YEusSxunSEGWqi/aC'
+        . 'M9U3ITKqC7Ep/zKecQAA'
+        . ') format("woff2");unicode-range:U+F067}</style>';
+
     private Http $request;
 
     public function __construct(Http $request)
@@ -35,6 +48,17 @@ class PagespeedCriticalWhiteboards
                 $updated = $this->omitUnusedCmsProductMaps($page);
                 if ($updated !== $page) {
                     $response->setContent($updated);
+                }
+            }
+
+            $action = $this->request->getFullActionName();
+            if (($route === '/magnetfolien' && $action === 'catalog_category_view')
+                || ($route === '/magnetfolie-190-roh.html' && $action === 'catalog_product_view')
+            ) {
+                $page = (string) $response->getContent();
+                $head = stripos($page, '</head>');
+                if ($head !== false && !str_contains($page, 'id="pagespeed-fa4-plus"')) {
+                    $response->setContent(substr_replace($page, self::LEGACY_PLUS_STYLE, $head, 0));
                 }
             }
 

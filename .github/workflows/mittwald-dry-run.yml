@@ -1,4 +1,4 @@
-name: PageSpeed CMS-Altimage-Daten gezielt reduzieren
+name: PageSpeed Megamenü-Schrift auf zwei mobilen Katalogseiten
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   check:
-    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == '09ad58ef04085e7a0dd66a16a8ebca7a04ca1e9f' && github.run_attempt == '1'
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy' && github.event.before == 'bcd5310e19e897cc34b77fc15a41e2b8c0911979' && github.run_attempt == '1'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-test.php?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-cms-test.php"
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-delivery.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/altimage-cms-delivery.mjs"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/legacy-icon-delivery.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/legacy-icon-delivery.mjs"
           php "$RUNNER_TEMP/altimage-cms-test.php" "$RUNNER_TEMP/PagespeedCriticalWhiteboards.php"
       - name: Template sichern, übertragen und prüfen
         shell: bash
@@ -71,8 +71,8 @@ jobs:
           root=/home/p-btsd26/html/staging-2-kopie/shop-staging
           dir=app/code/Econsor/Schallenkammer/Plugin
           file=PagespeedCriticalWhiteboards.php
-          old=2ee0057d1c83eeb1be125fa67e66662c5b9dbb68c4035cf2620dd9831809c210
-          new=2e75f7b9144619e07b157b121995e6d4b11e555ce843f9310694e2b9aaeff306
+          old=66324d0f0eb825b89fb791bfb48c33f2ccf8c37876bac9b595cba2b21f2bced5
+          new=66324d0f0eb825b89fb791bfb48c33f2ccf8c37876bac9b595cba2b21f2bced5
           mkdir src bin
           cp "$RUNNER_TEMP/$file" "src/$file"
           echo "$new  src/$file" | sha256sum -c
@@ -90,7 +90,7 @@ jobs:
           test "$(realpath var)" = "$1/var"
           umask 077
           set -C
-          backup=var/codex-$5-altimage-cms.bak
+          backup=var/codex-$5-legacy-icon.bak
           cat "$2" > "$backup"
           cmp "$2" "$backup"
           echo "::notice::Backup $backup"
@@ -119,8 +119,8 @@ jobs:
           echo "::notice::Serverdatei bytegenau bestätigt"
           POST
           }
-          node "$RUNNER_TEMP/altimage-cms-delivery.mjs" before "$PWD/altimage-baseline.json"
-          if ! (upload && verify && node "$RUNNER_TEMP/altimage-cms-delivery.mjs" after "$PWD/altimage-baseline.json"); then
+          node "$RUNNER_TEMP/legacy-icon-delivery.mjs" before "$PWD/legacy-icon-baseline.json"
+          if ! (upload && verify && node "$RUNNER_TEMP/legacy-icon-delivery.mjs" after "$PWD/legacy-icon-baseline.json"); then
             remote <<'ROLLBACK'
           cd "$1"
           test "$(pwd -P)" = "$1"
@@ -128,7 +128,7 @@ jobs:
           php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
           actual=$(sha256sum "$2" | cut -d' ' -f1)
           if [[ "$actual" == "$4" ]]; then
-            backup=var/codex-$5-altimage-cms.bak
+            backup=var/codex-$5-legacy-icon.bak
             test "$(realpath "$backup")" = "$1/$backup"
             echo "$3  $backup" | sha256sum -c
             cp -p "$backup" "$2"
@@ -152,7 +152,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        page: [16]
+        page: [4]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
