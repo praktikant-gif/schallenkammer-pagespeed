@@ -13,7 +13,8 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-audit.mjs?ref=$GITHUB_SHA" > audit.mjs
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/altimage-cms-audit.mjs?ref=$GITHUB_SHA" > audit.mjs
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
