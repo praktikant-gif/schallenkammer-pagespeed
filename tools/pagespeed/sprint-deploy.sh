@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# Run as the verified Mittwald app SSH user. The tar stream contains only
+# manifest-listed files and is extracted outside the public document root.
+set -euo pipefail
+umask 077
+
+root=/home/p-btsd26/html/staging-2-kopie/shop-staging
+cd "$root"
+[[ "$(pwd -P)" == "$root" && "$(realpath var)" == "$root/var" ]]
+php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
+php bin/magento deploy:mode:show | grep -Eq '^Current application mode: production\.'
+
+clean_cache() {
+    php bin/magento cache:clean layout block_html full_page config
+}
+
+show_config() {
+    for path in dev/css/use_css_critical_path dev/css/merge_css_files dev/css/minify_files \
+        dev/js/enable_js_bundling dev/js/merge_files dev/js/minify_files; do
+        printf '%s=' "$path"
+        php bin/magento config:show "$path"
+    done
+}
+
+if [[ "${1:-}" == inspect ]]; then
+    show_config
+    exit
+fi
+
+exec 9>var/pagespeed-sprint.lock
+flock -n 9
+
+operation="${1:-}"
+package="${2:-}"
+[[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
+backup="var/pagespeed-sprint-$package"
+state=var/pagespeed-sprint-active
+
+restore() {
+    local path
+    while read -r previous candidate path; do
+        if [[ "$previous" == new ]]; then
+            rm -f -- "$path" || return
+        else
+            cp -p -- "$backup/original/$path" "$path" || return
+        fi
+    done < "$backup/manifest"
+    # Restore the generated tree as a unit so newly generated files disappear.
+    for path in generated pub/static var/view_preprocessed; do
+        rm -rf -- "$path" || return
+    done
+    tar -xf "$backup/build.tar" || return
+    clean_cache || return
+    printf 'Rollback bestätigt (%s)\n' "$package"
+}
+
+if [[ "$operation" == rollback ]]; then
+    [[ -f "$state" && "$(cat "$state")" == "$package" ]]
+    [[ -d "$backup" && "$(realpath "$backup")" == "$root/$backup" ]]
+    while read -r previous candidate path; do
+        [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]
+    done < "$backup/manifest"
+    restore
+    rm -f -- "$state"
+    exit
+fi
+
+if [[ "$operation" == accept ]]; then
+    [[ -f "$state" && "$(cat "$state")" == "$package" ]]
+    rm -f -- "$state"
+    exit
+fi
+
+[[ "$operation" == apply && ! -e "$state" ]]
+mkdir -- "$backup"
+mkdir -- "$backup/incoming" "$backup/original"
+cat > "$backup/payload.tar"
+tar -tf "$backup/payload.tar" | awk '
+    $0 == "manifest" { next }
+    $0 !~ /^app\/(design\/frontend\/econsor\/schallenkammer|code\/[[:alnum:]_]+\/[[:alnum:]_]+)\/[[:alnum:]_./-]+$/ || $0 ~ /(^|\/)\.\.?($|\/)/ { exit 1 }
+'
+# Accept only regular files to avoid following links anywhere in the payload.
+tar -tvf "$backup/payload.tar" | awk 'substr($0,1,1) != "-" { exit 1 }'
+tar -xf "$backup/payload.tar" -C "$backup/incoming" --no-same-owner --no-same-permissions
+cp -- "$backup/incoming/manifest" "$backup/manifest"
+test -s "$backup/manifest"
+
+while read -r previous candidate path; do
+    [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ]]
+    [[ "$(realpath -m "$path")" == "$root/$path" && -d "$(dirname "$path")" ]]
+    [[ "$candidate" =~ ^[a-f0-9]{64}$ ]]
+    [[ "$(sha256sum -- "$backup/incoming/$path" | cut -d' ' -f1)" == "$candidate" ]]
+    if [[ "$previous" == new ]]; then
+        [[ ! -e "$path" ]]
+    else
+        [[ "$previous" =~ ^[a-f0-9]{64}$ ]]
+        [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$previous" ]]
+        mkdir -p -- "$backup/original/$(dirname "$path")"
+        cp -p -- "$path" "$backup/original/$path"
+    fi
+    case "$path" in *.php|*.phtml) php -l "$backup/incoming/$path";; esac
+done < "$backup/manifest"
+
+show_config > "$backup/config-before.txt"
+build_paths=(generated pub/static)
+if [[ -d var/view_preprocessed ]]; then build_paths+=(var/view_preprocessed); fi
+for path in "${build_paths[@]}"; do
+    [[ -d "$path" && "$(realpath "$path")" == "$root/$path" ]]
+done
+tar -cf "$backup/build.tar" "${build_paths[@]}"
+tar -df "$backup/build.tar"
+
+rollback_on_failure() {
+    local code=$?
+    trap - EXIT
+    if (( code != 0 )); then
+        if restore; then
+            rm -f -- "$state"
+        else
+            printf 'Rollback fehlgeschlagen (%s)\n' "$package" >&2
+        fi
+    fi
+    exit "$code"
+}
+printf '%s\n' "$package" > "$state"
+trap rollback_on_failure EXIT
+while read -r previous candidate path; do
+    install -m 0644 -- "$backup/incoming/$path" "$path"
+done < "$backup/manifest"
+php bin/magento setup:di:compile
+php bin/magento setup:static-content:deploy --jobs 2 de_DE en_US
+clean_cache
+printf 'Paket installiert, Backup unter %s\n' "$backup"
