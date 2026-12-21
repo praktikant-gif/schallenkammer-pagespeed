@@ -46,6 +46,7 @@ for (const route of routes) {
     if (!summaries.has(path)) {
         const source = fetchText(path);
         const groups = new Map();
+        const largest = [];
         for (const pool of pools(source)) {
             for (const entry of pool.properties) {
                 const name = entry.key?.name ?? entry.key?.value;
@@ -53,6 +54,9 @@ for (const route of routes) {
                 const group = name.match(/^[a-zA-Z0-9]+_[a-zA-Z0-9]+(?=\/)/)?.[0] ?? '(other)';
                 if (!groups.has(group)) groups.set(group, []);
                 groups.get(group).push(entry.value.value);
+                if (/^[a-zA-Z0-9_@./-]+$/.test(name)) {
+                    largest.push([name, gzipSync(entry.value.value).length]);
+                }
             }
         }
         summaries.set(path, {
@@ -60,6 +64,7 @@ for (const route of routes) {
             bytes: Buffer.byteLength(source),
             gzip: gzipSync(source).length,
             sha256: createHash('sha256').update(source).digest('hex'),
+            largest: largest.sort((a, b) => b[1] - a[1]).slice(0, 15),
             groups: [...groups].map(([group, entries]) => [group, entries.length, gzipSync(entries.join('\n')).length])
                 .sort((a, b) => b[2] - a[2]).slice(0, 15)
         });
