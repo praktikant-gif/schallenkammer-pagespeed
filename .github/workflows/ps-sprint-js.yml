@@ -2,7 +2,7 @@ name: PageSpeed Sprint JS-Inventar
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-sprint-js.yml, tools/pagespeed/sprint-js-inspect.mjs]
+    paths: [.github/workflows/ps-sprint-js.yml, tools/pagespeed/sprint-js-inspect.mjs, tools/pagespeed/sprint-js-plan.json]
 permissions:
   contents: read
 jobs:
@@ -21,10 +21,14 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/sprint-js-inspect.mjs?ref=$GITHUB_SHA" > inspect.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/sprint-js-split.mjs?ref=$GITHUB_SHA" > split.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/sprint-js-plan.json?ref=$GITHUB_SHA" > plan.json
           unset GH_TOKEN
           npm install --ignore-scripts --no-audit --no-fund acorn@8.15.0
-          node inspect.mjs > bundles.jsonl
+          result=0
+          node inspect.mjs plan.json > bundles.jsonl || result=$?
           while IFS= read -r line; do
             echo "::notice::$line"
             printf '`%s`\n\n' "$line" >> "$GITHUB_STEP_SUMMARY"
           done < bundles.jsonl
+          exit "$result"

@@ -16,7 +16,7 @@ if (createHash('sha256').update(source).digest('hex') !== plan.sha256) {
 if (!Array.isArray(plan.modules) || plan.modules.length === 0) throw new Error('Empty split plan');
 const planned = new Set(plan.modules);
 for (const name of planned) {
-    if (!/^[\w@-]+(?:\/[\w@.-]+)+\.js$/.test(name) ||
+    if (!/^[\w@.-]+(?:\/[\w@.-]+)*\.js$/.test(name) ||
         name.split('/').some(part => part === '.' || part === '..')) {
         throw new Error('Invalid standalone script path');
     }

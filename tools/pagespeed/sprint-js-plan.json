@@ -1,0 +1,12 @@
+[
+  {
+    "path": "/static/_cache/merged/9714acf302896ba8ed0e2749e06abbfb.min.js",
+    "sha256": "ed6ecd191ddfc96e7e7f028ad4de75bd308386fbb9fa04a9c43f8787b97e2591",
+    "modules": ["moment.min.js", "jquery/ui-modules/widgets/datepicker.min.js", "jquery/timepicker.min.js", "jquery/spectrum/spectrum.min.js", "jquery/spectrum/tinycolor.min.js", "jquery/ui-modules/widgets/sortable.min.js"]
+  },
+  {
+    "path": "/static/_cache/merged/14c92a89f0f0b0b44e24d23f27c1228d.min.js",
+    "sha256": "81219c1d94e951bb3aeeed3332fc80b02cb92c32fe178d936675785ea574737f",
+    "modules": ["moment.min.js", "jquery/ui-modules/widgets/datepicker.min.js", "jquery/timepicker.min.js", "jquery/spectrum/spectrum.min.js", "jquery/spectrum/tinycolor.min.js", "jquery/ui-modules/widgets/sortable.min.js"]
+  }
+]

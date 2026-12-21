@@ -1,4 +1,6 @@
 import {execFileSync} from 'node:child_process';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {parse} from 'acorn';
@@ -73,4 +75,32 @@ for (const route of routes) {
 }
 for (const [path, summary] of summaries) {
     console.log(JSON.stringify({path, ...summary}));
+}
+
+
+const planPath = process.argv[2];
+if (planPath) {
+    const plans = JSON.parse(readFileSync(planPath, 'utf8'));
+    const fallback = join(process.cwd(), 'standalone');
+    for (const plan of plans) {
+        if (!summaries.has(plan.path)) throw new Error('Unrecognized merged script');
+        for (const name of plan.modules) {
+            if (!/^[\w@.-]+(?:\/[\w@.-]+)*\.js$/.test(name) ||
+                name.split('/').some(part => part === '.' || part === '..')) {
+                throw new Error('Unexpected module path');
+            }
+            const file = join(fallback, name);
+            mkdirSync(dirname(file), {recursive: true});
+            writeFileSync(file, fetchText('/static/frontend/econsor/schallenkammer/de_DE/' + name));
+        }
+        const original = join(process.cwd(), 'original.js');
+        const candidate = join(process.cwd(), 'candidate-' + plan.sha256 + '.js');
+        const input = join(process.cwd(), 'split-plan.json');
+        writeFileSync(original, fetchText(plan.path));
+        writeFileSync(input, JSON.stringify(plan));
+        const summary = execFileSync(process.execPath, [
+            'split.mjs', original, fallback, input, candidate
+        ], {encoding: 'utf8'});
+        console.log(JSON.stringify({path: plan.path, ...JSON.parse(summary)}));
+    }
 }
