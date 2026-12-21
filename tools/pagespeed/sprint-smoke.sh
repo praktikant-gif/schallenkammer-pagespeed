@@ -17,6 +17,12 @@ for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /ma
     [[ "$(fetch "$route" "$scratch/page")" == 200 ]]
     grep -qi '<html\b' "$scratch/page"
     grep -q 'page-wrapper' "$scratch/page"
+    if [[ "${SPRINT_CHECK_CONSENT:-}" == 1 ]]; then
+        grep -q 'id="pagespeed-cookieyes-loader"' "$scratch/page" || {
+            printf '::error::CookieYes-Loader fehlt (%s)\n' "$route"
+            exit 1
+        }
+    fi
     bundle=$(python3 - "$scratch/page" <<'PY'
 import sys
 from html.parser import HTMLParser

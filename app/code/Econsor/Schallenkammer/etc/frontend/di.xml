@@ -15,6 +15,7 @@
    <preference for="Magento\Wishlist\Controller\Index\Update" type="Econsor\Schallenkammer\Preference\Wishlist\Update"/>
 
     <type name="Magento\Framework\View\Result\Layout">
+        <plugin name="pagespeed_consent_loader" type="Econsor\Schallenkammer\Plugin\PagespeedConsentLoader" sortOrder="-32"/>
         <plugin name="pagespeed_critical_home" type="Econsor\Schallenkammer\Plugin\PagespeedCriticalHome" sortOrder="-30"/>
     <plugin name="pagespeed_critical_whiteboards" type="Econsor\Schallenkammer\Plugin\PagespeedCriticalWhiteboards" sortOrder="-31"/></type>
 </config>

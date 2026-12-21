@@ -7,6 +7,7 @@ concurrency:
   group: pagespeed-sprint-mittwald
   cancel-in-progress: false
 permissions:
+  actions: read
   contents: read
 jobs:
   inspect:
@@ -46,6 +47,7 @@ jobs:
           PAGESPEED_HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
           PAGESPEED_HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
           BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
@@ -83,8 +85,17 @@ jobs:
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
           if [[ "$changed" == "$control" && -f "$checkout/$control" ]]; then
             [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]
-            read -r operation package extra < "$checkout/$control"
+            read -r operation package baseline extra < "$checkout/$control"
             [[ -z "$extra" ]]
+            if [[ -n "$baseline" ]]; then
+              [[ "$operation" == apply && "$baseline" =~ ^[0-9]+$ ]]
+              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$baseline" --jq .conclusion)
+              if [[ "$result" != success ]]; then
+                echo '::error::Vorhermessung war nicht erfolgreich'
+                exit 1
+              fi
+            fi
+            unset GH_TOKEN
             export SPRINT_SSH_IDENTITY="$PWD/identity"
             cd "$checkout"
             [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
