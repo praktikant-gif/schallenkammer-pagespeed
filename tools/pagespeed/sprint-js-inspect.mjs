@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {parse} from 'acorn';
@@ -6,16 +7,16 @@ const origin = 'https://pagespeed.schallenkammer.de';
 const routes = ['/', '/magnetfolien/', '/ampeln.html', '/catalogsearch/result/?q=Magnet', '/magnete-fuer-lean-management'];
 const {HTTP_USER, HTTP_PASSWORD} = process.env;
 if (!HTTP_USER || !HTTP_PASSWORD) throw new Error('HTTP credentials unavailable');
-const authorization = 'Basic ' + Buffer.from(HTTP_USER + ':' + HTTP_PASSWORD).toString('base64');
-
-async function fetchText(url) {
+function fetchText(url) {
     const target = new URL(url, origin);
-    if (target.origin !== origin) throw new Error('Unexpected origin');
-    const response = await fetch(target, {
-        headers: {authorization}, redirect: 'error', signal: AbortSignal.timeout(30000)
-    });
-    if (response.status !== 200) throw new Error('HTTP ' + response.status);
-    return response.text();
+    if (target.origin !== origin || target.username || target.password) throw new Error('Unexpected origin');
+    const result = execFileSync('curl', [
+        '--silent', '--show-error', '--max-time', '30',
+        '--user', HTTP_USER + ':' + HTTP_PASSWORD,
+        '--write-out', '\n%{http_code}', target.href
+    ], {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
+    if (!result.endsWith('\n200')) throw new Error('HTTP ' + result.slice(-3) + ' for ' + target.pathname);
+    return result.slice(0, -4);
 }
 
 function property(object, name) {
@@ -36,14 +37,14 @@ function pools(source) {
 
 const summaries = new Map();
 for (const route of routes) {
-    const html = await fetchText(route);
+    const html = fetchText(route);
     const assets = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
         .map(match => new URL(match[1], origin))
         .filter(url => url.origin === origin && /^\/static\/(?:version\d+\/)?_cache\/merged\/[\da-f]+\.min\.js$/.test(url.pathname));
     if (assets.length !== 1) throw new Error('Expected one merged script for ' + route);
     const path = assets[0].pathname;
     if (!summaries.has(path)) {
-        const source = await fetchText(path);
+        const source = fetchText(path);
         const groups = new Map();
         for (const pool of pools(source)) {
             for (const entry of pool.properties) {

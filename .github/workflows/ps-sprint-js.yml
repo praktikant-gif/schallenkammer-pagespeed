@@ -2,7 +2,7 @@ name: PageSpeed Sprint JS-Inventar
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-sprint-js.yml]
+    paths: [.github/workflows/ps-sprint-js.yml, tools/pagespeed/sprint-js-inspect.mjs]
 permissions:
   contents: read
 jobs:
