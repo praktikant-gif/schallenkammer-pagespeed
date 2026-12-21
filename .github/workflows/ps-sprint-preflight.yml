@@ -1,8 +1,11 @@
-name: PageSpeed Sprint Deploy-Preflight
+name: PageSpeed Sprint Mittwald
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-sprint-preflight.yml]
+    paths: [.github/workflows/ps-sprint-preflight.yml, tools/pagespeed/sprint-operation.txt]
+concurrency:
+  group: pagespeed-sprint-mittwald
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -10,24 +13,27 @@ jobs:
     if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
-      - name: Deploy-Skript aus dem Commit laden
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Deploy-Skripte und Mittwald CLI vorbereiten
         run: |
-          mkdir -p tools/pagespeed
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/sprint-deploy.sh?ref=$GITHUB_SHA" > tools/pagespeed/sprint-deploy.sh
           bash -n tools/pagespeed/sprint-deploy.sh
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
-      - name: Ziel und aktuelle CSS- und JS-Einstellungen prüfen
+      - name: Ziel prüfen und Sprint-Operation ausführen
         shell: bash
         env:
           MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
           KEY: ${{ secrets.MITTWALD_SSH_PRIVATE_KEY }}
           PASS: ${{ secrets.MITTWALD_SSH_PASSPHRASE }}
           HOSTS: ${{ secrets.MITTWALD_KNOWN_HOSTS }}
+          PAGESPEED_HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          PAGESPEED_HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           umask 077
@@ -40,7 +46,10 @@ jobs:
             echo "::error::Fehlende Secrets: ${missing[*]}"
             exit 1
           fi
-          script="$PWD/tools/pagespeed/sprint-deploy.sh"
+          checkout="$PWD"
+          script="$checkout/tools/pagespeed/sprint-deploy.sh"
+          control=tools/pagespeed/sprint-operation.txt
+          changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- "$control")
           cd "$(mktemp -d)"
           install -d -m700 ~/.ssh
           printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
@@ -59,6 +68,15 @@ jobs:
           mw project get p-btsd26 -o json | jq -e '.shortId=="p-btsd26" and .id=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .directories.Web=="/home/p-btsd26/html" and .clusterID=="isenstedt" and .clusterDomain=="project.host"' || { echo '::error::Projektprüfung fehlgeschlagen'; exit 1; }
           mw app get a-w11wuc -o json | jq -e '.shortId=="a-w11wuc" and .id=="2ecadf9d-e7b0-41cd-a140-3a5e6fe1d48a" and .projectId=="7c529842-d2a1-4b56-ae0d-bdb973172e72" and .installationPath=="/staging-2-kopie"' || { echo '::error::App-Prüfung fehlgeschlagen'; exit 1; }
           test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
+          if [[ "$changed" == "$control" && -f "$checkout/$control" ]]; then
+            [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]
+            read -r operation package extra < "$checkout/$control"
+            [[ -z "$extra" ]]
+            export SPRINT_SSH_IDENTITY="$PWD/identity"
+            cd "$checkout"
+            bash tools/pagespeed/sprint-release.sh "$package" "$operation" tools/pagespeed/sprint-package.tsv
+            exit
+          fi
           ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -s -- inspect < "$script" > settings.txt
           {
             echo 'Produktionsmodus, Datenbankzuordnung und Passwortschutz bestätigt.'
