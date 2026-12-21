@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Called by the staging workflow after the Mittwald project and app checks.
+set -euo pipefail
+umask 077
+: "${SPRINT_SSH_IDENTITY:?}"
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+[[ "$(git branch --show-current)" == pagespeed-deploy || "${GITHUB_REF:-}" == refs/heads/pagespeed-deploy ]]
+package="${1:?Package ID required}"
+[[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
+operation="${2:?Operation required}"
+script=$(cat tools/pagespeed/sprint-deploy.sh)
+
+remote() {
+    local command
+    printf -v command 'bash -c %q -- %q %q' "$script" "$1" "$package"
+    ssh -i "$SPRINT_SSH_IDENTITY" -l ssh-uj28et@a-w11wuc ssh.isenstedt.project.host "$command"
+}
+
+case "$operation" in
+    accept|rollback) remote "$operation"; exit;;
+    apply) ;;
+    *) exit 2;;
+esac
+
+manifest="${3:?Manifest required}"
+archive=$(mktemp -d)
+trap 'rm -rf -- "$archive"' EXIT
+cp -- "$manifest" "$archive/manifest"
+test -s "$archive/manifest"
+while read -r previous candidate path; do
+    [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ]]
+    [[ "$(realpath "$path")" == "$root/$path" ]]
+    [[ -f "$path" && "$candidate" =~ ^[a-f0-9]{64}$ ]]
+    [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]
+    install -D -m 0644 -- "$path" "$archive/$path"
+    case "$path" in *.php|*.phtml) php -l "$path";; esac
+    printf '%s\0' "$path"
+done < "$manifest" > "$archive/files"
+tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
+remote apply < "$archive/payload.tar"
+if ! bash tools/pagespeed/sprint-smoke.sh; then
+    remote rollback
+    exit 1
+fi
