@@ -2,7 +2,7 @@ name: PageSpeed Glassboards-Bildtransfer aufschlüsseln
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/glass-image-inventory.mjs]
+    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/glass-image-initiators.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -13,16 +13,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        store: [de, en]
+        store: [de]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/glass-image-inventory.mjs?ref=$GITHUB_SHA" > glass-image-inventory.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/glass-image-initiators.mjs?ref=$GITHUB_SHA" > glass-image-initiators.mjs
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node glass-image-inventory.mjs ${{ matrix.store }}
+        run: node glass-image-initiators.mjs ${{ matrix.store }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
