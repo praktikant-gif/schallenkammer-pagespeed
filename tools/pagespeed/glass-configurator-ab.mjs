@@ -44,7 +44,23 @@ try {
       const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:65000});
       assert.equal(response.status(),200);
       const selectors=targets.map(target=>target+' .swatch-option');
-      await page.waitForFunction(selectors=>selectors.every(selector=>document.querySelector(selector)),{timeout:65000},selectors);
+      await page.waitForNetworkIdle({idleTime:800,timeout:45000}).catch(error=>{
+        if(error.name!=='TimeoutError') throw error;
+      });
+      const stage=body===html?'control':'candidate';
+      const structure=await page.evaluate(targets=>({
+        totalOptions:document.querySelectorAll('.swatch-option').length,
+        totalAttributes:document.querySelectorAll('.swatch-attribute').length,
+        productRequests:performance.getEntriesByType('resource').map(entry=>new URL(entry.name).pathname)
+          .filter(path=>/^\/glas-whiteboard(?:-premium)?\.html$/.test(path)),
+        targets:targets.map(target=>{
+          const root=document.querySelector(target);
+          return root ? {children:root.children.length, options:root.querySelectorAll('.swatch-option').length,
+            links:root.querySelectorAll('a[href]').length, textLength:root.textContent.trim().length} : null;
+        }),
+      }),targets);
+      console.log('::notice::PageSpeed Glassboards configurator structure '+JSON.stringify({stage,...structure,errors}));
+      assert(structure.targets.every(root=>root?.children>0), 'Original or candidate configurator content is empty');
       const chosen=[];
       for(const selector of selectors) {
         const option=await page.$(selector+':not(.selected):not(.disabled)');
