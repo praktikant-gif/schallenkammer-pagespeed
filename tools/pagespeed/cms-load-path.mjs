@@ -7,7 +7,7 @@ const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toStri
 delete process.env.U;
 delete process.env.P;
 const prefix=store==='en'?'/en':'';
-const paths=[prefix+'/magnete-fuer-lean-management',prefix+'/anwendungsbeispiele'];
+const paths=[prefix+'/magnete-fuer-lean-management'];
 const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:[
   '--no-sandbox','--disable-background-networking',
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1',
@@ -72,7 +72,9 @@ try {
             const resource=performance.getEntriesByName(url.href,'resource')[0];
             const box=img.getBoundingClientRect();
             return {file:url.origin===location.origin?url.pathname.split('/').pop():null,top:Math.round(box.top),
-              height:Math.round(box.height),loading:img.getAttribute('loading'),bytes:resource?.transferSize??0,
+              height:Math.round(box.height),width:Math.round(box.width),naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,
+              source:url.origin===location.origin?url.pathname:null,srcset:img.hasAttribute('srcset'),picture:!!img.closest('picture'),
+              loading:img.getAttribute('loading'),bytes:resource?.transferSize??0,
               start:Math.round(resource?.startTime??0)};
           }).filter(img=>img.file&&img.bytes>10000).sort((a,b)=>b.bytes-a.bytes).slice(0,8),
           matchingPreload:[...document.querySelectorAll('link[rel="preload"]')].filter(link=>link.href===lcp.url).map(link=>link.as),
