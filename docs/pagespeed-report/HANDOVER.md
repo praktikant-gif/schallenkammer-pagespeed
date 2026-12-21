@@ -1,5 +1,11 @@
 # Übergabe V4
 
+## Verbindlicher Arbeitsauftrag
+
+[MASTER-PROMPT FINAL V4](MASTER-PROMPT-V4.md) enthält alle vier Ergänzungen und hat bei widersprüchlichen Arbeits-, Test- und Priorisierungsregeln Vorrang vor V3. Mobile Referenzbasis 83,4 Punkte aus 18 URL-Medianen, Zwischenziele 86, 88 und 90 Punkte. Whiteboards DE/EN bleiben in der Referenzgruppe mit offenem Messstand. Die Sicherheitsvorgaben gelten weiter.
+
+Erstes V4-Paket ist die globale mobile JavaScript-Ausführung. Primäre Kennzahlen sind TBT und Main-Thread-Arbeit. Deutsche Mobilseiten haben Vorrang.
+
 ## Aktueller Stand – Suchantwort und Bildmetadaten
 
 Der HTTP/2-Probelauf erfasste bereits auf derselben TLS-Verbindung stark schwankende Antwortzeiten auf Such- und Kategorieseiten. Er brach nach zehn gültigen Antworten ab. Die gesammelten Header weisen weder einen Magento- noch einen Proxy-Cache-Treffer nach. Die Daten belegen keine spezifische Ursache für die Schwankung. Die vollständige Paarserie mit 24 Antworten zeigte Mediane von 390/339 ms für reguläre Suche DE/EN und 1.930/1.722 ms für die gefilterte Suche. Die reguläre Suche war in diesem Fenster deutlich gleichmäßiger. Die Filterlatenz bleibt reproduzierbar. [Vollständige Paarserie](measurements/search-http2-paired.csv) [Teilserie](measurements/search-http2-sample.csv)
