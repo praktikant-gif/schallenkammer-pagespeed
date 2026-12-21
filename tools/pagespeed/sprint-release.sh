@@ -34,7 +34,7 @@ while read -r previous candidate path; do
     [[ -f "$path" && "$candidate" =~ ^[a-f0-9]{64}$ ]]
     [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]
     install -D -m 0644 -- "$path" "$archive/$path"
-    case "$path" in *.php|*.phtml) php -l "$path";; esac
+    case "$path" in *.php|*.phtml) php -l "$path" >&2;; esac
     printf '%s\0' "$path"
 done < "$manifest" > "$archive/files"
 tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
