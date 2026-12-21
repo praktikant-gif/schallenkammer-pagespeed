@@ -1,0 +1,60 @@
+name: PageSpeed Sprint
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint.yml]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Lighthouse installieren
+        run: npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
+      - name: Paket 1 vorher messen
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          origin=https://pagespeed.schallenkammer.de
+          test -n "$HTTP_USER" && test -n "$HTTP_PASSWORD"
+          test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' "$origin/")" = 401
+          auth=$(printf '%s:%s' "$HTTP_USER" "$HTTP_PASSWORD" | base64 -w0)
+          echo "::add-mask::$auth"
+          headers="$RUNNER_TEMP/lh-headers.json"
+          jq -n --arg value "Basic $auth" '{Authorization:$value}' > "$headers"
+          trap 'rm -f "$headers"' EXIT
+          unset auth HTTP_USER HTTP_PASSWORD
+          result="$RUNNER_TEMP/lh-result.json"
+          printf '| URL | Profil | Score | FCP (ms) | LCP (ms) | TBT (ms) | Ungenutztes CSS (B) | Ungenutztes JS (B) |\n|---|---|---:|---:|---:|---:|---:|---:|\n' >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+            for profile in mobile desktop; do
+              config=()
+              if [[ "$profile" = desktop ]]; then config=(--preset=desktop); fi
+              rm -f "$result"
+              if ! "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "$origin$route" "${config[@]}" \
+                --chrome-flags='--headless --no-sandbox --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1"' \
+                --extra-headers="$headers" --only-categories=performance --output=json --output-path="$result" --quiet 2>"$RUNNER_TEMP/lh-error"; then
+                echo "::error::Lighthouse fehlgeschlagen ($profile $route)"
+                failed=1
+                continue
+              fi
+              if ! jq -er --arg route "$route" --arg url "$origin$route" --arg profile "$profile" '
+                select(.finalDisplayedUrl == $url and .runtimeError == null and .audits["http-status-code"].score == 1 and .categories.performance.score != null)
+                | [.categories.performance.score * 100, .audits["first-contentful-paint"].numericValue, .audits["largest-contentful-paint"].numericValue, .audits["total-blocking-time"].numericValue, .audits["unused-css-rules"].details.overallSavingsBytes, .audits["unused-javascript"].details.overallSavingsBytes]
+                | map(if type == "number" then round else "–" end)
+                | "| " + $route + " | " + $profile + " | " + (map(tostring) | join(" | ")) + " |"
+              ' "$result" >> "$GITHUB_STEP_SUMMARY"; then
+                echo "::error::Ungültiges Lighthouse-Ergebnis ($profile $route)"
+                failed=1
+              fi
+            done
+          done
+          exit "$failed"
