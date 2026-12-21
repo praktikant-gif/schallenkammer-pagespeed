@@ -1,0 +1,7 @@
+phase,route,ttfb_ms,options,template_marker,has_form_key,has_captcha
+before,/,863,30,False,True,True
+after,/,2273,30,True,True,True
+before,/en/catalogsearch/result/?q=Magnet,4188,30,False,True,True
+after,/en/catalogsearch/result/?q=Magnet,3384,30,True,True,True
+before,/catalogsearch/result/index/?cat=3&q=Magnet,2313,30,False,True,True
+after,/catalogsearch/result/index/?cat=3&q=Magnet,2171,30,True,True,True
