@@ -16,11 +16,14 @@ jobs:
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/cms-responsive-fetch.mjs?ref=$GITHUB_SHA" > cms-responsive-fetch.mjs
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/cms-responsive-check.py?ref=$GITHUB_SHA" > cms-responsive-check.py
           python -m pip install Pillow==11.3.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/cms-responsive-browser.mjs?ref=$GITHUB_SHA" > cms-responsive-browser.mjs
+          npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: |
           node cms-responsive-fetch.mjs
           python cms-responsive-check.py ./*.webp
+          node cms-responsive-browser.mjs
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
