@@ -1,5 +1,13 @@
 # Übergabe V4
 
+## V4-Paket Produktgalerie
+
+**Analysiert und umgesetzt.** Die gemeinsame Produktgalerie erzeugte beim Rendern der Vorschau und des Galerie-JSON dieselben Bild-URLs mehrmals. Ein Theme-Override verwendete die bereits vorbereitete Magento-Sammlung. Vier lokale Fälle bestätigten identische funktionale Ausgabe bei einem statt zwei bis drei Aufrufen. Die Auslieferungsprüfung bestätigte auf vier Produktseiten identische Platzhalter, Galerie- und Variantendaten sowie gleiche Staffelpreis-Merkmale. Das Mobilprofil von Ampeln bestätigte Galerie, Variantenauswahl und sichtbare Staffelpreise.
+
+**Installiert und zurückgenommen.** Die zwei mobilen Läufe auf Ampeln DE erreichten 78 und 54 Punkte, mit 431 und 862 ms TBT. Die frühere Serie lag bei 89 Punkten und 118 ms TBT im Median. LCP 3,28 und 5,83 s gegenüber 3,11 s. CLS blieb bei rund 0,015. Die recht unterschiedlichen Messfenster erlauben keine kausale Zuordnung zum Template. Nach der deutlichen Verschlechterung in beiden Läufen wurde der Override mit Commit `c76f3ddb6` entfernt. Originales Vendor-Template, vier unveränderte Auslieferungssignaturen und Passwortschutz wurden bestätigt. Der Versuchsstand ist unter `var/codex-50764718992-gallery-rollback.bak` gesichert. Die feste Matrix verwendet weiterhin die zuletzt gemessene Serie des ursprünglichen Codes. [Installation](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50763980098) · [Bestätigung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50764367748) · [Einzelwerte](measurements/gallery-v4-mobile.csv) · [Rücknahme](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50764718992)
+
+Das nächste Paket gilt den gemeinsamen Kategorie- und Unterkategorie-Templates. Vorherige Suchverbesserungen und das Länderfeld bleiben aktiv.
+
 ## V4-Pakete CSS und Magento-Backend
 
 **Globales CSS, analysiert.** Vier ausgelieferte zusammengeführte Stylesheets enthielten 500 bis 512 identische Regeln im selben CSS-Kontext. Ihre Entfernung sparte rechnerisch rund 3,8 kB gzip je Stylesheet. Auf den vier Routen wurden keine doppelten Links auf dieselbe Datei gefunden. Für diese geringe Einsparung wird die vollständige Asset-Auslieferung nicht verändert. [Statische Prüfung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50762256053)
