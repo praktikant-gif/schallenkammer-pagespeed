@@ -1,8 +1,8 @@
-name: PageSpeed Megamenu-Symbolschrift im Browser vergleichen
+name: PageSpeed Megamenü-Schrift auf weiteren Katalogseiten
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/legacy-icon-inline.mjs]
+    paths: [.github/workflows/ps-cms-load-path.yml, tools/pagespeed/legacy-icon-expansion.mjs]
 permissions: {contents: read}
 jobs:
   audit:
@@ -10,17 +10,20 @@ jobs:
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [de, en]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/legacy-icon-inline.mjs?ref=$GITHUB_SHA" > legacy-icon-inline.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/legacy-icon-subset.py?ref=$GITHUB_SHA" > legacy-icon-subset.py
-          python -m pip install fonttools==4.59.0 brotli==1.1.0
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/legacy-icon-expansion.mjs?ref=$GITHUB_SHA" > legacy-icon-expansion.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php?ref=$GITHUB_SHA" > installed.php
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node legacy-icon-inline.mjs
+        run: node legacy-icon-expansion.mjs ${{ matrix.store }}
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401
