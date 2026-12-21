@@ -67,3 +67,8 @@ jobs:
             cat settings.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r setting; do
+            if [[ "$setting" =~ ^dev/(css|js)/[a-z_]+=[01]?$ ]]; then
+              echo "::notice::$setting"
+            fi
+          done < settings.txt

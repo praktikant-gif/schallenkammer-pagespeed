@@ -29,6 +29,7 @@ jobs:
           echo "::add-mask::$auth"
           headers="$RUNNER_TEMP/lh-headers.json"
           jq -n --arg value "Basic $auth" '{Authorization:$value}' > "$headers"
+          test -s "$headers"
           trap 'rm -f "$headers"' EXIT
           unset auth HTTP_USER HTTP_PASSWORD
           result="$RUNNER_TEMP/lh-result.json"
@@ -47,7 +48,7 @@ jobs:
                 continue
               fi
               if ! jq -er --arg route "$route" --arg url "$origin$route" --arg profile "$profile" '
-                select(.finalDisplayedUrl == $url and .runtimeError == null and .audits["http-status-code"].score == 1 and .categories.performance.score != null)
+                select(.finalDisplayedUrl == $url and .runtimeError == null and any(.audits["network-requests"].details.items[]?; .url == $url and .statusCode == 200 and .resourceType == "Document") and .categories.performance.score != null)
                 | [.categories.performance.score * 100, .audits["first-contentful-paint"].numericValue, .audits["largest-contentful-paint"].numericValue, .audits["total-blocking-time"].numericValue, .audits["unused-css-rules"].details.overallSavingsBytes, .audits["unused-javascript"].details.overallSavingsBytes]
                 | map(if type == "number" then round else "–" end)
                 | "| " + $route + " | " + $profile + " | " + (map(tostring) | join(" | ")) + " |"
@@ -57,4 +58,5 @@ jobs:
               fi
             done
           done
+          while IFS= read -r row; do echo "::notice::$row"; done < "$GITHUB_STEP_SUMMARY"
           exit "$failed"
