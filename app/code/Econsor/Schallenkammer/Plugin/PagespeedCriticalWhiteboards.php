@@ -6,6 +6,8 @@ namespace Econsor\Schallenkammer\Plugin;
 use Magento\Framework\View\Result\Layout;
 use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\App\Request\Http;
+use Magento\Framework\App\ObjectManager;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
 
 class PagespeedCriticalWhiteboards
 {
@@ -21,6 +23,52 @@ class PagespeedCriticalWhiteboards
         . 'EZPOkKC5u4yKVu48LyVSJLkh0ITDQcjlGEVUMVVkd70ISz5PYiKnivlcqj2VLuW4iy6YEusSxunSEGWqi/aC'
         . 'M9U3ITKqC7Ep/zKecQAA'
         . ') format("woff2");unicode-range:U+F067}</style>';
+
+    private const CONSENT_ROUTES = [
+        '',
+        '/magnetfolien',
+        '/ampeln.html',
+        '/catalogsearch/result',
+        '/magnete-fuer-lean-management',
+    ];
+
+    private const CONSENT_BOOTSTRAP = <<<'JS'
+(function () {
+    var placeholder = document.currentScript.previousElementSibling;
+    var original = placeholder.content.firstElementChild;
+    var started = false;
+
+    function start() {
+        if (started) return;
+        started = true;
+        window.removeEventListener('pointerdown', start, true);
+        window.removeEventListener('keydown', start, true);
+        var script = document.createElement('script');
+        for (var index = 0; index < original.attributes.length; index++) {
+            var attribute = original.attributes[index];
+            script.setAttribute(attribute.name, attribute.value);
+        }
+        if (original.nonce) script.nonce = original.nonce;
+        placeholder.replaceWith(script);
+    }
+
+    function afterParse() {
+        if (!started && 'requestIdleCallback' in window) {
+            window.requestIdleCallback(start, {timeout: 600});
+        } else if (!started) {
+            window.setTimeout(start, 0);
+        }
+    }
+
+    window.addEventListener('pointerdown', start, true);
+    window.addEventListener('keydown', start, true);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', afterParse, {once: true});
+    } else {
+        afterParse();
+    }
+}());
+JS;
 
     private Http $request;
 
@@ -40,6 +88,13 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if (in_array($route, self::CONSENT_ROUTES, true)) {
+                $html = (string) $response->getContent();
+                $deferred = $this->deferCookieYes($html);
+                if ($deferred !== $html) {
+                    $response->setContent($deferred);
+                }
+            }
             if ($this->request->getFullActionName() === 'cms_page_view' && in_array($route, [
                 '/magnete-fuer-lean-management', '/anwendungsbeispiele',
                 '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
@@ -524,6 +579,42 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+    private function deferCookieYes(string $html): string
+    {
+        if (preg_match('~googletagmanager\\.com|google-analytics\\.com|analytics\\.google\\.com|gtag\\s*\\(~i', $html)) {
+            return $html;
+        }
+
+        $pattern = '~<script\b(?=[^>]*\ssrc\s*=\s*(["\x27])https://cdn-cookieyes\.com/client_data/'
+            . '[a-z0-9]+/script\.js\1)(?![^>]*\s(?:async|defer)(?=[\s=>]))[^>]*>\s*</script>~i';
+        if (preg_match_all($pattern, $html, $matches, PREG_OFFSET_CAPTURE) !== 1) {
+            return $html;
+        }
+
+        [$script, $offset] = $matches[0][0];
+        $otherScripts = substr_replace($html, '', $offset, strlen($script));
+        $external = '~<script\b[^>]*\ssrc\s*=\s*["\x27](?:https?:)?//'
+            . '(?!(?:pagespeed|staging2)\.schallenkammer\.de/)~i';
+        if (preg_match($external, $otherScripts)) {
+            return $html;
+        }
+
+        // Reuse Magento's CSP renderer without changing the existing interceptor constructor.
+        $renderer = ObjectManager::getInstance()->get(SecureHtmlRenderer::class);
+        $loader = $renderer->renderTag(
+            'script',
+            ['id' => 'pagespeed-cookieyes-loader'],
+            self::CONSENT_BOOTSTRAP,
+            false
+        );
+        return substr_replace(
+            $html,
+            '<template id="pagespeed-cookieyes">' . $script . '</template>' . $loader,
+            $offset,
+            strlen($script)
+        );
     }
 
     private function omitUnusedCmsProductMaps(string $page): string
