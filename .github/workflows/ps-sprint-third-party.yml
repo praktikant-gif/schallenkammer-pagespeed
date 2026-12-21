@@ -45,7 +45,7 @@ jobs:
                   attrs = dict(attributes)
                   url = urlsplit(attrs.get("src") or "")
                   host = url.hostname or ""
-                  if host.endswith(".cookieyes.com") or host.endswith(".hcaptcha.com") or host == "hcaptcha.com":
+                  if host in ("cookieyes.com", "cdn-cookieyes.com", "hcaptcha.com") or host.endswith((".cookieyes.com", ".cdn-cookieyes.com", ".hcaptcha.com")):
                       mode = "async" if "async" in attrs else "defer" if "defer" in attrs else "sync"
                       print(f"{host}:{mode}")
 
