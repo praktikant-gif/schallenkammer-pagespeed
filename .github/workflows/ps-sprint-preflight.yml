@@ -14,6 +14,9 @@ jobs:
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    outputs:
+      run-measurement: ${{ steps.deploy.outputs.run-measurement }}
+      include-desktop: ${{ steps.deploy.outputs.include-desktop }}
     steps:
       - name: Freigegebenen Branch-Commit laden
         env:
@@ -33,6 +36,7 @@ jobs:
           npm install -g --prefix "$RUNNER_TEMP/mw" @mittwald/cli@1.31.2 --ignore-scripts
           echo "$RUNNER_TEMP/mw/bin" >> "$GITHUB_PATH"
       - name: Ziel prüfen und Sprint-Operation ausführen
+        id: deploy
         shell: bash
         env:
           MITTWALD_API_TOKEN: ${{ secrets.MITTWALD_API_TOKEN }}
@@ -83,7 +87,18 @@ jobs:
             [[ -z "$extra" ]]
             export SPRINT_SSH_IDENTITY="$PWD/identity"
             cd "$checkout"
-            bash tools/pagespeed/sprint-release.sh "$package" "$operation" tools/pagespeed/sprint-package.tsv
+            [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
+            if [[ "$operation" != measure ]]; then
+              bash tools/pagespeed/sprint-release.sh "$package" "$operation" tools/pagespeed/sprint-package.tsv
+            fi
+            if [[ "$operation" == apply || "$operation" == measure ]]; then
+              echo 'run-measurement=true' >> "$GITHUB_OUTPUT"
+              if [[ "$package" == 1-* || "$package" == 5-* ]]; then
+                echo 'include-desktop=true' >> "$GITHUB_OUTPUT"
+              else
+                echo 'include-desktop=false' >> "$GITHUB_OUTPUT"
+              fi
+            fi
             exit
           fi
           ssh -i identity -l ssh-uj28et@a-w11wuc "$host" bash -s -- inspect < "$script" > settings.txt
@@ -103,3 +118,10 @@ jobs:
               echo "::notice::$setting"
             fi
           done < settings.txt
+  measure:
+    needs: inspect
+    if: needs.inspect.outputs.run-measurement == 'true'
+    uses: ./.github/workflows/ps-sprint.yml
+    with:
+      include-desktop: ${{ needs.inspect.outputs.include-desktop == 'true' }}
+    secrets: inherit
