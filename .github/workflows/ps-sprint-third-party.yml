@@ -32,7 +32,30 @@ jobs:
             if grep -aiqE 'google-analytics\.com|analytics\.google\.com' "$page"; then matches+=(Analytics); fi
             if grep -aiqE 'cookieyes|cookie-law-info' "$page"; then matches+=(CookieYes); fi
             if grep -aiqE 'hcaptcha(\.com|-container|/js)|magecomp_hcaptcha' "$page"; then matches+=(hCaptcha); fi
+            details=$(python3 - "$page" <<'PYCODE'
+          import sys
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+
+
+          class ThirdPartyScripts(HTMLParser):
+              def handle_starttag(self, tag, attributes):
+                  if tag != "script":
+                      return
+                  attrs = dict(attributes)
+                  url = urlsplit(attrs.get("src") or "")
+                  host = url.hostname or ""
+                  if host.endswith(".cookieyes.com") or host.endswith(".hcaptcha.com") or host == "hcaptcha.com":
+                      mode = "async" if "async" in attrs else "defer" if "defer" in attrs else "sync"
+                      print(f"{host}:{mode}")
+
+
+          with open(sys.argv[1], encoding="utf-8") as source:
+              ThirdPartyScripts().feed(source.read())
+          PYCODE
+            )
             result="$route | ${matches[*]:-keine Marker}"
-            echo "::notice::$result"
+            details=${details//$'\n'/ }
+            echo "::notice::$result | ${details:-keine direkten Skripte}"
             printf '%s\n\n' "$result" >> "$GITHUB_STEP_SUMMARY"
           done
