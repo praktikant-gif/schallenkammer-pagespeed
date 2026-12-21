@@ -24,6 +24,6 @@ jobs:
         run: |
           node cms-responsive-fetch.mjs
           python cms-responsive-check.py ./*.webp
-          node cms-responsive-browser.mjs
+          node --trace-uncaught cms-responsive-browser.mjs || { echo "::error::Responsive browser parity failed"; exit 1; }
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401

@@ -23,7 +23,7 @@ const modified = html.replace(/<img\b[^>]*>/gi, tag => {
   changes[index]++;
   return tag.replace(match[0], match[0] + ' srcset="' + variants[index] + ' 720w, ' + originals[index] + ' 1200w" sizes="(max-width: 420px) calc(100vw - 70px), 1200px"');
 });
-assert(changes.every(count => count > 0));
+assert(changes.every(count => count > 0), 'Expected two exact image sources in origin HTML');
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox','--disable-background-networking'] });
 try {
   for (const [label, viewport] of [
@@ -64,6 +64,9 @@ try {
         results.push(images);
       } finally { await context.close(); }
     }
+    console.log('::notice::PageSpeed CMS browser geometry '+ JSON.stringify({
+      profile: label, rows: results.map(rows => rows.map(({selected,width,height}) => ({selected,width,height}))),
+    }));
     for (const [index, before] of results[0].entries()) {
       const after = results[1][index];
       assert.equal(before.selected, originals[index]);
@@ -76,4 +79,7 @@ try {
       profile: label, dimensions: results[1].map(({selected,width,height}) => ({selected,width,height})),
     }));
   }
+} catch (error) {
+  console.error('::error::CMS browser check failed '+ error.name + ' ' + error.message.split('\n')[0]);
+  process.exitCode = 1;
 } finally { await browser.close(); }
