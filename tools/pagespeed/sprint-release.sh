@@ -18,7 +18,8 @@ remote() {
 }
 
 case "$operation" in
-    accept|rollback) remote "$operation"; exit;;
+    accept) remote accept; exit;;
+    rollback) remote rollback; bash tools/pagespeed/sprint-smoke.sh; exit;;
     apply) ;;
     *) exit 2;;
 esac

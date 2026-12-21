@@ -25,6 +25,8 @@
 - Paket 2 prüft nach Deploy per curl die kleineren Bundle-URLs auf Magnetfolien und Suche. Bei Fehlschlag folgt die Rücknahme. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50825653983)
 - Erster Deploy installierte den Kandidaten, die auf Magnetfolien ausgelieferte URL blieb beim Original. Automatisches Rollback bestätigt. Der zweite Ansatz sichert und ersetzt direkt die beiden vorhandenen Magento-Merge-Dateien und prüft die ausgelieferten Hashes. [Erster Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50825653983) · [Zweiter Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50826775605)
 
+- Der zweite Deploy lieferte beide Split-Bundles hashgenau aus. Mobil Ø 73,0 → 69,8, LCP 4,09 → 5,00 s und TBT 420 → 533 ms. Suche 70 → 81, Magnetfolien 83 → 57. Die Startseite und die anderen Vergleichsseiten erhielten keine neuen Bundles. Behalteschwelle verfehlt, Rücknahme ausgelöst. [Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50826775605)
+
 ## Paket 3 · Drittanbieter
 
 - CookieYes wird auf allen fünf deutschen Messseiten synchron vom CDN geladen. hCaptcha ist im HTML referenziert, ohne direkt eingebundenes CDN-Skript. Das Kontakt-Popup lädt hCaptcha im vorhandenen Theme erst beim Öffnen oder bei Interaktion. Im HTML fanden sich keine GTM- oder Analytics-Marker. [Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/50826799742)
