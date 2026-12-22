@@ -106,6 +106,15 @@ jobs:
           while IFS='|' read -r route kind path attributes; do
             path=${path// /}
             test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$asset" -w '%{http_code}' "$origin$path")" = 200
-            printf '::notice::%s|%s| %s |%s | %s B | %s\n' "$route" "$kind" "$path" "$attributes" \
-              "$(wc -c < "$asset")" "$(file -b "$asset" | cut -c1-220)" | tee -a "$GITHUB_STEP_SUMMARY"
-          done < "$images"
+            printf '%s|%s| %s |%s | %s B | %s\n' "$route" "$kind" "$path" "$attributes" \
+              "$(wc -c < "$asset")" "$(file -b "$asset" | cut -c1-220)"
+          done < "$images" | tee -a "$GITHUB_STEP_SUMMARY" > "$page"
+          while IFS= read -r route; do
+            result=$(awk -F ' *\| *' -v route="$route" '
+              $1 == route && $2 ~ /^(gallery|gallery-img|gallery-full|product|category)$/ {
+                  printf "%s%s: %s (%s; %.200s)", separator, $2, $3, $5, $6
+                  separator = " / "
+              }
+            ' "$page")
+            printf '::notice::%s %s\n' "$route" "$result"
+          done < <(cut -d' ' -f1 "$images" | awk '!seen[$0]++')
