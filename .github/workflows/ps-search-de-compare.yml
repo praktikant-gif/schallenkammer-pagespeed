@@ -1,4 +1,4 @@
-name: Lighthouse Vergleich der deutschen Suche
+name: Lighthouse-Nachmessung der deutschen Suche
 on:
   push:
     branches: [pagespeed-deploy]
@@ -6,6 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   audit:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
     timeout-minutes: 18
