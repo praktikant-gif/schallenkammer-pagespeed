@@ -17,9 +17,9 @@ for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /ma
     [[ "$(fetch "$route" "$scratch/page")" == 200 ]]
     grep -qi '<html\b' "$scratch/page"
     grep -q 'page-wrapper' "$scratch/page"
-    if [[ "${SPRINT_CHECK_CONSENT:-}" == 1 ]]; then
-        grep -q 'id="pagespeed-cookieyes-loader"' "$scratch/page" || {
-            printf '::error::CookieYes-Loader fehlt (%s)\n' "$route"
+    if [[ "${SPRINT_CHECK_GALLERY:-}" == 1 && "$route" == /ampeln.html ]]; then
+        grep -q 'data-pagespeed-lcp-gallery="1"' "$scratch/page" || {
+            printf '::error::Galerie-Priorisierung fehlt (%s)\n' "$route"
             exit 1
         }
     fi

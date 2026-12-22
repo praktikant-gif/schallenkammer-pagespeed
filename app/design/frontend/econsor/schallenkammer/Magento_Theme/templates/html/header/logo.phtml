@@ -7,7 +7,15 @@
 /**
  * @var \Magento\Theme\Block\Html\Header\Logo $block
  */
-$storeName = $block->getThemeName() ? $block->getThemeName() : $block->getLogoAlt()
+$storeName = $block->getThemeName() ? $block->getThemeName() : $block->getLogoAlt();
+$logoSrc = $block->getLogoSrc();
+$logoWidth = (int) $block->getLogoWidth();
+$logoHeight = (int) $block->getLogoHeight();
+if ($logoHeight <= 0 && $logoWidth > 0
+    && str_ends_with((string) parse_url($logoSrc, PHP_URL_PATH), '/images/logo.svg')
+) {
+    $logoHeight = (int) round($logoWidth * 31 / 219);
+}
 ?>
 
 <span data-action="toggle-nav" class="action nav-toggle"><span><?= $block->escapeHtml(__('Toggle Nav')) ?></span></span>
@@ -16,9 +24,9 @@ $storeName = $block->getThemeName() ? $block->getThemeName() : $block->getLogoAl
     href="<?= $block->escapeUrl($block->getUrl('')) ?>"
     title="<?= $block->escapeHtmlAttr($storeName) ?>"
     aria-label="store logo">
-    <img src="<?= $block->escapeUrl($block->getLogoSrc()) ?>"
+    <img src="<?= $block->escapeUrl($logoSrc) ?>"
          title="<?= $block->escapeHtmlAttr($block->getLogoAlt()) ?>"
          alt="<?= $block->escapeHtmlAttr($block->getLogoAlt()) ?>"
-         width="<?= $block->getLogoWidth()?>"
-         height="<?= $block->getLogoHeight() ?>"/>
+         width="<?= $logoWidth ?>"
+         height="<?= $logoHeight ?>"/>
 </a>
