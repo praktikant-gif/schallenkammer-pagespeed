@@ -52,31 +52,6 @@ class PagespeedCriticalWhiteboards
             }
 
             $action = $this->request->getFullActionName();
-            if ($action === 'catalog_product_view' && !str_starts_with($route, '/en/')) {
-                $html = (string) $response->getContent();
-                $updated = preg_replace_callback(
-                    '~<img\b(?=[^>]*\bclass=["\x27][^"\x27]*\bgallery-placeholder__image\b)[^>]*>~i',
-                    static function (array $match): string {
-                        $tag = preg_replace(
-                            '~\s(?:loading|fetchpriority)\s*=\s*(?:"[^"]*"|\x27[^\x27]*\x27)~i',
-                            '',
-                            $match[0]
-                        ) ?? $match[0];
-                        return substr_replace(
-                            $tag,
-                            ' fetchpriority="high" loading="eager" data-pagespeed-lcp-gallery="1"',
-                            4,
-                            0
-                        );
-                    },
-                    $html,
-                    1
-                );
-                if ($updated !== null && $updated !== $html) {
-                    $response->setContent($updated);
-                }
-            }
-
             if (($action === 'catalog_category_view' && in_array($route, [
                 '/en/whiteboards/glassboards',
                 '/magnetfolien',
