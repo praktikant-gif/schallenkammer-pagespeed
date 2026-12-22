@@ -45,6 +45,16 @@ for route in "${routes[@]}"; do
             exit 1
         }
     fi
+    if [[ "${SPRINT_CHECK_IMAGE_LABELS:-}" == 1 ]]; then
+        case "$route" in
+            /magnetfolien/|/ampeln.html|'/catalogsearch/result/?q=Magnet')
+                grep -q 'id="pagespeed-altimage-idle"' "$scratch/page" || {
+                    printf '::error::Altimage-Idle-Loader fehlt (%s)\n' "$route"
+                    exit 1
+                }
+                ;;
+        esac
+    fi
     bundle=$(python3 - "$scratch/page" <<'PY'
 import sys
 from html.parser import HTMLParser

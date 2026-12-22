@@ -108,6 +108,13 @@ jobs:
             }
             if [[ "$operation" == acceptance && "$package" == 5-* ]]; then
               echo 'run-acceptance=true' >> "$GITHUB_OUTPUT"
+            elif [[ "$operation" == accept-acceptance && "$package" == 4-* ]]; then
+              bash tools/pagespeed/sprint-release.sh "$package" accept
+              echo 'run-acceptance=true' >> "$GITHUB_OUTPUT"
+            elif [[ "$operation" == rollback-final-measure && "$package" == 4-* ]]; then
+              bash tools/pagespeed/sprint-release.sh "$package" rollback
+              echo 'run-measurement=true' >> "$GITHUB_OUTPUT"
+              echo 'include-desktop=true' >> "$GITHUB_OUTPUT"
             elif [[ "$operation" == consent-source && "$package" == 3-* ]]; then
               consent_inventory
               echo 'run-measurement=true' >> "$GITHUB_OUTPUT"
