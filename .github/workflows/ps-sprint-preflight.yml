@@ -2,7 +2,7 @@ name: PageSpeed Sprint Mittwald
 on:
   push:
     branches: [pagespeed-deploy]
-    paths: [.github/workflows/ps-sprint-preflight.yml, tools/pagespeed/sprint-operation.txt]
+    paths: [tools/pagespeed/sprint-operation.txt]
 concurrency:
   group: pagespeed-sprint-mittwald
   cancel-in-progress: false
