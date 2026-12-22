@@ -1,0 +1,75 @@
+name: PageSpeed Sprint Bildinventar
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-images.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Servergerenderte Bildattribute erfassen
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          origin=https://pagespeed.schallenkammer.de
+          test -n "$HTTP_USER" && test -n "$HTTP_PASSWORD"
+          test "$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$origin/")" = 401
+          page=$(mktemp)
+          trap 'rm -f -- "$page"' EXIT
+          for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+            test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$page" -w '%{http_code}' "$origin$route")" = 200
+            python3 - "$route" "$page" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import re
+          import sys
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+
+
+          class ImageAttributes(HTMLParser):
+              seen = set()
+
+              def handle_starttag(self, tag, attributes):
+                  attrs = dict(attributes)
+                  if tag == "link" and attrs.get("rel") == "preload" and attrs.get("as") == "image":
+                      kind, src = "preload", attrs.get("href")
+                  elif tag == "img":
+                      classes = (attrs.get("class") or "").split()
+                      kind = (
+                          "product" if "product-image-photo" in classes else
+                          "gallery" if "gallery-placeholder__image" in classes else
+                          "category" if "data-pagespeed-category-lcp" in attrs else
+                          "priority" if attrs.get("fetchpriority") == "high" else
+                          "logo" if "logo" in (attrs.get("src") or "").lower() else "other"
+                      )
+                      src = attrs.get("src")
+                  else:
+                      return
+                  if not src or kind in self.seen:
+                      return
+                  url = urlsplit(src)
+                  if url.netloc not in ("", "pagespeed.schallenkammer.de"):
+                      return
+                  if not re.fullmatch(r"/(?:media|static)/[a-zA-Z0-9._%/-]+", url.path):
+                      return
+                  self.seen.add(kind)
+                  values = " ".join(
+                      f"{key}={value if re.fullmatch(r'[a-z0-9-]{1,14}', value or '') else '-'}"
+                      for key in ("width", "height", "loading", "fetchpriority")
+                      for value in (attrs.get(key),)
+                  )
+                  print(f"{sys.argv[1]} | {kind} | {url.path} | {values}")
+
+
+          with open(sys.argv[2], encoding="utf-8") as source:
+              ImageAttributes().feed(source.read())
+          PY
+          done
