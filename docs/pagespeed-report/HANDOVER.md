@@ -278,3 +278,4 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 ## Pagespeed-Abschluss · Paket 3
 
 - Abschlussmessung angestoßen: fünf Referenzseiten und fünf Ausreißer DE, danach zehn offene EN-URLs. Je drei Läufe mobil und Desktop auf dem unveränderten Testshopstand.
+- Alle 40 Profilmediane der 20 URLs vollständig. Zwei fehlende EN-Mobilmediane durch gezielte Wiederholung ergänzt. HTTP 401 wurde im Messworkflow vor den Läufen geprüft. [Abschlussbericht](PAGESPEED-ABSCHLUSS.md)
