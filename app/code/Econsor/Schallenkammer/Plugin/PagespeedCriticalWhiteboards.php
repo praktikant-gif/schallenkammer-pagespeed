@@ -40,6 +40,15 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if ($route === '/whiteboards/glassboards'
+                && $this->request->getFullActionName() === 'catalog_category_view'
+            ) {
+                $page = (string) $response->getContent();
+                $updated = $this->loadGlassboardFragmentsInertly($page);
+                if ($updated !== $page) {
+                    $response->setContent($updated);
+                }
+            }
             if (in_array($route, ['/magnethaftflachen', '/en/magnethaftflachen'], true)) {
                 $html = (string) $response->getContent();
                 $updated = $this->prioritizeHoldingSurfaceBanner($html);
@@ -552,6 +561,67 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+    private function loadGlassboardFragmentsInertly(string $html): string
+    {
+        $pattern = <<<'REGEX'
+~(<script\b[^>]*>)(.*?)(</script\s*>)~is
+REGEX;
+        $loadCall = <<<'REGEX'
+~(\$\(\s*(["'])#configurator-main-softline(-2)?\2\s*\))\s*\.load\(~
+REGEX;
+        $helper = <<<'JAVASCRIPT'
+function pagespeedLoadGlassboardFragment(target, address, complete) {
+    var match = typeof address === 'string' && /^([^\s]+)\s+(.+)$/.exec(address.trim());
+    var product = match && new URL(match[1], location.href);
+    if (!product || product.origin !== location.origin ||
+        !['/glas-whiteboard.html', '/glas-whiteboard-premium.html'].includes(product.pathname) ||
+        typeof complete !== 'function') {
+        return target.load(address, complete);
+    }
+    if (!target.length) {
+        return target;
+    }
+    var success;
+    target.constructor.ajax({url: product.href, type: 'GET', dataType: 'html'})
+        .done(function (html, status, xhr) {
+            success = [html, status, xhr];
+            var template = document.createElement('template');
+            template.innerHTML = html;
+            var fragment = target.constructor(template.content);
+            fragment.find('script').remove();
+            target.html(fragment.find(match[2]));
+        })
+        .always(function (xhr, status) {
+            target.each(function () {
+                complete.apply(this, success || [xhr.responseText, status, xhr]);
+            });
+        });
+    return target;
+}
+JAVASCRIPT;
+        $changed = [];
+        $updated = preg_replace_callback($pattern, static function (array $script) use ($loadCall, $helper, &$changed): string {
+            if (!preg_match('~/glas-whiteboard(?:-premium)?\.html\b~', $script[2])
+                || preg_match_all($loadCall, $script[2], $calls) !== 1
+            ) {
+                return $script[0];
+            }
+            $body = preg_replace_callback(
+                $loadCall,
+                static fn (array $call): string => 'pagespeedLoadGlassboardFragment(' . $call[1] . ', ',
+                $script[2]
+            );
+            if ($body === null) {
+                return $script[0];
+            }
+            $changed[] = $calls[3][0];
+            return $script[1] . $body . "\n" . $helper . "\n" . $script[3];
+        }, $html);
+
+        sort($changed);
+        return $changed === ['', '-2'] && $updated !== null ? $updated : $html;
     }
 
     private function prioritizeHoldingSurfaceBanner(string $html): string

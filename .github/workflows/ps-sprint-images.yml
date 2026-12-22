@@ -110,7 +110,7 @@ jobs:
               "$(wc -c < "$asset")" "$(file -b "$asset" | cut -c1-220)"
           done < "$images" | tee -a "$GITHUB_STEP_SUMMARY" > "$page"
           while IFS= read -r route; do
-            result=$(awk -F ' *\| *' -v route="$route" '
+            result=$(awk -F ' *[|] *' -v route="$route" '
               $1 == route && $2 ~ /^(gallery|gallery-img|gallery-full|product|category)$/ {
                   printf "%s%s: %s (%s; %.200s)", separator, $2, $3, $5, $6
                   separator = " / "

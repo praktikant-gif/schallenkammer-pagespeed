@@ -7,21 +7,18 @@ umask 077
 root=/home/p-btsd26/html/staging-2-kopie/shop-staging
 cd "$root"
 [[ "$(pwd -P)" == "$root" && "$(realpath var)" == "$root/var" ]]
-php83=
-for binary in php8.3 php83 php; do
-    candidate=$(command -v "$binary") || continue
-    if "$candidate" -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 3 ? 0 : 1);'; then
-        php83="$candidate"
-        break
-    fi
-done
-[[ -n "$php83" ]] || { echo '::error::PHP 8.3 CLI fehlt' >&2; exit 1; }
+php83=/usr/local/bin/php
+"$php83" -r 'exit(PHP_VERSION === "8.3.38" ? 0 : 1);'
 magento() { "$php83" -d memory_limit=4G bin/magento "$@"; }
 "$php83" -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
 magento deploy:mode:show | grep -Eq '^Current application mode: production\.'
 
 clean_cache() {
-    magento cache:clean layout block_html full_page config
+    if [[ "${package:-}" == 6-001 ]]; then
+        magento cache:clean layout block_html full_page
+    else
+        magento cache:clean layout block_html full_page config
+    fi
 }
 
 show_config() {

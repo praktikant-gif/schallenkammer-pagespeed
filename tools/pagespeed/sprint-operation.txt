@@ -1,1 +1,1 @@
-final-check 5-601
+deploy-only 6-001

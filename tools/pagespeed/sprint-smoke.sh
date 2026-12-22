@@ -17,10 +17,17 @@ routes=(/ /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete
 if [[ "${SPRINT_CHECK_CRITICAL:-}" == 1 ]]; then
     routes+=(/en/ /en/magnetfolien/ /en/traffic-lights.html '/en/catalogsearch/result/?q=Magnet')
 fi
+if [[ "${SPRINT_CHECK_GLASSBOARD_FRAGMENTS:-}" == 1 ]]; then
+    routes=(/whiteboards/glassboards/ /glas-whiteboard.html /glas-whiteboard-premium.html)
+fi
 for route in "${routes[@]}"; do
     [[ "$(fetch "$route" "$scratch/page")" == 200 ]]
     grep -qi '<html\b' "$scratch/page"
     grep -q 'page-wrapper' "$scratch/page"
+    if [[ "${SPRINT_CHECK_GLASSBOARD_FRAGMENTS:-}" == 1 && "$route" == /whiteboards/glassboards/ ]]; then
+        [[ "$(grep -c 'function pagespeedLoadGlassboardFragment(' "$scratch/page")" == 2 ]]
+        echo '::notice::Glassboards: beide Fragment-Loader ausgeliefert'
+    fi
     if [[ "${SPRINT_CHECK_GALLERY:-}" == 1 && "$route" == /ampeln.html ]]; then
         grep -q 'data-pagespeed-lcp-gallery="1"' "$scratch/page" || {
             printf '::error::Galerie-Priorisierung fehlt (%s)\n' "$route"
