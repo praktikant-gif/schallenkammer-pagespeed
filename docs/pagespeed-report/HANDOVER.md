@@ -208,3 +208,10 @@ G5 bleibt vorläufig aktiv. Browser bestätigte Preload des unveränderten Banne
 P02b wurde nach 18 Vergleichsläufen zurückgenommen. Die vorherige per SHA-256 bestätigte Serverfassung der beiden Dateien ist wieder aktiv. Die Rohwerte und Paarvergleiche liegen unter measurements/p02b.csv und measurements/p02b-comparison.csv. Glassboards G5 blieb unabhängig davon aktiv. Prüfwerte der Kategoriebezeichnungen sind im Browserlauf 49821189057 erfasst.
 
 P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist wieder P02 plus Glassboards G5. Vergleiche unter measurements/p03-comparison.csv und measurements/p02b-comparison.csv. Die PHP-Sicherungen sind an die GitHub-Actions-Läufe gebunden. Die nächsten Metrikprioritäten sind der mobile TBT-Ausreißer bei Glassboards und der gemeinsame RequireJS-Bundle-Aufwand. Die Full-Page-Cache-Prüfung bestätigte Production Mode und aktive FPC-/Block-Caches mit Standard-Backend und ohne gespeicherten Magento-Override für Engine oder TTL. [Konfiguration](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/49822329858)
+
+## Volldurchlauf · Paket 0
+
+- Mittwald-Testshop: `/usr/local/bin/php` 8.3.38. Der Sprint-Deploy verwendet PHP 8.3 für Lint und `-d memory_limit=4G` für alle Magento-Befehle.
+- FPC aktiv. Kein expliziter Engine-Wert, Magento-Standard Built-in. In `app/etc/env.php` kein Redis-Backend für Standard- oder Seitencache hinterlegt.
+- 15 HEAD-Abrufe ohne Weiterleitung und ohne Magento-Cache-Debug-Header. TTFB-Mediane in Referenzreihenfolge 731, 737, 726, 725 und 713 ms.
+- In den geprüften Theme- und Modul-Layouts ist `cacheable="false"` auf das Kontaktformular begrenzt. Die DE-Referenzmessung mit drei Läufen je Profil ist gestartet. [Diagnose und Messung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006224396)
