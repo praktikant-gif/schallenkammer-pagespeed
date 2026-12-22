@@ -265,3 +265,8 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - Paket 2: Vorbefund `design/head/includes` für Storeviews 1 und 2 gilt als Ausgangspunkt. Aktive Werte und Consent-Verhalten konnten nicht direkt geprüft werden. Keine Konfigurationsänderung.
 - Paket 3: In den geprüften Layout-XML-Dateien des Econsor-Moduls und des aktiven Themes keine `cacheable`-Deklaration gefunden. Keine pauschale Cache-Änderung.
 - Paket 4: HTTP 401 ohne Anmeldung bestätigt. Der direkte Mittwald-Zugriff scheitert vor SSH-Aufbau bei `GET v2/users/self` mit HTTP 403. Keine SSH-Identität oder aktive SSH-Agent-Verbindung in der Sitzung verfügbar. Keine Installation oder Nachmessung möglich. GitHub Actions blieb unbenutzt.
+
+## Pagespeed-Abschluss · Paket 1
+
+- Bildinventar: Galerieplatzhalter 14–18 kB, erste Produktkacheln 5–10 kB. Die Werte allein belegen keine LCP-Zuordnung. [Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51037989067)
+- Erster Mobil-Lauf mit gekürzten LCP-Bildpfaden. Der zweite Zuordnungsversuch scheiterte in der Lighthouse-Auswertung. Keine Bilddateien und keine Templates verändert, daher kein Bildbackup oder Rollback erforderlich. [Baseline](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51038089545) · [Zuordnung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51038512433)

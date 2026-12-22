@@ -122,7 +122,7 @@ jobs:
                 lcp_asset=$(jq -r --arg origin "$origin" '
                   [.audits["largest-contentful-paint-element"], .audits["lcp-discovery-insight"]]
                     as $lcp
-                  | [$lcp | .. | strings | scan("/media/[A-Za-z0-9._%/-]+")] | unique as $prefixes
+                  | ([$lcp | .. | strings | scan("/media/[A-Za-z0-9._%/-]+")] | unique) as $prefixes
                   | .audits["network-requests"].details.items[]?
                   | select(.resourceType == "Image" and (.url | startswith($origin + "/media/")))
                   | . as $request
