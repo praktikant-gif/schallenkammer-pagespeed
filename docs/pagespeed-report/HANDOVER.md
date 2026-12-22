@@ -255,3 +255,4 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 
 - Die Abnahme startet nach der bestätigten Rücknahme von Paket 4 und der Mobil-/Desktop-Abschlussmessung der fünf DE-Referenzseiten. Je 10 DE/EN-Hauptseiten mit beiden Profilen und je fünf weitere Mobilseiten. DE läuft vor EN.
 - [Rücknahme von Paket 4, Abschlussmessung und 30-URL-Abnahme](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720).
+- Paket 4 nachweislich zurückgenommen, alle fünf curl-Prüfungen bestanden. DE-Endstand: Mobil Ø 76,8 (Minimum 62), Desktop Ø 97,6 (Minimum 95), TTFB Ø 352 ms mobil und 329 ms Desktop. Die breitere Abnahme läuft.
