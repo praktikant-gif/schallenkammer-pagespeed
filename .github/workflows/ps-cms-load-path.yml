@@ -19,7 +19,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/glass-configurator-ab.mjs?ref=$GITHUB_SHA" > glass-configurator-ab.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/glass-configurator-variant.mjs?ref=$GITHUB_SHA" > glass-configurator-variant.mjs
           npm install --ignore-scripts --no-audit --no-fund puppeteer-core@24.15.0
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
