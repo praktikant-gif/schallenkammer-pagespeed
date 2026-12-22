@@ -2,7 +2,7 @@ import postcss from 'postcss';
 import {gzipSync} from 'node:zlib';
 
 const origin='https://pagespeed.schallenkammer.de';
-const routes=['/','/magnetfolien/','/ampeln.html','/en/'];
+const routes=['/whiteboards/glassboards/','/magnetfolien/','/ampeln.html','/alle-produkte/'];
 if (!process.env.U || !process.env.P) throw Error('Missing authentication');
 const authorization='Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
 delete process.env.U;
@@ -24,31 +24,39 @@ for (const path of routes) {
     .map(link=>link.match(/\shref=(["'])(.*?)\1/i)?.[2])
     .filter(href=>href)
     .map(href=>new URL(href,origin))
-    .filter(url=>url.origin===origin&&url.pathname.startsWith('/static/_cache/merged/')&&url.pathname.endsWith('.css'));
+    .filter(url=>url.origin===origin&&/^\/static\/(?:version[0-9]+\/)?_cache\/merged\//.test(url.pathname)&&url.pathname.endsWith('.css'));
   if (!merged.length) throw Error('No matching merged stylesheet');
   for (const url of merged) {
     if (!styles.has(url.href)) styles.set(url.href,[]);
     styles.get(url.href).push(path);
   }
 }
-for (const [url,paths] of styles) {
-  const css=await get(url);
-  const root=postcss.parse(css);
-  let removed=0;
-  function deduplicate(parent) {
-    const seen=new Set();
-    for (const rule of [...parent.nodes].reverse()) {
-      if (rule.type==='atrule'&&/^(media|supports|container)$/.test(rule.name)&&rule.nodes) deduplicate(rule);
-      if (rule.type!=='rule'||!rule.nodes?.length||rule.nodes.some(node=>node.type!=='decl')) continue;
-      const key=JSON.stringify([rule.selector,rule.nodes.map(node=>[node.prop,node.value,Boolean(node.important)])]);
-      if (seen.has(key)) {rule.remove();removed++;}
-      else seen.add(key);
-    }
+// Count independently identifiable CSS families without changing the served stylesheet.
+const families = {
+  fontAwesome: /(?:^|[^\w-])\.(?:fa(?:-[\w-]+)?|fab|fad|fal|far|fas|fat)(?![\w-])/,
+  motion: /(?:^|[^\w-])\.(?:animated|animate__[\w-]+)(?![\w-])/,
+  checkout: /(?:^|[^\w-])\.(?:checkout-index-index|checkout-cart-index|opc-wrapper|opc-progress-bar)(?![\w-])/,
+  account: /(?:^|[^\w-])\.(?:customer-account|account-nav|account-dashboard)(?![\w-])/,
+  pageBuilder: /(?:\[data-content-type\b|\.pagebuilder-[\w-]+)/,
+};
+for (const [url, paths] of styles) {
+  const css = await get(url);
+  const root = postcss.parse(css);
+  const profile = {};
+  for (const [name, pattern] of Object.entries(families)) {
+    const candidate = root.clone();
+    const counts = { rules: 0, bytes: 0 };
+    candidate.walkRules((rule) => {
+      if (!rule.selectors.every((selector) => pattern.test(selector))) return;
+      counts.rules += 1;
+      counts.bytes += Buffer.byteLength(rule.toString());
+      rule.remove();
+    });
+    profile[name] = { ...counts, gzipDifference: gzipSync(css).length - gzipSync(candidate.toString()).length };
   }
-  deduplicate(root);
-  const smaller=root.toString();
-  console.log('::notice::PageSpeed merged CSS '+JSON.stringify({file:new URL(url).pathname.split('/').pop(),
-    routes:[...new Set(paths)],repeatedLinks:paths.length-new Set(paths).size,removed,
-    raw:[Buffer.byteLength(css),Buffer.byteLength(smaller)],gzip:[gzipSync(css).length,gzipSync(smaller).length],
+  console.log('::notice::PageSpeed CSS families ' + JSON.stringify({
+    file: new URL(url).pathname.split('/').pop(),
+    routes: [...new Set(paths)],
+    profile,
   }));
 }
