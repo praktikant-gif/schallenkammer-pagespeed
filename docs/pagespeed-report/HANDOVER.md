@@ -231,3 +231,4 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 
 - Die installierten Critical-CSS-Dateien für Startseite, Produkte und Katalog wurden per HTTP und SHA-256 bestätigt. [Inventar DE/EN](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51007492791)
 - Kandidat für Magnetfolien, Ampeln und Suche in DE/EN sowie EN-Startseite. Verwendet die bestätigten Dateien mit passendem Locale-Pfad. Der Desktop-Ladepfad bleibt synchron, die vollständigen Styles sind auch ohne JavaScript eingebunden. Der Deploy ist an die erfolgreiche Rollback-Baseline gebunden.
+- Paket 1 nachweislich zurückgenommen, alle fünf curl-Prüfungen bestanden. Paket-2-Vorhermessung mobil Ø 85,4, LCP 2,91 s, TBT 261 ms. [Rollback und Baseline](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51007947211)

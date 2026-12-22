@@ -57,6 +57,7 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
       - name: Drei Lighthouse-Läufe pro Profil
         env:
+          SUITE: ${{ inputs.suite }}
           ROUTE: ${{ matrix.route.path }}
           EXTRA: ${{ matrix.route.extra }}
           INCLUDE_DESKTOP: ${{ inputs.include-desktop }}
@@ -86,6 +87,8 @@ jobs:
             if [[ "$profile" = desktop ]]; then config=(--preset=desktop); fi
             samples="$RUNNER_TEMP/lh-samples.jsonl"
             : > "$samples"
+            script_samples="$RUNNER_TEMP/lh-scripts.jsonl"
+            : > "$script_samples"
             for attempt in 1 2 3; do
               rm -f "$result"
               if ! "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "$origin$ROUTE" "${config[@]}" \
@@ -103,6 +106,15 @@ jobs:
                 echo "::error::Ungültiges Lighthouse-Ergebnis ($profile $ROUTE, Lauf $attempt)"
                 failed=1
               fi
+              if [[ "$SUITE" == reference && "$profile" == mobile ]]; then
+                jq -c --arg origin "$origin" '
+                  [.audits["bootup-time"].details.items[]?
+                    | select(.url | startswith($origin + "/"))
+                    | {path: (.url | ltrimstr($origin) | split("?")[0] | split("#")[0]), total}
+                    | select(.path | test("^/[a-zA-Z0-9_./%-]+$"))
+                    | select(.total | type == "number")]
+                ' "$result" >> "$script_samples"
+              fi
             done
             if [[ "$(wc -l < "$samples")" == 3 ]]; then
               row=$(jq -sr --arg route "$ROUTE" --arg profile "$profile" '
@@ -111,6 +123,17 @@ jobs:
               ' "$samples")
               echo "::notice::$row"
               printf '%s\n' "$row" >> "$GITHUB_STEP_SUMMARY"
+              if [[ -s "$script_samples" ]]; then
+                scripts=$(jq -scr '
+                  flatten | group_by(.path) | map(select(length == 3)
+                    | {path: .[0].path, ms: (map(.total) | sort | .[1] | round)})
+                  | sort_by(-.ms) | .[:3] | map(.path + " " + (.ms|tostring) + " ms") | join("; ")
+                ' "$script_samples")
+                if [[ -n "$scripts" ]]; then
+                  echo "::notice::$ROUTE | Script-Bootup (Median über drei Läufe) | $scripts"
+                  printf '\n%s | Script-Bootup | %s\n' "$ROUTE" "$scripts" >> "$GITHUB_STEP_SUMMARY"
+                fi
+              fi
             fi
           done
           exit "$failed"
