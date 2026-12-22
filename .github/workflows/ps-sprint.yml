@@ -28,6 +28,10 @@ jobs:
               routes='["/","/magnetfolien/","/ampeln.html","/catalogsearch/result/?q=Magnet","/magnete-fuer-lean-management"]'
               extras='[]'
               ;;
+            outliers)
+              routes='["/glas-whiteboard-premium.html","/alle-produkte/","/magnethaftflachen/","/magnetfolien/magnetfolie-selbstklebend/","/glas-whiteboard.html"]'
+              extras='[]'
+              ;;
             acceptance-de)
               routes='["/","/magnetfolien/","/ampeln.html","/catalogsearch/result/?q=Magnet","/magnete-fuer-lean-management","/whiteboards/glassboards/","/magnetfolie-190-roh.html","/magnetsystem-topfmagnet-mit-magnetkern-aus-ferrit.html","/anwendungsbeispiele","/magnetsysteme/topfmagnete/"]'
               extras='["/glas-whiteboard.html","/glas-whiteboard-premium.html","/magnethaftflachen/","/magnetfolien/magnetfolie-selbstklebend/","/alle-produkte/"]'
@@ -105,6 +109,16 @@ jobs:
               ' "$result" >> "$samples"; then
                 echo "::error::Ungültiges Lighthouse-Ergebnis ($profile $ROUTE, Lauf $attempt)"
                 failed=1
+              fi
+              if [[ "$SUITE" == outliers ]]; then
+                lcp_asset=$(jq -r '
+                  [.audits["largest-contentful-paint-element"], .audits["lcp-discovery-insight"]]
+                  | .. | strings | [scan("/media/[A-Za-z0-9._%/-]+")] | .[]
+                ' "$result" | sort -u | head -8)
+                if [[ -n "$lcp_asset" ]]; then
+                  printf 'LCP-Bildhinweise %s %s Lauf %s: %s\n' "$ROUTE" "$profile" "$attempt" "$(tr '\n' ' ' <<< "$lcp_asset")" >> "$GITHUB_STEP_SUMMARY"
+                  printf 'LCP-Bildhinweise %s %s Lauf %s: %s\n' "$ROUTE" "$profile" "$attempt" "$(tr '\n' ' ' <<< "$lcp_asset")"
+                fi
               fi
               if [[ "$SUITE" == reference && "$profile" == mobile ]]; then
                 jq -c --arg origin "$origin" '

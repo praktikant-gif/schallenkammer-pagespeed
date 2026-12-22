@@ -1,0 +1,14 @@
+name: PageSpeed LCP-Ausreißer
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-outliers.yml]
+permissions:
+  contents: read
+jobs:
+  measure:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    uses: ./.github/workflows/ps-sprint.yml
+    with:
+      suite: outliers
+    secrets: inherit
