@@ -24,10 +24,12 @@ jobs:
           test -n "$HTTP_USER" && test -n "$HTTP_PASSWORD"
           test "$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$origin/")" = 401
           page=$(mktemp)
-          trap 'rm -f -- "$page"' EXIT
-          for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+          images=$(mktemp)
+          asset=$(mktemp)
+          trap 'rm -f -- "$page" "$images" "$asset"' EXIT
+          for route in /glas-whiteboard-premium.html /alle-produkte/ /magnethaftflachen/ /magnetfolien/magnetfolie-selbstklebend/ /glas-whiteboard.html; do
             test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$page" -w '%{http_code}' "$origin$route")" = 200
-            python3 - "$route" "$page" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 - "$route" "$page" <<'PY'
           import re
           import sys
           from html.parser import HTMLParser
@@ -72,4 +74,10 @@ jobs:
           with open(sys.argv[2], encoding="utf-8") as source:
               ImageAttributes().feed(source.read())
           PY
-          done
+          done > "$images"
+          while IFS='|' read -r route kind path attributes; do
+            path=${path// /}
+            test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$asset" -w '%{http_code}' "$origin$path")" = 200
+            printf '%s|%s| %s |%s | %s B | %s\n' "$route" "$kind" "$path" "$attributes" \
+              "$(wc -c < "$asset")" "$(file -b "$asset" | cut -c1-220)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done < "$images"
