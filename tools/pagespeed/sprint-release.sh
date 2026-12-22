@@ -63,6 +63,17 @@ tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
 if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
 if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
+if [[ "$package" == 7-001 ]]; then
+    export SPRINT_CHECK_LISTING_LINKS=1
+    export U="$PAGESPEED_HTTP_USER" P="$PAGESPEED_HTTP_PASSWORD"
+    node tools/pagespeed/category-navigation.mjs before "$archive/product-links.json"
+    remote apply < "$archive/payload.tar"
+    if ! node tools/pagespeed/category-navigation.mjs after "$archive/product-links.json"; then
+        remote rollback
+        exit 1
+    fi
+    exit
+fi
 remote apply < "$archive/payload.tar"
 if [[ "${SPRINT_DEPLOY_ONLY:-}" == 1 && "$package" != 6-001 ]]; then exit; fi
 if [[ "$package" == 6-001 ]]; then export SPRINT_CHECK_GLASSBOARD_FRAGMENTS=1; fi

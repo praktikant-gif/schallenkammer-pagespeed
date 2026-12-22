@@ -50,6 +50,51 @@ class ProductHelper extends \Magento\Framework\App\Helper\AbstractHelper
         return rtrim($jsArray, ',').'}';
     }
 
+    /**
+     * Resolve configurable parents for the simple products on one listing page.
+     */
+    public function getParentIdsByProductIds(array $productIds): array
+    {
+        if (!$productIds) {
+            return [];
+        }
+
+        $collection = $this->_productCollectionFactory->create();
+        $connection = $collection->getConnection();
+        $entity = $collection->getEntity();
+        $select = $connection->select()
+            ->from(['link' => $collection->getTable('catalog_product_super_link')], ['product_id'])
+            ->join(
+                ['parent' => $entity->getEntityTable()],
+                'parent.' . $connection->quoteIdentifier($entity->getLinkField()) . ' = link.parent_id',
+                ['parent_entity_id' => 'entity_id']
+            )
+            ->where('link.product_id IN (?)', array_unique($productIds), \Zend_Db::INT_TYPE);
+
+        $parents = [];
+        $ambiguous = [];
+        foreach ($connection->fetchAll($select) as $row) {
+            $childId = (int) $row['product_id'];
+            $parentId = (int) $row['parent_entity_id'];
+            if (isset($parents[$childId]) && $parents[$childId] !== $parentId) {
+                $ambiguous[$childId] = true;
+            }
+            $parents[$childId] = $parentId;
+        }
+
+        // Match Magento's existing choice for products with multiple distinct parents.
+        foreach (array_keys($ambiguous) as $childId) {
+            $parentId = $this->getParentIdsByProductId($childId);
+            if ($parentId) {
+                $parents[$childId] = (int) $parentId;
+            } else {
+                unset($parents[$childId]);
+            }
+        }
+
+        return $parents;
+    }
+
     public function getParentProductUrls(array $parentIds): array
     {
         if (!$parentIds) {

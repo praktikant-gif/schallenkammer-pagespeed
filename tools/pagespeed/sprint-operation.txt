@@ -1,1 +1,1 @@
-accept 6-001
+deploy-only 7-001
