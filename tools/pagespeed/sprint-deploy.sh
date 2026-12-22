@@ -51,6 +51,25 @@ if [[ "${1:-}" == inspect || "${1:-}" == diagnose ]]; then
     exit
 fi
 
+if [[ "${1:-}" == consent-source ]]; then
+    "$php83" -d memory_limit=4G <<'PHP'
+<?php
+require 'app/bootstrap.php';
+$bootstrap = \Magento\Framework\App\Bootstrap::create(BP, $_SERVER);
+$resource = $bootstrap->getObjectManager()->get(\Magento\Framework\App\ResourceConnection::class);
+$db = $resource->getConnection();
+$table = $db->quoteIdentifier($resource->getTableName('core_config_data'));
+$sql = "SELECT scope, scope_id, path, (value LIKE '%cookieyes%') AS cookieyes
+        FROM $table WHERE value LIKE '%cookieyes%' OR path LIKE '%head%' ORDER BY scope, scope_id, path";
+foreach ($db->fetchAll($sql) as $row) {
+    if (preg_match('~^[a-z0-9_/-]+$~i', $row['path'])) {
+        printf("%s/%d %s | CookieYes: %s\n", $row['scope'], $row['scope_id'], $row['path'], $row['cookieyes'] ? 'ja' : 'nein');
+    }
+}
+PHP
+    exit
+fi
+
 exec 9>var/pagespeed-sprint.lock
 flock -n 9
 

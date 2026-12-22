@@ -18,7 +18,7 @@ remote() {
 }
 
 case "$operation" in
-    diagnose) remote diagnose; exit;;
+    diagnose|consent-source) remote "$operation"; exit;;
     accept) remote accept; exit;;
     rollback) remote rollback; bash tools/pagespeed/sprint-smoke.sh; exit;;
     apply) ;;

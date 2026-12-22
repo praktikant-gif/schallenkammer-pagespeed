@@ -102,6 +102,11 @@ jobs:
             [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
             if [[ "$operation" == acceptance && "$package" == 5-* ]]; then
               echo 'run-acceptance=true' >> "$GITHUB_OUTPUT"
+            elif [[ "$operation" == consent-source && "$package" == 3-* ]]; then
+              {
+                rg -il 'cookieyes|cdn-cookieyes' app/design app/code || test "$?" == 1
+                bash tools/pagespeed/sprint-release.sh "$package" consent-source
+              } | tee -a "$GITHUB_STEP_SUMMARY" | while IFS= read -r line; do echo "::notice::$line"; done
             elif [[ "$operation" == diagnose ]]; then
               {
                 bash tools/pagespeed/sprint-release.sh "$package" diagnose
