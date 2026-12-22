@@ -242,3 +242,9 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - SQL bestätigt `stores/1` und `stores/2` mit CookieYes in `design/head/includes`. Nur diese Werte werden nach Backup und unter Transaktion umgestellt. Der Loader startet beim ersten Scrollen, Tippen, Tastendruck oder nach 3,5 s ab `load`. [Quellprüfung und Baseline](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51009754248)
 - Mobile Vorhermessung für Paket 3: Ø 84,2 Punkte, LCP 2,97 s und TBT 238 ms. [Dreiermediane](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51009754248)
 - Der erste Konfigurations-Deploy stoppte vor dem Schreiben, weil sein Sicherungsverzeichnis bereits aus dem früheren Sprint existierte. Wiederholung mit neuer Backup-Kennung `3-251`. [Gestoppter Versuch](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51010241354)
+- Der zweite Konfigurationsversuch brach innerhalb der SQL-Transaktion vor der bestätigten Änderung ab. Die Transaktion wurde zurückgenommen, es gab keine Nachmessung. Nach zwei fehlgeschlagenen Deploy-Versuchen Paket 3 verworfen. [Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51010796180)
+
+## Volldurchlauf · Paket 4
+
+- Magnetfolien, Ampeln und Suche liefern dasselbe 263.338-Byte-Alttext-Skript. Die Lighthouse-Messung weist der Seitenausführung auf den drei Routen 749–854 ms zu. Mirasvits Hintergrunddiagnose war im HTML nicht aktiv. [Hash-Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51010708353)
+- Kandidat führt exakt das bestehende AMD-Skript auf diesen drei Routen nach `load` im Leerlauf aus. Ursprüngliches Markup bleibt bei Hash-Abweichung aktiv. Paket-3-Baseline entspricht dem unveränderten Ausgangsstand. Nachmessung mobil und Desktop.
