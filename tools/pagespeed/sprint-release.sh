@@ -63,10 +63,10 @@ tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
 if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
 if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
-if [[ "$package" == 8-001 ]]; then
-    node tools/pagespeed/altimage-search-smoke.mjs before "$archive/altimage.json"
+if [[ "$package" == 8-001 || "$package" == 8-002 ]]; then
+    node tools/pagespeed/altimage-search-smoke.mjs before "$archive/altimage.json" "$package"
     remote apply < "$archive/payload.tar"
-    if ! node tools/pagespeed/altimage-search-smoke.mjs after "$archive/altimage.json"; then
+    if ! node tools/pagespeed/altimage-search-smoke.mjs after "$archive/altimage.json" "$package"; then
         remote rollback
         exit 1
     fi

@@ -117,7 +117,9 @@ class PagespeedCriticalWhiteboards
             ) {
                 $page = (string) $response->getContent();
                 $originalPage = $page;
-                if ($route === '/catalogsearch/result' && $categoryFilter === null) {
+                if ($categoryFilter === null
+                    && in_array($route, ['/catalogsearch/result', '/en/catalogsearch/result'], true)
+                ) {
                     $page = $this->omitUnusedProductMaps($page, true);
                 }
                 $prioritize = true;

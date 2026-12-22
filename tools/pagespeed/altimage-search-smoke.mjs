@@ -4,7 +4,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const origin = 'https://pagespeed.schallenkammer.de';
-const [phase, baselineFile] = process.argv.slice(2);
+const [phase, baselineFile, packageId] = process.argv.slice(2);
+const extendEnglish = packageId === '8-002';
 assert(['before', 'after'].includes(phase) && baselineFile);
 assert(process.env.PAGESPEED_HTTP_USER && process.env.PAGESPEED_HTTP_PASSWORD);
 const credentials = process.env.PAGESPEED_HTTP_USER + ':' + process.env.PAGESPEED_HTTP_PASSWORD;
@@ -23,7 +24,7 @@ const ordinary = '/catalogsearch/result/?q=Magnet';
 const routes = [
     {path: ordinary, prune: true},
     {path: '/catalogsearch/result/?q=Magnetfolie', prune: true},
-    {path: '/en/catalogsearch/result/?q=Magnet', prune: false},
+    {path: '/en/catalogsearch/result/?q=Magnet', prune: extendEnglish},
 ];
 const signatures = [];
 for (const {path, prune} of routes) {
@@ -43,7 +44,8 @@ for (const {path, prune} of routes) {
         }
     );
     assert.equal(maps.size, 4);
-    if (phase === 'after' && prune) {
+    const previouslyPruned = extendEnglish && !path.startsWith('/en/');
+    if (prune && (phase === 'after' || previouslyPruned)) {
         assert([...maps.values()].every(count => count === 0), 'Product data maps still present on ' + path);
     } else {
         assert((maps.get('name') ?? 0) > 0, 'Full maps expected on ' + path);
