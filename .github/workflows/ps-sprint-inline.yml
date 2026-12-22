@@ -27,6 +27,7 @@ jobs:
           for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
             test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$page" -w '%{http_code}' "$origin$route")" = 200
             python3 - "$route" "$page" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import hashlib
           import re
           import sys
 
@@ -54,6 +55,10 @@ jobs:
               size = len(source.encode("utf-8"))
               if size >= 10000:
                   labels = [v for k, v in known.items() if k.lower() in source.lower()]
+                  if "altnative_text_value" in source and ".product-items li" in source:
+                      wrapped = bool(re.match(r"^\s*require\s*\(", source))
+                      print(f"{route} | Altimage | sha256 {hashlib.sha256(source.encode()).hexdigest()} | AMD {wrapped}")
+
                   scripts.append((size, ", ".join(labels) or "keine bekannten Marker"))
           for size, labels in sorted(scripts, reverse=True)[:6]:
               print(f"{route} | {size} B | {labels}")
