@@ -215,3 +215,8 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - FPC aktiv. Kein expliziter Engine-Wert, Magento-Standard Built-in. In `app/etc/env.php` kein Redis-Backend für Standard- oder Seitencache hinterlegt.
 - 15 HEAD-Abrufe ohne Weiterleitung und ohne Magento-Cache-Debug-Header. TTFB-Mediane in Referenzreihenfolge 731, 737, 726, 725 und 713 ms.
 - In den geprüften Theme- und Modul-Layouts ist `cacheable="false"` auf das Kontaktformular begrenzt. Die DE-Referenzmessung mit drei Läufen je Profil ist gestartet. [Diagnose und Messung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006224396)
+
+## Volldurchlauf · Paket 1
+
+- Bildinventar: Startseitenhero vorab geladen, Magnetfolien-Banner und erstes Suchprodukt bereits eager und mit hoher Priorität. Produktlistenbilder liefern 285 × 214 px. [Bildinventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006346388)
+- Kandidat: eager und hohe Priorität für das vorhandene Galerieplatzhalterbild auf deutschen Produktseiten, ohne neuen Preload. Das vorhandene SVG-Logo erhält bei fehlender Höhe die zum Seitenverhältnis passende Höhe. Die Auslieferungsprüfung prüft das Galerieattribut auf Ampeln. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006674654)
