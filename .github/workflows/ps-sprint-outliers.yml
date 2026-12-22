@@ -1,4 +1,4 @@
-name: PageSpeed LCP-Ausreißer
+name: PageSpeed LCP-Ausreißer Bildzuordnung
 on:
   push:
     branches: [pagespeed-deploy]

@@ -111,10 +111,18 @@ jobs:
                 failed=1
               fi
               if [[ "$SUITE" == outliers ]]; then
-                lcp_asset=$(jq -r '
+                lcp_asset=$(jq -r --arg origin "$origin" '
                   [.audits["largest-contentful-paint-element"], .audits["lcp-discovery-insight"]]
-                  | .. | strings | [scan("/media/[A-Za-z0-9._%/-]+")] | .[]
-                ' "$result" | sort -u | head -8)
+                    as $lcp
+                  | [$lcp | .. | strings | scan("/media/[A-Za-z0-9._%/-]+")] | unique as $prefixes
+                  | .audits["network-requests"].details.items[]?
+                  | select(.resourceType == "Image" and (.url | startswith($origin + "/media/")))
+                  | . as $request
+                  | (.url | ltrimstr($origin) | split("?")[0]) as $path
+                  | select(any($prefixes[]; . as $prefix | $path | startswith($prefix)))
+                  | select($path | test("^/media/[A-Za-z0-9._%/-]+$"))
+                  | [$path, ($request.transferSize // 0)] | @tsv
+                ' "$result" | sort -u)
                 if [[ -n "$lcp_asset" ]]; then
                   printf 'LCP-Bildhinweise %s %s Lauf %s: %s\n' "$ROUTE" "$profile" "$attempt" "$(tr '\n' ' ' <<< "$lcp_asset")" >> "$GITHUB_STEP_SUMMARY"
                   printf 'LCP-Bildhinweise %s %s Lauf %s: %s\n' "$ROUTE" "$profile" "$attempt" "$(tr '\n' ' ' <<< "$lcp_asset")"
