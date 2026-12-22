@@ -1,0 +1,61 @@
+name: PageSpeed Sprint Inline-JavaScript
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-inline.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Große Inline-Skripte nach bekannten Funktionen einordnen
+        env:
+          HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          origin=https://pagespeed.schallenkammer.de
+          test "$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$origin/")" = 401
+          page=$(mktemp)
+          trap 'rm -f -- "$page"' EXIT
+          for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+            test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$page" -w '%{http_code}' "$origin$route")" = 200
+            python3 - "$route" "$page" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import re
+          import sys
+
+          route, path = sys.argv[1:]
+          html = open(path, encoding="utf-8").read()
+          background = bool(re.search(r"Mirasvit_OptimizeJs/js/bundle/track", html))
+          print(f"{route} | Mirasvit-Hintergrunddiagnose: {background}")
+          known = {
+              "altnative_text_value": "Bild-Alttexte",
+              "Magento_Swatches/js/swatch-renderer": "Swatches",
+              "Magento_ConfigurableProduct/js/configurable": "Produktvarianten",
+              "gallery-placeholder": "Galerie",
+              "Wyomind_ElasticsearchAutocomplete": "Autocomplete",
+              "dataLayer": "dataLayer",
+              "knockout": "Knockout",
+              "country": "Länderliste",
+              "cookieyes": "CookieYes",
+              "wishlist": "Wunschliste",
+              "hcaptcha": "hCaptcha",
+          }
+          scripts = []
+          for attrs, source in re.findall(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", html, re.I):
+              if re.search(r"\bsrc\s*=", attrs, re.I):
+                  continue
+              size = len(source.encode("utf-8"))
+              if size >= 10000:
+                  labels = [v for k, v in known.items() if k.lower() in source.lower()]
+                  scripts.append((size, ", ".join(labels) or "keine bekannten Marker"))
+          for size, labels in sorted(scripts, reverse=True)[:6]:
+              print(f"{route} | {size} B | {labels}")
+          PY
+          done
