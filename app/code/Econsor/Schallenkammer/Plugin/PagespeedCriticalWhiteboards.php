@@ -40,6 +40,13 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            if (in_array($route, ['/magnethaftflachen', '/en/magnethaftflachen'], true)) {
+                $html = (string) $response->getContent();
+                $updated = $this->prioritizeHoldingSurfaceBanner($html);
+                if ($updated !== $html) {
+                    $response->setContent($updated);
+                }
+            }
             if ($this->request->getFullActionName() === 'cms_page_view' && in_array($route, [
                 '/magnete-fuer-lean-management', '/anwendungsbeispiele',
                 '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
@@ -524,6 +531,29 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+    private function prioritizeHoldingSurfaceBanner(string $html): string
+    {
+        $pattern = '~<img\b[^>]*\ssrc=(["\x27])(?:https://(?:pagespeed|staging2)\.schallenkammer\.de)?'
+            . '(/media/iopt/catalog/category/haftflaech[a-zA-Z0-9._%-]*\.webp)\1[^>]*>~i';
+        if (preg_match_all($pattern, $html, $matches, PREG_OFFSET_CAPTURE) !== 1) {
+            return $html;
+        }
+        [$tag, $offset] = $matches[0][0];
+        $replacement = preg_replace(
+            '~\s(?:loading|fetchpriority)\s*=\s*(?:"[^"]*"|\x27[^\x27]*\x27)~i',
+            '',
+            $tag
+        ) ?? $tag;
+        $attributes = ' fetchpriority="high" loading="eager"';
+        if (!preg_match('~\s(?:width|height)\s*=~i', $replacement)) {
+            $file = BP . '/pub' . $matches[2][0][0];
+            if (is_file($file) && ($size = getimagesize($file)) !== false) {
+                $attributes .= ' width="' . $size[0] . '" height="' . $size[1] . '"';
+            }
+        }
+        return substr_replace($html, substr_replace($replacement, $attributes, 4, 0), $offset, strlen($tag));
     }
 
     private function omitUnusedCmsProductMaps(string $page): string

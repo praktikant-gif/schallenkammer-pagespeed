@@ -37,6 +37,7 @@ done
 if [[ "$package" == 3-* ]]; then
     "$php83" -l tools/pagespeed/sprint-consent.php
     remote consent-apply < tools/pagespeed/sprint-consent.php
+    if [[ "${SPRINT_DEPLOY_ONLY:-}" == 1 ]]; then exit; fi
     if ! SPRINT_CHECK_CONSENT=1 bash tools/pagespeed/sprint-smoke.sh; then
         remote rollback
         exit 1
@@ -63,6 +64,7 @@ if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
 if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
 remote apply < "$archive/payload.tar"
+if [[ "${SPRINT_DEPLOY_ONLY:-}" == 1 ]]; then exit; fi
 if ! bash tools/pagespeed/sprint-smoke.sh; then
     remote rollback
     exit 1

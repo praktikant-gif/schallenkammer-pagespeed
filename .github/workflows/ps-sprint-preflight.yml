@@ -106,7 +106,9 @@ jobs:
                 bash tools/pagespeed/sprint-release.sh "$package" consent-source
               } | tee -a "$GITHUB_STEP_SUMMARY" | while IFS= read -r line; do echo "::notice::$line"; done
             }
-            if [[ "$operation" == acceptance && "$package" == 5-* ]]; then
+            if [[ "$operation" == deploy-only ]]; then
+              SPRINT_DEPLOY_ONLY=1 bash tools/pagespeed/sprint-release.sh "$package" apply tools/pagespeed/sprint-package.tsv
+            elif [[ "$operation" == acceptance && "$package" == 5-* ]]; then
               echo 'run-acceptance=true' >> "$GITHUB_OUTPUT"
             elif [[ "$operation" == accept-acceptance && "$package" == 4-* ]]; then
               bash tools/pagespeed/sprint-release.sh "$package" accept
