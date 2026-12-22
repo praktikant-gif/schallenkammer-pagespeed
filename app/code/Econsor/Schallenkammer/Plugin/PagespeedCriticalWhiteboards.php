@@ -47,6 +47,27 @@ class PagespeedCriticalWhiteboards
                     $response->setContent($updated);
                 }
             }
+            $imageClass = match ($route) {
+                '/glas-whiteboard-premium.html', '/glas-whiteboard.html' => 'gallery-placeholder__image',
+                '/alle-produkte', '/magnetfolien/magnetfolie-selbstklebend' => 'product-image-photo',
+                default => null,
+            };
+            if ($imageClass !== null) {
+                $html = (string) $response->getContent();
+                $pattern = '~<img\b(?=[^>]*\sclass=(["\x27])[^"\x27]*\b' . $imageClass
+                    . '\b[^"\x27]*\1)[^>]*>~i';
+                $updated = preg_replace_callback($pattern, static function (array $match): string {
+                    $tag = preg_replace(
+                        '~\s(?:loading|fetchpriority)\s*=\s*(?:"[^"]*"|\x27[^\x27]*\x27|[^\s>]+)~i',
+                        '',
+                        $match[0]
+                    ) ?? $match[0];
+                    return substr_replace($tag, ' fetchpriority="high" loading="eager"', 4, 0);
+                }, $html, 1);
+                if ($updated !== null && $updated !== $html) {
+                    $response->setContent($updated);
+                }
+            }
             if ($this->request->getFullActionName() === 'cms_page_view' && in_array($route, [
                 '/magnete-fuer-lean-management', '/anwendungsbeispiele',
                 '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
