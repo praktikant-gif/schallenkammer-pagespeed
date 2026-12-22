@@ -249,3 +249,8 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - Magnetfolien, Ampeln und Suche liefern dasselbe 263.338-Byte-Alttext-Skript. Die Lighthouse-Messung weist der Seitenausführung auf den drei Routen 749–854 ms zu. Mirasvits Hintergrunddiagnose war im HTML nicht aktiv. [Hash-Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51010708353)
 - Kandidat führt exakt das bestehende AMD-Skript auf diesen drei Routen nach `load` im Leerlauf aus. Ursprüngliches Markup bleibt bei Hash-Abweichung aktiv. Paket-3-Baseline entspricht dem unveränderten Ausgangsstand. Nachmessung mobil und Desktop.
 - Installiert mit Backup `var/pagespeed-sprint-4-251`. Curl bestätigt HTML, JS-Bundles und den Altimage-Idle-Loader auf den drei betroffenen Seiten. Die dreifache Mobil-/Desktop-Nachmessung läuft. [Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51011218649)
+- Nachmessung: Mobil Ø 84,2 → 77,4, LCP 2,97 → 3,47 s, TBT 238 → 289 ms. Suche 73 → 88. Desktop Ø 96,2, Minimum 92. Behalteschwelle verfehlt. Isolierte Rücknahme ausgelöst. [Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51011218649)
+
+## Volldurchlauf · Paket 5
+
+- Die Abnahme startet nach der bestätigten Rücknahme von Paket 4 und der Mobil-/Desktop-Abschlussmessung der fünf DE-Referenzseiten. Je 10 DE/EN-Hauptseiten mit beiden Profilen und je fünf weitere Mobilseiten. DE läuft vor EN.

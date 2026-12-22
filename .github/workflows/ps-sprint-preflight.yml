@@ -115,6 +115,7 @@ jobs:
               bash tools/pagespeed/sprint-release.sh "$package" rollback
               echo 'run-measurement=true' >> "$GITHUB_OUTPUT"
               echo 'include-desktop=true' >> "$GITHUB_OUTPUT"
+              echo 'run-acceptance=true' >> "$GITHUB_OUTPUT"
             elif [[ "$operation" == consent-source && "$package" == 3-* ]]; then
               consent_inventory
               echo 'run-measurement=true' >> "$GITHUB_OUTPUT"
@@ -176,8 +177,8 @@ jobs:
       include-desktop: ${{ needs.inspect.outputs.include-desktop == 'true' }}
     secrets: inherit
   acceptance-de:
-    needs: inspect
-    if: needs.inspect.outputs.run-acceptance == 'true'
+    needs: [inspect, measure]
+    if: always() && needs.inspect.result == 'success' && needs.inspect.outputs.run-acceptance == 'true' && (needs.measure.result == 'success' || needs.measure.result == 'skipped')
     uses: ./.github/workflows/ps-sprint.yml
     with:
       suite: acceptance-de
@@ -185,7 +186,7 @@ jobs:
     secrets: inherit
   acceptance-en:
     needs: [inspect, acceptance-de]
-    if: always() && needs.inspect.outputs.run-acceptance == 'true'
+    if: always() && needs.inspect.outputs.run-acceptance == 'true' && (needs.acceptance-de.result == 'success' || needs.acceptance-de.result == 'failure')
     uses: ./.github/workflows/ps-sprint.yml
     with:
       suite: acceptance-en

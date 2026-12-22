@@ -40,13 +40,6 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
-            if (in_array($route, ['/magnetfolien', '/ampeln.html', '/catalogsearch/result'], true)) {
-                $html = (string) $response->getContent();
-                $deferred = $this->deferImageLabels($html);
-                if ($deferred !== $html) {
-                    $response->setContent($deferred);
-                }
-            }
             if ($this->request->getFullActionName() === 'cms_page_view' && in_array($route, [
                 '/magnete-fuer-lean-management', '/anwendungsbeispiele',
                 '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
@@ -531,60 +524,6 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
-    }
-
-    private function deferImageLabels(string $html): string
-    {
-        if (!str_contains($html, 'altnative_text_value') || str_contains($html, 'pagespeed-altimage-idle')) {
-            return $html;
-        }
-
-        $pattern = '~<script\b(?![^>]*\ssrc\s*=)[^>]*>(.*?)</script\s*>~is';
-        return preg_replace_callback($pattern, static function (array $match): string {
-            if (strlen($match[1]) < 50000 || !str_contains($match[1], 'altnative_text_value')) {
-                return $match[0];
-            }
-            $source = str_replace(["\r\n", "\r"], "\n", $match[1]);
-            if (hash('sha256', $source) !== 'c712d14be4e8466aec81cd0b12d31a2a418ef2dce214784aaa19c1dd598dc6e8') {
-                return $match[0];
-            }
-
-            $loader = <<<'JS'
-(function () {
-    var placeholder = document.currentScript.previousElementSibling;
-    var original = placeholder.content.firstElementChild;
-
-    function start() {
-        var script = document.createElement('script');
-        Array.prototype.forEach.call(original.attributes, function (attribute) {
-            script.setAttribute(attribute.name, attribute.value);
-        });
-        if (original.nonce) script.nonce = original.nonce;
-        script.text = original.text;
-        placeholder.replaceWith(script);
-    }
-
-    function afterLoad() {
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(start, {timeout: 750});
-        } else {
-            window.setTimeout(start, 0);
-        }
-    }
-
-    if (document.readyState === 'complete') {
-        afterLoad();
-    } else {
-        window.addEventListener('load', afterLoad, {once: true});
-    }
-}());
-JS;
-            // Keep the existing Magento interceptor constructor and CSP handling.
-            $renderer = \Magento\Framework\App\ObjectManager::getInstance()
-                ->get(\Magento\Framework\View\Helper\SecureHtmlRenderer::class);
-            return '<template>' . $match[0] . '</template>'
-                . $renderer->renderTag('script', ['id' => 'pagespeed-altimage-idle'], $loader, false);
-        }, $html) ?? $html;
     }
 
     private function omitUnusedCmsProductMaps(string $page): string
