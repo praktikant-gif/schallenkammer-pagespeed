@@ -5,6 +5,7 @@ import {simple} from 'acorn-walk';
 import puppeteer from 'puppeteer-core';
 const origin = 'https://pagespeed.schallenkammer.de';
 const store = Number(process.argv[2]);
+const ordinary = process.argv[3] === 'ordinary';
 if (![0,1].includes(store) || !process.env.U || !process.env.P) throw Error('Missing input');
 const authorization = 'Basic '+Buffer.from(process.env.U+':'+process.env.P).toString('base64');
 delete process.env.U;
@@ -22,29 +23,33 @@ async function restrict(page) {
 }
 const prefix=store===0 ? '' : '/en';
 const search=origin+prefix+'/catalogsearch/result/?q=Magnet';
-const discovery=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:browserArgs});
-let url;
-try {
-  const page=await discovery.newPage();
-  await restrict(page);
-  const response=await page.goto(search,{waitUntil:'domcontentloaded'});
-  if (response.status()!==200 || page.url()!==search) throw Error('Search preflight');
-  url=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',anchors=>anchors.map(anchor=>new URL(anchor.href))
-    .find(url=>url.origin===location.origin && ['/catalogsearch/result/','/en/catalogsearch/result/','/catalogsearch/result/index/','/en/catalogsearch/result/index/'].includes(url.pathname) &&
-      url.searchParams.get('q')==='Magnet' && /^[0-9]+$/.test(url.searchParams.get('cat') ?? ''))?.href ?? null);
-} finally {
-  await discovery.close();
+let url=search;
+if (!ordinary) {
+  const discovery=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:browserArgs});
+  try {
+    const page=await discovery.newPage();
+    await restrict(page);
+    const response=await page.goto(search,{waitUntil:'domcontentloaded'});
+    if (response.status()!==200 || page.url()!==search) throw Error('Search preflight');
+    url=await page.$$eval('#narrow-by-list a[href],.filter-options a[href]',anchors=>anchors.map(anchor=>new URL(anchor.href))
+      .find(url=>url.origin===location.origin && ['/catalogsearch/result/','/en/catalogsearch/result/','/catalogsearch/result/index/','/en/catalogsearch/result/index/'].includes(url.pathname) &&
+        url.searchParams.get('q')==='Magnet' && /^[0-9]+$/.test(url.searchParams.get('cat') ?? ''))?.href ?? null);
+  } finally {
+    await discovery.close();
+  }
+  if (!url) throw Error('Missing rendered category filter');
 }
-if (!url) throw Error('Missing rendered category filter');
 const parsed=new URL(url);
 if (parsed.origin!==origin || ![prefix+'/catalogsearch/result/',prefix+'/catalogsearch/result/index/'].includes(parsed.pathname)) {
   throw Error('Unexpected filter destination');
 }
-const path=parsed.pathname+parsed.search;
 
 const htmlResponse=await fetch(url,{headers:{authorization},redirect:'error'});
 if (!htmlResponse.ok) throw Error('Filter HTML fetch failed');
 const html=await htmlResponse.text();
+if (ordinary && /<input\b[^>]*\sname\s*=\s*(?:["'](?:product|[^"']*&[^"']*)["']|product(?=[\s/>]))/i.test(html)) {
+  throw Error('Search HTML contains an input that may consume product metadata');
+}
 const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].filter(match=>
   match[1].includes('altnative_text_value') && match[1].includes('product_config_value'));
 if (scripts.length!==1) throw Error('Expected one Altimage script');
@@ -122,7 +127,7 @@ for (let pair=1;pair<=3;pair++) {
           sources:[...document.querySelectorAll('img')].map(img=>[img.getAttribute('src'),img.getAttribute('alt')]),
         };
       });
-      if (intercepts!==1 || errors.length || observed.priority!=='high' || observed.consumers!==0 || observed.cards.length!==20) {
+      if (intercepts!==1 || errors.length || observed.priority!=='high' || observed.consumers!==0 || observed.cards.length!==(ordinary ? 36 : 20)) {
         throw Error('Storefront assertions failed');
       }
       records.push({pair,variant,cards:observed.cards.length,images:observed.sources.length,
@@ -134,7 +139,7 @@ for (let pair=1;pair<=3;pair++) {
 }
 if (!records.every(record=>record.signature===records[0].signature)) throw Error('Cards or image alt text differ');
 console.log('::notice::PageSpeed Altimage data omission A/B '+JSON.stringify({
-  store,products:keys.length,htmlBytes:[Buffer.byteLength(html),Buffer.byteLength(changed)],
+  store,ordinary,products:keys.length,htmlBytes:[Buffer.byteLength(html),Buffer.byteLength(changed)],
   gzipBytes:[gzipSync(html).length,gzipSync(changed).length],observations:records.length,
   checkedImages:records[0].images,cards:records[0].cards,
 }));
