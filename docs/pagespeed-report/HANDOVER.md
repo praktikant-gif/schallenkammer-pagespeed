@@ -254,3 +254,4 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 ## Volldurchlauf · Paket 5
 
 - Die Abnahme startet nach der bestätigten Rücknahme von Paket 4 und der Mobil-/Desktop-Abschlussmessung der fünf DE-Referenzseiten. Je 10 DE/EN-Hauptseiten mit beiden Profilen und je fünf weitere Mobilseiten. DE läuft vor EN.
+- [Rücknahme von Paket 4, Abschlussmessung und 30-URL-Abnahme](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720).
