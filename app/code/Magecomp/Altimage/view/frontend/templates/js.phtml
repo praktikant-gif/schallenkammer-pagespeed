@@ -140,23 +140,27 @@ require([
                 }
             });    
 
-            $('.product-items li').each(function() {
-                var id=$('input[name="product"]',this).val();
-                var i=1;
-                if($('img',this).attr('alt')){
-                    for (var key in name) {
-                        if(key==id){
-                            var altText=product_config_value;
-                            var codes = ['{product_name}','{product_sku}','{color}','{manufacturer}','{category_name}','{parent_category_name}'];
-                            var product_detail=[name[key],sku[key],color[key],manufacturer[key],category_name,parent_category_name];
-                            for(var i=0;i<codes.length;i++){
-                                altText=altText.replace(codes[i],product_detail[i]);
-                            }
-                            $('img',this).attr('alt',altText);
-                        }
+            if (Object.keys(name).length) {
+                var codes = ['{product_name}', '{product_sku}', '{color}', '{manufacturer}',
+                    '{category_name}', '{parent_category_name}'];
+
+                $('.product-items li').each(function () {
+                    var id = $('input[name="product"]', this).val(),
+                        images = $('img', this),
+                        altText = product_config_value,
+                        details;
+
+                    if (!images.attr('alt') || !Object.prototype.hasOwnProperty.call(name, id)) {
+                        return;
                     }
-                }
-            });
+
+                    details = [name[id], sku[id], color[id], manufacturer[id], category_name, parent_category_name];
+                    codes.forEach(function (code, index) {
+                        altText = altText.replace(code, details[index]);
+                    });
+                    images.attr('alt', altText);
+                });
+            }
 
             $('img').each(function() {
                 if ((!$(this).attr('alt')) || $(this).attr('alt')==undefined){ 
