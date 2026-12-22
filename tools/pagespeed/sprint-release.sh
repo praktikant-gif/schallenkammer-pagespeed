@@ -34,6 +34,15 @@ for binary in php8.3 php83 php; do
     fi
 done
 [[ -n "$php83" ]] || { echo '::error::PHP 8.3 CLI auf dem Runner fehlt' >&2; exit 1; }
+if [[ "$package" == 3-* ]]; then
+    "$php83" -l tools/pagespeed/sprint-consent.php
+    remote consent-apply < tools/pagespeed/sprint-consent.php
+    if ! SPRINT_CHECK_CONSENT=1 bash tools/pagespeed/sprint-smoke.sh; then
+        remote rollback
+        exit 1
+    fi
+    exit
+fi
 manifest="${3:?Manifest required}"
 archive=$(mktemp -d)
 trap 'rm -rf -- "$archive"' EXIT

@@ -239,3 +239,4 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 ## Volldurchlauf · Paket 3
 
 - Quellcode-Suche findet CookieYes in der CSP-Freigabe. Die erste SQL-Vorstufe stoppte am fehlenden `rg` im Actions-Runner vor dem Datenbankzugriff. Wiederholung mit `git grep`; Shopkonfiguration unverändert.
+- SQL bestätigt `stores/1` und `stores/2` mit CookieYes in `design/head/includes`. Nur diese Werte werden nach Backup und unter Transaktion umgestellt. Der Loader startet beim ersten Scrollen, Tippen, Tastendruck oder nach 3,5 s ab `load`. [Quellprüfung und Baseline](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51009754248)

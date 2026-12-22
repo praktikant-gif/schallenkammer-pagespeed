@@ -79,6 +79,24 @@ package="${2:-}"
 backup="var/pagespeed-sprint-$package"
 state=var/pagespeed-sprint-active
 
+if [[ "$operation" == consent-apply ]]; then
+    [[ "$package" == 3-* && ! -e "$state" ]]
+    mkdir -- "$backup"
+    cat > "$backup/consent.php"
+    "$php83" -l "$backup/consent.php"
+    printf '%s\n' "$package" > "$state"
+    if "$php83" -d memory_limit=4G "$backup/consent.php" apply "$backup/consent-config.json" && clean_cache; then
+        printf 'Paket installiert, Backup unter %s\n' "$backup"
+        exit
+    fi
+    if [[ -s "$backup/consent-config.json" ]]; then
+        "$php83" -d memory_limit=4G "$backup/consent.php" rollback "$backup/consent-config.json"
+        clean_cache
+    fi
+    rm -f -- "$state"
+    exit 1
+fi
+
 restore() {
     local path
     while read -r previous candidate path; do
@@ -101,6 +119,13 @@ restore() {
 if [[ "$operation" == rollback ]]; then
     [[ -f "$state" && "$(cat "$state")" == "$package" ]]
     [[ -d "$backup" && "$(realpath "$backup")" == "$root/$backup" ]]
+    if [[ -f "$backup/consent.php" ]]; then
+        "$php83" -d memory_limit=4G "$backup/consent.php" rollback "$backup/consent-config.json"
+        clean_cache
+        rm -f -- "$state"
+        printf 'Rollback bestätigt (%s)\n' "$package"
+        exit
+    fi
     while read -r previous candidate path; do
         [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]
     done < "$backup/manifest"
