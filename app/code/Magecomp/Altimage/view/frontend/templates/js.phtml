@@ -112,33 +112,29 @@ require([
             var color = <?php /*@noEscape */ echo json_encode($color); ?>;
             var manufacturer = <?php /*@noEscape */ echo json_encode($manufacturer); ?>;
 
-            $('img').each(function() {
-                if($(this,'img')){
-                    if($("#cms_page_value").val()){
-                        var cms_altText=cms_config_value;
-                        var codes = ['{page_title}','{content_heading}'];
-                            var cms_detail=[$("#cms_page_title_value").val(),$("#cms_content_heading").val()];
-                            for(var i=0;i<codes.length;i++){
-                                cms_altText=cms_altText.replace(codes[i],cms_detail[i]);
-                            }
-							
-							
-							var src = $(this).attr('src'); 
-							var split = src.split('/');      
-							var file = split[split.length-1];  
+            var pageImages = $('img');
 
-							var fileWithoutExtension = file.split('.')[0];
-							
-							//console.log(fileWithoutExtension.toUpperCase());
-							
-							if(!/adobe/i.test(fileWithoutExtension)) {
-							   cms_altText += ' ' + fileWithoutExtension.toUpperCase();
-							}
-							
-                        $(this).attr('alt', cms_altText); 
+            if ($('#cms_page_value').val()) {
+                var cmsAltText = cms_config_value
+                    .replace('{page_title}', $('#cms_page_title_value').val())
+                    .replace('{content_heading}', $('#cms_content_heading').val());
+
+                pageImages.each(function () {
+                    var src = this.getAttribute('src'),
+                        file,
+                        filename;
+
+                    if (src === null) {
+                        return;
                     }
-                }
-            });    
+
+                    file = src.slice(src.lastIndexOf('/') + 1);
+                    filename = file.split('.')[0];
+                    this.setAttribute('alt', /adobe/i.test(filename)
+                        ? cmsAltText
+                        : cmsAltText + ' ' + filename.toUpperCase());
+                });
+            }
 
             if (Object.keys(name).length) {
                 var codes = ['{product_name}', '{product_sku}', '{color}', '{manufacturer}',
@@ -162,13 +158,15 @@ require([
                 });
             }
 
-            $('img').each(function() {
-                if ((!$(this).attr('alt')) || $(this).attr('alt')==undefined){ 
-                var altnative_text_value=$("#altnative_text_value").val();
-                  $(this).attr('alt', altnative_text_value); 
-                }
-            });    
-               
+            var fallbackAltText = $('#altnative_text_value').val();
+
+            if (fallbackAltText !== undefined) {
+                pageImages.each(function () {
+                    if (!this.getAttribute('alt')) {
+                        this.setAttribute('alt', fallbackAltText);
+                    }
+                });
+            }
         });
     });
 </script>
