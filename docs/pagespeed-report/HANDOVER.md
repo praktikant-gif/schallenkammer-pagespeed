@@ -225,3 +225,9 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - Kandidat: eager und hohe Priorität für das vorhandene Galerieplatzhalterbild auf deutschen Produktseiten, ohne neuen Preload. Das vorhandene SVG-Logo erhält bei fehlender Höhe die zum Seitenverhältnis passende Höhe. Die Auslieferungsprüfung prüft das Galerieattribut auf Ampeln. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006987778)
 - Installiert mit Backup `var/pagespeed-sprint-1-4`. Curl-Prüfung für alle fünf deutschen Routen einschließlich des Galerieattributs auf Ampeln bestanden. Die mobile Nachmessung läuft. [Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006987778)
 - Mobile Nachmessung: Ø 83,8 → 75,2, LCP 3,11 → 4,41 s, TBT 250 → 304 ms. Ampeln 82 → 65, Startseite 91 → 62. Behalteschwelle verfehlt. Isolierter Rollback und mobile Vorhermessung für Paket 2 ausgelöst.
+- [Rollback und nächste Vorhermessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51007947211).
+
+## Volldurchlauf · Paket 2
+
+- Die installierten Critical-CSS-Dateien für Startseite, Produkte und Katalog wurden per HTTP und SHA-256 bestätigt. [Inventar DE/EN](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51007492791)
+- Kandidat für Magnetfolien, Ampeln und Suche in DE/EN sowie EN-Startseite. Verwendet die bestätigten Dateien mit passendem Locale-Pfad. Der Desktop-Ladepfad bleibt synchron, die vollständigen Styles sind auch ohne JavaScript eingebunden. Der Deploy ist an die erfolgreiche Rollback-Baseline gebunden.

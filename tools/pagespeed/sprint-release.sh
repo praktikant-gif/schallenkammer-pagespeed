@@ -51,6 +51,7 @@ while read -r previous candidate path; do
 done < "$manifest" > "$archive/files"
 tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
 if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
+if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 remote apply < "$archive/payload.tar"
 if ! bash tools/pagespeed/sprint-smoke.sh; then
     remote rollback

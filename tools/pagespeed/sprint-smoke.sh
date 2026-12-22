@@ -13,7 +13,11 @@ fetch() {
         -H "Cache-Control: no-cache" -o "$2" -w '%{http_code}' "$origin$1"
 }
 
-for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+routes=(/ /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management)
+if [[ "${SPRINT_CHECK_CRITICAL:-}" == 1 ]]; then
+    routes+=(/en/ /en/magnetfolien/ /en/traffic-lights.html '/en/catalogsearch/result/?q=Magnet')
+fi
+for route in "${routes[@]}"; do
     [[ "$(fetch "$route" "$scratch/page")" == 200 ]]
     grep -qi '<html\b' "$scratch/page"
     grep -q 'page-wrapper' "$scratch/page"
@@ -22,6 +26,18 @@ for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /ma
             printf '::error::Galerie-Priorisierung fehlt (%s)\n' "$route"
             exit 1
         }
+    fi
+    if [[ "${SPRINT_CHECK_CRITICAL:-}" == 1 ]]; then
+        case "$route" in
+            /|/magnete-fuer-lean-management) ;;
+            *)
+                grep -q 'id="pagespeed-critical-sprint"' "$scratch/page" &&
+                    grep -q 'media="not all and (max-width: 767px)"' "$scratch/page" || {
+                        printf '::error::Mobiles Critical CSS fehlt (%s)\n' "$route"
+                        exit 1
+                    }
+                ;;
+        esac
     fi
     bundle=$(python3 - "$scratch/page" <<'PY'
 import sys

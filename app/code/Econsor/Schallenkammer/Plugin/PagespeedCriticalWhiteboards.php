@@ -40,6 +40,14 @@ class PagespeedCriticalWhiteboards
             && method_exists($response, 'getContent') && method_exists($response, 'setContent')
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
+            $critical = $this->mobileCriticalAssets($route);
+            if ($critical !== null) {
+                $html = (string) $response->getContent();
+                $updated = $this->renderMobileCriticalCss($html, ...$critical);
+                if ($updated !== $html) {
+                    $response->setContent($updated);
+                }
+            }
             if ($this->request->getFullActionName() === 'cms_page_view' && in_array($route, [
                 '/magnete-fuer-lean-management', '/anwendungsbeispiele',
                 '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
@@ -524,6 +532,78 @@ $response->setContent($output);
         $response->setContent($newHead . $body);
 
         return $result;
+    }
+
+    private function mobileCriticalAssets(string $route): ?array
+    {
+        $catalog = [
+            'pagespeed-critical-whiteboards-de.css',
+            '18464ea713f0bce3aea9d012b6a3cdd2580a3b9f56fe4b078aba73f05a438364',
+        ];
+        $product = [
+            'pagespeed-critical-product-de.css',
+            'a4acbf2f01b1e348f1ea98a7dd606655af1b4ac821e5bf01d3fd931ada67bb46',
+        ];
+        return match ($route) {
+            '/magnetfolien', '/catalogsearch/result' => [
+                ...$catalog, 'f5289b91d5a0b705efd22748857bdf58', 'de_DE',
+            ],
+            '/en/magnetfolien', '/en/catalogsearch/result' => [
+                ...$catalog, '6a3758f8f5509371b1f6c11fea3ae852', 'en_US',
+            ],
+            '/ampeln.html' => [...$product, '55583e393a71d82101de429144d9705b', 'de_DE'],
+            '/en/traffic-lights.html' => [...$product, 'b7ad88a67669cc12b13c01b337f3d987', 'en_US'],
+            '/en' => [
+                'pagespeed-critical-home-de.css',
+                '61b4979babf01d441becf8b0ff589aa91cc8b9ae4ef11c115e96d48bc5670d39',
+                '12b15cf65c394ef07fe66d0a34b346f1',
+                'en_US',
+            ],
+            default => null,
+        };
+    }
+
+    private function renderMobileCriticalCss(string $html, string $file, string $digest, string $asset, string $locale): string
+    {
+        $end = stripos($html, '</head>');
+        if ($end === false || str_contains($html, 'id="pagespeed-critical-sprint"')) {
+            return $html;
+        }
+
+        $head = substr($html, 0, $end);
+        $pattern = '~<link\b(?=[^>]*\srel=["\x27]stylesheet["\x27])'
+            . '(?=[^>]*\shref=["\x27](?:https://(?:pagespeed|staging2)\.schallenkammer\.de)?'
+            . '/static/(?:version[0-9]+/)?_cache/merged/' . $asset . '\.min\.css["\x27])'
+            . '(?![^>]*\sonload\s*=)[^>]*>~i';
+        if (preg_match_all($pattern, $head, $links) !== 1) {
+            return $html;
+        }
+        $original = $links[0][0];
+        if (preg_match('~\smedia\s*=\s*["\x27](?!all["\x27])~i', $original)) {
+            return $html;
+        }
+
+        $path = BP . '/pub/media/' . $file;
+        if (!is_readable($path)) {
+            return $html;
+        }
+        $css = file_get_contents($path);
+        if ($css === false || hash('sha256', $css) !== $digest || stripos($css, '</style') !== false) {
+            return $html;
+        }
+
+        $css = str_replace(
+            ['https://staging2.schallenkammer.de/', '/de_DE/'],
+            ['/', '/' . $locale . '/'],
+            $css
+        );
+        $mobile = '<style id="pagespeed-critical-sprint" media="screen and (max-width: 767px)">' . $css . '</style>';
+        $stylesheet = preg_replace('~\smedia\s*=\s*["\x27]all["\x27]~i', '', $original) ?? $original;
+        $stylesheet = rtrim($stylesheet, '/> ')
+            . ' media="not all and (max-width: 767px)"'
+            . ' onload="this.onload=null;this.media=\'all\';var c=document.getElementById(\'pagespeed-critical-sprint\');if(c)c.remove();">';
+        return str_replace($original, $mobile . $stylesheet . '<noscript>' . $original . '</noscript>', $head)
+            . substr($html, $end);
     }
 
     private function omitUnusedCmsProductMaps(string $page): string
