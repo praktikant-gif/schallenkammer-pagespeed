@@ -32,6 +32,14 @@ jobs:
               routes='["/glas-whiteboard-premium.html","/alle-produkte/","/magnethaftflachen/","/magnetfolien/magnetfolie-selbstklebend/","/glas-whiteboard.html"]'
               extras='[]'
               ;;
+            final-de)
+              routes='["/","/magnetfolien/","/ampeln.html","/catalogsearch/result/?q=Magnet","/magnete-fuer-lean-management","/glas-whiteboard-premium.html","/alle-produkte/","/magnethaftflachen/","/magnetfolien/magnetfolie-selbstklebend/","/glas-whiteboard.html"]'
+              extras='[]'
+              ;;
+            final-en)
+              routes='["/en/anwendungsbeispiele","/en/magnetic-foil-190.html","/en/magnetic-system-pot-magnet-with-magnetic-core-made-of-ferrite.html","/en/magnetsysteme/topfmagnete/","/en/whiteboards/glassboards/","/en/alle-produkte/","/en/magnete-zur-organisation/wertstrom-magnete/","/en/magnetfolien/magnetfolie-selbstklebend/","/en/magnethaftflachen/","/en/whiteboards/mobile-whiteboards/"]'
+              extras='[]'
+              ;;
             acceptance-de)
               routes='["/","/magnetfolien/","/ampeln.html","/catalogsearch/result/?q=Magnet","/magnete-fuer-lean-management","/whiteboards/glassboards/","/magnetfolie-190-roh.html","/magnetsystem-topfmagnet-mit-magnetkern-aus-ferrit.html","/anwendungsbeispiele","/magnetsysteme/topfmagnete/"]'
               extras='["/glas-whiteboard.html","/glas-whiteboard-premium.html","/magnethaftflachen/","/magnetfolien/magnetfolie-selbstklebend/","/alle-produkte/"]'
