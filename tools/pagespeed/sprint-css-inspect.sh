@@ -7,7 +7,11 @@ origin=https://pagespeed.schallenkammer.de
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 
-for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
+routes=(/ /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management)
+if [[ "${SPRINT_CSS_BOTH_STORES:-}" == 1 ]]; then
+    routes+=(/en/ /en/magnetfolien/ /en/traffic-lights.html '/en/catalogsearch/result/?q=Magnet' /en/magnete-fuer-lean-management)
+fi
+for route in "${routes[@]}"; do
     test "$(curl -sS --max-time 30 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" \
         -o "$scratch/page" -w '%{http_code}' "$origin$route")" = 200
     python3 - "$route" "$scratch/page" <<'PY'

@@ -1,0 +1,36 @@
+name: PageSpeed Sprint Stylesheets DE und EN
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-css-assets.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    environment: pagespeed-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: CSS-Links und vorhandene Critical-CSS-Dateien prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGESPEED_HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
+          PAGESPEED_HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          origin=https://pagespeed.schallenkammer.de
+          test "$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$origin/")" = 401
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tools/pagespeed/sprint-css-inspect.sh?ref=$GITHUB_SHA" > "$RUNNER_TEMP/inspect.sh"
+          unset GH_TOKEN
+          SPRINT_CSS_BOTH_STORES=1 bash "$RUNNER_TEMP/inspect.sh" | tee -a "$GITHUB_STEP_SUMMARY"
+          for file in pagespeed-critical-{home,product,whiteboards}-de.css; do
+            code=$(curl -sS --max-time 25 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD"               -o "$RUNNER_TEMP/seed.css" -w '%{http_code}' "$origin/media/$file")
+            if [[ "$code" == 200 ]]; then
+              printf '%s | %s | %s B\n' "$file" "$(sha256sum "$RUNNER_TEMP/seed.css" | cut -d' ' -f1)" "$(wc -c < "$RUNNER_TEMP/seed.css")"
+            else
+              printf '%s | HTTP %s\n' "$file" "$code"
+            fi
+          done | tee -a "$GITHUB_STEP_SUMMARY"
