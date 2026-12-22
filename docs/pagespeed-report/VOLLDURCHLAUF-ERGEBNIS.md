@@ -4,7 +4,7 @@ Testshop `pagespeed.schallenkammer.de`, Branch `pagespeed-deploy`. Alle Werte si
 
 ## Paket 5 · Stand der Abnahme
 
-20 von 30 URLs und 35 von 50 URL-/Profil-Kombinationen sind vollständig. Zehn englische Jobs starteten laut GitHub Actions wegen fehlgeschlagener Zahlungen oder eines erreichten Ausgabenlimits nicht. Die deutsche Abnahme ist abgeschlossen. [Abnahmelauf und Fehlerhinweise](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720)
+20 von 30 URLs und 35 von 50 URL-/Profil-Kombinationen sind vollständig. Zehn englische Jobs starteten laut GitHub Actions wegen fehlgeschlagener Zahlungen oder eines erreichten Ausgabenlimits nicht. Die deutsche Abnahme ist abgeschlossen. Eine gezielte Wiederholung der fehlgeschlagenen Jobs bestätigte denselben Abrechnungsblock bei allen zehn EN-URLs. [Zweiter Versuch](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720/attempts/2) [Abnahmelauf und Fehlerhinweise](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720)
 
 | Storeview | Profil | Gemessen / geplant | Ø Score der gültigen Werte | Minimum |
 |---|---|---:|---:|---:|

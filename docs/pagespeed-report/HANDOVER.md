@@ -257,3 +257,4 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - [Rücknahme von Paket 4, Abschlussmessung und 30-URL-Abnahme](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720).
 - Paket 4 nachweislich zurückgenommen, alle fünf curl-Prüfungen bestanden. DE-Endstand: Mobil Ø 76,8 (Minimum 62), Desktop Ø 97,6 (Minimum 95), TTFB Ø 352 ms mobil und 329 ms Desktop. Die breitere Abnahme läuft.
 - Abnahme DE 15/15 URLs. EN 5/15 URLs. Zehn EN-Jobs starteten wegen eines GitHub-Actions-Abrechnungs- oder Ausgabenlimits nicht. 35/50 Profilmediane liegen vor. [Ergebnisstand](VOLLDURCHLAUF-ERGEBNIS.md)
+- Gezielt nur die zehn offenen EN-Jobs wiederholt. GitHub Actions blockierte alle zehn vor dem Start erneut mit derselben Abrechnungsmeldung. [Zweiter Versuch](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720/attempts/2)
