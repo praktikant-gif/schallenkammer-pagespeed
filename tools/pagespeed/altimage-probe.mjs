@@ -76,6 +76,15 @@ try {
       }
     }});
     if (Object.keys(slots).length!==4) throw Error('Missing Altimage maps');
+    if (process.argv[4] === 'verify-ordinary') {
+      if (type === 'ordinary' && (observation.eligible.length !== 0 ||
+          Object.values(slots).some(slot => slot.ids.length !== 0))) {
+        throw Error('Regular search no longer matches the Altimage omission conditions');
+      }
+      if (type === 'filtered' && !slots.name.ids.length) {
+        throw Error('Filtered search lost its Altimage maps');
+      }
+    }
     const ids=new Set(slots.name.ids);
     const relevant=observation.eligible.filter(id=>ids.has(id)).length;
     const sizes=Object.fromEntries(Object.entries(slots).map(([key,map])=>[key,{bytes:map.bytes,entries:map.ids.length,nonempty:map.nonempty}]));

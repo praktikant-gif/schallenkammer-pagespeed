@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        store: [0,1]
-        profile: [mobile,desktop]
+        store: [0]
+        profile: [mobile]
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -24,6 +24,6 @@ jobs:
       - env:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
-        run: node altimage-probe.mjs ${{ matrix.store }} ${{ matrix.profile }}
+        run: node altimage-probe.mjs ${{ matrix.store }} ${{ matrix.profile }} verify-ordinary
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401

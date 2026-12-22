@@ -1,4 +1,5 @@
 name: Lighthouse-Nachmessung der deutschen Suche
+run-name: Deutsche Suche nach Paketinstallation prüfen
 on:
   push:
     branches: [pagespeed-deploy]

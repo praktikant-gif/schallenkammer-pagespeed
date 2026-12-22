@@ -1,1 +1,1 @@
-deploy-only 8-001
+accept 8-001
