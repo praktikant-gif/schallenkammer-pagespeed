@@ -1,0 +1,23 @@
+name: PageSpeed Abschluss Deutsch und Englisch
+on:
+  push:
+    branches: [pagespeed-deploy]
+    paths: [.github/workflows/ps-sprint-final.yml]
+permissions:
+  contents: read
+jobs:
+  german:
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed'
+    uses: ./.github/workflows/ps-sprint.yml
+    with:
+      suite: final-de
+      include-desktop: true
+    secrets: inherit
+  english:
+    needs: german
+    if: always() && (needs.german.result == 'success' || needs.german.result == 'failure')
+    uses: ./.github/workflows/ps-sprint.yml
+    with:
+      suite: final-en
+      include-desktop: true
+    secrets: inherit

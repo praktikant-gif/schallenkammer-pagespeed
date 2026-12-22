@@ -270,3 +270,11 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 
 - Bildinventar: Galerieplatzhalter 14–18 kB, erste Produktkacheln 5–10 kB. Die Werte allein belegen keine LCP-Zuordnung. [Inventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51037989067)
 - Erster Mobil-Lauf mit gekürzten LCP-Bildpfaden. Der zweite Zuordnungsversuch scheiterte in der Lighthouse-Auswertung. Keine Bilddateien und keine Templates verändert, daher kein Bildbackup oder Rollback erforderlich. [Baseline](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51038089545) · [Zuordnung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51038512433)
+
+## Pagespeed-Abschluss · Paket 2
+
+- CookieYes-Transaktion auf Stores 1/2 zurückgenommen. Die gespeicherte Skriptform oder Consent-Abhängigkeiten entsprachen der geprüften Voraussetzung nicht. Kein Loader installiert, keine Nachmessung auf einem geänderten Stand. [Deploy](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51038801584)
+
+## Pagespeed-Abschluss · Paket 3
+
+- Abschlussmessung angestoßen: fünf Referenzseiten und fünf Ausreißer DE, danach zehn offene EN-URLs. Je drei Läufe mobil und Desktop auf dem unveränderten Testshopstand.
