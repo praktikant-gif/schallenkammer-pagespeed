@@ -82,7 +82,7 @@ class PagespeedCriticalWhiteboards
                 '/en/magnete-fuer-lean-management', '/en/anwendungsbeispiele',
             ], true)) {
                 $page = (string) $response->getContent();
-                $updated = $this->omitUnusedCmsProductMaps($page);
+                $updated = $this->omitUnusedProductMaps($page);
                 if ($updated !== $page) {
                     $response->setContent($updated);
                 }
@@ -116,6 +116,10 @@ class PagespeedCriticalWhiteboards
                 && $this->request->getFullActionName() === 'catalogsearch_result_index'
             ) {
                 $page = (string) $response->getContent();
+                $originalPage = $page;
+                if ($route === '/catalogsearch/result' && $categoryFilter === null) {
+                    $page = $this->omitUnusedProductMaps($page, true);
+                }
                 $prioritize = true;
                 $updated = preg_replace_callback(
                     '~<img\b[^>]*\sclass=(?:"[^"]*\bproduct-image-photo\b[^"]*"|\x27[^\x27]*\bproduct-image-photo\b[^\x27]*\x27)[^>]*>~i',
@@ -135,7 +139,7 @@ class PagespeedCriticalWhiteboards
                     $page,
                     $filteredSearch ? 1 : 2
                 );
-                if ($updated !== null && $updated !== $page) {
+                if ($updated !== null && $updated !== $originalPage) {
                     $response->setContent($updated);
                 }
                 return $result;
@@ -647,12 +651,31 @@ JAVASCRIPT;
         return substr_replace($html, substr_replace($replacement, $attributes, 4, 0), $offset, strlen($tag));
     }
 
-    private function omitUnusedCmsProductMaps(string $page): string
+    private function omitUnusedProductMaps(string $page, bool $isSearch = false): string
     {
-        if (stripos($page, 'altnative_text_value') === false
-            || preg_match('~<(?!script\b)[a-z][^>]*\s(?:class\s*=\s*["\x27][^"\x27]*\bproduct-items\b'
-                . '|name\s*=\s*(?:["\x27]product["\x27]|product(?=[\s/>])))~i', $page) !== 0
-        ) {
+        if (stripos($page, 'altnative_text_value') === false) {
+            return $page;
+        }
+
+        if ($isSearch) {
+            // Search cards do not currently expose a product ID to the Altimage callback.
+            // Keep the full maps when any input could resolve to that name.
+            $inputTag = <<<'REGEX'
+~<input\b(?:[^"'<>]++|"[^"]*"|'[^']*')*>~i
+REGEX;
+            $productName = <<<'REGEX'
+~\sname\s*=\s*(?:"(?:product|[^"]*&[^"]*)"|'(?:product|[^']*&[^']*)'|(?:product|[^\s>]*&[^\s>]*)(?=[\s>]))~i
+REGEX;
+            if (preg_match_all($inputTag, $page, $inputs) === false
+                || preg_match($productName, implode("\n", $inputs[0])) !== 0
+            ) {
+                return $page;
+            }
+        } elseif (preg_match(
+            '~<(?!script\b)[a-z][^>]*\s(?:class\s*=\s*["\x27][^"\x27]*\bproduct-items\b'
+                . '|name\s*=\s*(?:["\x27]product["\x27]|product(?=[\s/>])))~i',
+            $page
+        ) !== 0) {
             return $page;
         }
 
