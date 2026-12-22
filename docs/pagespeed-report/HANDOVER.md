@@ -258,3 +258,10 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - Paket 4 nachweislich zurückgenommen, alle fünf curl-Prüfungen bestanden. DE-Endstand: Mobil Ø 76,8 (Minimum 62), Desktop Ø 97,6 (Minimum 95), TTFB Ø 352 ms mobil und 329 ms Desktop. Die breitere Abnahme läuft.
 - Abnahme DE 15/15 URLs. EN 5/15 URLs. Zehn EN-Jobs starteten wegen eines GitHub-Actions-Abrechnungs- oder Ausgabenlimits nicht. 35/50 Profilmediane liegen vor. [Ergebnisstand](VOLLDURCHLAUF-ERGEBNIS.md)
 - Gezielt nur die zehn offenen EN-Jobs wiederholt. GitHub Actions blockierte alle zehn vor dem Start erneut mit derselben Abrechnungsmeldung. [Zweiter Versuch](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51012263720/attempts/2)
+
+## Direkter PageSpeed-Arbeitszyklus
+
+- Paket 1: Historische Mobilmediane der fünf beauftragten LCP-Ausreißer in die Matrix übernommen. Ohne authentifizierten Zugriff auf HTML und Bilddateien sind LCP-Elemente, Abmessungen und Kompressionsgewinne nicht bestätigt.
+- Paket 2: Vorbefund `design/head/includes` für Storeviews 1 und 2 gilt als Ausgangspunkt. Aktive Werte und Consent-Verhalten konnten nicht direkt geprüft werden. Keine Konfigurationsänderung.
+- Paket 3: In den geprüften Layout-XML-Dateien des Econsor-Moduls und des aktiven Themes keine `cacheable`-Deklaration gefunden. Keine pauschale Cache-Änderung.
+- Paket 4: HTTP 401 ohne Anmeldung bestätigt. Der direkte Mittwald-Zugriff scheitert vor SSH-Aufbau bei `GET v2/users/self` mit HTTP 403. Keine SSH-Identität oder aktive SSH-Agent-Verbindung in der Sitzung verfügbar. Keine Installation oder Nachmessung möglich. GitHub Actions blieb unbenutzt.
