@@ -62,7 +62,7 @@ $mode = $argv[1] ?? '';
 $backup = $argv[2] ?? '';
 if (!in_array($mode, ['apply', 'rollback'], true)
     || BP !== '/home/p-btsd26/html/staging-2-kopie/shop-staging'
-    || !preg_match('~^var/pagespeed-sprint-3-[0-9]+/consent-config\.json$~', $backup)
+    || !preg_match('~^var/(?:pagespeed-sprint-3-[0-9]+|pagespeed-fix-cookieyes/3-501)/consent-config\.json$~', $backup)
 ) {
     exit(2);
 }
@@ -113,6 +113,15 @@ try {
     echo "CookieYes stores/1 und stores/2: $mode bestätigt\n";
 } catch (Throwable $failure) {
     $db->rollBack();
-    fwrite(STDERR, "::error::CookieYes-Konfigurationsänderung konnte nicht bestätigt werden.\n");
+    $known = [
+        'CookieYes tag or consent dependencies did not match',
+        'Expected exactly the two verified CookieYes store rows',
+        'The configuration backup could not be written',
+        'The current configuration differs from the verified backup',
+    ];
+    $reason = in_array($failure->getMessage(), $known, true)
+        ? $failure->getMessage()
+        : get_class($failure);
+    fwrite(STDERR, "::error::CookieYes-Transaktion zurückgenommen: $reason\n");
     exit(1);
 }

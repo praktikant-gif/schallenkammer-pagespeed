@@ -78,20 +78,25 @@ package="${2:-}"
 [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
 backup="var/pagespeed-sprint-$package"
 state=var/pagespeed-sprint-active
+if [[ "$package" == 3-501 ]]; then
+    backup="var/pagespeed-fix-cookieyes/$package"
+fi
 
 if [[ "$operation" == consent-apply ]]; then
     [[ "$package" == 3-* && ! -e "$state" ]]
+    mkdir -p -- "$(dirname "$backup")"
+    [[ "$(realpath "$(dirname "$backup")")" == "$root/$(dirname "$backup")" ]]
     mkdir -- "$backup"
     cat > "$backup/consent.php"
     "$php83" -l "$backup/consent.php"
     printf '%s\n' "$package" > "$state"
-    if "$php83" -d memory_limit=4G "$backup/consent.php" apply "$backup/consent-config.json" && clean_cache; then
+    if "$php83" -d memory_limit=4G "$backup/consent.php" apply "$backup/consent-config.json" && magento cache:clean config full_page; then
         printf 'Paket installiert, Backup unter %s\n' "$backup"
         exit
     fi
     if [[ -s "$backup/consent-config.json" ]]; then
         "$php83" -d memory_limit=4G "$backup/consent.php" rollback "$backup/consent-config.json"
-        clean_cache
+        magento cache:clean config full_page
     fi
     rm -f -- "$state"
     exit 1
@@ -121,7 +126,7 @@ if [[ "$operation" == rollback ]]; then
     [[ -d "$backup" && "$(realpath "$backup")" == "$root/$backup" ]]
     if [[ -f "$backup/consent.php" ]]; then
         "$php83" -d memory_limit=4G "$backup/consent.php" rollback "$backup/consent-config.json"
-        clean_cache
+        magento cache:clean config full_page
         rm -f -- "$state"
         printf 'Rollback bestätigt (%s)\n' "$package"
         exit
