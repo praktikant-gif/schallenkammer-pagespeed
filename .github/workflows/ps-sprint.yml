@@ -5,10 +5,44 @@ on:
       include-desktop:
         type: boolean
         default: false
+      suite:
+        type: string
+        default: reference
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy'
+    outputs:
+      routes: ${{ steps.plan.outputs.routes }}
+    steps:
+      - id: plan
+        env:
+          SUITE: ${{ inputs.suite }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$SUITE" in
+            reference)
+              routes='["/","/magnetfolien/","/ampeln.html","/catalogsearch/result/?q=Magnet","/magnete-fuer-lean-management"]'
+              extras='[]'
+              ;;
+            acceptance-de)
+              routes='["/","/magnetfolien/","/ampeln.html","/catalogsearch/result/?q=Magnet","/magnete-fuer-lean-management","/whiteboards/glassboards/","/magnetfolie-190-roh.html","/magnetsystem-topfmagnet-mit-magnetkern-aus-ferrit.html","/anwendungsbeispiele","/magnetsysteme/topfmagnete/"]'
+              extras='["/glas-whiteboard.html","/glas-whiteboard-premium.html","/magnethaftflachen/","/magnetfolien/magnetfolie-selbstklebend/","/alle-produkte/"]'
+              ;;
+            acceptance-en)
+              routes='["/en/","/en/magnetfolien/","/en/traffic-lights.html","/en/catalogsearch/result/?q=Magnet","/en/magnete-fuer-lean-management","/en/whiteboards/glassboards/","/en/magnetic-foil-190.html","/en/magnetic-system-pot-magnet-with-magnetic-core-made-of-ferrite.html","/en/anwendungsbeispiele","/en/magnetsysteme/topfmagnete/"]'
+              extras='["/en/magnethaftflachen/","/en/alle-produkte/","/en/magnetfolien/magnetfolie-selbstklebend/","/en/whiteboards/mobile-whiteboards/","/en/magnete-zur-organisation/wertstrom-magnete/"]'
+              ;;
+            *) exit 2;;
+          esac
+          printf 'routes=%s\n' "$(jq -cn --argjson routes "$routes" --argjson extras "$extras" '
+            ($routes | map({path: ., extra: false})) + ($extras | map({path: ., extra: true}))
+          ')" >> "$GITHUB_OUTPUT"
   measure:
+    needs: plan
     if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
@@ -17,13 +51,14 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        route: ['/', '/magnetfolien/', '/ampeln.html', '/catalogsearch/result/?q=Magnet', '/magnete-fuer-lean-management']
+        route: ${{ fromJSON(needs.plan.outputs.routes) }}
     steps:
       - name: Lighthouse installieren
         run: npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
       - name: Drei Lighthouse-Läufe pro Profil
         env:
-          ROUTE: ${{ matrix.route }}
+          ROUTE: ${{ matrix.route.path }}
+          EXTRA: ${{ matrix.route.extra }}
           INCLUDE_DESKTOP: ${{ inputs.include-desktop }}
           HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
           HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
@@ -44,7 +79,7 @@ jobs:
           result="$RUNNER_TEMP/lh-result.json"
           printf '| URL | Profil | Score | TTFB (ms) | FCP (ms) | LCP (ms) | TBT (ms) | CLS |\n|---|---|---:|---:|---:|---:|---:|---:|\n' >> "$GITHUB_STEP_SUMMARY"
           profiles=(mobile)
-          if [[ "$INCLUDE_DESKTOP" == true ]]; then profiles+=(desktop); fi
+          if [[ "$INCLUDE_DESKTOP" == true && "$EXTRA" == false ]]; then profiles+=(desktop); fi
           failed=0
           for profile in "${profiles[@]}"; do
             config=()

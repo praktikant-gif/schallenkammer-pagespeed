@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     outputs:
+      run-acceptance: ${{ steps.deploy.outputs.run-acceptance }}
       run-measurement: ${{ steps.deploy.outputs.run-measurement }}
       include-desktop: ${{ steps.deploy.outputs.include-desktop }}
     steps:
@@ -99,7 +100,9 @@ jobs:
             export SPRINT_SSH_IDENTITY="$PWD/identity"
             cd "$checkout"
             [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
-            if [[ "$operation" == diagnose ]]; then
+            if [[ "$operation" == acceptance && "$package" == 5-* ]]; then
+              echo 'run-acceptance=true' >> "$GITHUB_OUTPUT"
+            elif [[ "$operation" == diagnose ]]; then
               {
                 bash tools/pagespeed/sprint-release.sh "$package" diagnose
                 bash tools/pagespeed/sprint-http-diagnose.sh
@@ -148,4 +151,20 @@ jobs:
     uses: ./.github/workflows/ps-sprint.yml
     with:
       include-desktop: ${{ needs.inspect.outputs.include-desktop == 'true' }}
+    secrets: inherit
+  acceptance-de:
+    needs: inspect
+    if: needs.inspect.outputs.run-acceptance == 'true'
+    uses: ./.github/workflows/ps-sprint.yml
+    with:
+      suite: acceptance-de
+      include-desktop: true
+    secrets: inherit
+  acceptance-en:
+    needs: [inspect, acceptance-de]
+    if: always() && needs.inspect.outputs.run-acceptance == 'true'
+    uses: ./.github/workflows/ps-sprint.yml
+    with:
+      suite: acceptance-en
+      include-desktop: true
     secrets: inherit
