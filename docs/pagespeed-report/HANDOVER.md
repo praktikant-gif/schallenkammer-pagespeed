@@ -234,3 +234,8 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - Paket 1 nachweislich zurückgenommen, alle fünf curl-Prüfungen bestanden. Paket-2-Vorhermessung mobil Ø 85,4, LCP 2,91 s, TBT 261 ms. [Rollback und Baseline](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51007947211)
 - Paket 2 installiert mit Backup `var/pagespeed-sprint-2-3`. Curl bestätigt HTML, JS-Bundles und das erwartete mobile Critical CSS auf den betroffenen DE/EN-Routen. Die mobile Nachmessung läuft. [Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51008070359)
 - Mobil Ø 85,4 → 78,6, LCP 2,91 → 3,74 s, TBT 261 → 409 ms. Magnetfolien 80 → 90, Suche 87 → 46. Behalteschwelle verfehlt. Isolierte Rücknahme eingeleitet.
+- Paket 2 nachweislich zurückgenommen. Alle fünf curl-Prüfungen bestanden. [Lauf](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51009263561)
+
+## Volldurchlauf · Paket 3
+
+- Quellcode-Suche findet CookieYes in der CSP-Freigabe. Die erste SQL-Vorstufe stoppte am fehlenden `rg` im Actions-Runner vor dem Datenbankzugriff. Wiederholung mit `git grep`; Shopkonfiguration unverändert.

@@ -102,7 +102,7 @@ jobs:
             [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
             consent_inventory() {
               {
-                rg -il 'cookieyes|cdn-cookieyes' app/design app/code || test "$?" == 1
+                git grep -Eil 'cookieyes|cdn-cookieyes' -- app/design app/code || test "$?" == 1
                 bash tools/pagespeed/sprint-release.sh "$package" consent-source
               } | tee -a "$GITHUB_STEP_SUMMARY" | while IFS= read -r line; do echo "::notice::$line"; done
             }
