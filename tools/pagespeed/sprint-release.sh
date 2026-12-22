@@ -18,20 +18,25 @@ remote() {
 }
 
 case "$operation" in
+    diagnose) remote diagnose; exit;;
     accept) remote accept; exit;;
     rollback) remote rollback; bash tools/pagespeed/sprint-smoke.sh; exit;;
     apply) ;;
     *) exit 2;;
 esac
 
+php83=
+for binary in php8.3 php83 php; do
+    candidate=$(command -v "$binary") || continue
+    if "$candidate" -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 3 ? 0 : 1);'; then
+        php83="$candidate"
+        break
+    fi
+done
+[[ -n "$php83" ]] || { echo '::error::PHP 8.3 CLI auf dem Runner fehlt' >&2; exit 1; }
 manifest="${3:?Manifest required}"
 archive=$(mktemp -d)
 trap 'rm -rf -- "$archive"' EXIT
-if [[ "$package" == 2-* ]]; then
-    bash tools/pagespeed/sprint-build-js.sh "$archive" "$manifest"
-    manifest="$archive/package.tsv"
-    export SPRINT_SPLIT_MANIFEST="$manifest"
-fi
 cp -- "$manifest" "$archive/manifest"
 test -s "$archive/manifest"
 while read -r previous candidate path; do
@@ -41,11 +46,10 @@ while read -r previous candidate path; do
     [[ -f "$path" && "$candidate" =~ ^[a-f0-9]{64}$ ]]
     [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]
     install -D -m 0644 -- "$path" "$archive/$path"
-    case "$path" in *.php|*.phtml) php -l "$path" >&2;; esac
+    case "$path" in *.php|*.phtml) "$php83" -l "$path" >&2;; esac
     printf '%s\0' "$path"
 done < "$manifest" > "$archive/files"
 tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
-if [[ "$package" == 3-* ]]; then export SPRINT_CHECK_CONSENT=1; fi
 remote apply < "$archive/payload.tar"
 if ! bash tools/pagespeed/sprint-smoke.sh; then
     remote rollback

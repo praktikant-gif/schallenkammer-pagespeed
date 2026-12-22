@@ -7,23 +7,47 @@ umask 077
 root=/home/p-btsd26/html/staging-2-kopie/shop-staging
 cd "$root"
 [[ "$(pwd -P)" == "$root" && "$(realpath var)" == "$root/var" ]]
-php -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
-php bin/magento deploy:mode:show | grep -Eq '^Current application mode: production\.'
+php83=
+for binary in php8.3 php83 php; do
+    candidate=$(command -v "$binary") || continue
+    if "$candidate" -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 3 ? 0 : 1);'; then
+        php83="$candidate"
+        break
+    fi
+done
+[[ -n "$php83" ]] || { echo '::error::PHP 8.3 CLI fehlt' >&2; exit 1; }
+magento() { "$php83" -d memory_limit=4G bin/magento "$@"; }
+"$php83" -r '$e=require "app/etc/env.php"; exit(($e["db"]["connection"]["default"]["dbname"]??"")==="mysql_w6ri7r"?0:1);'
+magento deploy:mode:show | grep -Eq '^Current application mode: production\.'
 
 clean_cache() {
-    php bin/magento cache:clean layout block_html full_page config
+    magento cache:clean layout block_html full_page config
 }
 
 show_config() {
     for path in dev/css/use_css_critical_path dev/css/merge_css_files dev/css/minify_files \
         dev/js/enable_js_bundling dev/js/merge_files dev/js/minify_files; do
         printf '%s=' "$path"
-        php bin/magento config:show "$path"
+        magento config:show "$path"
     done
 }
 
-if [[ "${1:-}" == inspect ]]; then
+if [[ "${1:-}" == inspect || "${1:-}" == diagnose ]]; then
     show_config
+    if [[ "${1:-}" == diagnose ]]; then
+        printf 'PHP CLI: %s (%s)\n' "$php83" "$("$php83" -r 'echo PHP_VERSION;')"
+        magento cache:status
+        printf 'FPC-Typ (1=Built-in, 2=Varnish): '
+        magento config:show system/full_page_cache/caching_application
+        "$php83" -r '
+            $env = require "app/etc/env.php";
+            foreach (["default", "page_cache"] as $name) {
+                $backend = (string) ($env["cache"]["frontend"][$name]["backend"] ?? "");
+                $type = stripos($backend, "redis") !== false ? "Redis" : ($backend === "" ? "Standard" : "anderer Backend-Typ");
+                echo "$name: $type\n";
+            }
+        '
+    fi
     exit
 fi
 
@@ -105,10 +129,10 @@ while read -r previous candidate path; do
     fi
     case "$path" in
         *.php)
-            php -l "$backup/incoming/$path"
+            "$php83" -l "$backup/incoming/$path"
             if [[ "$previous" == new ]]; then di_rebuild=1; fi
             ;;
-        *.phtml) php -l "$backup/incoming/$path";;
+        *.phtml) "$php83" -l "$backup/incoming/$path";;
         app/*.less|app/*.css|app/*.js) static_rebuild=1;;
         */etc/*.xml) di_rebuild=1;;
     esac
@@ -142,7 +166,7 @@ trap rollback_on_failure EXIT
 while read -r previous candidate path; do
     install -m 0644 -- "$backup/incoming/$path" "$path"
 done < "$backup/manifest"
-if (( di_rebuild )); then php bin/magento setup:di:compile; fi
-if (( static_rebuild )); then php bin/magento setup:static-content:deploy --jobs 2 de_DE en_US; fi
+if (( di_rebuild )); then magento setup:di:compile; fi
+if (( static_rebuild )); then magento setup:static-content:deploy --jobs 2 de_DE en_US; fi
 clean_cache
 printf 'Paket installiert, Backup unter %s\n' "$backup"

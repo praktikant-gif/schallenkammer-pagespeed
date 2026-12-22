@@ -12,12 +12,18 @@ jobs:
     if: github.repository == 'praktikant-gif/schallenkammer-pagespeed' && github.ref == 'refs/heads/pagespeed-deploy'
     environment: pagespeed-staging
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        route: ['/', '/magnetfolien/', '/ampeln.html', '/catalogsearch/result/?q=Magnet', '/magnete-fuer-lean-management']
     steps:
       - name: Lighthouse installieren
         run: npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
-      - name: Die fünf deutschen Referenzseiten messen
+      - name: Drei Lighthouse-Läufe pro Profil
         env:
+          ROUTE: ${{ matrix.route }}
           INCLUDE_DESKTOP: ${{ inputs.include-desktop }}
           HTTP_USER: ${{ secrets.PAGESPEED_HTTP_USER }}
           HTTP_PASSWORD: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
@@ -36,32 +42,40 @@ jobs:
           trap 'rm -f "$headers"' EXIT
           unset auth HTTP_USER HTTP_PASSWORD
           result="$RUNNER_TEMP/lh-result.json"
-          printf '| URL | Profil | Score | FCP (ms) | LCP (ms) | TBT (ms) | Ungenutztes CSS (B) | Ungenutztes JS (B) |\n|---|---|---:|---:|---:|---:|---:|---:|\n' >> "$GITHUB_STEP_SUMMARY"
-          failed=0
+          printf '| URL | Profil | Score | TTFB (ms) | FCP (ms) | LCP (ms) | TBT (ms) | CLS |\n|---|---|---:|---:|---:|---:|---:|---:|\n' >> "$GITHUB_STEP_SUMMARY"
           profiles=(mobile)
           if [[ "$INCLUDE_DESKTOP" == true ]]; then profiles+=(desktop); fi
-          for route in / /magnetfolien/ /ampeln.html '/catalogsearch/result/?q=Magnet' /magnete-fuer-lean-management; do
-            for profile in "${profiles[@]}"; do
-              config=()
-              if [[ "$profile" = desktop ]]; then config=(--preset=desktop); fi
+          failed=0
+          for profile in "${profiles[@]}"; do
+            config=()
+            if [[ "$profile" = desktop ]]; then config=(--preset=desktop); fi
+            samples="$RUNNER_TEMP/lh-samples.jsonl"
+            : > "$samples"
+            for attempt in 1 2 3; do
               rm -f "$result"
-              if ! "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "$origin$route" "${config[@]}" \
+              if ! "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "$origin$ROUTE" "${config[@]}" \
                 --chrome-flags='--headless --no-sandbox --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1"' \
                 --extra-headers="$headers" --only-categories=performance --output=json --output-path="$result" --quiet 2>"$RUNNER_TEMP/lh-error"; then
-                echo "::error::Lighthouse fehlgeschlagen ($profile $route)"
+                echo "::error::Lighthouse fehlgeschlagen ($profile $ROUTE, Lauf $attempt)"
                 failed=1
                 continue
               fi
-              if ! jq -er --arg route "$route" --arg url "$origin$route" --arg profile "$profile" '
+              if ! jq -cer --arg url "$origin$ROUTE" '
                 select(.finalDisplayedUrl == $url and .runtimeError == null and any(.audits["network-requests"].details.items[]?; .url == $url and .statusCode == 200 and .resourceType == "Document") and .categories.performance.score != null)
-                | [.categories.performance.score * 100, .audits["first-contentful-paint"].numericValue, .audits["largest-contentful-paint"].numericValue, .audits["total-blocking-time"].numericValue, .audits["unused-css-rules"].details.overallSavingsBytes, .audits["unused-javascript"].details.overallSavingsBytes]
-                | map(if type == "number" then round else "–" end)
-                | "| " + $route + " | " + $profile + " | " + (map(tostring) | join(" | ")) + " |"
-              ' "$result" >> "$GITHUB_STEP_SUMMARY"; then
-                echo "::error::Ungültiges Lighthouse-Ergebnis ($profile $route)"
+                | [.categories.performance.score * 100, .audits["server-response-time"].numericValue, .audits["first-contentful-paint"].numericValue, .audits["largest-contentful-paint"].numericValue, .audits["total-blocking-time"].numericValue, .audits["cumulative-layout-shift"].numericValue]
+                | select(all(.[]; type == "number"))
+              ' "$result" >> "$samples"; then
+                echo "::error::Ungültiges Lighthouse-Ergebnis ($profile $ROUTE, Lauf $attempt)"
                 failed=1
               fi
             done
+            if [[ "$(wc -l < "$samples")" == 3 ]]; then
+              row=$(jq -sr --arg route "$ROUTE" --arg profile "$profile" '
+                transpose | map(sort | .[1]) | .[0:5] |= map(round) | .[5] |= (. * 10000 | round / 10000)
+                | "| " + $route + " | " + $profile + " | " + (map(tostring) | join(" | ")) + " |"
+              ' "$samples")
+              echo "::notice::$row"
+              printf '%s\n' "$row" >> "$GITHUB_STEP_SUMMARY"
+            fi
           done
-          while IFS= read -r row; do echo "::notice::$row"; done < "$GITHUB_STEP_SUMMARY"
           exit "$failed"
