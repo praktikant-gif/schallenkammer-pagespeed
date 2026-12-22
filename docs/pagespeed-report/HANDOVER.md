@@ -279,3 +279,9 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 
 - Abschlussmessung angestoßen: fünf Referenzseiten und fünf Ausreißer DE, danach zehn offene EN-URLs. Je drei Läufe mobil und Desktop auf dem unveränderten Testshopstand.
 - Alle 40 Profilmediane der 20 URLs vollständig. Zwei fehlende EN-Mobilmediane durch gezielte Wiederholung ergänzt. HTTP 401 wurde im Messworkflow vor den Läufen geprüft. [Abschlussbericht](PAGESPEED-ABSCHLUSS.md)
+
+## Pagespeed-Umsetzung · Abschluss ohne Lighthouse
+
+- Paket 1 erfolgreich installiert. Banner Magnethaftflächen DE/EN sowie erste Galerie-/Listingbilder auf vier DE-Routen priorisiert. Backups `var/pagespeed-sprint-1-601` und `var/pagespeed-sprint-1-602`.
+- Paket 2 durch Consent-Prüfung zurückgenommen. Ursprüngliches CookieYes bleibt aktiv.
+- Paket 3: HTTP 401 ohne Anmeldung, HTTP 200 und JS-Markup auf zehn URLs. Alle fünf DE-Zielbilder liefern eager/high mit Dimensionen. Performance nach Deployment ungemessen. [Bericht](../../PAGESPEED-ABSCHLUSS.md)

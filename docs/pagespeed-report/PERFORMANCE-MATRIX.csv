@@ -39,25 +39,25 @@ Pfad,Seitentyp,Sprache,Profil,Baseline Median,Aktuell Median,Minimum,Maximum,Lä
 /whiteboards/,Kategorie,DE,mobile,90.0,,,,0,,,,,,,,,,Baseline,,,,offen,Zuordnung des CMS-Hauptinhalts offen
 /whiteboards/glassboards/,Kategorie,DE,desktop,94.0,93.0,93,94,3,1115.986,0.002,0.0,302.953,50045063751,,,,,gemessen,3,,,offen,Desktop absichern
 /whiteboards/glassboards/,Kategorie,DE,mobile,78.0,82.0,79,83,3,3288.626,0.002,105.5,276.709,50045063751,,,,,gemessen,3,,,offen,Mobilen Engpass priorisieren · Schriftversuch nach Bestätigungsserie zurückgenommen (50775291214)
-/glas-whiteboard-premium.html,Produkt,DE,mobile,50,57,,,3,7245,0.0003,119,304,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,Autorisierter Direktzugang und LCP-Bildprüfung im Staging
-/alle-produkte/,Kategorie,DE,mobile,70,66,,,3,5762,0.0035,274,293,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,Autorisierter Direktzugang und LCP-Bildprüfung im Staging
-/magnethaftflachen/,Kategorie,DE,mobile,57,58,,,3,8374,0.1816,174,342,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,Autorisierter Direktzugang und LCP-Bildprüfung im Staging
-/magnetfolien/magnetfolie-selbstklebend/,Kategorie,DE,mobile,62,59,,,3,5895,0.0034,283,326,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,Autorisierter Direktzugang und LCP-Bildprüfung im Staging
-/glas-whiteboard.html,Produkt,DE,mobile,61,57,,,3,11006,0.0003,130,892,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,Autorisierter Direktzugang und LCP-Bildprüfung im Staging
-/alle-produkte/,,DE,desktop,,92,,,3,1499,0.002,4,1294,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
+/glas-whiteboard-premium.html,Produkt,DE,mobile,50,57,,,3,7245,0.0003,119,304,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/alle-produkte/,Kategorie,DE,mobile,70,66,,,3,5762,0.0035,274,293,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/magnethaftflachen/,Kategorie,DE,mobile,57,58,,,3,8374,0.1816,174,342,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/magnetfolien/magnetfolie-selbstklebend/,Kategorie,DE,mobile,62,59,,,3,5895,0.0034,283,326,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/glas-whiteboard.html,Produkt,DE,mobile,61,57,,,3,11006,0.0003,130,892,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/alle-produkte/,,DE,desktop,,92,,,3,1499,0.002,4,1294,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
 /en/alle-produkte/,,EN,desktop,,87,,,3,1748,0.0019,0,1853,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/alle-produkte/,,EN,mobile,,60,,,3,6831,0.0015,134,1007,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/magnete-zur-organisation/wertstrom-magnete/,,EN,desktop,,89,,,3,1450,0.0163,0,1034,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/magnete-zur-organisation/wertstrom-magnete/,,EN,mobile,,52,,,3,7631,0.1887,109,2870,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/magnetfolien/magnetfolie-selbstklebend/,,EN,desktop,,82,,,3,1712,0.0021,0,1406,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/magnetfolien/magnetfolie-selbstklebend/,,EN,mobile,,69,,,3,6349,0.0002,265,273,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
-/en/magnethaftflachen/,,EN,desktop,,79,,,3,1749,0.1748,0,1002,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
-/en/magnethaftflachen/,,EN,mobile,,59,,,3,7540,0.1816,271,345,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
+/en/magnethaftflachen/,,EN,desktop,,79,,,3,1749,0.1748,0,1002,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/en/magnethaftflachen/,,EN,mobile,,59,,,3,7540,0.1816,271,345,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
 /en/magnetsysteme/topfmagnete/,,EN,desktop,,91,,,3,1359,0.0005,2,1384,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/magnetsysteme/topfmagnete/,,EN,mobile,,81,,,3,3151,0.0058,280,677,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/whiteboards/mobile-whiteboards/,,EN,desktop,,98,,,3,1027,0.0014,0,287,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
 /en/whiteboards/mobile-whiteboards/,,EN,mobile,,88,,,3,3419,0.0477,8,477,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
-/glas-whiteboard-premium.html,,DE,desktop,,71,,,3,3337,0.0053,0,278,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
-/glas-whiteboard.html,,DE,desktop,,66,,,3,3208,0.0054,0,390,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
-/magnetfolien/magnetfolie-selbstklebend/,,DE,desktop,,91,,,3,1525,0.0015,2,729,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
-/magnethaftflachen/,,DE,desktop,,86,,,3,1475,0.175,0,334,51039134829,,,,,"Abschluss gemessen, Shopstand unverändert",,,,Klick-Abnahme offen,
+/glas-whiteboard-premium.html,,DE,desktop,,71,,,3,3337,0.0053,0,278,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/glas-whiteboard.html,,DE,desktop,,66,,,3,3208,0.0054,0,390,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/magnetfolien/magnetfolie-selbstklebend/,,DE,desktop,,91,,,3,1525,0.0015,2,729,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
+/magnethaftflachen/,,DE,desktop,,86,,,3,1475,0.175,0,334,51039134829,,,,,Bildpriorität im HTML bestätigt; Performance nach Deploy ungemessen,,,,Klick-Abnahme offen,Manuelle Klick-Abnahme und Performance nach Deploy
