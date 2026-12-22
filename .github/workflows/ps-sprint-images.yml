@@ -30,6 +30,7 @@ jobs:
           for route in /glas-whiteboard-premium.html /alle-produkte/ /magnethaftflachen/ /magnetfolien/magnetfolie-selbstklebend/ /glas-whiteboard.html; do
             test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$page" -w '%{http_code}' "$origin$route")" = 200
             python3 - "$route" "$page" <<'PY'
+          import json
           import re
           import sys
           from html.parser import HTMLParser
@@ -38,9 +39,33 @@ jobs:
 
           class ImageAttributes(HTMLParser):
               seen = set()
+              gallery_config = None
+
+              def handle_endtag(self, tag):
+                  if tag != "script" or self.gallery_config is None:
+                      return
+                  script, self.gallery_config = "".join(self.gallery_config), None
+                  if '"mage/gallery/gallery"' not in script:
+                      return
+                  config = json.loads(script)
+                  for components in config.values():
+                      gallery = components.get("mage/gallery/gallery", {})
+                      images = gallery.get("data") or []
+                      if not images:
+                          continue
+                      image = next((entry for entry in images if entry.get("isMain")), images[0])
+                      for size in ("img", "full"):
+                          self.record(f"gallery-{size}", image.get(size), {})
+                      break
+
+              def handle_data(self, data):
+                  if self.gallery_config is not None:
+                      self.gallery_config.append(data)
 
               def handle_starttag(self, tag, attributes):
                   attrs = dict(attributes)
+                  if tag == "script" and attrs.get("type") == "text/x-magento-init":
+                      self.gallery_config = []
                   if tag == "link" and attrs.get("rel") == "preload" and attrs.get("as") == "image":
                       kind, src = "preload", attrs.get("href")
                   elif tag == "img":
@@ -48,13 +73,16 @@ jobs:
                       kind = (
                           "product" if "product-image-photo" in classes else
                           "gallery" if "gallery-placeholder__image" in classes else
-                          "category" if "data-pagespeed-category-lcp" in attrs else
+                          "category" if "data-pagespeed-category-lcp" in attrs or "/category/haftflaech" in (attrs.get("src") or "") else
                           "priority" if attrs.get("fetchpriority") == "high" else
                           "logo" if "logo" in (attrs.get("src") or "").lower() else "other"
                       )
                       src = attrs.get("src")
                   else:
                       return
+                  self.record(kind, src, attrs)
+
+              def record(self, kind, src, attrs):
                   if not src or kind in self.seen:
                       return
                   url = urlsplit(src)
@@ -78,6 +106,6 @@ jobs:
           while IFS='|' read -r route kind path attributes; do
             path=${path// /}
             test "$(curl -sS --max-time 25 -u "$HTTP_USER:$HTTP_PASSWORD" -o "$asset" -w '%{http_code}' "$origin$path")" = 200
-            printf '%s|%s| %s |%s | %s B | %s\n' "$route" "$kind" "$path" "$attributes" \
+            printf '::notice::%s|%s| %s |%s | %s B | %s\n' "$route" "$kind" "$path" "$attributes" \
               "$(wc -c < "$asset")" "$(file -b "$asset" | cut -c1-220)" | tee -a "$GITHUB_STEP_SUMMARY"
           done < "$images"
