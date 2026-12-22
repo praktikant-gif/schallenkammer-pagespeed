@@ -216,7 +216,10 @@ P03 wurde nach 18 Vergleichsläufen zurückgenommen. Die aktive Zielversion ist 
 - 15 HEAD-Abrufe ohne Weiterleitung und ohne Magento-Cache-Debug-Header. TTFB-Mediane in Referenzreihenfolge 731, 737, 726, 725 und 713 ms.
 - In den geprüften Theme- und Modul-Layouts ist `cacheable="false"` auf das Kontaktformular begrenzt. Die DE-Referenzmessung mit drei Läufen je Profil ist gestartet. [Diagnose und Messung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006224396)
 
+- Baseline aus je drei Läufen. Mobil Ø 83,8, Desktop Ø 94,2 (Minimum 90). Lighthouse-TTFB Ø 470 ms mobil und 469 ms Desktop.
+- Pro Route (Mobil/Desktop Score, TTFB ms): Start 91/97, 361/304; Magnetfolien 83/93, 314/556; Ampeln 82/96, 627/337; Suche 77/95, 299/280; Lean Management 86/90, 751/867.
+
 ## Volldurchlauf · Paket 1
 
 - Bildinventar: Startseitenhero vorab geladen, Magnetfolien-Banner und erstes Suchprodukt bereits eager und mit hoher Priorität. Produktlistenbilder liefern 285 × 214 px. [Bildinventar](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006346388)
-- Kandidat: eager und hohe Priorität für das vorhandene Galerieplatzhalterbild auf deutschen Produktseiten, ohne neuen Preload. Das vorhandene SVG-Logo erhält bei fehlender Höhe die zum Seitenverhältnis passende Höhe. Die Auslieferungsprüfung prüft das Galerieattribut auf Ampeln. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006674654)
+- Kandidat: eager und hohe Priorität für das vorhandene Galerieplatzhalterbild auf deutschen Produktseiten, ohne neuen Preload. Das vorhandene SVG-Logo erhält bei fehlender Höhe die zum Seitenverhältnis passende Höhe. Die Auslieferungsprüfung prüft das Galerieattribut auf Ampeln. [Deploy und Nachmessung](https://github.com/praktikant-gif/schallenkammer-pagespeed/actions/runs/51006987778)
