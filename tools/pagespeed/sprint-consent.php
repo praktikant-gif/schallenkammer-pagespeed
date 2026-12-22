@@ -28,18 +28,15 @@ const BOOTSTRAP = <<<'HTML'
         placeholder.replaceWith(script);
     }
 
-    function afterLoad() {
-        if (!started) timer = window.setTimeout(start, 3500);
-    }
-
     events.forEach(function (event) {
         window.addEventListener(event, start, {capture: true, passive: true});
     });
-    if (document.readyState === 'complete') {
-        afterLoad();
-    } else {
-        window.addEventListener('load', afterLoad, {once: true});
-    }
+    timer = window.setTimeout(start, 4500);
+    window.addEventListener('load', function () {
+        if (!started && typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(start);
+        }
+    }, {once: true});
 }());
 </script>
 HTML;
@@ -47,7 +44,7 @@ HTML;
 function deferCookieYes(string $value): string
 {
     $pattern = '~<script\b(?=[^>]*\ssrc\s*=\s*(["\x27])https://cdn-cookieyes\.com/client_data/'
-        . '[a-z0-9]+/script\.js\1)[^>]*>\s*</script>~i';
+        . '[a-z0-9_-]+/script\.js(?:\?[^"\x27<>\s]*)?\1)[^>]*>\s*</script>~i';
     if (str_contains($value, 'pagespeed-cookieyes-loader')
         || preg_match_all($pattern, $value, $matches, PREG_OFFSET_CAPTURE) !== 1
         || preg_match('~googletagmanager\.com|google-analytics\.com|analytics\.google\.com|gtag\s*\(~i', $value)
@@ -62,7 +59,7 @@ $mode = $argv[1] ?? '';
 $backup = $argv[2] ?? '';
 if (!in_array($mode, ['apply', 'rollback'], true)
     || BP !== '/home/p-btsd26/html/staging-2-kopie/shop-staging'
-    || !preg_match('~^var/(?:pagespeed-sprint-3-[0-9]+|pagespeed-fix-cookieyes/3-501)/consent-config\.json$~', $backup)
+    || !preg_match('~^var/(?:pagespeed-sprint-3-[0-9]+|pagespeed-fix-cookieyes/3-(?:501|601))/consent-config\.json$~', $backup)
 ) {
     exit(2);
 }

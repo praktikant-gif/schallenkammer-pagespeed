@@ -78,7 +78,7 @@ package="${2:-}"
 [[ "$package" =~ ^[0-9]+-[0-9]+$ ]]
 backup="var/pagespeed-sprint-$package"
 state=var/pagespeed-sprint-active
-if [[ "$package" == 3-501 ]]; then
+if [[ "$package" == 3-501 || "$package" == 3-601 ]]; then
     backup="var/pagespeed-fix-cookieyes/$package"
 fi
 

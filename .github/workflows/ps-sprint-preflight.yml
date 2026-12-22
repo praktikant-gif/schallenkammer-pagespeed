@@ -89,7 +89,7 @@ jobs:
             read -r operation package baseline extra < "$checkout/$control"
             [[ -z "$extra" ]]
             if [[ -n "$baseline" ]]; then
-              [[ "$operation" == apply && "$baseline" =~ ^[0-9]+$ ]]
+              [[ ( "$operation" == apply || "$operation" == deploy-consent-only ) && "$baseline" =~ ^[0-9]+$ ]]
               result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$baseline" --jq .conclusion)
               if [[ "$result" != success ]]; then
                 echo '::error::Vorhermessung war nicht erfolgreich'
@@ -108,6 +108,9 @@ jobs:
             }
             if [[ "$operation" == deploy-image-followup && "$package" == 1-602 ]]; then
               bash tools/pagespeed/sprint-release.sh 1-601 accept
+              SPRINT_DEPLOY_ONLY=1 bash tools/pagespeed/sprint-release.sh "$package" apply tools/pagespeed/sprint-package.tsv
+            elif [[ "$operation" == deploy-consent-only && "$package" == 3-601 ]]; then
+              bash tools/pagespeed/sprint-release.sh 1-602 accept
               SPRINT_DEPLOY_ONLY=1 bash tools/pagespeed/sprint-release.sh "$package" apply tools/pagespeed/sprint-package.tsv
             elif [[ "$operation" == deploy-only ]]; then
               SPRINT_DEPLOY_ONLY=1 bash tools/pagespeed/sprint-release.sh "$package" apply tools/pagespeed/sprint-package.tsv
