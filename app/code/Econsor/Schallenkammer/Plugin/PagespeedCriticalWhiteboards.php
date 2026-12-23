@@ -718,8 +718,31 @@ function pagespeedLoadGlassboardFragment(target, address, complete) {
             var template = document.createElement('template');
             template.innerHTML = html;
             var fragment = target.constructor(template.content);
-            fragment.find('script').remove();
-            target.html(fragment.find(match[2]));
+            var content = fragment.find(match[2]);
+            // Magento may move the form components out of the loaded section. They enable the cart button.
+            var components = fragment.find('script[type="text/x-magento-init"]').filter(function () {
+                return !content.find(this).length;
+            }).map(function () {
+                try {
+                    return JSON.parse(this.textContent)['#product_addtocart_form'];
+                } catch (error) {
+                    return null;
+                }
+            }).get();
+            content.find('script').filter(function () {
+                return !this.type || this.type === 'module' || /\/(?:java|ecma)script/i.test(this.type);
+            }).remove();
+            target.html(content);
+            require(['mage/apply/main'], function (mage) {
+                target.find('#product_addtocart_form').each(function () {
+                    var form = this;
+                    components.forEach(function (component) {
+                        Object.keys(component).forEach(function (name) {
+                            mage.applyFor(form, component[name], name);
+                        });
+                    });
+                });
+            });
         })
         .always(function (xhr, status) {
             target.each(function () {

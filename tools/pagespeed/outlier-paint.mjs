@@ -3,10 +3,10 @@ import puppeteer from 'puppeteer-core';
 
 const origin = 'https://pagespeed.schallenkammer.de';
 const cases = [
-  ['aktuell mobil', '/whiteboards/glassboards/', true, null],
-  ['aktuell desktop', '/whiteboards/glassboards/', false, null],
-  ['ohne 10-001 und 10-002', '/whiteboards/glassboards/', true, 'css'],
+  ['aktuell', '/whiteboards/glassboards/', true, null],
   ['ohne Fragment-Lader', '/whiteboards/glassboards/', true, 'loader'],
+  ['Fix mobil', '/whiteboards/glassboards/', true, 'fix'],
+  ['Fix desktop', '/whiteboards/glassboards/', false, 'fix'],
   ['Produktseite', '/glas-whiteboard.html', true, null],
 ];
 const [name, route, mobile, undo] = cases[Number(process.argv[2])];
@@ -24,7 +24,25 @@ if (undo === 'css') {
     .replace(/<style id="pagespeed-fonts"[\s\S]*?<\/style>/, '');
 }
 if (undo === 'loader') html = html.replace(/pagespeedLoadGlassboardFragment\((\$\([^)]*\)),\s*/g, '$1.load(');
-if (name === 'aktuell mobil') {
+if (undo === 'fix') {
+  const source = await (await fetch('https://raw.githubusercontent.com/praktikant-gif/schallenkammer-pagespeed/' + process.env.GITHUB_SHA
+    + '/app/code/Econsor/Schallenkammer/Plugin/PagespeedCriticalWhiteboards.php')).text();
+  const helper = source.match(/<<<'JAVASCRIPT'\r?\n([\s\S]*?)\r?\nJAVASCRIPT;/)[1];
+  let replaced = 0;
+  html = html.replace(/function pagespeedLoadGlassboardFragment\([\s\S]*?\n}\n(?=<\/script)/g, () => { replaced++; return helper + '\n'; });
+  say('Lader ersetzt', String(replaced));
+}
+if (name === 'aktuell') {
+  for (const path of ['/glas-whiteboard.html', '/glas-whiteboard-premium.html']) {
+    const product = await (await fetch(origin + path, {headers: {authorization}})).text();
+    const start = product.indexOf('product-info-main'), button = product.indexOf('id="product-addtocart-button"'), end = product.indexOf('</form>', button);
+    say('Skripte zum Formular ' + path, [...product.matchAll(/<script\b[^>]*x-magento-init[^>]*>([\s\S]*?)<\/script>/g)]
+      .filter(match => /addtocart|tocart|grouped|qty|swatch|priceBox/i.test(match[1]))
+      .map(match => ({position: match.index, text: match[1].replace(/\s+/g, ' ').slice(0, 350)})));
+    say('Lage ' + path, {start, button, formEnd: end, bodyEnd: product.lastIndexOf('</body>'), scriptsImFormular: (product.slice(start, end).match(/<script/g) ?? []).length});
+  }
+}
+if (name === 'nie') {
   for (const [, body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
     if (/configurator|tocart|addtocart|glas-whiteboard/i.test(body)) say('Inline-Skript', body.replace(/[ \t]+/g, ' '));
   }
@@ -35,13 +53,13 @@ const page = await browser.newPage();
 await page.setViewport({width: mobile ? 412 : 1350, height: 900, isMobile: mobile, hasTouch: mobile});
 await page.setRequestInterception(true);
 page.on('pageerror', error => say('JS-Fehler', String(error.stack ?? error).slice(0, 700)));
-page.on('console', message => { if (['error', 'warn'].includes(message.type())) say('Konsole', message.text().slice(0, 300)); });
+page.on('console', message => { if (/onfigurator|rror/.test(message.text()) && !/ERR_FAILED/.test(message.text())) say('Konsole', message.text().slice(0, 300)); });
 page.on('request', request => {
   const url = new URL(request.url());
   if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
   if (url.origin !== origin) return request.abort();
   const cart = request.method() === 'POST' && /\/checkout\/cart\/add\//.test(url.pathname);
-  if (request.method() === 'POST') say('POST', url.pathname + ' ' + (request.postData() ?? '').replace(/form_key[^&]*?(?=&|------|$)/g, 'form_key').slice(0, 500));
+  if (cart) say('POST', url.pathname + ' ' + (request.postData() ?? '').replace(/form_key[^&]*?(?=&|------|$)/g, 'form_key').slice(0, 500));
   if (!['GET', 'HEAD'].includes(request.method()) && !cart) return request.abort();
   if (request.isNavigationRequest() && request.url() === origin + route && undo) {
     return request.respond({status: 200, contentType: 'text/html; charset=utf-8', body: html});
@@ -63,6 +81,15 @@ const state = () => page.evaluate(() => [...document.querySelectorAll('main butt
       color: style.backgroundColor, opacity: style.opacity, pointer: style.pointerEvents, form: node.form?.getAttribute('action')?.replace(/uenc\/[^/]*/, 'uenc') ?? null, chain};
   }));
 say('Buttons geladen', await state());
+say('Formularfelder', await page.evaluate(() => [...document.querySelectorAll('#product_addtocart_form')].map(form =>
+  [...form.querySelectorAll('input,select')].map(i => [i.name.replace(/form_key/, 'fk'), i.type, i.name === 'form_key' ? '' : i.value, !!i.getClientRects().length]).slice(0, 25))));
+say('Menge', await page.evaluate(() => [...document.querySelectorAll('#product_addtocart_form')].map(form => {
+  const input = [...form.querySelectorAll('input[name^="super_group"], input[name="qty"]')].find(i => i.getClientRects().length);
+  if (!input) return null;
+  input.value = '1';
+  input.dispatchEvent(new Event('change', {bubbles: true}));
+  return input.name;
+})));
 const groups = await page.evaluate(() => [...document.querySelectorAll('main .swatch-attribute')].map(group => {
   const option = group.querySelector('.swatch-option:not(.disabled):not(.selected)');
   option?.click();
