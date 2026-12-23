@@ -44,7 +44,10 @@ class PagespeedCriticalWhiteboards
             $updated = $this->renderImageLabels($page, $subject);
             $updated = $this->inlineMobileCriticalCss($updated, (string) $this->request->getFullActionName());
             $updated = $this->addFontSubsets($updated);
-            $updated = $this->sizeImages($updated);
+            // Measurement switch of the test shop: the same page without the image package.
+            if ($this->request->getQuery("psab") !== "bilder") {
+                $updated = $this->sizeImages($updated);
+            }
             if ($updated !== $page) {
                 $response->setContent($updated);
             }
@@ -629,13 +632,15 @@ $response->setContent($output);
         return str_replace($original, $replacement, $head) . substr($html, $end);
     }
 
-    // Closed menu images wait until the menu opens, and every local image reserves its natural size.
+    // Closed menu images wait until the menu opens, and images loaded on demand reserve their natural size. Images of the
+    // first screen stay as they are: with sizes on every image the main image appeared later in paired runs.
     private function sizeImages(string $html): string
     {
         $size = static function (array $match): string {
             static $known = [];
             $tag = $match[0];
             if (preg_match('~\s(?:width|height|style)\s*=~i', $tag)
+                || !preg_match("~\sloading=[\"']lazy[\"']~i", $tag)
                 || !preg_match('~\ssrc=["\x27](?:https://pagespeed\.schallenkammer\.de)?(/media/[^"\x27?#]+\.(?:webp|jpe?g|png|gif))["\x27]~i', $tag, $source)
                 || str_contains($source[1], '..')
             ) {
