@@ -63,7 +63,7 @@ tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
 if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
 if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
-if [[ "$package" == 9-001 ]]; then
+if [[ "$package" == 9-002 ]]; then
     bash tools/pagespeed/sprint-release.sh 8-002 accept
     remote apply < "$archive/payload.tar"
     if ! page=$(curl --fail --silent --show-error --max-time 30 \
