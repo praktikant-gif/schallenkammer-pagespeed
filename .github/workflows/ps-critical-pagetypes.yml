@@ -24,11 +24,5 @@ jobs:
           U: ${{ secrets.PAGESPEED_HTTP_USER }}
           P: ${{ secrets.PAGESPEED_HTTP_PASSWORD }}
         run: node critical-pagetypes.mjs ${{ matrix.type }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: critical-${{ matrix.type }}
-          path: out
-          retention-days: 3
       - if: always()
         run: test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' https://pagespeed.schallenkammer.de/)" = 401

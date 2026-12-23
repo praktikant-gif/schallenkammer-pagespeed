@@ -1,6 +1,5 @@
 // Builds above-the-fold CSS per page type from the delivered merged stylesheet and compares
 // the first viewport with the complete stylesheet. Read-only for the shop.
-import {mkdirSync, writeFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import postcss from 'postcss';
@@ -22,7 +21,6 @@ delete process.env.P;
 const linkPattern = /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']*\/_cache\/merged\/([a-f0-9]{32})\.min\.css)["'])[^>]*>/gi;
 const viewports = [[360, 640], [412, 823], [767, 900]];
 const notice = value => console.log('::notice::' + value);
-mkdirSync('out', {recursive: true});
 
 async function fetchText(address) {
   const url = new URL(address, origin);
@@ -128,7 +126,8 @@ const german = pages.find(entry => !entry.route.startsWith('/en/')).digest;
 const css = build(german);
 if (/<\/style|staging2|https?:\/\//i.test(css)) throw Error('Unexpected address in critical CSS: ' + css.match(/.{60}(?:staging2|https?:\/\/).{60}/i)?.[0]);
 const file = `pagespeed-critical-${type}.css`;
-writeFileSync('out/' + file, css);
+const packed = gzipSync(css, {level: 9}).toString('base64');
+for (let at = 0; at < packed.length; at += 4000) console.log('CRITICAL ' + type + ' ' + packed.slice(at, at + 4000));
 notice(`${file} ${Buffer.byteLength(css)} B, gzip ${gzipSync(css).length} B, sha256 ${createHash('sha256').update(css).digest('hex')}`);
 notice('Merge-Dateien ' + JSON.stringify(pages.map(({route, digest}) => [route, digest])));
 
@@ -149,7 +148,6 @@ for (const entry of pages) {
       await page.evaluate(() => { window.criticalElements = [...document.querySelectorAll('body *')]
         .filter(e => !['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'LINK', 'BR'].includes(e.tagName)); });
       views.push(await page.evaluate(snapshot, viewport[1]));
-      if (viewport[0] === 412) await page.screenshot({path: `out/${type}-${pages.indexOf(entry)}-${name}.png`});
       await page.close();
     }
     const [full, critical] = views;
