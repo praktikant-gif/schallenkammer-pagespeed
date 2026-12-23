@@ -44,10 +44,6 @@ class PagespeedCriticalWhiteboards
             $updated = $this->renderImageLabels($page, $subject);
             $updated = $this->inlineMobileCriticalCss($updated, (string) $this->request->getFullActionName());
             $updated = $this->addFontSubsets($updated);
-            // Measurement switch of the test shop: the same page without the image package.
-            if ($this->request->getQuery("psab") !== "bilder") {
-                $updated = $this->sizeImages($updated);
-            }
             if ($updated !== $page) {
                 $response->setContent($updated);
             }
@@ -630,44 +626,6 @@ $response->setContent($output);
             . $stylesheet . '<noscript>' . $original . '</noscript>';
 
         return str_replace($original, $replacement, $head) . substr($html, $end);
-    }
-
-    // Closed menu images wait until the menu opens, and images loaded on demand reserve their natural size. Images of the
-    // first screen stay as they are: with sizes on every image the main image appeared later in paired runs.
-    private function sizeImages(string $html): string
-    {
-        $size = static function (array $match): string {
-            static $known = [];
-            $tag = $match[0];
-            if (preg_match('~\s(?:width|height|style)\s*=~i', $tag)
-                || !preg_match("~\sloading=[\"']lazy[\"']~i", $tag)
-                || !preg_match('~\ssrc=["\x27](?:https://pagespeed\.schallenkammer\.de)?(/media/[^"\x27?#]+\.(?:webp|jpe?g|png|gif))["\x27]~i', $tag, $source)
-                || str_contains($source[1], '..')
-            ) {
-                return $tag;
-            }
-            $file = BP . '/pub' . rawurldecode($source[1]);
-            $known[$file] ??= is_file($file) ? (getimagesize($file) ?: []) : [];
-            return $known[$file]
-                ? substr_replace($tag, ' width="' . $known[$file][0] . '" height="' . $known[$file][1] . '"', 4, 0)
-                : $tag;
-        };
-        // Markup inside scripts and templates is program text and stays untouched.
-        $image = '~<(script|style|template|textarea)\b.*?</\1>(*SKIP)(*FAIL)|<img\b(?:[^>"\x27]|"[^"]*"|\x27[^\x27]*\x27)*>~is';
-        $updated = preg_replace_callback($image, $size, $html);
-        $start = $updated === null ? false : strpos($updated, '<nav class="navigation"');
-        $end = $start === false ? false : strpos($updated, '</nav>', $start);
-        if ($end === false) {
-            return $updated ?? $html;
-        }
-        $menu = preg_replace_callback(
-            $image,
-            static fn (array $match): string => preg_match('~\sloading\s*=~i', $match[0])
-                ? $match[0]
-                : substr_replace($match[0], ' loading="lazy"', 4, 0),
-            substr($updated, $start, $end - $start)
-        );
-        return $menu === null ? $updated : substr_replace($updated, $menu, $start, $end - $start);
     }
 
     // The Altimage script only looks up products by the "product" inputs of the page.
