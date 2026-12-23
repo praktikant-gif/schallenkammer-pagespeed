@@ -74,8 +74,12 @@ if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
 if [[ "$package" == 10-* ]]; then
     bash tools/pagespeed/menu-parity.sh capture "$archive/menu-before"
     remote apply < "$archive/payload.tar"
-    if ! bash tools/pagespeed/page-assets-check.sh ||
-        ! bash tools/pagespeed/menu-parity.sh compare "$archive/menu-before"; then
+    # Independent checks run side by side; both must pass.
+    bash tools/pagespeed/menu-parity.sh compare "$archive/menu-before" & parity=$!
+    checked=0
+    bash tools/pagespeed/page-assets-check.sh || checked=1
+    wait "$parity" || checked=1
+    if (( checked )); then
         remote rollback
         exit 1
     fi

@@ -24,12 +24,20 @@ if alias:
 text = re.sub(r"vesitem-\d+", "vesitem", text)
 print(re.sub(r"\s+", " ", text))
 PY
-for index in "${!agents[@]}"; do
+collect() {
+    local index="$1" number
     for number in "${!routes[@]}"; do
         curl -fsSL --max-redirs 3 --max-time 40 -A "${agents[index]}" -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" \
-            "$origin${routes[number]}" | python3 "$target/extract.py" > "$target/$index-$number"
+            "$origin${routes[number]}" | python3 "$target/extract.py" > "$target/$index-$number" || return 1
     done
-done
+}
+# One request at a time per device; both devices run side by side.
+collect 0 & first=$!
+collect 1 & second=$!
+failed=0
+wait "$first" || failed=1
+wait "$second" || failed=1
+(( ! failed ))
 if [[ "$operation" == compare ]]; then
     for index in "${!agents[@]}"; do
         for number in "${!routes[@]}"; do

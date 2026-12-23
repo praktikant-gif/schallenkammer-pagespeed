@@ -36,11 +36,14 @@ async function open(path, mobile) {
   return page;
 }
 async function cookie(page, name) {
-  const banner = await page.waitForSelector('.cky-consent-container', {timeout: 10000}).catch(() => null);
-  check('CookieYes-Banner ' + name, !!banner, await page.$$eval('.cky-btn', nodes => nodes.map(n => n.textContent.trim()).filter(Boolean).slice(0, 4)));
-  await page.evaluate(() => document.querySelector('.cky-btn-reject, .cky-btn-accept')?.click());
-  await pause(800);
-  check('CookieYes-Auswahl gespeichert ' + name, (await page.evaluate(() => document.cookie)).includes('cookieyes-consent'));
+  const button = await page.waitForFunction(() => [...document.querySelectorAll(".cky-btn-reject, .cky-btn-accept")].find(n => n.getClientRects().length), {timeout: 10000}).catch(() => null);
+  const state = () => page.evaluate(() => ({cookies: document.cookie.split("; ").map(c => c.split("=")[0]).filter(c => /cky|cookieyes/i.test(c)), sichtbar: [...document.querySelectorAll(".cky-btn-reject, .cky-btn-accept")].filter(n => n.getClientRects().length).length,
+    kette: (() => { const chain = []; for (let e = document.querySelector(".cky-btn-reject"); e && chain.length < 7; e = e.parentElement) chain.push([...e.classList].join(".") + ":" + getComputedStyle(e).display); return chain; })()}));
+  check("CookieYes-Banner " + name, !!button, await state());
+  await page.evaluate(() => [...document.querySelectorAll(".cky-btn-reject, .cky-btn-accept")].find(n => n.getClientRects().length)?.click());
+  await pause(1500);
+  const after = await state();
+  check("CookieYes schließt nach Auswahl " + name, !!button && after.sichtbar === 0, after);
 }
 async function images(page, path) {
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
@@ -64,9 +67,8 @@ async function cards(path, mobile) {
   say('Auffällig ' + path, [...new Set(page.seen)]);
   await page.browserContext().close();
 }
-async function shop(mobile) {
-  const name = mobile ? 'mobil' : 'desktop';
-  let page = await open('/magnetfolien/', mobile);
+async function category(mobile, name) {
+  const page = await open('/magnetfolien/', mobile);
   await cookie(page, name);
   if (mobile) {
     await page.evaluate(() => document.querySelector('.action.nav-toggle')?.click());
@@ -81,14 +83,18 @@ async function shop(mobile) {
   }
   say('Auffällig Kategorie ' + name, [...new Set(page.seen)]);
   await page.browserContext().close();
-  page = await open('/catalogsearch/result/?q=Magnet', mobile);
-  const filter = await page.$$eval('#narrow-by-list a[href], .filter-options a[href]', nodes => nodes.map(n => n.href).find(h => /[?&]cat=\d+/.test(h)) ?? null);
+}
+async function filter(mobile, name) {
+  const page = await open('/catalogsearch/result/?q=Magnet', mobile);
+  const link = await page.$$eval('#narrow-by-list a[href], .filter-options a[href]', nodes => nodes.map(n => n.href).find(h => /[?&]cat=\d+/.test(h)) ?? null);
   const all = await page.$$eval('.product-item-link', n => n.map(a => a.href).join());
-  if (filter) await page.goto(filter, {waitUntil: 'load', timeout: 60000});
+  if (link) await page.goto(link, {waitUntil: 'load', timeout: 60000});
   const some = await page.$$eval('.product-item-link', n => n.map(a => a.href).join());
-  check('Filter ' + name, !!filter && some.length > 0 && some !== all, filter?.replace(origin, ''));
+  check('Filter ' + name, !!link && some.length > 0 && some !== all, link?.replace(origin, ''));
   await page.browserContext().close();
-  page = await open('/ampeln.html', mobile);
+}
+async function product(mobile, name) {
+  const page = await open('/ampeln.html', mobile);
   await images(page, '/ampeln.html ' + name);
   await page.waitForSelector('.fotorama__stage__frame img', {timeout: 15000}).catch(() => {});
   const active = () => page.$eval('.fotorama__active img, .fotorama__stage__frame.fotorama__active', n => n.src ?? n.getAttribute('href')).catch(() => null);
@@ -114,8 +120,9 @@ async function shop(mobile) {
   say('Auffällig Produkt ' + name, [...new Set(page.seen)]);
   await page.browserContext().close();
 }
-if (job === 0) await shop(true);
-if (job === 1) await shop(false);
+const shop = (mobile, name) => Promise.all([category(mobile, name), filter(mobile, name), product(mobile, name)]);
+if (job === 0) await shop(true, "mobil");
+if (job === 1) await shop(false, "desktop");
 if (job === 2) await Promise.all(['/magnetfolien/', '/magnethaftflachen/', '/alle-produkte/'].map(path => cards(path, true)));
 if (job === 3) await Promise.all(['/magnetfolien/', '/en/alle-produkte/', '/catalogsearch/result/?q=Magnet'].map(path => cards(path, false)));
 if (job === 4) await Promise.all(['/en/magnetfolien/', '/en/alle-produkte/', '/catalogsearch/result/?q=Magnet'].map(path => cards(path, true)));
