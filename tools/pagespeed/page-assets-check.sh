@@ -30,6 +30,8 @@ for route in / /en/ /magnete-fuer-lean-management /checkout/cart/ /customer/acco
     grep -q 'id="altnative_text_value"' "$scratch/page" || fail "Bildtext-Ausgabe fehlt ($route)"
     if grep -q '<!--pagespeed-altimage-->' "$scratch/page"; then fail "Bildtext-Platzhalter nicht ersetzt ($route)"; fi
 done
+[[ "$(get /whiteboards/glassboards/ "$scratch/page")" == 200 ]] || fail "HTTP-Status (Glassboards)"
+[[ "$(grep -c 'mage.applyFor(form, component\[name\], name)' "$scratch/page")" == 2 ]] || fail "Warenkorb-Formulare der Glassboards werden nicht gestartet"
 sort -u "$scratch/assets" > "$scratch/unique"
 while read -r asset; do
     [[ "$(get "$asset" "$scratch/asset")" == 200 && -s "$scratch/asset" ]] || fail "Datei fehlt: $asset"
