@@ -22,6 +22,8 @@ alias = re.search(r'<ul id="([^"]+)"', text)
 if alias:
     text = text.replace(alias.group(1), "MENU")
 text = re.sub(r"vesitem-\d+", "vesitem", text)
+# Reserved image sizes and lazy loading do not change what the menu contains.
+text = re.sub(r"<img\b[^>]*>", lambda m: re.sub(r' (?:width="\d+"|height="\d+"|loading="lazy")', "", m.group(0)), text)
 print(re.sub(r"\s+", " ", text))
 PY
 collect() {
