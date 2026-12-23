@@ -73,7 +73,7 @@ if [[ "${1:-}" == cache-diagnosis ]]; then
     cat > "$script"
     "$php83" -d memory_limit=2G "$script" status
     for route in / /magnetfolien/ /ampeln.html /en/alle-produkte/; do
-        timeout 90 "$php83" -d memory_limit=2G "$script" render "$route" < /dev/null ||
+        "$php83" -d memory_limit=2G "$script" render "$route" < /dev/null ||
             printf 'Profil fehlgeschlagen: %s\n' "$route"
     done
     exit

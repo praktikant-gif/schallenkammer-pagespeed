@@ -54,6 +54,12 @@ if (($argv[1] ?? '') === 'status') {
 }
 
 $route = $argv[2];
+set_time_limit(60);
+register_shutdown_function(static function (): void {
+    if (($error = error_get_last()) && in_array($error["type"], [E_ERROR, E_PARSE, E_COMPILE_ERROR, E_CORE_ERROR], true)) {
+        fwrite(STDERR, "Fatal: " . mb_substr($error["message"], 0, 600) . "\n");
+    }
+});
 $start = microtime(true);
 $_SERVER = array_merge($_SERVER, ['HTTP_HOST' => 'pagespeed.schallenkammer.de', 'SERVER_NAME' => 'pagespeed.schallenkammer.de', 'HTTPS' => 'on',
     'SERVER_PORT' => '443', 'REQUEST_METHOD' => 'GET', 'REMOTE_ADDR' => '127.0.0.1', 'SCRIPT_NAME' => '/index.php', 'SCRIPT_FILENAME' => $root . '/pub/index.php',
@@ -85,7 +91,12 @@ $bootstrap = \Magento\Framework\App\Bootstrap::create(BP, $_SERVER);
 $connection = $bootstrap->getObjectManager()->get(\Magento\Framework\App\ResourceConnection::class)->getConnection();
 $connection->getProfiler()->setEnabled(true);
 $app = $bootstrap->createApplication(\Magento\Framework\App\Http::class);
-$response = $app->launch();
+try {
+    $response = $app->launch();
+} catch (\Throwable $error) {
+    fwrite(STDERR, "Fatal: " . get_class($error) . " " . mb_substr($error->getMessage(), 0, 400) . " in " . $error->getFile() . ":" . $error->getLine() . "\n");
+    exit(1);
+}
 $total = microtime(true) - $start;
 $html = (string) $response->getContent();
 while (ob_get_level()) {
