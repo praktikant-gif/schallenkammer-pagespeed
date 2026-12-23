@@ -63,6 +63,14 @@ if($category!==null && $category->getName()=='Alle Produkte')
      */
     $pos = $block->getPositioned();
 
+    // The theme hides the options of configurable products in grid cards at every width. Without an attribute filter,
+    // which could preselect an option, neither the server nor the browser has to build them.
+    $skipHiddenOptions = BP === "/home/p-btsd26/html/staging-2-kopie/shop-staging"
+        && $viewMode === "grid"
+        && !array_diff(array_keys($block->getRequest()->getParams()), [
+            "id", "q", "cat", "p", "price", "product_list_order", "product_list_dir", "product_list_limit", "product_list_mode",
+        ]);
+
 
 
 
@@ -123,7 +131,15 @@ if($category!==null && $category->getName()=='Alle Produkte')
                         <?= $block->getReviewsSummaryHtml($_product, $templateType) ?>
                         <?= /* @noEscape */ $block->getProductPrice($_product) ?>
 
-                        <?= $block->getProductDetailsHtml($_product) ?>
+                        <?php if ($skipHiddenOptions && $_product->getTypeId() === "configurable"): ?>
+
+                            <div class="swatch-opt-<?= (int) $_product->getId() ?>"></div>
+
+                        <?php else: ?>
+
+                            <?= $block->getProductDetailsHtml($_product) ?>
+
+                        <?php endif; ?>
 
                         <div class="product-item-inner">
                             <div class="product actions product-item-actions">
