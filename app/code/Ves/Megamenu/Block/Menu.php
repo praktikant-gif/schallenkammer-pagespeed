@@ -131,8 +131,16 @@ class Menu extends \Magento\Framework\View\Element\Template
         $this->httpContext->getValue(\Magento\Customer\Model\Context::CONTEXT_GROUP),
         'template' => $this->getTemplate(),
         $conditions,
-        $this->json->serialize($this->getRequest()->getParams())
+        'page-independent'
         ];
+    }
+
+    /**
+     * One cached menu serves all pages; only the current entry is marked per request.
+     */
+    public function toHtml()
+    {
+        return $this->_helper->markCurrentItem((string) parent::toHtml());
     }
 
 
@@ -179,7 +187,9 @@ class Menu extends \Magento\Framework\View\Element\Template
             $this->setData("menu", $menu);
         }
 
-        $html =  parent::_toHtml();
+        $html = $this->_helper->renderWithoutCurrentItem(function () {
+            return parent::_toHtml();
+        });
         $is_minify_html = false;
         if($this->_helper->getConfig("general_settings/enable_minify")) {
             $is_minify_html = true;

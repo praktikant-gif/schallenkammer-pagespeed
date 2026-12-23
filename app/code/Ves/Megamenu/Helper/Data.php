@@ -104,6 +104,48 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 		$this->storeCategories  = $storeCategories;
 	}
 
+	protected $_filteredUrls = [];
+
+	/**
+	 * Menu links repeat, and the current URL is compared with every entry.
+	 */
+	protected function filterUrl($url)
+	{
+		$url = (string) $url;
+		if (!isset($this->_filteredUrls[$url])) {
+			$filtered = trim((string) $this->filter($url));
+			if ($this->endsWith($filtered, '/')) {
+				$filtered = substr_replace($filtered, "", -1);
+			}
+			$this->_filteredUrls[$url] = $filtered;
+		}
+		return $this->_filteredUrls[$url];
+	}
+
+	public function renderWithoutCurrentItem(callable $render)
+	{
+		$url = $this->_url;
+		$this->_url = '';
+		try {
+			return $render();
+		} finally {
+			$this->_url = $url;
+		}
+	}
+
+	/**
+	 * Adds the class drawItem() sets when the link of an entry is the current URL.
+	 */
+	public function markCurrentItem(string $html): string
+	{
+		$url = $this->filterUrl(trim((string) $this->_url));
+		if ($url === '' || strpos($html, $url) === false) {
+			return $html;
+		}
+		$pattern = '~(<(?:li|div)\b[^>]*\sclass="[^"]*\bnav-item\b[^"]*)("[^>]*>\s*<a\s+href="' . preg_quote($url, '~') . '/?")~';
+		return preg_replace($pattern, '$1 active$2', $html) ?? $html;
+	}
+
 	public function filter($str)
 	{
 		$html = $this->_filterProvider->getPageFilter()->filter($str);
@@ -410,17 +452,9 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 			}
 		}
 
-		$link = $this->filter($href);
-		$link = trim($link);
-		if($this->endsWith($link, '/')){
-			$link = substr_replace($link, "", -1);
-		}
-		$currentUrl = trim($this->_url);
-		$currentUrl = $this->filter($currentUrl);
-		if($this->endsWith($currentUrl, '/')){
-			$currentUrl = substr_replace($currentUrl, "", -1);
-		}
-		if($link == $currentUrl && ($href != '' && $href!='#')){
+		$link = $this->filterUrl($href);
+		$currentUrl = $this->filterUrl(trim((string) $this->_url));
+		if($currentUrl !== '' && $link == $currentUrl && ($href != '' && $href!='#')){
 			$class .= ' active';
 		}
 
