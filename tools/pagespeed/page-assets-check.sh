@@ -32,6 +32,31 @@ for route in / /en/ /magnete-fuer-lean-management /checkout/cart/ /customer/acco
 done
 [[ "$(get /whiteboards/glassboards/ "$scratch/page")" == 200 ]] || fail "HTTP-Status (Glassboards)"
 [[ "$(grep -c 'mage.applyFor(form, component\[name\], name)' "$scratch/page")" == 2 ]] || fail "Warenkorb-Formulare der Glassboards werden nicht gestartet"
+# One cached page per address: ad clicks reuse it and script requests never replace it.
+created() {
+    curl -sS --max-time 40 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" "${@:2}" -D "$scratch/headers" -o "$scratch/page" "$origin$1"
+    awk 'tolower($1) == "expires:" { sub(/\r$/, ""); $1 = ""; print; exit }' "$scratch/headers"
+}
+premium=/glas-whiteboard-premium.html
+created "$premium" -H 'X-Requested-With: XMLHttpRequest' > /dev/null
+[[ "$(grep -c 'product-info-main' "$scratch/page")" -ge 1 ]] || fail "Produktfragment fehlt in der Skriptantwort"
+first=$(created "$premium")
+[[ "$(grep -o 'loading="lazy"' "$scratch/page" | wc -l)" -ge 30 ]] || fail "Skriptantwort ersetzt die Produktseite im Cache"
+sleep 2
+for query in 'gclid=pruefung' 'srsltid=pruefung' 'utm_source=google&utm_medium=cpc&gad_source=1'; do
+    [[ -n "$first" && "$(created "$premium?$query")" == "$first" ]] || fail "Seite mit $query kommt nicht aus dem Cache"
+    if grep -q 'pruefung' "$scratch/page"; then fail "Kampagnenparameter im Seiteninhalt"; fi
+done
+[[ "$(created '/catalogsearch/result/?q=Magnet&gclid=pruefung')" == "$(created '/catalogsearch/result/?q=Magnet')" ]] || fail "Suche mit gclid kommt nicht aus dem Cache"
+grep -q 'product-item-link' "$scratch/page" || fail "Suchtreffer fehlen"
+created '/ampeln.html?auswahl=11078&gclid=pruefung' > /dev/null
+for route in /magnetfolien '/index.php/magnetfolien/'; do
+    location=$(curl -sS --max-time 40 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" -o /dev/null -w '%{redirect_url}' "$origin$route?gclid=pruefung")
+    [[ -z "$location" || "$location" == *gclid=pruefung* ]] || fail "Weiterleitung verliert gclid ($route)"
+    printf '::notice::Weiterleitung %s: %s\n' "$route" "${location:-keine}"
+done
+printf '::notice::Werbeaufrufe kommen aus dem Seitencache, Skriptabrufe sind getrennt\n'
+
 sort -u "$scratch/assets" > "$scratch/unique"
 while read -r asset; do
     [[ "$(get "$asset" "$scratch/asset")" == 200 && -s "$scratch/asset" ]] || fail "Datei fehlt: $asset"

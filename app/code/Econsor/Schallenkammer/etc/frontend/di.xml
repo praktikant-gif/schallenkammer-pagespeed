@@ -17,4 +17,14 @@
     <type name="Magento\Framework\View\Result\Layout">
         <plugin name="pagespeed_critical_home" type="Econsor\Schallenkammer\Plugin\PagespeedCriticalHome" sortOrder="-30"/>
     <plugin name="pagespeed_critical_whiteboards" type="Econsor\Schallenkammer\Plugin\PagespeedCriticalWhiteboards" sortOrder="-31"/></type>
+    <!-- Before front-controller-builtin-cache: one cached page per address, whatever campaign it was opened from. -->
+    <type name="Magento\Framework\App\FrontControllerInterface">
+        <plugin name="pagespeed_cache_key" type="Econsor\Schallenkammer\Plugin\PagespeedCacheKey" sortOrder="-100"/>
+    </type>
+    <type name="Magento\Framework\App\PageCache\IdentifierInterface">
+        <plugin name="pagespeed_cache_key" type="Econsor\Schallenkammer\Plugin\PagespeedCacheKey"/>
+    </type>
+    <type name="Magento\Framework\App\Response\Http">
+        <plugin name="pagespeed_cache_key" type="Econsor\Schallenkammer\Plugin\PagespeedCacheKey"/>
+    </type>
 </config>

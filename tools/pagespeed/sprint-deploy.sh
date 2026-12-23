@@ -121,7 +121,8 @@ restore() {
         fi
     done < "$backup/manifest"
     if [[ -f "$backup/build.tar" ]]; then
-        for path in generated pub/static var/view_preprocessed; do
+        for path in $(cat "$backup/build-paths" 2>/dev/null || echo generated pub/static var/view_preprocessed); do
+            [[ "$path" == generated || "$path" == pub/static || "$path" == var/view_preprocessed ]] || return
             rm -rf -- "$path" || return
         done
         tar -xf "$backup/build.tar" || return
@@ -200,11 +201,13 @@ done < "$backup/manifest"
 
 show_config > "$backup/config-before.txt"
 if (( static_rebuild || di_rebuild )); then
-    build_paths=(generated pub/static)
-    if [[ -d var/view_preprocessed ]]; then build_paths+=(var/view_preprocessed); fi
+    build_paths=(generated)
+    if (( static_rebuild )); then build_paths+=(pub/static); fi
+    if (( static_rebuild )) && [[ -d var/view_preprocessed ]]; then build_paths+=(var/view_preprocessed); fi
     for path in "${build_paths[@]}"; do
         [[ -d "$path" && "$(realpath "$path")" == "$root/$path" ]]
     done
+    printf "%s\n" "${build_paths[@]}" > "$backup/build-paths"
     tar -cf "$backup/build.tar" "${build_paths[@]}"
     tar -df "$backup/build.tar"
 fi
