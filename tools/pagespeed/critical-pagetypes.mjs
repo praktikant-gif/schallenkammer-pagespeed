@@ -50,7 +50,9 @@ async function open(entry, css, [width, height]) {
   await page.setJavaScriptEnabled(false);
   await page.setViewport({width, height, isMobile: true, hasTouch: true, deviceScaleFactor: 1});
   await page.setRequestInterception(true);
-  const body = entry.html.replace(entry.tag, () => '<style id="variant">' + css + '</style>');
+  // Real visitors run JavaScript, so noscript hints must not occupy the first screen.
+  const body = entry.html.replace(entry.tag, () => '<style id="variant">' + css + '</style>')
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '');
   page.on('request', request => {
     const url = new URL(request.url());
     if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
@@ -81,7 +83,7 @@ const markElements = height => {
 };
 const matchSelectors = selectors => selectors.map(selector => {
   const base = selector.replace(/::?(?:before|after|first-letter|first-line|placeholder|marker|backdrop|selection|-webkit-[\w-]+|-moz-[\w-]+|-ms-[\w-]+)/g, '')
-    .replace(/([\s>+~,(]|^)(?=$|[\s>+~,)])/g, '$1*').replace(/\*\*+/g, '*').trim() || '*';
+    .replace(/\s*([>+~,])\s*/g, '$1').replace(/([\s>+~,(]|^)(?=$|[\s>+~,)])/g, '$1*').trim() || '*';
   try { return window.criticalElements.some(element => element.matches(base)); } catch { return false; }
 });
 const usefulMedia = query => !/\bprint\b/.test(query) || /\bscreen\b/.test(query)
@@ -154,7 +156,7 @@ for (const entry of pages) {
     const differences = full.map((row, index) => [row, critical[index]]).filter(([a, b]) => (a[1] || b?.[1])
       && (!b || a[1] !== b[1] || a.slice(2, 5).some((value, i) => Math.abs(value - b[i + 2]) > 2) || a.slice(5).some((v, i) => v !== b[i + 5])));
     if (differences.length) failed++;
-    notice(`${entry.route} ${viewport[0]}px: ${full.filter(row => row[1]).length} sichtbar, ${differences.length} abweichend ${JSON.stringify(differences.slice(0, 4))}`.slice(0, 1500));
+    notice(`${entry.route} ${viewport[0]}px: ${full.filter(row => row[1]).length} sichtbar, ${differences.length} abweichend ${JSON.stringify(differences.slice(0, 6))}`.slice(0, 1300));
   }
 }
 await browser.close();
