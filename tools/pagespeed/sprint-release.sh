@@ -51,7 +51,8 @@ cp -- "$manifest" "$archive/manifest"
 test -s "$archive/manifest"
 while read -r previous candidate path; do
     [[ "$path" =~ ^app/(design/frontend/econsor/schallenkammer|code/[a-zA-Z0-9_]+/[a-zA-Z0-9_]+)/[a-zA-Z0-9_./-]+\.(php|phtml|xml|less|css|js)$ ||
-       "$path" =~ ^pub/static/_cache/merged/(9714acf302896ba8ed0e2749e06abbfb|14c92a89f0f0b0b44e24d23f27c1228d)\.min\.js$ ]]
+       "$path" =~ ^pub/static/_cache/merged/(9714acf302896ba8ed0e2749e06abbfb|14c92a89f0f0b0b44e24d23f27c1228d)\.min\.js$ ||
+       "$path" =~ ^pub/media/pagespeed-fonts/[a-z0-9-]+-v[0-9]+\.woff2$ ]]
     [[ "$(realpath "$path")" == "$root/$path" ]]
     [[ -f "$path" && "$candidate" =~ ^[a-f0-9]{64}$ ]]
     [[ "$(sha256sum -- "$path" | cut -d' ' -f1)" == "$candidate" ]]

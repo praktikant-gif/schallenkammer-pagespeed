@@ -42,6 +42,7 @@ class PagespeedCriticalWhiteboards
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
             $page = (string) $response->getContent();
             $updated = $this->inlineMobileCriticalCss($page, (string) $this->request->getFullActionName());
+            $updated = $this->addFontSubsets($updated);
             if ($updated !== $page) {
                 $response->setContent($updated);
             }
@@ -618,11 +619,48 @@ $response->setContent($output);
         $css = str_replace('/de_DE/', '/' . $assets[$links[1][0]] . '/', $css);
         $stylesheet = preg_replace('~\smedia\s*=\s*["\x27]all["\x27]~i', '', $original) ?? $original;
         $stylesheet = rtrim($stylesheet, '/> ')
-            . ' media="not all and (max-width: 767px)" onload="this.onload=null;this.media=\'all\'">';
+            . ' media="not all and (max-width: 767px)" onload="this.onload=null;this.media=\'all\';'
+            . 'var f=document.getElementById(\'pagespeed-fonts\');if(f)f.media=\'all\'">';
         $replacement = '<style id="pagespeed-critical-sprint" media="screen and (max-width: 767px)">' . $css . '</style>'
             . $stylesheet . '<noscript>' . $original . '</noscript>';
 
         return str_replace($original, $replacement, $head) . substr($html, $end);
+    }
+
+    // Verified subsets with unchanged outlines and metrics. Any other character uses the complete theme font.
+    private function addFontSubsets(string $html): string
+    {
+        $end = stripos($html, '</head>');
+        if ($end === false || str_contains($html, 'id="pagespeed-fonts"')) {
+            return $html;
+        }
+        $text = 'U+20-7E,U+A0,U+A9,U+AB,U+AE,U+B0-B3,U+B7,U+BB-BD,U+C4,U+D6,U+D7,U+DC,U+DF-E2,U+E4,U+E7-EB,U+ED,'
+            . 'U+F1,U+F3,U+F4,U+F6,U+FA,U+FC,U+2013,U+2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2122';
+        $icons = 'U+F002,U+F004,U+F005,U+F007,U+F00C,U+F00D,U+F015,U+F019,U+F053-F056,U+F05A,U+F060-F063,U+F067,'
+            . 'U+F068,U+F071,U+F077,U+F078,U+F07A,U+F095,U+F0B0,U+F0C5,U+F0C9,U+F0D7-F0DA,U+F0E0,U+F0F3,'
+            . 'U+F104-F107,U+F128,U+F129,U+F1C1';
+        $faces = [
+            ['PTSans', 400, 'pt-sans-regular-latin', 'swap', $text],
+            ['PTSans', 700, 'pt-sans-bold-latin', 'swap', $text],
+            ['Glober', 300, 'glober-light-latin', 'swap', str_replace('U+A0,', '', $text)],
+            ['Glober', 400, 'glober-regular-latin', 'swap', str_replace('U+A0,', '', $text)],
+            ['Glober', 600, 'glober-semibold-latin', 'swap', str_replace('U+A0,', '', $text)],
+            ['Glober', 700, 'glober-bold-latin', 'swap', str_replace('U+A0,', '', $text)],
+            ['FontAwesome', 400, 'fa4-common', 'block', $icons],
+            ['Font Awesome 5 Free', 900, 'fa-solid-common', 'block', $icons . ',U+F309-F30C'],
+        ];
+        $css = '';
+        foreach ($faces as [$family, $weight, $file, $display, $range]) {
+            $url = '/media/pagespeed-fonts/' . $file . '-v1.woff2';
+            if (!is_readable(BP . '/pub' . $url)) {
+                return $html;
+            }
+            $css .= '@font-face{font-family:"' . $family . '";font-style:normal;font-weight:' . $weight
+                . ';font-display:' . $display . ';src:url(' . $url . ') format("woff2");unicode-range:' . $range . '}';
+        }
+        // With critical CSS, mobile fonts start together with the complete stylesheet, after the main image.
+        $media = str_contains($html, 'id="pagespeed-critical-sprint"') ? ' media="(min-width: 768px)"' : '';
+        return substr_replace($html, '<style id="pagespeed-fonts"' . $media . '>' . $css . '</style>', $end, 0);
     }
 
     private function loadGlassboardFragmentsInertly(string $html): string

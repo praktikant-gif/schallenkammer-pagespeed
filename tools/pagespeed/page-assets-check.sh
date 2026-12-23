@@ -14,6 +14,7 @@ for route in /magnetfolien/ /magnethaftflachen/ /alle-produkte/ '/catalogsearch/
     [[ "$(get "$route" "$scratch/page")" == 200 ]] || fail "HTTP-Status ($route)"
     [[ "$(grep -o 'id="pagespeed-critical-sprint"' "$scratch/page" | wc -l)" == 1 ]] || fail "Critical CSS fehlt ($route)"
     grep -q 'media="not all and (max-width: 767px)" onload=' "$scratch/page" || fail "CSS blockiert weiterhin ($route)"
+    [[ "$(grep -o 'id="pagespeed-fonts"' "$scratch/page" | wc -l)" == 1 ]] || fail "Schrift-Teilmengen fehlen ($route)"
     grep -oE '<style id="pagespeed-[^>]*>[^<]*' "$scratch/page" \
         | { grep -oE 'url\(["'\'']?/[^)"'\'']+' || true; } | sed -E "s/^url\\([\"']?//" >> "$scratch/assets"
 done
