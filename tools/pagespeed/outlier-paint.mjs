@@ -81,6 +81,7 @@ async function category(mobile, name) {
     await pause(1000);
     check('Menü öffnet', (await page.$$eval('nav.navigation .submenu, nav.navigation .dropdown-menu', n => n.filter(x => x.getClientRects().length).length)) > 0);
   }
+  say('hCaptcha ' + name, await page.evaluate(() => ({schalter: [...new Set(document.documentElement.innerHTML.match(/"enabled":\{"login"[^}]*\}/g) ?? [])], newsletter: document.querySelectorAll('#newsletter-validate-detail').length, popup: document.querySelectorAll('#authenticationPopup').length})));
   say('Auffällig Kategorie ' + name, [...new Set(page.seen)]);
   await page.browserContext().close();
 }
@@ -95,7 +96,16 @@ async function filter(mobile, name) {
 }
 async function product(mobile, name) {
   const page = await open('/ampeln.html', mobile);
+  const sliders = () => page.evaluate(() => [...document.querySelectorAll('[class*=owl-carousel-products-]')].map(n => {
+    const loader = n.parentElement.querySelector('#pre-div');
+    return {start: n.classList.contains('owl-loaded'), karten: n.querySelectorAll('.owl-item').length, pfeile: n.querySelectorAll('.owl-prev, .owl-next').length,
+      bilder: [...n.querySelectorAll('.owl-item.active img')].filter(i => i.complete && i.naturalWidth > 1).length, lader: loader && getComputedStyle(loader).display};
+  }));
+  say('Slider vor dem Scrollen ' + name, await sliders());
   await images(page, '/ampeln.html ' + name);
+  await pause(1000);
+  const built = await sliders();
+  check('Slider nach dem Scrollen ' + name, built.every(s => s.start && s.karten > 0), built);
   await page.waitForSelector('.fotorama__stage__frame img', {timeout: 15000}).catch(() => {});
   const active = () => page.$eval('.fotorama__active img, .fotorama__stage__frame.fotorama__active', n => n.src ?? n.getAttribute('href')).catch(() => null);
   const before = await active();
