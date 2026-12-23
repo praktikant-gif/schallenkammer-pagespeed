@@ -1,140 +1,90 @@
-// Shop function check in a real browser: menu, filter, options, gallery, cart, CookieYes and a card fingerprint that
-// can be compared between two deployments. Only a synthetic guest cart is written; no form or order is sent.
-import {createHash} from 'node:crypto';
-import puppeteer from 'puppeteer-core';
+// Paired mobile Lighthouse comparison of one package: both variants alternate in the same job on the same runner.
+// 10-008: an unknown query parameter makes the server build the hidden product options as before.
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {tmpdir} from 'node:os';
+import {pathToFileURL} from 'node:url';
 
 const origin = 'https://pagespeed.schallenkammer.de';
 const authorization = 'Basic ' + Buffer.from(process.env.U + ':' + process.env.P).toString('base64');
 delete process.env.U;
 delete process.env.P;
-const job = Number(process.argv[2]);
-let failed = false;
-const say = (label, value) => console.log(`DIAG ${label}: ${typeof value === 'string' ? value : JSON.stringify(value)}`);
-const check = (label, ok, value) => { if (!ok) { failed = true; console.log('::error::' + label); } say((ok ? 'OK ' : 'FEHLER ') + label, value ?? ''); };
-const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
-const browser = await puppeteer.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-background-networking',
-  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE *.cookieyes.com, EXCLUDE cdn-cookieyes.com, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
-async function open(path, mobile) {
-  const context = await browser.createBrowserContext(), page = await context.newPage();
-  page.seen = [];
-  await page.setViewport({width: mobile ? 412 : 1350, height: mobile ? 823 : 940, isMobile: mobile, hasTouch: mobile});
-  if (mobile) await page.setUserAgent('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36');
-  await page.setRequestInterception(true);
-  page.on('pageerror', error => page.seen.push('JS-Fehler ' + String(error.message ?? error).slice(0, 200)));
-  page.on('request', request => {
-    const url = new URL(request.url());
-    if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
-    if (/(^|\.|-)cookieyes\.com$/.test(url.hostname)) return request.method() === 'GET' ? request.continue() : request.abort();
-    if (url.origin !== origin) { if (/hcaptcha/.test(url.hostname)) page.seen.push('hCaptcha angefordert'); return request.abort(); }
-    if (!['GET', 'HEAD'].includes(request.method()) && !/\/checkout\/cart\/add\//.test(url.pathname)) return request.abort();
-    return request.continue({headers: {...request.headers(), authorization}});
-  });
-  page.on('response', response => { if (response.url().startsWith(origin) && response.status() >= 400) page.seen.push('HTTP ' + response.status() + ' ' + new URL(response.url()).pathname); });
-  const response = await page.goto(origin + path, {waitUntil: 'load', timeout: 60000});
-  check('Seite ' + path, response.status() === 200, response.status());
-  await page.waitForNetworkIdle({idleTime: 1000, timeout: 15000}).catch(() => {});
-  return page;
-}
-async function cookie(page, name) {
-  const button = await page.waitForFunction(() => [...document.querySelectorAll(".cky-btn-reject, .cky-btn-accept")].find(n => n.getClientRects().length), {timeout: 10000}).catch(() => null);
-  const state = () => page.evaluate(() => ({cookies: document.cookie.split("; ").map(c => c.split("=")[0]).filter(c => /cky|cookieyes/i.test(c)), sichtbar: [...document.querySelectorAll(".cky-btn-reject, .cky-btn-accept")].filter(n => n.getClientRects().length).length,
-    kette: (() => { const chain = []; for (let e = document.querySelector(".cky-btn-reject"); e && chain.length < 7; e = e.parentElement) chain.push([...e.classList].join(".") + ":" + getComputedStyle(e).display); return chain; })()}));
-  check("CookieYes-Banner " + name, !!button, await state());
-  await page.evaluate(() => [...document.querySelectorAll(".cky-btn-reject, .cky-btn-accept")].find(n => n.getClientRects().length)?.click());
-  await pause(1500);
-  const after = await state();
-  check("CookieYes schließt nach Auswahl " + name, !!button && after.sichtbar === 0, after);
-}
-async function images(page, path) {
-  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
-  await page.waitForNetworkIdle({idleTime: 800, timeout: 8000}).catch(() => {});
-  say('Bilder ' + path, await page.evaluate(() => {
-    const shown = [...document.images].filter(i => i.getClientRects().length && i.complete && i.naturalWidth > 1);
-    const bad = shown.filter(i => { const b = i.getBoundingClientRect(); return b.width && b.height && getComputedStyle(i).objectFit === 'fill' && Math.abs(b.width / b.height / (i.naturalWidth / i.naturalHeight) - 1) > 0.04; });
-    return {geladen: shown.length, verzerrt: bad.map(i => i.currentSrc.slice(-45)), hoehe: document.body.scrollHeight};
-  }));
-}
-async function cards(path, mobile) {
-  const page = await open(path, mobile);
-  const rows = await page.$$eval('.products-grid .product-item-info', nodes => nodes.map(node => {
-    const box = node.getBoundingClientRect();
-    return [node.querySelector('.product-item-link')?.getAttribute('href'), node.innerText.replace(/\s+/g, ' ').trim(), Math.round(box.width), Math.round(box.height)];
-  }));
-  const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
-  check('Karten ' + path, rows.length > 0, {profil: mobile ? 'mobil' : 'desktop', karten: rows.length, inhalt: hash(rows.map(r => r.slice(0, 2))), masse: hash(rows.map(r => r.slice(2))),
-    varianten: await page.$$eval('.products-grid .swatch-option', n => n.length), sichtbar: await page.$$eval('.products-grid .swatch-option', n => n.filter(x => x.getClientRects().length).length), beispiel: rows[0]?.slice(1)});
-  await images(page, path + (mobile ? ' mobil' : ' desktop'));
-  say('Auffällig ' + path, [...new Set(page.seen)]);
-  await page.browserContext().close();
-}
-async function category(mobile, name) {
-  const page = await open('/magnetfolien/', mobile);
-  await cookie(page, name);
-  if (mobile) {
-    await page.evaluate(() => document.querySelector('.action.nav-toggle')?.click());
-    await pause(1200);
-    check('Menü öffnet', await page.evaluate(() => document.documentElement.classList.contains('nav-open')), await page.$$eval('nav.navigation a', n => n.length));
-    const images = await page.$$eval('nav.navigation img', n => n.filter(i => i.getClientRects().length).map(i => [i.complete && i.naturalWidth > 0, Math.round(i.getBoundingClientRect().width), Math.round(i.getBoundingClientRect().height)]));
-    say('Menübilder sichtbar', {anzahl: images.length, geladen: images.filter(i => i[0]).length, masse: images.map(i => i.slice(1).join('x')).join(' ').slice(0, 900)});
-  } else {
-    await page.hover('nav.navigation .nav-item.level0, nav.navigation .level0');
-    await pause(1000);
-    check('Menü öffnet', (await page.$$eval('nav.navigation .submenu, nav.navigation .dropdown-menu', n => n.filter(x => x.getClientRects().length).length)) > 0);
+const routes = ['/magnetfolien/', '/alle-produkte/', '/magnethaftflachen/', '/en/alle-produkte/', '/magnetfolien/magnetfolie-selbstklebend/'];
+const route = routes[Number(process.argv[2])];
+const variants = {ohne: route + '?psab=1', mit: route + '?p=1'};
+const headers = {authorization};
+const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+
+// Uncached server time: a new address per request, both variants in turn.
+const server = {ohne: [], mit: []}, bytes = {};
+for (let run = 0; run < 5; run++) {
+  for (const name of run % 2 ? ['mit', 'ohne'] : ['ohne', 'mit']) {
+    const stamp = Date.now() + '' + run;
+    const start = performance.now();
+    const response = await fetch(origin + route + (name === 'mit' ? '?id=' + stamp : '?psab=' + stamp), {headers, redirect: 'error'});
+    server[name].push(Math.round(performance.now() - start));
+    bytes[name] = (await response.text()).length;
+    if (!response.ok) throw Error('HTTP ' + response.status);
   }
-  say('hCaptcha ' + name, await page.evaluate(() => ({schalter: [...new Set(document.documentElement.innerHTML.match(/"enabled":\{"login"[^}]*\}/g) ?? [])], newsletter: document.querySelectorAll('#newsletter-validate-detail').length, popup: document.querySelectorAll('#authenticationPopup').length})));
-  say('Auffällig Kategorie ' + name, [...new Set(page.seen)]);
-  await page.browserContext().close();
 }
-async function filter(mobile, name) {
-  const page = await open('/catalogsearch/result/?q=Magnet', mobile);
-  const link = await page.$$eval('#narrow-by-list a[href], .filter-options a[href]', nodes => nodes.map(n => n.href).find(h => /[?&]cat=\d+/.test(h)) ?? null);
-  const all = await page.$$eval('.product-item-link', n => n.map(a => a.href).join());
-  if (link) await page.goto(link, {waitUntil: 'load', timeout: 60000});
-  const some = await page.$$eval('.product-item-link', n => n.map(a => a.href).join());
-  check('Filter ' + name, !!link && some.length > 0 && some !== all, link?.replace(origin, ''));
-  await page.browserContext().close();
+console.log('DIAG Server ohne Cache ' + route + ': ' + JSON.stringify({ohne: server.ohne, mit: server.mit, median: [median(server.ohne), median(server.mit)], zeichen: bytes}));
+
+// Where sliders and hCaptcha really occur, from the delivered HTML of all reference pages.
+const inventory = ['/', '/magnetfolien/', '/ampeln.html', '/catalogsearch/result/?q=Magnet', '/magnete-fuer-lean-management', '/whiteboards/glassboards/', '/magnetfolie-190-roh.html',
+  '/magnetsystem-topfmagnet-mit-magnetkern-aus-ferrit.html', '/anwendungsbeispiele', '/magnetsysteme/topfmagnete/', '/glas-whiteboard.html', '/glas-whiteboard-premium.html', '/magnethaftflachen/',
+  '/magnetfolien/magnetfolie-selbstklebend/', '/alle-produkte/', '/en/', '/en/magnetfolien/', '/en/traffic-lights.html', '/en/catalogsearch/result/?q=Magnet', '/en/magnete-fuer-lean-management',
+  '/en/whiteboards/glassboards/', '/en/magnetic-foil-190.html', '/en/magnetic-system-pot-magnet-with-magnetic-core-made-of-ferrite.html', '/en/anwendungsbeispiele', '/en/magnetsysteme/topfmagnete/',
+  '/en/magnethaftflachen/', '/en/alle-produkte/', '/en/magnetfolien/magnetfolie-selbstklebend/', '/en/whiteboards/mobile-whiteboards/', '/en/magnete-zur-organisation/wertstrom-magnete/', '/checkout/cart/'];
+for (const path of inventory.filter((_, index) => index % 5 === Number(process.argv[2]))) {
+  const response = await fetch(origin + path, {headers}), html = await response.text();
+  const count = pattern => (html.match(pattern) ?? []).length;
+  console.log('DIAG Inventar ' + path + ': ' + JSON.stringify({status: response.status, sliderListe: count(/class="[^"]*owl-carousel-products-/g), owl: count(/owl_carousel|owlCarousel|owl-carousel/g), slick: count(/data-appearance="(?:carousel|default)"[^>]*data-autoplay|slick/g),
+    pagebuilderSlider: count(/data-content-type="slider"/g), fotorama: count(/mage\/gallery\/gallery/g), newsletter: count(/newsletter-validate-detail/g), hcaptcha: [...new Set(html.match(/"enabled":\{"login"[^}]*\}/g) ?? [])], groesse: html.match(/"size":"(?:invisible|normal|compact)"/g)}));
 }
-async function product(mobile, name) {
-  const page = await open('/ampeln.html', mobile);
-  const sliders = () => page.evaluate(() => [...document.querySelectorAll('[class*=owl-carousel-products-]')].map(n => {
-    const loader = n.parentElement.querySelector('#pre-div');
-    return {start: n.classList.contains('owl-loaded'), karten: n.querySelectorAll('.owl-item').length, pfeile: n.querySelectorAll('.owl-prev, .owl-next').length,
-      bilder: [...n.querySelectorAll('.owl-item.active img')].filter(i => i.complete && i.naturalWidth > 1).length, lader: loader && getComputedStyle(loader).display};
-  }));
-  say('Slider vor dem Scrollen ' + name, await sliders());
-  await images(page, '/ampeln.html ' + name);
-  await pause(1000);
-  const built = await sliders();
-  check('Slider nach dem Scrollen ' + name, built.every(s => s.start && s.karten > 0), built);
-  await page.waitForSelector('.fotorama__stage__frame img', {timeout: 15000}).catch(() => {});
-  const active = () => page.$eval('.fotorama__active img, .fotorama__stage__frame.fotorama__active', n => n.src ?? n.getAttribute('href')).catch(() => null);
-  const before = await active();
-  await page.evaluate(() => (document.querySelectorAll('.fotorama__nav__frame--thumb, .fotorama__nav__frame--dot')[1] ?? document.querySelector('.fotorama__arr--next'))?.dispatchEvent(new MouseEvent('click', {bubbles: true})));
-  await page.evaluate(() => { const f = window.jQuery?.('.fotorama').data('fotorama'); if (f && f.activeIndex === 0) f.show(1); });
-  await pause(1500);
-  const after = await active();
-  check('Galerie ' + name, !!before && (before !== after || (await page.$$eval('.fotorama__nav__frame--thumb, .fotorama__nav__frame--dot', n => n.length)) < 2), [before, after].map(x => x?.slice(-40)));
-  const price = () => page.$eval('.product-info-main', n => n.innerText.replace(/\s+/g, ' ')).catch(() => '');
-  const priceBefore = await price();
-  const chosen = await page.evaluate(() => [...document.querySelectorAll('.product-info-main .swatch-attribute')].map(group => {
-    const option = group.querySelector('.swatch-option.selected') ?? group.querySelector('.swatch-option:not(.disabled)');
-    if (option && !option.classList.contains('selected')) option.click();
-    return option?.textContent.trim() ?? null;
-  }));
-  await pause(1500);
-  check('Varianten ' + name, chosen.length > 0 && chosen.every(x => x !== null), {chosen, geaendert: priceBefore !== await price()});
-  await page.evaluate(() => { const qty = document.querySelector('#product_addtocart_form input[name="qty"]'); if (qty && !Number(qty.value)) qty.value = 1; document.querySelector('#product-addtocart-button')?.click(); });
-  await pause(6000);
-  const cart = await page.evaluate(() => ({zaehler: document.querySelector('.minicart-wrapper .counter-number')?.textContent.trim(), meldung: [...document.querySelectorAll('.message, .mage-error')].filter(n => n.getClientRects().length).map(n => n.textContent.trim().slice(0, 120))}));
-  check('Warenkorb ' + name, Number(cart.zaehler) > 0, cart);
-  say('Auffällig Produkt ' + name, [...new Set(page.seen)]);
-  await page.browserContext().close();
+
+execFileSync('npm', ['install', '--prefix', tmpdir() + '/lh', '--ignore-scripts', '--no-audit', '--no-fund', 'lighthouse@12.8.2'], {stdio: 'ignore'});
+const load = createRequire(tmpdir() + '/lh/');
+const {default: lighthouse} = await import(pathToFileURL(load.resolve('lighthouse')));
+const {default: puppeteer} = await import('puppeteer-core');
+// Card by card: which visible text differs between the two variants once all scripts have run?
+{
+  const browser = await puppeteer.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de']});
+  const texts = {};
+  for (const name of ['ohne', 'mit']) {
+    const page = await browser.newPage();
+    await page.setExtraHTTPHeaders(headers);
+    await page.setViewport({width: 412, height: 823, isMobile: true, hasTouch: true});
+    await page.goto(origin + variants[name], {waitUntil: 'load', timeout: 60000});
+    await page.waitForNetworkIdle({idleTime: 1500, timeout: 15000}).catch(() => {});
+    texts[name] = await page.$$eval('.products-grid .product-item-info', n => n.map(x => x.innerText.replace(/\s+/g, ' ').trim()));
+    await page.close();
+  }
+  await browser.close();
+  const amounts = text => (text.match(/\d[\d.,]*/g) ?? []).join(' ');
+  const plain = text => text.replace(/[\s.]/g, '');
+  const pairs = texts.ohne.map((text, i) => [text, texts.mit[i] ?? '']);
+  console.log('DIAG Kartentexte ' + route + ': ' + JSON.stringify({karten: [texts.ohne.length, texts.mit.length], verschieden: pairs.filter(([a, b]) => a !== b).length,
+    nurAbstandOderPunkt: pairs.filter(([a, b]) => a !== b && plain(a) === plain(b)).length, betragAnders: pairs.filter(([a, b]) => amounts(a) !== amounts(b)).slice(0, 6), wortlautAnders: pairs.filter(([a, b]) => plain(a) !== plain(b)).slice(0, 4)}));
 }
-const shop = (mobile, name) => Promise.all([category(mobile, name), filter(mobile, name), product(mobile, name)]);
-if (job === 0) await shop(true, "mobil");
-if (job === 1) await shop(false, "desktop");
-if (job === 2) await Promise.all(['/magnetfolien/', '/magnethaftflachen/', '/alle-produkte/'].map(path => cards(path, true)));
-if (job === 3) await Promise.all(['/magnetfolien/', '/en/alle-produkte/', '/catalogsearch/result/?q=Magnet'].map(path => cards(path, false)));
-if (job === 4) await Promise.all(['/en/magnetfolien/', '/en/alle-produkte/', '/catalogsearch/result/?q=Magnet'].map(path => cards(path, true)));
-await browser.close();
-if (failed) process.exitCode = 1;
+
+for (const path of Object.values(variants)) await (await fetch(origin + path, {headers})).text();
+const rows = {ohne: [], mit: []};
+for (let run = 0; run < 5; run++) {
+  for (const name of run % 2 ? ['mit', 'ohne'] : ['ohne', 'mit']) {
+    const browser = await puppeteer.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-background-networking',
+      '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
+    try {
+      const {lhr} = await lighthouse(origin + variants[name], {port: Number(new URL(browser.wsEndpoint()).port), extraHeaders: headers, onlyCategories: ['performance'], logLevel: 'silent'});
+      const value = id => lhr.audits[id].numericValue;
+      if (lhr.runtimeError || lhr.categories.performance.score === null) throw Error('Lauf ungültig');
+      rows[name].push([Math.round(lhr.categories.performance.score * 100), Math.round(value('server-response-time')), Math.round(value('first-contentful-paint')),
+        Math.round(value('largest-contentful-paint')), Math.round(value('total-blocking-time')), Number(value('cumulative-layout-shift').toFixed(3))]);
+    } finally {
+      await browser.close();
+    }
+  }
+}
+for (const name of ['ohne', 'mit']) {
+  console.log(`DIAG Messung ${route} ${name}: ` + JSON.stringify({punkte: rows[name].map(r => r[0]),
+    median: Object.fromEntries(['punkte', 'ttfb', 'fcp', 'lcp', 'tbt', 'cls'].map((key, i) => [key, median(rows[name].map(r => r[i]))]))}));
+}
