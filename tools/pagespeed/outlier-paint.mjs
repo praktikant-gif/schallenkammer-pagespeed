@@ -3,11 +3,11 @@ import puppeteer from 'puppeteer-core';
 
 const origin = 'https://pagespeed.schallenkammer.de';
 const cases = [
-  ['aktuell', '/whiteboards/glassboards/', true, null],
-  ['ohne Fragment-Lader', '/whiteboards/glassboards/', true, 'loader'],
-  ['Fix mobil', '/whiteboards/glassboards/', true, 'fix'],
-  ['Fix desktop', '/whiteboards/glassboards/', false, 'fix'],
-  ['Produktseite', '/glas-whiteboard.html', true, null],
+  ['installiert mobil', '/whiteboards/glassboards/', true, null],
+  ['installiert desktop', '/whiteboards/glassboards/', false, null],
+  ['Produktseite mobil', '/glas-whiteboard.html', true, null],
+  ['Produktseite desktop', '/glas-whiteboard.html', false, null],
+  ['englisch mobil', '/en/whiteboards/glassboards/', true, null],
 ];
 const [name, route, mobile, undo] = cases[Number(process.argv[2])];
 const authorization = 'Basic ' + Buffer.from(process.env.U + ':' + process.env.P).toString('base64');
@@ -42,7 +42,7 @@ if (name === 'aktuell') {
     say('Lage ' + path, {start, button, formEnd: end, bodyEnd: product.lastIndexOf('</body>'), scriptsImFormular: (product.slice(start, end).match(/<script/g) ?? []).length});
   }
 }
-if (name === 'nie') {
+if (name === 'englisch mobil') {
   for (const [, body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
     if (/configurator|tocart|addtocart|glas-whiteboard/i.test(body)) say('Inline-Skript', body.replace(/[ \t]+/g, ' '));
   }
@@ -74,11 +74,11 @@ page.on('response', async response => {
 await page.goto(origin + route, {waitUntil: 'load', timeout: 60000});
 await page.waitForNetworkIdle({idleTime: 1500, timeout: 25000}).catch(() => {});
 const state = () => page.evaluate(() => [...document.querySelectorAll('main button, main a')]
-  .filter(node => /warenkorb/i.test(node.textContent + (node.title ?? '')) ).slice(0, 12).map(node => {
+  .filter(node => /warenkorb|add to cart/i.test(node.textContent + (node.title ?? '')) ).slice(0, 12).map(node => {
     const style = getComputedStyle(node), chain = [];
     for (let e = node.parentElement; e && chain.length < 7; e = e.parentElement) chain.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].slice(0, 3).map(c => '.' + c).join(''));
     return {html: node.outerHTML.replace(/\s+/g, ' ').slice(0, 400), visible: !!node.getClientRects().length, disabled: node.disabled ?? null,
-      color: style.backgroundColor, opacity: style.opacity, pointer: style.pointerEvents, form: node.form?.getAttribute('action')?.replace(/uenc\/[^/]*/, 'uenc') ?? null, chain};
+      color: style.backgroundColor, text: style.color, border: style.border, opacity: style.opacity, pointer: style.pointerEvents, form: node.form?.getAttribute('action')?.replace(/uenc\/[^/]*/, 'uenc') ?? null, chain};
   }));
 say('Buttons geladen', await state());
 say('Formularfelder', await page.evaluate(() => [...document.querySelectorAll('#product_addtocart_form')].map(form =>
@@ -101,7 +101,7 @@ say('Buttons nach Auswahl', await state());
 const targets = await page.$$('main button, main a');
 let clicked = 0;
 for (const target of targets) {
-  const usable = await target.evaluate(node => /in den warenkorb/i.test(node.textContent) && !!node.getClientRects().length).catch(() => false);
+  const usable = await target.evaluate(node => /in den warenkorb|add to cart/i.test(node.textContent) && !!node.getClientRects().length).catch(() => false);
   if (!usable || clicked >= 3) continue;
   clicked++;
   await target.evaluate(node => node.scrollIntoView({block: 'center'}));
