@@ -63,18 +63,18 @@ tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
 if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
 if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
-if [[ "$package" == 9-003 ]]; then
+if [[ "$package" == 9-004 ]]; then
     remote apply < "$archive/payload.tar"
     if ! page=$(curl --fail --silent --show-error --max-time 30 \
         --user "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" https://pagespeed.schallenkammer.de/) \
-        || ! grep -Fq 'Claude arbeitet</p>' <<< "$page" \
+        || grep -Eq '(Codex|Claude) arbeitet</p>' <<< "$page" \
         || ! grep -Eiq '<html[^>]+lang="de(-DE)?"' <<< "$page"; then
-        echo '::error::Installationsprüfung fehlgeschlagen: Codex-Hinweis auf deutscher Startseite fehlt oder HTTP-Abruf fehlgeschlagen.'
+        echo '::error::Installationsprüfung fehlgeschlagen: Hinweisbalken auf deutscher Startseite noch vorhanden oder HTTP-Abruf fehlgeschlagen.'
         remote rollback
         exit 1
     fi
     remote accept
-    echo '::notice::Claude arbeitet: Hinweis auf deutscher Startseite ausgeliefert; layout, block_html und full_page bereinigt.'
+    echo '::notice::Hinweisbalken von deutscher Startseite entfernt; layout, block_html und full_page bereinigt.'
     exit
 fi
 if [[ "$package" == 8-001 || "$package" == 8-002 ]]; then
