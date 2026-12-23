@@ -1,4 +1,15 @@
 <?php
+// PageSpeed: render after the page is complete, so only products shown on it are loaded.
+$pagespeedProductIds = $block->getData('pagespeed_product_ids');
+if ($pagespeedProductIds === null
+    && BP === '/home/p-btsd26/html/staging-2-kopie/shop-staging'
+    && strtolower((string) $block->getRequest()->getServer('HTTP_HOST')) === 'pagespeed.schallenkammer.de'
+    && $block->getRequest()->isGet()
+    && !$block->getRequest()->isAjax()
+) {
+    echo '<!--pagespeed-altimage-->';
+    return;
+}
 $helper = $block->getViewModel();
 ?>
 <input type="hidden" id="altnative_text_value" value="<?php /*@noEscape */ echo $helper->getAltText(); ?>">
@@ -49,9 +60,14 @@ $category_name=$parent_category_name=$product_config_value=$cms_config_value="";
             (int) $pagespeedStoreManager->getStore()->getId() === 1;
     }
 
-    $productCollection = $pagespeedSkipCollection
-        ? []
-        : $block->getProductCollection();
+    if ($pagespeedSkipCollection || $pagespeedProductIds === []) {
+        $productCollection = [];
+    } else {
+        $productCollection = $block->getProductCollection();
+        if ($pagespeedProductIds !== null) {
+            $productCollection->addIdFilter($pagespeedProductIds);
+        }
+    }
 
     /* END PAGESPEED ALTIMAGE HOME OPTIMIZATION */
 	foreach ($productCollection as $product) {

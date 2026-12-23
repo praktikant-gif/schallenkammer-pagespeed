@@ -41,7 +41,8 @@ class PagespeedCriticalWhiteboards
         ) {
             $route = rtrim((string)parse_url($this->request->getRequestUri(), PHP_URL_PATH), '/');
             $page = (string) $response->getContent();
-            $updated = $this->inlineMobileCriticalCss($page, (string) $this->request->getFullActionName());
+            $updated = $this->renderImageLabels($page, $subject);
+            $updated = $this->inlineMobileCriticalCss($updated, (string) $this->request->getFullActionName());
             $updated = $this->addFontSubsets($updated);
             if ($updated !== $page) {
                 $response->setContent($updated);
@@ -625,6 +626,33 @@ $response->setContent($output);
             . $stylesheet . '<noscript>' . $original . '</noscript>';
 
         return str_replace($original, $replacement, $head) . substr($html, $end);
+    }
+
+    // The Altimage script only looks up products by the "product" inputs of the page.
+    private function renderImageLabels(string $html, Layout $page): string
+    {
+        $placeholder = '<!--pagespeed-altimage-->';
+        if (!str_contains($html, $placeholder) || !str_starts_with(ltrim($html), '<')) {
+            return $html;
+        }
+        $block = $page->getLayout()->getBlock('magecomp.altimage.block');
+        if (!$block) {
+            return $html;
+        }
+
+        $quote = '(?:\\\\?["\x27]|&quot;|&\#0?39;)?';
+        preg_match_all('~<input\b[^>]*\sname=' . $quote . 'product' . $quote . '(?=[\s/>])[^>]*>~i', $html, $inputs);
+        $ids = [];
+        foreach ($inputs[0] as $input) {
+            if (preg_match('~\svalue=' . $quote . '([0-9]+)~i', $input, $value)) {
+                $ids[(int) $value[1]] = (int) $value[1];
+            }
+        }
+        $block->setData('pagespeed_product_ids', array_values($ids));
+        $labels = $block->toHtml();
+        $position = strpos($html, $placeholder);
+
+        return substr_replace($html, $labels, $position, strlen($placeholder));
     }
 
     // Verified subsets with unchanged outlines and metrics. Any other character uses the complete theme font.

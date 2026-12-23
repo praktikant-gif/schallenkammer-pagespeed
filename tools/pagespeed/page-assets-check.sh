@@ -14,12 +14,31 @@ for route in /magnetfolien/ /magnethaftflachen/ /alle-produkte/ '/catalogsearch/
     [[ "$(get "$route" "$scratch/page")" == 200 ]] || fail "HTTP-Status ($route)"
     [[ "$(grep -o 'id="pagespeed-critical-sprint"' "$scratch/page" | wc -l)" == 1 ]] || fail "Critical CSS fehlt ($route)"
     grep -q 'media="not all and (max-width: 767px)" onload=' "$scratch/page" || fail "CSS blockiert weiterhin ($route)"
+    [[ "$(grep -o 'id="altnative_text_value"' "$scratch/page" | wc -l)" == 1 ]] || fail "Bildtext-Ausgabe fehlt ($route)"
+    if grep -q '<!--pagespeed-altimage-->' "$scratch/page"; then fail "Bildtext-Platzhalter nicht ersetzt ($route)"; fi
+    awk -v route="$route" '/^ *var (name|sku|color|manufacturer) = / { bytes += length($0) } END { printf "Bildtext-Tabellen %s: %d Byte\n", route, bytes; exit bytes > 20000 }' \
+        "$scratch/page" || fail "Bildtext-Tabellen enthalten mehr als die gezeigten Produkte ($route)"
     [[ "$(grep -o 'id="pagespeed-fonts"' "$scratch/page" | wc -l)" == 1 ]] || fail "Schrift-Teilmengen fehlen ($route)"
     grep -oE '<style id="pagespeed-[^>]*>[^<]*' "$scratch/page" \
         | { grep -oE 'url\(["'\'']?/[^)"'\'']+' || true; } | sed -E "s/^url\\([\"']?//" >> "$scratch/assets"
+done
+for route in / /en/ /magnete-fuer-lean-management /checkout/cart/ /customer/account/login/ /kontakt; do
+    status=$(curl -sSL --max-redirs 3 --max-time 30 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" \
+        -o "$scratch/page" -w '%{http_code}' "$origin$route")
+    [[ "$status" == 200 ]] || fail "HTTP-Status $status ($route)"
+    grep -qi '</html>' "$scratch/page" || fail "Seite unvollständig ($route)"
+    grep -q 'id="altnative_text_value"' "$scratch/page" || fail "Bildtext-Ausgabe fehlt ($route)"
+    if grep -q '<!--pagespeed-altimage-->' "$scratch/page"; then fail "Bildtext-Platzhalter nicht ersetzt ($route)"; fi
 done
 sort -u "$scratch/assets" > "$scratch/unique"
 while read -r asset; do
     [[ "$(get "$asset" "$scratch/asset")" == 200 && -s "$scratch/asset" ]] || fail "Datei fehlt: $asset"
 done < "$scratch/unique"
 printf '::notice::Critical CSS auf 9 Seiten und %s eingebundene Dateien bestätigt\n' "$(wc -l < "$scratch/unique")"
+# Report delivery headers; no page score is measured here.
+for asset in /magnetfolien/ "$(head -1 "$scratch/unique")" "$(grep -m1 '\.woff2$' "$scratch/unique")" \
+    "$(grep -oE '/static/(version[0-9]+/)?_cache/merged/[a-f0-9]{32}\.min\.(css|js)' "$scratch/page" | sort -u | tail -1)"; do
+    curl -sS --max-time 30 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" -H 'Accept-Encoding: br, gzip' \
+        -D - -o /dev/null "$origin$asset" | tr -d '\r' \
+        | awk -v asset="$asset" 'NR == 1 || tolower($1) ~ /^(cache-control|expires|content-encoding|vary|etag|age):$/ { line = line " | " $0 } END { print "::notice::Header " asset line }'
+done
