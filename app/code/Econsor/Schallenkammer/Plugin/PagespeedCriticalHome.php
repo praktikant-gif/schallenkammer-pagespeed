@@ -44,7 +44,7 @@ class PagespeedCriticalHome
         if (preg_match('~<body\b[^>]*>~i', $html, $bodyOpening, PREG_OFFSET_CAPTURE) === 1) {
             [$tag, $offset] = $bodyOpening[0];
             $notice = '<p style="margin:0;padding:8px 16px;background:#166534;color:#fff;text-align:center">'
-                . 'Codex arbeitet</p>';
+                . 'Claude arbeitet</p>';
             $html = substr_replace($html, $notice, $offset + strlen($tag), 0);
             $response->setContent($html);
         }

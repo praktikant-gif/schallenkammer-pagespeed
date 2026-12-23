@@ -14,7 +14,7 @@ magento() { "$php83" -d memory_limit=4G bin/magento "$@"; }
 magento deploy:mode:show | grep -Eq '^Current application mode: production\.'
 
 clean_cache() {
-    if [[ "${package:-}" == 6-001 || "${package:-}" == 7-001 || "${package:-}" == 8-* || "${package:-}" == 9-002 ]]; then
+    if [[ "${package:-}" == 6-001 || "${package:-}" == 7-001 || "${package:-}" == 8-* || "${package:-}" == 9-003 ]]; then
         magento cache:clean layout block_html full_page
     else
         magento cache:clean layout block_html full_page config
