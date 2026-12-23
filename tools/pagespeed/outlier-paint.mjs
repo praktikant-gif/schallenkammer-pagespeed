@@ -1,102 +1,87 @@
-// Read-only: which element paints last, what shifts, and what delays it on the five weakest mobile pages.
+// Add-to-cart function check on the glass board pages. Only a synthetic guest cart is written.
 import puppeteer from 'puppeteer-core';
 
-const routes = ['/glas-whiteboard.html', '/glas-whiteboard-premium.html', '/magnethaftflachen/',
-  '/magnetfolien/magnetfolie-selbstklebend/', '/alle-produkte/'];
 const origin = 'https://pagespeed.schallenkammer.de';
-const route = routes[Number(process.argv[2])];
-if (!route || !process.env.U || !process.env.P) throw Error('Missing input');
+const cases = [
+  ['aktuell mobil', '/whiteboards/glassboards/', true, null],
+  ['aktuell desktop', '/whiteboards/glassboards/', false, null],
+  ['ohne 10-001 und 10-002', '/whiteboards/glassboards/', true, 'css'],
+  ['ohne Fragment-Lader', '/whiteboards/glassboards/', true, 'loader'],
+  ['Produktseite', '/glas-whiteboard.html', true, null],
+];
+const [name, route, mobile, undo] = cases[Number(process.argv[2])];
 const authorization = 'Basic ' + Buffer.from(process.env.U + ':' + process.env.P).toString('base64');
 delete process.env.U;
 delete process.env.P;
-
-const browser = await puppeteer.launch({
-  executablePath: '/usr/bin/google-chrome',
-  args: ['--no-sandbox', '--disable-background-networking',
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1'],
-});
-
-async function visit(report) {
-  const context = await browser.createBrowserContext();
-  try {
-    const page = await context.newPage();
-    await page.setRequestInterception(true);
-    page.on('request', request => {
-      const url = new URL(request.url());
-      if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
-      if (url.origin !== origin || !['GET', 'HEAD'].includes(request.method())) return request.abort();
-      return request.continue({headers: {...request.headers(), authorization}});
-    });
-    await page.setViewport({width: 412, height: 823, isMobile: true, deviceScaleFactor: 1.75, hasTouch: true});
-    const cdp = await page.createCDPSession();
-    await cdp.send('Emulation.setCPUThrottlingRate', {rate: 4});
-    await cdp.send('Network.emulateNetworkConditions', {
-      offline: false, latency: 150, downloadThroughput: 1638400 / 8, uploadThroughput: 675000 / 8,
-    });
-    await page.evaluateOnNewDocument(() => {
-      const describe = node => {
-        if (!node) return null;
-        const element = node.nodeType === 1 ? node : node.parentElement;
-        const parts = [];
-        for (let e = element; e && parts.length < 4; e = e.parentElement) {
-          parts.unshift(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '')
-            + [...e.classList].slice(0, 2).map(c => '.' + c).join(''));
-        }
-        return parts.join('>');
-      };
-      window.paintTrace = {lcp: [], shifts: []};
-      new PerformanceObserver(list => {
-        for (const entry of list.getEntries()) {
-          window.paintTrace.lcp.push({
-            node: describe(entry.element), size: entry.size, time: Math.round(entry.startTime),
-            file: entry.url ? new URL(entry.url).pathname.split('/').pop() : null,
-            loading: entry.element?.getAttribute('loading') ?? null,
-            priority: entry.element?.getAttribute('fetchpriority') ?? null,
-          });
-        }
-      }).observe({type: 'largest-contentful-paint', buffered: true});
-      new PerformanceObserver(list => {
-        for (const entry of list.getEntries()) {
-          if (entry.hadRecentInput || entry.value < 0.005) continue;
-          window.paintTrace.shifts.push({
-            value: Number(entry.value.toFixed(3)), time: Math.round(entry.startTime),
-            nodes: entry.sources.slice(0, 3).map(s => ({
-              node: describe(s.node), y: [Math.round(s.previousRect.y), Math.round(s.currentRect.y)],
-              h: [Math.round(s.previousRect.height), Math.round(s.currentRect.height)],
-            })),
-          });
-        }
-      }).observe({type: 'layout-shift', buffered: true});
-    });
-    const response = await page.goto(origin + route, {waitUntil: 'load', timeout: 90000});
-    if (response.status() !== 200 || page.url() !== origin + route) throw Error('Unexpected page');
-    await page.waitForSelector('.page-wrapper');
-    await new Promise(resolve => setTimeout(resolve, 4000));
-    if (!report) return;
-    const result = await page.evaluate(() => {
-      const last = window.paintTrace.lcp.at(-1);
-      const resources = performance.getEntriesByType('resource').map(r => ({
-        file: new URL(r.name).pathname.split('/').pop().slice(0, 48),
-        start: Math.round(r.startTime), end: Math.round(r.responseEnd), kb: Math.round(r.encodedBodySize / 1024),
-      }));
-      return {
-        ttfb: Math.round(performance.getEntriesByType('navigation')[0].responseStart),
-        fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0),
-        lcp: window.paintTrace.lcp, shifts: window.paintTrace.shifts,
-        key: resources.filter(r => /\.(?:min\.css|min\.js|woff2?|ttf)$/.test(r.file) || r.file === last?.file).slice(0, 14),
-      };
-    });
-    for (const [name, value] of Object.entries(result)) {
-      console.log('::notice title=' + name + '::' + route + ' ' + JSON.stringify(value));
-    }
-  } finally {
-    await context.close();
+const say = (label, value) => {
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  for (let at = 0; at < Math.max(text.length, 1); at += 3000) console.log(`DIAG [${name}] ${label}: ${text.slice(at, at + 3000)}`);
+};
+const page0 = await fetch(origin + route, {headers: {authorization}});
+let html = await page0.text();
+if (undo === 'css') {
+  html = html.replace(/<style id="pagespeed-critical-sprint"[\s\S]*?<\/style>\s*<link[^>]*><noscript>([\s\S]*?)<\/noscript>/, '$1')
+    .replace(/<style id="pagespeed-fonts"[\s\S]*?<\/style>/, '');
+}
+if (undo === 'loader') html = html.replace(/pagespeedLoadGlassboardFragment\((\$\([^)]*\)),\s*/g, '$1.load(');
+if (name === 'aktuell mobil') {
+  for (const [, body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    if (/configurator|tocart|addtocart|glas-whiteboard/i.test(body)) say('Inline-Skript', body.replace(/[ \t]+/g, ' '));
   }
 }
-
-try {
-  await visit(false);
-  await visit(true);
-} finally {
-  await browser.close();
+const browser = await puppeteer.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-background-networking',
+  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE pagespeed.schallenkammer.de, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
+const page = await browser.newPage();
+await page.setViewport({width: mobile ? 412 : 1350, height: 900, isMobile: mobile, hasTouch: mobile});
+await page.setRequestInterception(true);
+page.on('pageerror', error => say('JS-Fehler', String(error.stack ?? error).slice(0, 700)));
+page.on('console', message => { if (['error', 'warn'].includes(message.type())) say('Konsole', message.text().slice(0, 300)); });
+page.on('request', request => {
+  const url = new URL(request.url());
+  if (['about:', 'blob:', 'data:'].includes(url.protocol)) return request.continue();
+  if (url.origin !== origin) return request.abort();
+  const cart = request.method() === 'POST' && /\/checkout\/cart\/add\//.test(url.pathname);
+  if (request.method() === 'POST') say('POST', url.pathname + ' ' + (request.postData() ?? '').replace(/form_key[^&]*?(?=&|------|$)/g, 'form_key').slice(0, 500));
+  if (!['GET', 'HEAD'].includes(request.method()) && !cart) return request.abort();
+  if (request.isNavigationRequest() && request.url() === origin + route && undo) {
+    return request.respond({status: 200, contentType: 'text/html; charset=utf-8', body: html});
+  }
+  return request.continue({headers: {...request.headers(), authorization}});
+});
+page.on('response', async response => {
+  const url = new URL(response.url());
+  if (url.origin === origin && response.status() >= 400) say('HTTP ' + response.status(), url.pathname);
+  if (/\/checkout\/cart\/add\//.test(url.pathname)) say('Warenkorb-Antwort', response.status() + ' ' + (await response.text().catch(() => '')).slice(0, 300));
+});
+await page.goto(origin + route, {waitUntil: 'load', timeout: 60000});
+await page.waitForNetworkIdle({idleTime: 1500, timeout: 25000}).catch(() => {});
+const state = () => page.evaluate(() => [...document.querySelectorAll('main button, main a')]
+  .filter(node => /warenkorb/i.test(node.textContent + (node.title ?? '')) ).slice(0, 12).map(node => {
+    const style = getComputedStyle(node), chain = [];
+    for (let e = node.parentElement; e && chain.length < 7; e = e.parentElement) chain.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].slice(0, 3).map(c => '.' + c).join(''));
+    return {html: node.outerHTML.replace(/\s+/g, ' ').slice(0, 400), visible: !!node.getClientRects().length, disabled: node.disabled ?? null,
+      color: style.backgroundColor, opacity: style.opacity, pointer: style.pointerEvents, form: node.form?.getAttribute('action')?.replace(/uenc\/[^/]*/, 'uenc') ?? null, chain};
+  }));
+say('Buttons geladen', await state());
+const groups = await page.evaluate(() => [...document.querySelectorAll('main .swatch-attribute')].map(group => {
+  const option = group.querySelector('.swatch-option:not(.disabled):not(.selected)');
+  option?.click();
+  return [group.closest('[id]')?.id ?? null, group.getAttribute('attribute-code') ?? group.dataset.attributeCode ?? null, option?.textContent.trim() ?? null];
+}));
+await new Promise(resolve => setTimeout(resolve, 2500));
+say('Auswahl', groups);
+say('Buttons nach Auswahl', await state());
+const targets = await page.$$('main button, main a');
+let clicked = 0;
+for (const target of targets) {
+  const usable = await target.evaluate(node => /in den warenkorb/i.test(node.textContent) && !!node.getClientRects().length).catch(() => false);
+  if (!usable || clicked >= 3) continue;
+  clicked++;
+  await target.evaluate(node => node.scrollIntoView({block: 'center'}));
+  await target.click().catch(error => say('Klickfehler', error.message));
+  await new Promise(resolve => setTimeout(resolve, 5000));
+  say('Nach Klick', {url: page.url().replace(origin, ''), messages: await page.$$eval('.message, .mage-error', nodes => nodes.filter(n => n.getClientRects().length).map(n => n.textContent.trim().slice(0, 150))),
+    counter: await page.$eval('.minicart-wrapper .counter-number', node => node.textContent.trim()).catch(() => null)});
 }
+say('Klicks', String(clicked));
+await browser.close();
