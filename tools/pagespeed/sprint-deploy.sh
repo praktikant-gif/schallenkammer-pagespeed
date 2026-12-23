@@ -67,6 +67,18 @@ PHP
     exit
 fi
 
+if [[ "${1:-}" == cache-diagnosis ]]; then
+    script=$(mktemp)
+    trap 'rm -f -- "$script"' EXIT
+    cat > "$script"
+    "$php83" -d memory_limit=2G "$script" status
+    for route in / /magnetfolien/ /ampeln.html /en/alle-produkte/; do
+        timeout 90 "$php83" -d memory_limit=2G "$script" render "$route" < /dev/null ||
+            printf 'Profil fehlgeschlagen: %s\n' "$route"
+    done
+    exit
+fi
+
 exec 9>var/pagespeed-sprint.lock
 flock -n 9
 

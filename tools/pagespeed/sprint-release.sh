@@ -17,6 +17,13 @@ remote() {
     ssh -i "$SPRINT_SSH_IDENTITY" -l ssh-uj28et@a-w11wuc ssh.isenstedt.project.host "$command"
 }
 
+# 11-0xx packages only read the test shop: cron history, cache inventory and a render profile.
+if [[ "$package" == 11-0[0-9][0-9] ]]; then
+    php8.3 -l tools/pagespeed/server-diagnosis.php
+    remote cache-diagnosis < tools/pagespeed/server-diagnosis.php
+    exit
+fi
+
 case "$operation" in
     diagnose|consent-source) remote "$operation"; exit;;
     accept) remote accept; exit;;
