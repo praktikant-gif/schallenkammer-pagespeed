@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Delivery check for 10-* packages: shop smoke test, then page-type CSS and every asset it names.
+set -euo pipefail
+umask 077
+origin=https://pagespeed.schallenkammer.de
+: "${PAGESPEED_HTTP_USER:?}" "${PAGESPEED_HTTP_PASSWORD:?}"
+bash tools/pagespeed/sprint-smoke.sh
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+get() { curl -sS --max-time 30 -u "$PAGESPEED_HTTP_USER:$PAGESPEED_HTTP_PASSWORD" -o "$2" -w '%{http_code}' "$origin$1"; }
+fail() { printf '::error::%s\n' "$1"; exit 1; }
+for route in /magnetfolien/ /magnethaftflachen/ /alle-produkte/ '/catalogsearch/result/?q=Magnet' /ampeln.html \
+    /glas-whiteboard.html /en/magnetfolien/ '/en/catalogsearch/result/?q=Magnet' /en/traffic-lights.html; do
+    [[ "$(get "$route" "$scratch/page")" == 200 ]] || fail "HTTP-Status ($route)"
+    [[ "$(grep -o 'id="pagespeed-critical-sprint"' "$scratch/page" | wc -l)" == 1 ]] || fail "Critical CSS fehlt ($route)"
+    grep -q 'media="not all and (max-width: 767px)" onload=' "$scratch/page" || fail "CSS blockiert weiterhin ($route)"
+    grep -oE '<style id="pagespeed-[^>]*>[^<]*' "$scratch/page" \
+        | { grep -oE 'url\(["'\'']?/[^)"'\'']+' || true; } | sed -E "s/^url\\([\"']?//" >> "$scratch/assets"
+done
+sort -u "$scratch/assets" > "$scratch/unique"
+while read -r asset; do
+    [[ "$(get "$asset" "$scratch/asset")" == 200 && -s "$scratch/asset" ]] || fail "Datei fehlt: $asset"
+done < "$scratch/unique"
+printf '::notice::Critical CSS auf 9 Seiten und %s eingebundene Dateien bestätigt\n' "$(wc -l < "$scratch/unique")"

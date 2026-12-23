@@ -63,6 +63,15 @@ tar -cf "$archive/payload.tar" -C "$archive" manifest --null -T "$archive/files"
 if [[ "$package" == 1-* ]]; then export SPRINT_CHECK_GALLERY=1; fi
 if [[ "$package" == 2-* ]]; then export SPRINT_CHECK_CRITICAL=1; fi
 if [[ "$package" == 4-* ]]; then export SPRINT_CHECK_IMAGE_LABELS=1; fi
+if [[ "$package" == 10-* ]]; then
+    remote apply < "$archive/payload.tar"
+    if ! bash tools/pagespeed/page-assets-check.sh; then
+        remote rollback
+        exit 1
+    fi
+    remote accept
+    exit
+fi
 if [[ "$package" == 9-004 ]]; then
     remote apply < "$archive/payload.tar"
     if ! page=$(curl --fail --silent --show-error --max-time 30 \
