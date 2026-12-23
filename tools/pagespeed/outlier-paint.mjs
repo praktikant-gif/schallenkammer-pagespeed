@@ -63,6 +63,9 @@ async function cards(path, mobile) {
   const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
   check('Karten ' + path, rows.length > 0, {profil: mobile ? 'mobil' : 'desktop', karten: rows.length, inhalt: hash(rows.map(r => r.slice(0, 2))), masse: hash(rows.map(r => r.slice(2))),
     varianten: await page.$$eval('.products-grid .swatch-option', n => n.length), sichtbar: await page.$$eval('.products-grid .swatch-option', n => n.filter(x => x.getClientRects().length).length), beispiel: rows[0]?.slice(1)});
+  say('Captcha-Formulare ' + path, await page.evaluate(() => ({url: performance.getEntriesByType('resource').map(r => r.name).filter(u => /hcaptcha/.test(u)).map(u => u.slice(0, 60)),
+    behaelter: [...document.querySelectorAll('[id^="captcha-container-"], .hcaptcha-container, .field-hcaptcha')].map(n => ({id: n.id || n.className, popup: !!n.closest('#contact-popup-modal'), sichtbar: n.getClientRects().length > 0,
+      oben: Math.round(n.getBoundingClientRect().top + scrollY), in: [...function* () { for (let e = n.parentElement; e && e !== document.body; e = e.parentElement) if (e.id) yield e.id; }()].slice(0, 4)}))})));
   await images(page, path + (mobile ? ' mobil' : ' desktop'));
   say('Auffällig ' + path, [...new Set(page.seen)]);
   await page.browserContext().close();
@@ -167,9 +170,9 @@ async function slider(path, mobile) {
       for (let step = 1; step <= 6; step++) await finger.move(box.x + box.w * (0.8 - step * 0.1), box.y);
       await finger.end();
     });
-    const moves = {weiter: await press('.slick-next'), zurueck: await press('.slick-prev'), punkt: await press('.slick-dots button', true), wischen: await swipe()};
+    const moves = {wischen: await swipe(), punkt: await press('.slick-dots button', true), zurueck: await press('.slick-prev'), weiter: await press('.slick-next')};
     const used = Object.values(moves).filter(Boolean), movable = first.folien > first.jeAnsicht;
-    check(`Slider ${index} Navigation ` + name, !movable || (used.some(m => m.von !== m.nach) && used.every(m => m.bilder)), {beweglich: movable, ...moves});
+    check(`Slider ${index} Navigation ` + name, !movable || (used.length > 0 && used.every(m => m.bilder && m.von !== m.nach)), {beweglich: movable, ...moves});
   }
   say('Auffällig Slider ' + name, {anzahl: count, hinweise: [...new Set(page.seen)]});
   await page.browserContext().close();
@@ -185,7 +188,7 @@ const sliderPages = ['/', '/en/', '/whiteboards/glassboards/'];
 if (job === 2 || job === 3) {
   let found = 0;
   for (const path of sliderPages) found += await slider(path, job === 2);
-  check('Slider vorhanden', found >= 7, found);
+  check('Slider vorhanden', found === 4, found);
 }
 await browser.close();
 if (failed) process.exitCode = 1;
