@@ -325,3 +325,12 @@ Auf Nutzervorgabe ohne PageSpeed-Messung umgesetzt. Eine Score-Wirkung ist nicht
 - **Header und Redirects.** Statische Dateien ein Jahr cachebar, gzip und HTTP/2 aktiv, frühere Diagnose ohne Weiterleitungen. `.htaccess` (enthält den Passwortschutz) und `env.php` (Zugangsdaten) blieben unverändert.
 
 Offen: Nachmessung der Referenzseiten und Browserprüfung von Galerie, Varianten, Filtern, Menü und CookieYes. Bei Verschlechterung zuerst 10-001 prüfen.
+
+## Paket 10-006 · Warenkorb-Button auf Glassboards DE · 23.12.2026
+
+- **Fehler.** Auf `/whiteboards/glassboards/` blieb „In den Warenkorb“ in beiden Konfiguratoren `disabled`. Im Browser reproduziert, kein JavaScript-Fehler.
+- **Ursache.** Der CMS-Konfigurator lädt nur `.product-info-main` der Produktseiten. Die `x-magento-init`-Anweisungen für `#product_addtocart_form` (`validate-product`, `groupedProduct`) stehen am Seitenende und fehlen im Fragment. Ohne 10-001/10-002 und ohne den Fragment-Lader aus `7d0a5583f` blieb der Fehler im Browservergleich bestehen. 10-003 und 10-004 verschieben keine Skripte, wurden aber nicht einzeln zurückgerollt. Seit wann der Fehler besteht, ist offen.
+- **Fix.** Der Fragment-Lader in `PagespeedCriticalWhiteboards.php` startet diese Formular-Komponenten jetzt selbst (`969641521`). Backup `var/pagespeed-sprint-10-006`. Der erste Versuch 10-005 wurde nach einem Verbindungsabbruch (curl 56) der Auslieferungsprüfung automatisch zurückgerollt.
+- **Bestätigt.** Mobil und Desktop: beide Glas-Whiteboards auf Glassboards und das Glas-Whiteboard auf `/glas-whiteboard.html` landen im Warenkorb (Menge 1, Erfolgsmeldung, Zähler).
+- **Offen, EN.** `/en/whiteboards/glassboards/` lädt im CMS-Inhalt von `staging.schallenkammer.de`. Im Test mit gesperrten Fremdadressen blieb der Konfigurator leer. Korrektur im CMS-Inhalt erforderlich.
+- `tools/pagespeed/outlier-paint.mjs` enthält jetzt diesen Funktionstest. Die frühere LCP-Diagnose steht in Commit `ab0b1ccc2`.
